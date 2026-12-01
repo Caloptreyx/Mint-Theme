@@ -26,7 +26,8 @@
       "network": "Rețea",
       "inbound": "Intrare",
       "outbound": "Ieșire",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Mai multe statistici"
     },
     "servers": {
       "title": "Serverele mele",
@@ -58,6 +59,14 @@
         "offline": "Offline",
         "suspended": "Suspendate",
         "other": "Altele"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Se oprește {target} în {seconds} s",
+        "restart": "Se repornește {target} în {seconds} s",
+        "undo": "Anulează",
+        "cancelled": "Anulat. Nu s-a trimis nimic."
       },
       "view": {
         "list": "Vizualizare listă",
@@ -154,6 +163,16 @@
       "navigation": "Meniu principal",
       "more": "Mai mult"
     },
+    "menuSupport": {
+      "label": "Asistență"
+    },
+    "schemeToggle": {
+      "toLight": "Treci la modul luminos",
+      "toDark": "Treci la modul întunecat"
+    },
+    "skipLink": {
+      "label": "Sari la conținut"
+    },
     "bottomNav": {
       "label": "Navigare pe telefon",
       "menu": "Meniu"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Comenzi rapide",
+      "snippets": "Fragmentele tale",
       "connect": "Conectare",
+      "downloadLog": "Descarcă jurnalul",
       "history": "Istoric resurse",
       "networkIn": "Rețea (Intrare)",
       "networkOut": "Rețea (Ieșire)",
@@ -261,9 +282,33 @@
       "previewPage": "Pagina de previzualizare",
       "previewDevice": "Lățimea previzualizării",
       "previewScheme": "Schema de culori a previzualizării",
+      "previewZoom": "Scalat la {percent}% ({width}px)",
+      "live": {
+        "chip": "Panou live",
+        "chipDescription": "Previzualizarea este panoul tău real, autentificat ca tine. Butoanele de alimentare și comenzile din ea cer confirmare, apoi rulează cu adevărat.",
+        "confirmTitle": "Rulezi asta pe panoul live?",
+        "confirmPower": "Previzualizarea este panoul tău real: {action} ajunge cu adevărat la server.",
+        "confirmCommand": "Previzualizarea este panoul tău real: comanda „{command}” ajunge cu adevărat la server.",
+        "confirm": "Rulează"
+      },
+      "collapseNav": "Ascunde meniul de secțiuni",
+      "expandNav": "Afișează meniul de secțiuni",
+      "expandPreview": "Extinde previzualizarea",
+      "restorePreview": "Afișează setările",
       "status": {
         "unsaved": "Modificări nesalvate",
         "saved": "Toate modificările au fost salvate"
+      },
+      "changes": {
+        "revert": "Restabilește",
+        "revertSection": "Restabilește setările salvate pentru {section}",
+        "reviewTitle": "Verifică modificările",
+        "reviewDescription": "Aceste secțiuni diferă de tema salvată. Restabilește-le pe cele pe care nu vrei să le salvezi, apoi confirmă.",
+        "fields": "Setări modificate: {count}",
+        "confirm": "Salvează modificările",
+        "keepEditing": "Continuă editarea",
+        "compare": "Ține apăsat pentru a vedea tema salvată",
+        "comparing": "Tema salvată"
       },
       "more": "Mai multe acțiuni",
       "resizePanel": "Redimensionează panoul de setări",
@@ -297,6 +342,8 @@
         "account": "Cont",
         "admin": "Admin",
         "login": "Pagina de autentificare",
+        "register": "Pagina de înregistrare",
+        "forgotPassword": "Pagina de parolă uitată",
         "emails": "E-mailuri"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL imagine pictogramă",
       "layoutDescription": "Trage pentru a reordona, mută un card în cealaltă coloană sau ascunde-l.",
       "homePhoneOrder": "Cardurile live primele pe telefon",
-      "homePhoneOrderDescription": "Acolo unde cele două coloane se suprapun (telefoane și ferestre înguste), arată consola și utilizarea imediat după banner, apoi informațiile, rețeaua, instalarea și linkurile. Dezactivat, cardurile păstrează ordinea de mai sus, coloana stângă întâi.",
+      "homePhoneOrderDescription": "Acolo unde cele două coloane se suprapun (telefoane și ferestre înguste), arată consola și utilizarea imediat după banner, apoi informațiile, rețeaua, statisticile suplimentare, instalarea și linkurile. Dezactivat, cardurile păstrează ordinea de mai sus, coloana stângă întâi.",
       "columnEmpty": "Încă nu există carduri aici.",
       "moveColumn": "Mută în cealaltă coloană",
       "reorderCard": "Reordonează {name}",
@@ -470,15 +517,18 @@
         "articles": "Linkuri Primii pași",
         "console": "Consolă",
         "usage": "Utilizare",
-        "network": "Rețea"
+        "network": "Rețea",
+        "extensions": "Mai multe statistici (din alte extensii)"
       },
       "login": {
         "background": "URL imagine de fundal",
         "backgroundDescription": "Lasă gol pentru a folosi fundalul obișnuit.",
+        "backgroundLight": "URL-ul imaginii de fundal în modul luminos",
+        "backgroundLightDescription": "Afișată în locul ei în modul luminos. Lasă gol pentru a folosi imaginea de mai sus în ambele moduri.",
         "dim": "Estompare",
         "logo": "URL logo",
         "logoDescription": "Înlocuiește logoul panoului pe aceste pagini. Lasă gol pentru a-l păstra.",
-        "preview": "Previzualizarea arată pagina de autentificare așa cum o văd vizitatorii neautentificați."
+        "previewPages": "Previzualizarea arată aceste pagini așa cum le văd vizitatorii neautentificați. Meniul ei de pagini comută între paginile de autentificare, înregistrare și parolă uitată."
       },
       "authLayout": {
         "layoutTitle": "Aranjament",
@@ -514,7 +564,14 @@
         "addLink": "Adaugă link",
         "removeLink": "Elimină linkul",
         "linksPosition": "Poziție linkuri",
-        "mockTitle": "Autentificare"
+        "mockTitle": "Autentificare",
+        "textsTitle": "Texte",
+        "authTitle": "Titlu",
+        "authTitleDescription": "Afișat deasupra formularului pe fiecare pagină de autentificare, înregistrare și parolă. Text simplu, până la {max} caractere. Lasă gol pentru niciunul.",
+        "authSubtitle": "Subtitlu",
+        "authSubtitleDescription": "Un rând sub titlu. Text simplu, până la {max} caractere.",
+        "authFooter": "Rând de subsol",
+        "authFooterDescription": "Un rând sub formular. Text simplu, până la {max} caractere."
       },
       "interface": {
         "toastStyle": "Stil notificări",
@@ -540,7 +597,25 @@
         "mobileEditor": "Editor de fișiere potrivit pentru telefon",
         "mobileEditorDescription": "Pe telefoane, editorul de cod încadrează rândurile, ascunde minimap-ul și ferestrele pop-up, folosește un font de 16px și afișează un rând de taste deasupra tastaturii: anulare, indentare, căutare, simboluri și săgeți. Pe desktop nu se schimbă nimic.",
         "allowPureBlack": "Permite Pure Black",
-        "allowPureBlackDescription": "Permite utilizatorilor să aleagă varianta întunecată Pure Black (OLED) a Calagopus Panel din meniul de teme al barei laterale. Dezactivat păstrează paleta întunecată proprie a Mint."
+        "allowPureBlackDescription": "Permite utilizatorilor să aleagă varianta întunecată Pure Black (OLED) a Calagopus Panel din meniul de teme al barei laterale. Dezactivat păstrează paleta întunecată proprie a Mint.",
+        "skipLink": "Link „Sari la conținut”",
+        "skipLinkDescription": "Cei care folosesc tastatura primesc, ca primă oprire pe fiecare pagină, un link care sare peste meniu la conținutul paginii. Apare doar când are focusul.",
+        "contentWidth": "Lățimea conținutului",
+        "contentWidthDescription": "Cât de late devin paginile pe ecranele mari. Lățimile mai înguste centrează pagina: Îngustă 1120px, Medie 1360px, Lată 1600px.",
+        "contentWidths": {
+          "default": "Lățime completă",
+          "narrow": "Îngustă",
+          "medium": "Medie",
+          "wide": "Lată"
+        },
+        "tabStyle": "File de pagină",
+        "tabStyleDescription": "Rândurile de file din paginile de administrare, setările serverului și alte pagini cu subpagini.",
+        "tabStyles": {
+          "default": "Implicit",
+          "pills": "Pastile",
+          "segmented": "Segmentat",
+          "underline": "Subliniat"
+        }
       },
       "motion": {
         "cardEntrance": "Apariția cardurilor",
@@ -643,7 +718,7 @@
           "networkChart": "Grafic live al traficului de intrare și ieșire.",
           "extensionCards": "Carduri de statistici adăugate în consolă de alte extensii.",
           "gauges": "Indicatoare circulare pentru CPU, memorie și disc față de limitele serverului.",
-          "commands": "Butoanele setate la „Butoane de comenzi rapide” mai jos; doar pentru utilizatorii cu acces la consolă.",
+          "commands": "Butoanele setate la „Butoane de comenzi rapide” mai jos, apoi fragmentele de comenzi proprii ale fiecărui utilizator pentru jocul serverului; doar pentru utilizatorii cu acces la consolă.",
           "connect": "Adresa și detaliile SFTP cu butoane de copiere, plus un link SFTP."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Card",
           "flush": "La nivel",
-          "glass": "Sticlă"
+          "glass": "Sticlă",
+          "window": "Fereastră",
+          "crt": "CRT"
         },
         "height": "Înălțimea terminalului",
         "heightDescription": "Umplere extinde terminalul până la baza ferestrei, deasupra barei de telefon pe telefoane.",
@@ -747,7 +824,12 @@
           "palette": "Butonul Acțiuni rapide al panoului. Comutatorul său de servere rămâne în partea de jos a meniului.",
           "serverSelector": "Un meniu derulant pentru a trece la alt server, în partea de sus a meniului, în locul butonului Acțiuni rapide.",
           "searchBar": "Un câmp de căutare care listează serverele pe măsură ce tastezi; în zona de administrare, și toate serverele și utilizatorii. Ultimul său rând deschide Acțiuni rapide."
-        }
+        },
+        "schemeToggle": "Buton luminos și întunecat",
+        "schemeToggleDescription": "Un buton lângă logo care comută între modul luminos și cel întunecat. Își împarte setarea cu meniul de temă al panoului.",
+        "menuSupportLinks": "Linkuri de asistență în meniu",
+        "menuSupportLinksDescription": "Afișează linkurile de asistență din secțiunea Pagina de autentificare la finalul meniului (o pictogramă în bara de sus). Linkurile către alte site-uri se deschid într-o filă nouă.",
+        "menuSupportLinksEmpty": "Încă nu există linkuri de asistență: adaugă-le în secțiunea Pagina de autentificare."
       },
       "serverCards": {
         "cardStyle": "Aspect listă servere",
@@ -811,19 +893,6 @@
         "empty": "Meniul de administrare nu s-a încărcat încă.",
         "reset": "Înapoi la ordinea panoului"
       },
-      "previewZoom": "Scalat la {percent}% ({width}px)",
-      "live": {
-        "chip": "Panou live",
-        "chipDescription": "Previzualizarea este panoul tău real, autentificat ca tine. Butoanele de alimentare și comenzile din ea cer confirmare, apoi rulează cu adevărat.",
-        "confirmTitle": "Rulezi asta pe panoul live?",
-        "confirmPower": "Previzualizarea este panoul tău real: {action} ajunge cu adevărat la server.",
-        "confirmCommand": "Previzualizarea este panoul tău real: comanda „{command}” ajunge cu adevărat la server.",
-        "confirm": "Rulează"
-      },
-      "collapseNav": "Ascunde meniul de secțiuni",
-      "expandNav": "Afișează meniul de secțiuni",
-      "expandPreview": "Extinde previzualizarea",
-      "restorePreview": "Afișează setările",
       "email": {
         "enabled": "Folosește șabloanele de e-mail Mint",
         "enabledDescription": "Dezactivat implicit. Când e activ, Mint salvează aspectul său în șabloanele de e-mail ale panoului și le menține culorile la fel cu tema. Dezactivarea restaurează șabloanele standard ale panoului. Șabloanele editate manual în Admin → Setări → Șabloane e-mail nu sunt modificate niciodată.",
@@ -855,6 +924,12 @@
         "footer": "Notă subsol",
         "footerDescription": "Rând scurt opțional afișat sub cardul de e-mail (până la {max} caractere).",
         "adminHint": "Editează textele, traducerile sau HTML-ul fiecărui șablon în Admin → Setări → Șabloane e-mail. Mint nu suprascrie niciodată șabloanele editate manual, decât dacă alegi „Folosește aspectul Mint”.",
+        "overridesTitle": "Unele șabloane nu folosesc aspectul Mint",
+        "overridesDescription": "Aceste șabloane au HTML propriu salvat sau au fost resetate la cele standard ale panoului în Admin → Setări → Șabloane e-mail, așa că e-mailurile trimise nu folosesc aspectul Mint: {templates}.",
+        "overridesReset": "Folosește aspectul Mint",
+        "overridesResetTitle": "Folosește aspectul de e-mail Mint",
+        "overridesResetConfirm": "Înlocuiești HTML-ul pentru {templates} cu aspectul Mint? Subiectele, comutatoarele de activare și variabilele de text se păstrează.",
+        "overridesResetDone": "Aceste șabloane de e-mail folosesc acum aspectul Mint.",
         "previewFrame": "Previzualizare e-mail",
         "previewTemplate": "Șablon e-mail",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Eliminat de pe server",
           "server_installed": "Server instalat",
           "server_restored": "Server restaurat"
-        },
-        "overridesTitle": "Unele șabloane nu folosesc aspectul Mint",
-        "overridesDescription": "Aceste șabloane au HTML propriu salvat sau au fost resetate la cele standard ale panoului în Admin → Setări → Șabloane e-mail, așa că e-mailurile trimise nu folosesc aspectul Mint: {templates}.",
-        "overridesReset": "Folosește aspectul Mint",
-        "overridesResetTitle": "Folosește aspectul de e-mail Mint",
-        "overridesResetConfirm": "Înlocuiești HTML-ul pentru {templates} cu aspectul Mint? Subiectele, comutatoarele de activare și variabilele de text se păstrează.",
-        "overridesResetDone": "Aceste șabloane de e-mail folosesc acum aspectul Mint."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Nu mai oferi utilizatorilor",
       "offered": "Oferit utilizatorilor",
       "apply": "Aplică {name}",
+      "applyAction": "Aplică",
+      "active": "Activ",
+      "kindColours": "Culori",
+      "kindFull": "Stil complet",
+      "offeredCount": "{count} oferite utilizatorilor",
+      "saveBehaviorHint": "Clic pe o presetare actualizează ciorna. Oferirea ei utilizatorilor, din meniul ei, se salvează imediat.",
+      "includeLayout": "Include aspectul navigării",
+      "includeLayoutDescription": "Dezactivat păstrează aspectul barei laterale din ciornă, dock-ul, navigarea pe telefon, căutarea, stilul linkurilor din meniu și secțiunile meniului.",
+      "applied": "{name} aplicat. Modificat: {sections}.",
+      "appliedNothing": "{name} aplicat. Nimic nu s-a schimbat.",
       "overwrite": "Salvează ciorna în această presetare",
       "overwriteTitle": "Salvează ciorna în presetare",
       "overwriteConfirm": "Înlocuiești aspectul {name} cu ciorna actuală? Utilizatorii care au ales-o vor vedea noul aspect.",
@@ -921,17 +1000,7 @@
         "label": "Tema ta",
         "description": "Cum arată panoul pentru tine. Doar tu o vezi, pe fiecare dispozitiv pe care te autentifici.",
         "default": "Implicitul panoului"
-      },
-      "applyAction": "Aplică",
-      "active": "Activ",
-      "kindColours": "Culori",
-      "kindFull": "Stil complet",
-      "offeredCount": "{count} oferite utilizatorilor",
-      "saveBehaviorHint": "Clic pe o presetare actualizează ciorna. Oferirea ei utilizatorilor, din meniul ei, se salvează imediat.",
-      "includeLayout": "Include aspectul navigării",
-      "includeLayoutDescription": "Dezactivat păstrează aspectul barei laterale din ciornă, dock-ul, navigarea pe telefon, căutarea, stilul linkurilor din meniu și secțiunile meniului.",
-      "applied": "{name} aplicat. Modificat: {sections}.",
-      "appliedNothing": "{name} aplicat. Nimic nu s-a schimbat."
+      }
     },
     "share": {
       "copyCode": "Copiază codul de partajare",

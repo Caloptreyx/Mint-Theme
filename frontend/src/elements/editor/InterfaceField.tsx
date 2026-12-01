@@ -1,7 +1,14 @@
 import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Stack, Switch } from '../../lib/core.ts';
-import { type NebulaTheme, TOAST_STYLES } from '../../lib/theme.ts';
+import {
+  CONTENT_WIDTHS,
+  type ContentWidth,
+  type NebulaTheme,
+  TAB_STYLES,
+  type TabStyle,
+  TOAST_STYLES,
+} from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import ChoiceCards from './ChoiceCards.tsx';
 
@@ -54,12 +61,110 @@ export function ToastStyleField({ theme, set }: Props) {
   );
 }
 
-/** Page titles, the phone file editor and Pure Black. */
+/** Each style's row and tabs, after TAB_CSS in lib/css/page.ts; 'default' is Mantine's underlined tabs. */
+const TAB_MOCKS: Record<TabStyle, { row: string; tab: string; idle: string; active: string }> = {
+  default: {
+    row: 'border-b-2 border-(--mantine-color-default-border)',
+    tab: '-mb-0.5 border-b-2',
+    idle: 'border-transparent text-(--mantine-color-text)',
+    active: 'border-(--mantine-color-blue-filled) text-(--mantine-color-text)',
+  },
+  pills: {
+    row: 'gap-1',
+    tab: 'rounded-full',
+    idle: 'text-(--mantine-color-dimmed)',
+    active: 'bg-(--mantine-color-blue-filled) text-(--mantine-primary-color-contrast)',
+  },
+  segmented: {
+    row: 'gap-0.5 rounded-(--mantine-radius-sm) border border-(--mantine-color-default-border) bg-(--mantine-color-dark-8) p-0.5 light:bg-(--mantine-color-gray-1)',
+    tab: 'rounded-[3px]',
+    idle: 'text-(--mantine-color-dimmed)',
+    active: 'bg-(--mantine-color-dark-5) text-(--mantine-color-text) shadow-sm light:bg-(--mantine-color-white)',
+  },
+  underline: {
+    row: 'gap-2 border-b border-(--mantine-color-default-border)',
+    tab: '-mb-px border-b-[3px] px-0.5!',
+    idle: 'border-transparent text-(--mantine-color-dimmed)',
+    active: 'border-(--mantine-color-blue-filled) text-(--mantine-color-text)',
+  },
+};
+
+/** A row of three page tabs, the first one current; the labels are bars. */
+function TabMock({ style }: { style: TabStyle }) {
+  const mock = TAB_MOCKS[style];
+  return (
+    <div className={`flex w-fit ${mock.row}`}>
+      {[0, 1, 2].map((index) => (
+        <span
+          key={index}
+          className={`flex h-5 items-center px-1.5 ${mock.tab} ${index === 0 ? mock.active : mock.idle}`}
+        >
+          <span className='h-1 w-4 rounded-full bg-current' />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Page tabs, shown in the Components section. */
+export function TabStyleField({ theme, set }: Props) {
+  const { t } = useExtTranslations();
+
+  return (
+    <ChoiceCards
+      label={t('editor.interface.tabStyle', {})}
+      description={t('editor.interface.tabStyleDescription', {})}
+      value={theme.tabStyle}
+      choices={TAB_STYLES.map((style) => ({
+        value: style,
+        label: t(`editor.interface.tabStyles.${style}`, {}),
+        preview: <TabMock style={style} />,
+      }))}
+      onChange={(tabStyle) => set({ tabStyle })}
+    />
+  );
+}
+
+// the page's share of the content column in each width's tile ('default' fills it)
+const WIDTH_MOCKS: Record<ContentWidth, string> = {
+  default: 'w-full',
+  wide: 'w-[85%]',
+  medium: 'w-[70%]',
+  narrow: 'w-[55%]',
+};
+
+/** A sidebar strip beside the content column, the page centred in it at the width's share. */
+function WidthMock({ width }: { width: ContentWidth }) {
+  return (
+    <div className='flex size-full gap-1.5'>
+      <span className='w-3 shrink-0 rounded-sm bg-(--nebula-card)' />
+      <div className='flex flex-1 justify-center'>
+        <div className={`flex flex-col gap-1 ${WIDTH_MOCKS[width]}`}>
+          <span className='h-1 w-1/2 rounded-full bg-(--mantine-color-text)' />
+          <span className='flex-1 rounded-sm border border-(--mantine-color-default-border) bg-(--nebula-card)' />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Content width, page titles, the phone file editor, Pure Black and the skip link. */
 export default function InterfaceField({ theme, set }: Props) {
   const { t } = useExtTranslations();
 
   return (
     <Stack gap='lg'>
+      <ChoiceCards
+        label={t('editor.interface.contentWidth', {})}
+        description={t('editor.interface.contentWidthDescription', {})}
+        value={theme.contentWidth}
+        choices={CONTENT_WIDTHS.map((width) => ({
+          value: width,
+          label: t(`editor.interface.contentWidths.${width}`, {}),
+          preview: <WidthMock width={width} />,
+        }))}
+        onChange={(contentWidth) => set({ contentWidth })}
+      />
       <Switch
         label={t('editor.interface.pageTitles', {})}
         description={t('editor.interface.pageTitlesDescription', {})}
@@ -77,6 +182,12 @@ export default function InterfaceField({ theme, set }: Props) {
         description={t('editor.interface.allowPureBlackDescription', {})}
         checked={theme.allowPureBlack}
         onChange={(e) => set({ allowPureBlack: e.currentTarget.checked })}
+      />
+      <Switch
+        label={t('editor.interface.skipLink', {})}
+        description={t('editor.interface.skipLinkDescription', {})}
+        checked={theme.skipLink}
+        onChange={(e) => set({ skipLink: e.currentTarget.checked })}
       />
     </Stack>
   );

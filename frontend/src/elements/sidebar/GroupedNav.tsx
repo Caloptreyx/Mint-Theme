@@ -7,6 +7,7 @@ import { UnstyledButton } from '../../lib/core.ts';
 import ArrangeMenu from './ArrangeMenu.tsx';
 import { arrangeMenu, flatten, groupNav, isNavActive, useNavOrders } from './nav.ts';
 import { publishAdminMenu } from './NavArranger.tsx';
+import { MenuSupportLinks } from './SupportNav.tsx';
 
 const CLOSED_KEY = 'nebula:sidebar-closed';
 
@@ -94,8 +95,9 @@ function Section({
 
 /**
  * The menu in the site's and the user's order (see `arrangeMenu`), turned into collapsible sections at the panel's
- * labelled dividers (see `groupNav`), with 'Arrange menu' last. The setup wizard's sidebar is left alone. `header`
- * is the Sidebar's, for the bottom bar's share of the 'Arrange menu' list.
+ * labelled dividers (see `groupNav`), with 'Arrange menu' and then the theme's support links (`menuSupportLinks`)
+ * last. The setup wizard's sidebar is left alone. `header` is the Sidebar's, for the bottom bar's share of the
+ * 'Arrange menu' list.
  */
 export default function GroupedNav({ header, children }: { header: ReactNode; children: ReactNode }) {
   const { sidebarGroups, sidebarLayout } = useNebulaTheme();
@@ -122,12 +124,18 @@ export default function GroupedNav({ header, children }: { header: ReactNode; ch
 
   if (!menu) return <>{children}</>;
 
-  const arrange = <ArrangeMenu nodes={raw} header={header} rail={sidebarLayout === 'slim'} />;
+  const rail = sidebarLayout === 'slim';
+  const end = (
+    <>
+      <ArrangeMenu nodes={raw} header={header} rail={rail} />
+      <MenuSupportLinks rail={rail} />
+    </>
+  );
   if (!sidebarGroups) {
     return (
       <>
         {nodes}
-        {arrange}
+        {end}
       </>
     );
   }
@@ -138,17 +146,12 @@ export default function GroupedNav({ header, children }: { header: ReactNode; ch
         entry.kind === 'node' ? (
           entry.node
         ) : (
-          <Section
-            key={`section-${entry.label}`}
-            label={entry.label}
-            open={!closed.includes(entry.label)}
-            rail={sidebarLayout === 'slim'}
-          >
+          <Section key={`section-${entry.label}`} label={entry.label} open={!closed.includes(entry.label)} rail={rail}>
             {entry.items}
           </Section>
         ),
       )}
-      {arrange}
+      {end}
     </>
   );
 }

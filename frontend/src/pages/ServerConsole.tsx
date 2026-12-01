@@ -12,7 +12,13 @@ import {
 } from '../elements/console/ConsoleWidgets.tsx';
 import { CommandsWidget, ConnectWidget, GaugesWidget } from '../elements/console/ExtraWidgets.tsx';
 import { useNebulaTheme } from '../lib/apply.ts';
-import { Console, ServerContentContainer, useTranslations, useVisualViewportBottomInset } from '../lib/core.ts';
+import {
+  Console,
+  ServerContentContainer,
+  useServerStore,
+  useTranslations,
+  useVisualViewportBottomInset,
+} from '../lib/core.ts';
 import { CONSOLE_SLOTS, type ConsoleWidget, type TerminalFrame, type TerminalHeight } from '../lib/theme.ts';
 
 /** A slot's widgets with consecutive charts merged into one run, which shares a grid like core's charts. */
@@ -30,15 +36,46 @@ function toBlocks(widgets: ConsoleWidget[]): Block[] {
 }
 
 /**
- * `terminalFrame` restyles core's terminal card, the box's only element child (its drawers and modals portal out).
- * Layered `!` utilities on the box: core's card pins its padding with `p-2!`, which nothing unlayered beats.
+ * `terminalFrame` restyles core's terminal card, the box's only element child but for 'window''s title bar (its
+ * drawers and modals portal out). Layered `!` utilities on the box: core's card pins its padding with `p-2!`, which
+ * nothing unlayered beats. 'window' lets the card take the room under the bar; 'crt' is painted by buildCss
+ * (`terminalFrameCss`) on the `nebula-frame-crt` box.
  */
 const FRAME_CLASS: Record<TerminalFrame, string> = {
   card: '',
   flush:
     '[&>.mantine-Card-root]:bg-transparent! [&>.mantine-Card-root]:border-0! [&>.mantine-Card-root]:p-0! [&>.mantine-Card-root]:shadow-none! [&>.mantine-Card-root]:backdrop-blur-none!',
   glass: '[&>.mantine-Card-root]:bg-(--nebula-card)/55! [&>.mantine-Card-root]:backdrop-blur-md!',
+  window: '[&>.mantine-Card-root]:min-h-0 [&>.mantine-Card-root]:flex-1 [&>.mantine-Card-root]:rounded-t-none!',
+  crt: 'nebula-frame-crt [&>.mantine-Card-root]:p-3!',
 };
+
+/**
+ * 'window': a desktop terminal's title bar on top of core's card, the window dots and the server's name. Its border
+ * is Mantine's card border in each scheme, and goes with `blockBorder`.
+ */
+function WindowBar({ border }: { border: boolean }) {
+  const { t } = useTranslations();
+  const name = useServerStore((state) => state.server.name);
+  return (
+    <div
+      className={`flex h-8 shrink-0 items-center gap-3 rounded-t-(--mantine-radius-md) bg-[color-mix(in_srgb,var(--nebula-card),var(--mantine-color-text)_6%)] px-3 ${
+        border ? 'border border-b-0 border-(--mantine-color-gray-3) dark:border-(--mantine-color-dark-4)' : ''
+      }`}
+    >
+      <span aria-hidden className='flex w-12 shrink-0 gap-1.5'>
+        <span className='size-3 rounded-full bg-[#ff5f57]' />
+        <span className='size-3 rounded-full bg-[#febc2e]' />
+        <span className='size-3 rounded-full bg-[#28c840]' />
+      </span>
+      <span className='min-w-0 flex-1 truncate text-center text-xs font-medium text-(--mantine-color-dimmed)'>
+        {name || t('pages.server.console.title', {})}
+      </span>
+      {/* as wide as the dots, so the name sits in the middle */}
+      <span aria-hidden className='w-12 shrink-0' />
+    </div>
+  );
+}
 
 /**
  * The terminal box's height; 'fill' takes the measured `--nebula-terminal-fill` at every width (62vh until it is
@@ -97,7 +134,7 @@ function useFillHeight(box: RefObject<HTMLDivElement | null>, enabled: boolean):
  */
 export default function ServerConsole() {
   const { t } = useTranslations();
-  const { consoleLayout, terminalFrame, terminalHeight } = useNebulaTheme();
+  const { blockBorder, consoleLayout, terminalFrame, terminalHeight } = useNebulaTheme();
   const keyboardInset = useVisualViewportBottomInset();
   const terminalBox = useRef<HTMLDivElement>(null);
   const fillHeight = useFillHeight(terminalBox, terminalHeight === 'fill');
@@ -179,6 +216,7 @@ export default function ServerConsole() {
             }`}
             style={Object.keys(boxStyle).length > 0 ? boxStyle : undefined}
           >
+            {terminalFrame === 'window' && <WindowBar border={blockBorder} />}
             <Console />
           </div>
           {(['left', 'right'] as const).map(

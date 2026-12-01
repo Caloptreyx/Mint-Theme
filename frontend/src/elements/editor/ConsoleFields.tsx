@@ -104,7 +104,7 @@ const TERMINAL_LINES = (
   </>
 );
 
-/** Core's card, no frame, or glass over the page's accent. */
+/** Core's card, no frame, glass over the page's accent, a window's title bar, or a CRT's bezel and scanlines. */
 function FrameMock({ frame }: { frame: TerminalFrame }) {
   if (frame === 'flush') return <div className='flex size-full flex-col justify-center gap-1'>{TERMINAL_LINES}</div>;
   if (frame === 'glass') {
@@ -112,6 +112,30 @@ function FrameMock({ frame }: { frame: TerminalFrame }) {
       <div className='relative size-full overflow-hidden rounded-[2px] bg-linear-to-br from-(--mantine-color-blue-filled)/60 to-transparent'>
         <div className='absolute inset-1 flex flex-col justify-center gap-1 rounded-[2px] border border-white/15 bg-(--nebula-card)/55 p-1.5 backdrop-blur-sm'>
           {TERMINAL_LINES}
+        </div>
+      </div>
+    );
+  }
+  if (frame === 'window') {
+    return (
+      <div className={`${BLOCK} flex size-full flex-col overflow-hidden`}>
+        <div className='flex h-2 shrink-0 items-center gap-0.5 border-b border-(--mantine-color-default-border) bg-(--mantine-color-default-hover) px-1'>
+          <span className='size-1 rounded-full bg-[#ff5f57]' />
+          <span className='size-1 rounded-full bg-[#febc2e]' />
+          <span className='size-1 rounded-full bg-[#28c840]' />
+        </div>
+        <div className='flex flex-1 flex-col justify-center gap-1 p-1.5'>{TERMINAL_LINES}</div>
+      </div>
+    );
+  }
+  if (frame === 'crt') {
+    return (
+      <div className='size-full rounded-lg border-[3px] border-[color-mix(in_srgb,var(--nebula-card)_45%,#000)] shadow-[0_0_8px_-3px_var(--mantine-color-blue-filled)] light:border-[color-mix(in_srgb,var(--nebula-card)_82%,#000)]'>
+        <div className='relative flex size-full flex-col justify-center gap-1 overflow-hidden rounded-[5px] bg-[color-mix(in_srgb,var(--nebula-card)_35%,#000)] p-1.5 light:bg-(--nebula-card)'>
+          <span className='h-0.5 w-3/4 rounded-full bg-(--mantine-color-text) shadow-[0_0_3px_var(--mantine-color-text)] light:shadow-none' />
+          <span className='h-0.5 w-1/2 rounded-full bg-(--mantine-color-text) shadow-[0_0_3px_var(--mantine-color-text)] light:shadow-none' />
+          <span className='h-0.5 w-2/3 rounded-full bg-(--mantine-color-text) shadow-[0_0_3px_var(--mantine-color-text)] light:shadow-none' />
+          <span className='absolute inset-0 bg-[repeating-linear-gradient(to_bottom,rgb(0_0_0/0.3)_0_1px,transparent_1px_3px)] light:opacity-30' />
         </div>
       </div>
     );

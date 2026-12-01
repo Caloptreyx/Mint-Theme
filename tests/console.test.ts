@@ -5,7 +5,9 @@ import { describe, test } from 'node:test';
 import { contrastRatio, lightBase } from '../frontend/src/lib/color.ts';
 import { buildCss } from '../frontend/src/lib/css/index.ts';
 import { normalizeTheme } from '../frontend/src/lib/normalize.ts';
+import { TERMINAL_PALETTES, TERMINAL_SCHEMES } from '../frontend/src/lib/presets.ts';
 import { parseSeed, SEED_SECONDS, seedChart, seedRequest } from '../frontend/src/lib/resourceSeed.ts';
+import { bufferText, type LogBuffer, logFileName } from '../frontend/src/lib/terminalLog.ts';
 import {
   CHART_ARRANGEMENTS,
   CHART_HEIGHTS,
@@ -204,13 +206,40 @@ describe('console css', () => {
   const css = buildCss(DEFAULT_THEME);
   const build = (patch: Partial<NebulaTheme>) => buildCss(normalizeTheme({ ...DEFAULT_THEME, ...patch }));
 
-  test('frame, height, banner, charts, line height and commands are classes and options, never global css', () => {
+  test('frames but crt, height, banner, charts, line height and commands are classes and options, never global css', () => {
     for (const [key, values] of ENUMS) {
       if (key === 'terminalCursor') continue;
-      for (const value of values) assert.equal(build({ [key]: value }), css, `${key}: ${value}`);
+      for (const value of values) {
+        if (key === 'terminalFrame' && value === 'crt') continue;
+        assert.equal(build({ [key]: value }), css, `${key}: ${value}`);
+      }
     }
     assert.equal(build({ terminalLineHeight: 1.8 }), css);
     assert.equal(build({ consoleCommands: [{ label: 'Save', command: 'save-all' }] }), css);
+  });
+
+  test('the crt frame paints the console page\'s terminal card only, its scanlines never in the way', () => {
+    const out = build({ terminalFrame: 'crt' });
+    assert.ok(out.startsWith(css), 'the default css stays first');
+    const added = out.slice(css.length);
+    const rules = added.split('}').filter((rule) => rule.includes('{'));
+    assert.ok(rules.length > 0);
+    for (const rule of rules) assert.ok(rule.includes('.nebula-frame-crt>.mantine-Card-root'), rule);
+
+    const overlay = rules.find((rule) => rule.includes('::after{'));
+    assert.ok(overlay?.includes('pointer-events:none;'), 'the scanlines let clicks and selection through');
+    assert.ok(overlay.includes('content:"";') && overlay.includes('position:absolute;inset:0;'));
+    assert.ok(!/animation|@keyframes|transition/.test(added), 'static, so reduced motion has nothing to stop');
+
+    // core's terminal text is dark in light mode: the dark screen and the text glow are the dark scheme's only
+    const glow = rules.filter((rule) => rule.includes('text-shadow'));
+    assert.ok(glow.length > 0);
+    for (const rule of glow) assert.ok(rule.trim().startsWith('html:root[data-mantine-color-scheme="dark"]'), rule);
+    for (const scheme of ['dark', 'light']) {
+      const vars = rules.find((rule) => rule.includes(`[data-mantine-color-scheme="${scheme}"]`) && rule.includes('--nebula-crt-center:'));
+      assert.ok(vars, scheme);
+      for (const name of ['bezel', 'center', 'edge', 'vignette', 'line']) assert.ok(vars.includes(`--nebula-crt-${name}:`), `${scheme} ${name}`);
+    }
   });
 
   test('a hidden cursor emits nothing, blinking or not', () => {
@@ -424,5 +453,92 @@ describe('chart seed from the resource history', () => {
     const live = chart([{ t: 12_000, v0: 1 }]);
     assert.equal(seedChart(live, [], (p) => [p.cpu], 'decimal'), live);
     assert.equal(seedChart(live, [seedPoint(20_000, 3)], (p) => [p.cpu], 'decimal'), live);
+  });
+});
+
+describe('named terminal schemes', () => {
+  const HEX = /^#[0-9a-f]{6}$/;
+
+  test('each is 16 lowercase #rrggbb colours under its own name and id', () => {
+    assert.ok(TERMINAL_SCHEMES.length >= 8);
+    for (const scheme of TERMINAL_SCHEMES) {
+      assert.equal(scheme.colors.length, 16, scheme.name);
+      for (const color of scheme.colors) assert.match(color, HEX, scheme.name);
+    }
+    const names = TERMINAL_PALETTES.map((palette) => palette.name.toLowerCase());
+    assert.equal(new Set(names).size, names.length, 'no scheme shares a preset\'s name');
+    assert.equal(new Set(TERMINAL_PALETTES.map((palette) => palette.colors.join())).size, TERMINAL_PALETTES.length);
+  });
+
+  test('normalizeTheme keeps every scheme and buildCss paints it', () => {
+    for (const { name, colors } of TERMINAL_SCHEMES) {
+      const theme = normalizeTheme({ ...DEFAULT_THEME, terminalColors: colors });
+      assert.deepEqual(theme.terminalColors, colors, name);
+      assert.ok(buildCss(theme).includes(`.xterm.nebula-terminal .xterm-fg-9{color:${colors[9]};}`), name);
+    }
+  });
+
+  test('their text colours read on the default dark card', () => {
+    for (const { name, colors } of TERMINAL_SCHEMES) {
+      for (const [i, color] of colors.entries()) {
+        // black and bright black are backgrounds and hints, as in the presets
+        if (i % 8 === 0) continue;
+        assert.ok(contrastRatio(color, DEFAULT_THEME.surface) >= 3, `${name} ${i}: ${color}`);
+      }
+    }
+  });
+});
+
+describe('terminal log', () => {
+  const COLS = 8;
+  /** A buffer of `[text, wrapped]` rows, padded to the width as xterm's untrimmed rows are. */
+  const buffer = (rows: [string, boolean][]): LogBuffer => ({
+    length: rows.length,
+    getLine: (y) =>
+      rows[y] && {
+        isWrapped: rows[y][1],
+        translateToString: (trimRight) => (trimRight ? rows[y][0].trimEnd() : rows[y][0].padEnd(COLS)),
+      },
+  });
+
+  test('rows become lines, trailing spaces and the blank rows under the output dropped', () => {
+    const text = bufferText(
+      buffer([
+        ['[INFO] a  ', false],
+        ['', false],
+        ['done', false],
+        ['   ', false],
+        ['', false],
+      ]),
+    );
+    assert.equal(text, '[INFO] a\n\ndone\n');
+  });
+
+  test('a wrapped row joins the one before it, keeping the spaces at the wrap', () => {
+    assert.equal(bufferText(buffer([['abc def', false], ['ghi', true], ['next', false]])), 'abc def ghi\nnext\n');
+    assert.equal(
+      bufferText(buffer([['12345678', false], ['abcdefgh', true], ['ij', true]])),
+      '12345678abcdefghij\n',
+    );
+  });
+
+  test('an empty or blank buffer is an empty file', () => {
+    assert.equal(bufferText(buffer([])), '');
+    assert.equal(bufferText(buffer([['', false], ['  ', false]])), '');
+  });
+
+  test('the file is named after the server and the local time', () => {
+    const at = new Date(2026, 0, 5, 9, 7, 59);
+    assert.equal(logFileName('Survival SMP', at), 'Survival SMP-2026-01-05-0907.log');
+    assert.equal(logFileName('lobby', new Date(2026, 11, 31, 23, 0)), 'lobby-2026-12-31-2300.log');
+  });
+
+  test('names a file system refuses are made safe, never hidden, never empty', () => {
+    const at = new Date(2026, 0, 5, 9, 7);
+    assert.equal(logFileName('../a/b:c*?', at), 'a-b-c-2026-01-05-0907.log');
+    assert.equal(logFileName('tab\there', at), 'tab-here-2026-01-05-0907.log');
+    assert.equal(logFileName('...', at), 'console-2026-01-05-0907.log');
+    assert.equal(logFileName('', at), 'console-2026-01-05-0907.log');
+    assert.ok(logFileName('x'.repeat(300), at).length <= 100 + '-2026-01-05-0907.log'.length);
   });
 });

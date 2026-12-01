@@ -2,7 +2,7 @@
 // description or an option matched.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { changedSections, expandTerms, searchSettings, SETTINGS } from '../frontend/src/lib/editorSearch.ts';
+import { expandTerms, searchSettings, SETTINGS } from '../frontend/src/lib/editorSearch.ts';
 import { DEFAULT_THEME, type NebulaTheme, USER_THEME_FIELDS } from '../frontend/src/lib/theme.ts';
 
 const docs = [
@@ -151,12 +151,6 @@ describe('editor sections', () => {
   test('Toast style sits in Components and the menu links setting is "Menu link style"', () => {
     assert.equal(SETTINGS.find((setting) => setting.fields?.includes('toastStyle'))?.section, 'components');
     assert.equal(SETTINGS.find((setting) => setting.fields?.includes('navHover'))?.label, 'editor.navStyle.linkStyle');
-  });
-
-  test('changedSections names each section whose fields changed once, in the editor order', () => {
-    const after = { ...DEFAULT_THEME, accent: '#ff0000', toastStyle: 'glassy', radius: 2, font: 'space' } as NebulaTheme;
-    assert.deepEqual(changedSections(DEFAULT_THEME, after), ['colours', 'style', 'components']);
-    assert.deepEqual(changedSections(DEFAULT_THEME, { ...DEFAULT_THEME }), []);
   });
 
   test('every field a preset can set belongs to a section, so the preset toast names it', () => {

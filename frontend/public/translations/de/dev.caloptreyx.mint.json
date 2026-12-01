@@ -26,7 +26,8 @@
       "network": "Netzwerk",
       "inbound": "Eingehend",
       "outbound": "Ausgehend",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Weitere Statistiken"
     },
     "servers": {
       "title": "Meine Server",
@@ -58,6 +59,14 @@
         "offline": "Offline",
         "suspended": "Suspendiert",
         "other": "Sonstige"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "{target} wird in {seconds} s gestoppt",
+        "restart": "{target} wird in {seconds} s neu gestartet",
+        "undo": "Rückgängig",
+        "cancelled": "Abgebrochen. Es wurde nichts gesendet."
       },
       "view": {
         "list": "Listenansicht",
@@ -154,6 +163,16 @@
       "navigation": "Hauptmenü",
       "more": "Mehr"
     },
+    "menuSupport": {
+      "label": "Support"
+    },
+    "schemeToggle": {
+      "toLight": "Zum hellen Modus wechseln",
+      "toDark": "Zum dunklen Modus wechseln"
+    },
+    "skipLink": {
+      "label": "Zum Inhalt springen"
+    },
     "bottomNav": {
       "label": "Smartphone-Navigation",
       "menu": "Menü"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Schnellbefehle",
+      "snippets": "Deine Snippets",
       "connect": "Verbinden",
+      "downloadLog": "Log herunterladen",
       "history": "Ressourcenverlauf",
       "networkIn": "Netzwerk (Eingehend)",
       "networkOut": "Netzwerk (Ausgehend)",
@@ -261,9 +282,33 @@
       "previewPage": "Vorschauseite",
       "previewDevice": "Vorschaubreite",
       "previewScheme": "Farbschema der Vorschau",
+      "previewZoom": "Skaliert auf {percent}% ({width}px)",
+      "live": {
+        "chip": "Live-Panel",
+        "chipDescription": "Die Vorschau ist dein echtes Panel, angemeldet als du. Power-Buttons und Befehle darin fragen zuerst nach und werden dann wirklich ausgeführt.",
+        "confirmTitle": "Auf dem Live-Panel ausführen?",
+        "confirmPower": "Die Vorschau ist dein echtes Panel: {action} geht wirklich an den Server.",
+        "confirmCommand": "Die Vorschau ist dein echtes Panel: Der Befehl „{command}“ geht wirklich an den Server.",
+        "confirm": "Ausführen"
+      },
+      "collapseNav": "Abschnittsmenü ausblenden",
+      "expandNav": "Abschnittsmenü einblenden",
+      "expandPreview": "Vorschau vergrößern",
+      "restorePreview": "Einstellungen anzeigen",
       "status": {
         "unsaved": "Ungespeicherte Änderungen",
         "saved": "Alle Änderungen gespeichert"
+      },
+      "changes": {
+        "revert": "Zurücksetzen",
+        "revertSection": "{section} auf die gespeicherten Einstellungen zurücksetzen",
+        "reviewTitle": "Änderungen prüfen",
+        "reviewDescription": "Diese Bereiche weichen vom gespeicherten Design ab. Setze zurück, was du nicht speichern willst, und bestätige dann.",
+        "fields": "Geänderte Einstellungen: {count}",
+        "confirm": "Änderungen speichern",
+        "keepEditing": "Weiter bearbeiten",
+        "compare": "Gedrückt halten, um das gespeicherte Design zu zeigen",
+        "comparing": "Gespeichertes Design"
       },
       "more": "Weitere Aktionen",
       "resizePanel": "Größe des Einstellungsbereichs ändern",
@@ -297,6 +342,8 @@
         "account": "Account",
         "admin": "Admin",
         "login": "Anmeldeseite",
+        "register": "Registrierungsseite",
+        "forgotPassword": "Seite „Passwort vergessen“",
         "emails": "E-Mails"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "Symbolbild-URL",
       "layoutDescription": "Ziehen zum Neuanordnen, eine Karte in die andere Spalte verschieben oder ausblenden.",
       "homePhoneOrder": "Live-Karten zuerst auf Handys",
-      "homePhoneOrderDescription": "Wo die zwei Spalten untereinander stehen (Handys und schmale Fenster), erscheinen Konsole und Auslastung direkt nach dem Banner, dann Informationen, Netzwerk, Installiert und die Links. Ausgeschaltet behalten die Karten die obige Reihenfolge, linke Spalte zuerst.",
+      "homePhoneOrderDescription": "Wo die zwei Spalten untereinander stehen (Handys und schmale Fenster), erscheinen Konsole und Auslastung direkt nach dem Banner, dann Informationen, Netzwerk, weitere Statistiken, Installiert und die Links. Ausgeschaltet behalten die Karten die obige Reihenfolge, linke Spalte zuerst.",
       "columnEmpty": "Hier sind noch keine Karten.",
       "moveColumn": "In die andere Spalte verschieben",
       "reorderCard": "{name} neu anordnen",
@@ -470,15 +517,18 @@
         "articles": "Links für die ersten Schritte",
         "console": "Konsole",
         "usage": "Auslastung",
-        "network": "Netzwerk"
+        "network": "Netzwerk",
+        "extensions": "Weitere Statistiken (aus anderen Erweiterungen)"
       },
       "login": {
         "background": "Hintergrundbild-URL",
         "backgroundDescription": "Leer lassen, um den normalen Hintergrund zu verwenden.",
+        "backgroundLight": "URL des Hintergrundbilds im hellen Modus",
+        "backgroundLightDescription": "Wird stattdessen im hellen Modus gezeigt. Leer lassen, um das Bild oben in beiden Modi zu verwenden.",
         "dim": "Abdunkeln",
         "logo": "Logo-URL",
         "logoDescription": "Ersetzt das Logo des Panels auf diesen Seiten. Leer lassen, um es zu behalten.",
-        "preview": "Die Vorschau zeigt die Anmeldeseite so, wie abgemeldete Besucher sie sehen."
+        "previewPages": "Die Vorschau zeigt diese Seiten so, wie abgemeldete Besucher sie sehen. Ihr Seitenmenü wechselt zwischen Anmelde-, Registrierungs- und „Passwort vergessen“-Seite."
       },
       "authLayout": {
         "layoutTitle": "Layout",
@@ -514,7 +564,14 @@
         "addLink": "Link hinzufügen",
         "removeLink": "Link entfernen",
         "linksPosition": "Link-Position",
-        "mockTitle": "Anmelden"
+        "mockTitle": "Anmelden",
+        "textsTitle": "Texte",
+        "authTitle": "Überschrift",
+        "authTitleDescription": "Erscheint über dem Formular auf jeder Anmelde-, Registrierungs- und Passwortseite. Reiner Text, bis zu {max} Zeichen. Leer lassen für keine.",
+        "authSubtitle": "Unterüberschrift",
+        "authSubtitleDescription": "Eine Zeile unter der Überschrift. Reiner Text, bis zu {max} Zeichen.",
+        "authFooter": "Fußzeile",
+        "authFooterDescription": "Eine Zeile unter dem Formular. Reiner Text, bis zu {max} Zeichen."
       },
       "interface": {
         "toastStyle": "Toast-Stil",
@@ -540,7 +597,25 @@
         "mobileEditor": "Handyfreundlicher Dateieditor",
         "mobileEditorDescription": "Auf Handys bricht der Code-Editor Zeilen um, blendet Minimap und Popups aus, nutzt eine 16px-Schrift und bekommt eine Tastenleiste über der Tastatur: Rückgängig, Einrücken, Suchen, Symbole und Pfeile. Am Desktop bleibt alles, wie es ist.",
         "allowPureBlack": "Reines Schwarz erlauben",
-        "allowPureBlackDescription": "Erlaubt Benutzern, die dunkle Variante „Reines Schwarz“ (OLED) von Calagopus Panel im Design-Menü der Seitenleiste zu wählen. Ausgeschaltet bleibt Mints eigene dunkle Farbpalette aktiv."
+        "allowPureBlackDescription": "Erlaubt Benutzern, die dunkle Variante „Reines Schwarz“ (OLED) von Calagopus Panel im Design-Menü der Seitenleiste zu wählen. Ausgeschaltet bleibt Mints eigene dunkle Farbpalette aktiv.",
+        "skipLink": "Link „Zum Inhalt springen“",
+        "skipLinkDescription": "Tastaturnutzer erhalten auf jeder Seite als ersten Halt einen Link, der das Menü überspringt und zum Seiteninhalt führt. Er erscheint nur mit Fokus.",
+        "contentWidth": "Inhaltsbreite",
+        "contentWidthDescription": "Wie breit Seiten auf großen Bildschirmen werden. Die schmaleren Breiten zentrieren die Seite: Schmal 1120px, Mittel 1360px, Breit 1600px.",
+        "contentWidths": {
+          "default": "Volle Breite",
+          "narrow": "Schmal",
+          "medium": "Mittel",
+          "wide": "Breit"
+        },
+        "tabStyle": "Seiten-Tabs",
+        "tabStyleDescription": "Die Tab-Leisten auf Admin-Seiten, in den Servereinstellungen und auf anderen Seiten mit Unterseiten.",
+        "tabStyles": {
+          "default": "Standard",
+          "pills": "Pills",
+          "segmented": "Segmentiert",
+          "underline": "Unterstrichen"
+        }
       },
       "motion": {
         "cardEntrance": "Karteneinblendung",
@@ -643,7 +718,7 @@
           "networkChart": "Live-Diagramm des ein- und ausgehenden Datenverkehrs.",
           "extensionCards": "Statistikkarten, die andere Erweiterungen zur Konsole hinzufügen.",
           "gauges": "Ringanzeigen für CPU, Arbeitsspeicher und Festplatte im Verhältnis zu den Serverlimits.",
-          "commands": "Die unter „Schnellbefehl-Buttons“ unten festgelegten Buttons; nur für Nutzer mit Konsolenzugriff.",
+          "commands": "Die unter „Schnellbefehl-Buttons“ unten festgelegten Buttons, dann die eigenen Befehls-Snippets jedes Nutzers für das Spiel des Servers; nur für Nutzer mit Konsolenzugriff.",
           "connect": "Die Adresse und SFTP-Daten mit Kopier-Buttons sowie ein SFTP-Link."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Karte",
           "flush": "Bündig",
-          "glass": "Glas"
+          "glass": "Glas",
+          "window": "Fenster",
+          "crt": "Röhrenmonitor"
         },
         "height": "Terminalhöhe",
         "heightDescription": "Füllen zieht das Terminal bis zum unteren Fensterrand, auf Handys über der Handy-Leiste.",
@@ -747,7 +824,12 @@
           "palette": "Der Schnellaktionen-Button des Panels. Der Serverwechsler bleibt unten im Menü.",
           "serverSelector": "Ein Dropdown zum Wechseln zu einem anderen Server, oben im Menü anstelle der Schnellaktionen.",
           "searchBar": "Ein Suchfeld, das während der Eingabe Server auflistet; im Admin-Bereich auch alle Server und Benutzer. Die letzte Zeile öffnet die Schnellaktionen."
-        }
+        },
+        "schemeToggle": "Hell/Dunkel-Schalter",
+        "schemeToggleDescription": "Ein Knopf neben dem Logo, der zwischen hellem und dunklem Modus wechselt. Er teilt seine Einstellung mit dem eigenen Design-Menü des Panels.",
+        "menuSupportLinks": "Support-Links im Menü",
+        "menuSupportLinksDescription": "Zeigt die Support-Links aus dem Bereich Anmeldeseite am Ende des Menüs (ein Symbol in der oberen Leiste). Links zu anderen Seiten öffnen in einem neuen Tab.",
+        "menuSupportLinksEmpty": "Noch keine Support-Links: Füge sie im Bereich Anmeldeseite hinzu."
       },
       "serverCards": {
         "cardStyle": "Layout der Serverliste",
@@ -811,19 +893,6 @@
         "empty": "Das Adminmenü ist noch nicht geladen.",
         "reset": "Zurück zur Reihenfolge des Panels"
       },
-      "previewZoom": "Skaliert auf {percent}% ({width}px)",
-      "live": {
-        "chip": "Live-Panel",
-        "chipDescription": "Die Vorschau ist dein echtes Panel, angemeldet als du. Power-Buttons und Befehle darin fragen zuerst nach und werden dann wirklich ausgeführt.",
-        "confirmTitle": "Auf dem Live-Panel ausführen?",
-        "confirmPower": "Die Vorschau ist dein echtes Panel: {action} geht wirklich an den Server.",
-        "confirmCommand": "Die Vorschau ist dein echtes Panel: Der Befehl „{command}“ geht wirklich an den Server.",
-        "confirm": "Ausführen"
-      },
-      "collapseNav": "Abschnittsmenü ausblenden",
-      "expandNav": "Abschnittsmenü einblenden",
-      "expandPreview": "Vorschau vergrößern",
-      "restorePreview": "Einstellungen anzeigen",
       "email": {
         "enabled": "Mint-E-Mail-Vorlagen verwenden",
         "enabledDescription": "Standardmäßig aus. Wenn aktiv, speichert Mint sein Layout in den E-Mail-Vorlagen des Panels und hält deren Farben im Einklang mit dem Design. Beim Ausschalten werden die Standardvorlagen des Panels wiederhergestellt. Unter Admin → Einstellungen → Mail-Vorlagen von Hand bearbeitete Vorlagen werden in keinem Fall verändert.",
@@ -855,6 +924,12 @@
         "footer": "Fußzeilenhinweis",
         "footerDescription": "Optionale kurze Zeile unterhalb der E-Mail-Karte (bis zu {max} Zeichen).",
         "adminHint": "Texte, Übersetzungen oder individuelles HTML kannst du unter Admin → Einstellungen → Mail-Vorlagen bearbeiten. Von Hand bearbeitete Vorlagen überschreibt Mint nur, wenn du „Mint-Layout verwenden“ wählst.",
+        "overridesTitle": "Einige Vorlagen verwenden nicht Mints Layout",
+        "overridesDescription": "Diese Vorlagen haben eigenes HTML gespeichert oder wurden unter Admin → Einstellungen → Mail-Vorlagen auf den Panel-Standard zurückgesetzt, daher nutzen gesendete E-Mails nicht Mints Layout: {templates}.",
+        "overridesReset": "Mint-Layout verwenden",
+        "overridesResetTitle": "Mints E-Mail-Layout verwenden",
+        "overridesResetConfirm": "Das HTML von {templates} durch Mints Layout ersetzen? Betreffzeilen, Aktivierungsschalter und Textvariablen bleiben erhalten.",
+        "overridesResetDone": "Diese E-Mail-Vorlagen verwenden jetzt Mints Layout.",
         "previewFrame": "E-Mail-Vorschau",
         "previewTemplate": "E-Mail-Vorlage",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Vom Server entfernt",
           "server_installed": "Server installiert",
           "server_restored": "Server wiederhergestellt"
-        },
-        "overridesTitle": "Einige Vorlagen verwenden nicht Mints Layout",
-        "overridesDescription": "Diese Vorlagen haben eigenes HTML gespeichert oder wurden unter Admin → Einstellungen → Mail-Vorlagen auf den Panel-Standard zurückgesetzt, daher nutzen gesendete E-Mails nicht Mints Layout: {templates}.",
-        "overridesReset": "Mint-Layout verwenden",
-        "overridesResetTitle": "Mints E-Mail-Layout verwenden",
-        "overridesResetConfirm": "Das HTML von {templates} durch Mints Layout ersetzen? Betreffzeilen, Aktivierungsschalter und Textvariablen bleiben erhalten.",
-        "overridesResetDone": "Diese E-Mail-Vorlagen verwenden jetzt Mints Layout."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Nicht mehr anbieten",
       "offered": "Für Nutzer angeboten",
       "apply": "{name} anwenden",
+      "applyAction": "Anwenden",
+      "active": "Aktiv",
+      "kindColours": "Farben",
+      "kindFull": "Vollständiger Stil",
+      "offeredCount": "{count} für Nutzer freigegeben",
+      "saveBehaviorHint": "Ein Klick auf eine Vorlage aktualisiert den Entwurf. Sie in ihrem Menü Nutzern anzubieten, speichert sofort.",
+      "includeLayout": "Navigationslayout einbeziehen",
+      "includeLayoutDescription": "Aus behält das Seitenleistenlayout des Entwurfs, Dock, Handy-Navigation, Suche, Stil der Menülinks und Menüabschnitte.",
+      "applied": "{name} angewendet. Geändert: {sections}.",
+      "appliedNothing": "{name} angewendet. Nichts geändert.",
       "overwrite": "Entwurf in diese Vorlage speichern",
       "overwriteTitle": "Entwurf in Vorlage speichern",
       "overwriteConfirm": "Das Aussehen von {name} durch den aktuellen Entwurf ersetzen? Benutzer, die sie gewählt haben, sehen das neue Aussehen.",
@@ -921,17 +1000,7 @@
         "label": "Dein Design",
         "description": "So sieht das Panel für dich aus. Nur du siehst es, auf jedem Gerät, auf dem du dich anmeldest.",
         "default": "Panel-Standard"
-      },
-      "applyAction": "Anwenden",
-      "active": "Aktiv",
-      "kindColours": "Farben",
-      "kindFull": "Vollständiger Stil",
-      "offeredCount": "{count} für Nutzer freigegeben",
-      "saveBehaviorHint": "Ein Klick auf eine Vorlage aktualisiert den Entwurf. Sie in ihrem Menü Nutzern anzubieten, speichert sofort.",
-      "includeLayout": "Navigationslayout einbeziehen",
-      "includeLayoutDescription": "Aus behält das Seitenleistenlayout des Entwurfs, Dock, Handy-Navigation, Suche, Stil der Menülinks und Menüabschnitte.",
-      "applied": "{name} angewendet. Geändert: {sections}.",
-      "appliedNothing": "{name} angewendet. Nichts geändert."
+      }
     },
     "share": {
       "copyCode": "Teilen-Code kopieren",

@@ -26,7 +26,8 @@
       "network": "Rete",
       "inbound": "In entrata",
       "outbound": "In uscita",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Altre statistiche"
     },
     "servers": {
       "title": "I miei server",
@@ -58,6 +59,14 @@
         "offline": "Offline",
         "suspended": "Sospesi",
         "other": "Altro"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Arresto di {target} tra {seconds} s",
+        "restart": "Riavvio di {target} tra {seconds} s",
+        "undo": "Annulla",
+        "cancelled": "Annullato. Non è stato inviato nulla."
       },
       "view": {
         "list": "Vista elenco",
@@ -154,6 +163,16 @@
       "navigation": "Menu principale",
       "more": "Altro"
     },
+    "menuSupport": {
+      "label": "Supporto"
+    },
+    "schemeToggle": {
+      "toLight": "Passa alla modalità chiara",
+      "toDark": "Passa alla modalità scura"
+    },
+    "skipLink": {
+      "label": "Vai al contenuto"
+    },
     "bottomNav": {
       "label": "Navigazione su telefono",
       "menu": "Menu"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Comandi rapidi",
+      "snippets": "I tuoi snippet",
       "connect": "Connessione",
+      "downloadLog": "Scarica log",
       "history": "Cronologia risorse",
       "networkIn": "Rete (In)",
       "networkOut": "Rete (Out)",
@@ -261,9 +282,33 @@
       "previewPage": "Pagina di anteprima",
       "previewDevice": "Larghezza anteprima",
       "previewScheme": "Schema colori dell'anteprima",
+      "previewZoom": "Ridimensionato al {percent}% ({width}px)",
+      "live": {
+        "chip": "Pannello live",
+        "chipDescription": "L'anteprima è il tuo vero pannello, con il tuo accesso. I pulsanti di alimentazione e i comandi chiedono conferma, poi vengono eseguiti davvero.",
+        "confirmTitle": "Eseguire sul pannello live?",
+        "confirmPower": "L'anteprima è il tuo vero pannello: {action} arriva davvero al server.",
+        "confirmCommand": "L'anteprima è il tuo vero pannello: il comando \"{command}\" arriva davvero al server.",
+        "confirm": "Esegui"
+      },
+      "collapseNav": "Nascondi menu sezioni",
+      "expandNav": "Mostra menu sezioni",
+      "expandPreview": "Espandi anteprima",
+      "restorePreview": "Mostra impostazioni",
       "status": {
         "unsaved": "Modifiche non salvate",
         "saved": "Tutte le modifiche salvate"
+      },
+      "changes": {
+        "revert": "Ripristina",
+        "revertSection": "Ripristina {section} alle impostazioni salvate",
+        "reviewTitle": "Rivedi le modifiche",
+        "reviewDescription": "Queste sezioni differiscono dal tema salvato. Ripristina quelle che non vuoi salvare, poi conferma.",
+        "fields": "Impostazioni modificate: {count}",
+        "confirm": "Salva le modifiche",
+        "keepEditing": "Continua a modificare",
+        "compare": "Tieni premuto per vedere il tema salvato",
+        "comparing": "Tema salvato"
       },
       "more": "Altre azioni",
       "resizePanel": "Ridimensiona il pannello delle impostazioni",
@@ -297,6 +342,8 @@
         "account": "Account",
         "admin": "Admin",
         "login": "Pagina di accesso",
+        "register": "Pagina di registrazione",
+        "forgotPassword": "Pagina password dimenticata",
         "emails": "Email"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL immagine icona",
       "layoutDescription": "Trascina per riordinare, sposta una scheda nell'altra colonna o nascondila.",
       "homePhoneOrder": "Schede live prima sui telefoni",
-      "homePhoneOrderDescription": "Dove le due colonne si impilano (telefoni e finestre strette), mostra la console e l'utilizzo subito dopo il banner, poi informazioni, rete, installato e i link. Disattivato, le schede mantengono l'ordine sopra, prima la colonna sinistra.",
+      "homePhoneOrderDescription": "Dove le due colonne si impilano (telefoni e finestre strette), mostra la console e l'utilizzo subito dopo il banner, poi informazioni, rete, altre statistiche, installato e i link. Disattivato, le schede mantengono l'ordine sopra, prima la colonna sinistra.",
       "columnEmpty": "Ancora nessuna scheda qui.",
       "moveColumn": "Sposta nell'altra colonna",
       "reorderCard": "Riordina {name}",
@@ -470,15 +517,18 @@
         "articles": "Link Per iniziare",
         "console": "Console",
         "usage": "Utilizzo",
-        "network": "Rete"
+        "network": "Rete",
+        "extensions": "Altre statistiche (da altre estensioni)"
       },
       "login": {
         "background": "URL immagine di sfondo",
         "backgroundDescription": "Lascia vuoto per usare lo sfondo normale.",
+        "backgroundLight": "URL dell'immagine di sfondo in modalità chiara",
+        "backgroundLightDescription": "Mostrata al suo posto in modalità chiara. Lascia vuoto per usare l'immagine sopra in entrambe le modalità.",
         "dim": "Attenuazione",
         "logo": "URL del logo",
         "logoDescription": "Sostituisce il logo del pannello in queste pagine. Lascia vuoto per mantenerlo.",
-        "preview": "L'anteprima mostra la pagina di accesso come la vedono i visitatori non autenticati."
+        "previewPages": "L'anteprima mostra queste pagine come le vedono i visitatori non connessi. Il suo menu delle pagine passa tra le pagine di accesso, registrazione e password dimenticata."
       },
       "authLayout": {
         "layoutTitle": "Layout",
@@ -514,7 +564,14 @@
         "addLink": "Aggiungi link",
         "removeLink": "Rimuovi link",
         "linksPosition": "Posizione dei link",
-        "mockTitle": "Accedi"
+        "mockTitle": "Accedi",
+        "textsTitle": "Testi",
+        "authTitle": "Titolo",
+        "authTitleDescription": "Mostrato sopra il modulo in ogni pagina di accesso, registrazione e password. Testo semplice, fino a {max} caratteri. Lascia vuoto per nessuno.",
+        "authSubtitle": "Sottotitolo",
+        "authSubtitleDescription": "Una riga sotto il titolo. Testo semplice, fino a {max} caratteri.",
+        "authFooter": "Riga a piè di pagina",
+        "authFooterDescription": "Una riga sotto il modulo. Testo semplice, fino a {max} caratteri."
       },
       "interface": {
         "toastStyle": "Stile delle notifiche",
@@ -540,7 +597,25 @@
         "mobileEditor": "Editor di file adatto ai telefoni",
         "mobileEditorDescription": "Sui telefoni l'editor di codice manda a capo le righe, nasconde la minimappa e i popup, usa un carattere da 16px e mostra una fila di tasti sopra la tastiera: annulla, rientro, trova, simboli e frecce. Sui computer non cambia nulla.",
         "allowPureBlack": "Consenti Pure Black",
-        "allowPureBlackDescription": "Consente agli utenti di scegliere la variante scura Pure Black (OLED) di Calagopus Panel nel menu dei temi della barra laterale. Disattivato mantiene la tavolozza scura di Mint."
+        "allowPureBlackDescription": "Consente agli utenti di scegliere la variante scura Pure Black (OLED) di Calagopus Panel nel menu dei temi della barra laterale. Disattivato mantiene la tavolozza scura di Mint.",
+        "skipLink": "Link per saltare al contenuto",
+        "skipLinkDescription": "Chi usa la tastiera trova, come prima tappa di ogni pagina, un link che salta il menu e porta al contenuto. Compare solo quando ha il focus.",
+        "contentWidth": "Larghezza del contenuto",
+        "contentWidthDescription": "Quanto si allargano le pagine sugli schermi grandi. Le larghezze più strette centrano la pagina: Stretta 1120px, Media 1360px, Ampia 1600px.",
+        "contentWidths": {
+          "default": "Larghezza piena",
+          "narrow": "Stretta",
+          "medium": "Media",
+          "wide": "Ampia"
+        },
+        "tabStyle": "Schede di pagina",
+        "tabStyleDescription": "Le file di schede nelle pagine di amministrazione, nelle impostazioni del server e nelle altre pagine con sottopagine.",
+        "tabStyles": {
+          "default": "Predefinito",
+          "pills": "Pillole",
+          "segmented": "Segmentato",
+          "underline": "Sottolineato"
+        }
       },
       "motion": {
         "cardEntrance": "Ingresso delle schede",
@@ -643,7 +718,7 @@
           "networkChart": "Grafico live del traffico in entrata e in uscita.",
           "extensionCards": "Schede statistiche che altre estensioni aggiungono alla console.",
           "gauges": "Indicatori ad anello per CPU, memoria e disco rispetto ai limiti del server.",
-          "commands": "I pulsanti impostati in «Pulsanti dei comandi rapidi» qui sotto; solo per utenti con accesso alla console.",
+          "commands": "I pulsanti impostati in «Pulsanti dei comandi rapidi» qui sotto, poi gli snippet di comandi di ciascun utente per il gioco del server; solo per utenti con accesso alla console.",
           "connect": "L'indirizzo e i dati SFTP con pulsanti di copia, e un link SFTP."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Scheda",
           "flush": "A filo",
-          "glass": "Vetro"
+          "glass": "Vetro",
+          "window": "Finestra",
+          "crt": "CRT"
         },
         "height": "Altezza del terminale",
         "heightDescription": "Riempi estende il terminale fino al fondo della finestra, sopra la barra del telefono sui telefoni.",
@@ -747,7 +824,12 @@
           "palette": "Il pulsante Azioni rapide del pannello. Il suo selettore server resta in fondo al menu.",
           "serverSelector": "Un menu a tendina per passare a un altro server, in cima al menu al posto di Azioni rapide.",
           "searchBar": "Un campo di ricerca che elenca i server mentre scrivi; nell'area admin anche tutti i server e gli utenti. L'ultima riga apre Azioni rapide."
-        }
+        },
+        "schemeToggle": "Pulsante chiaro e scuro",
+        "schemeToggleDescription": "Un pulsante accanto al logo che passa dalla modalità chiara a quella scura. Condivide l'impostazione con il menu del tema del pannello.",
+        "menuSupportLinks": "Link di supporto nel menu",
+        "menuSupportLinksDescription": "Mostra i link di supporto della sezione Pagina di accesso in fondo al menu (un'icona nella barra superiore). I link ad altri siti si aprono in una nuova scheda.",
+        "menuSupportLinksEmpty": "Ancora nessun link di supporto: aggiungili nella sezione Pagina di accesso."
       },
       "serverCards": {
         "cardStyle": "Layout elenco server",
@@ -811,19 +893,6 @@
         "empty": "Il menu di amministrazione non è ancora caricato.",
         "reset": "Torna all'ordine del pannello"
       },
-      "previewZoom": "Ridimensionato al {percent}% ({width}px)",
-      "live": {
-        "chip": "Pannello live",
-        "chipDescription": "L'anteprima è il tuo vero pannello, con il tuo accesso. I pulsanti di alimentazione e i comandi chiedono conferma, poi vengono eseguiti davvero.",
-        "confirmTitle": "Eseguire sul pannello live?",
-        "confirmPower": "L'anteprima è il tuo vero pannello: {action} arriva davvero al server.",
-        "confirmCommand": "L'anteprima è il tuo vero pannello: il comando \"{command}\" arriva davvero al server.",
-        "confirm": "Esegui"
-      },
-      "collapseNav": "Nascondi menu sezioni",
-      "expandNav": "Mostra menu sezioni",
-      "expandPreview": "Espandi anteprima",
-      "restorePreview": "Mostra impostazioni",
       "email": {
         "enabled": "Usa i modelli email di Mint",
         "enabledDescription": "Disattivato per impostazione predefinita. Se attivo, Mint salva il suo layout nei modelli email del pannello e ne mantiene i colori allineati al tema. Disattivandolo si ripristinano i modelli originali del pannello. I modelli modificati a mano in Admin → Impostazioni → Modelli email non vengono mai toccati.",
@@ -855,6 +924,12 @@
         "footer": "Nota piè di pagina",
         "footerDescription": "Breve riga opzionale mostrata sotto la scheda email (fino a {max} caratteri).",
         "adminHint": "Modifica testo, traduzioni o HTML per modello in Admin → Impostazioni → Modelli email. Mint non sovrascrive mai i modelli modificati a mano, a meno che tu non scelga \"Usa layout Mint\".",
+        "overridesTitle": "Alcuni modelli non usano il layout di Mint",
+        "overridesDescription": "Questi modelli hanno un proprio HTML salvato, o sono stati ripristinati a quelli originali del pannello, in Admin → Impostazioni → Modelli email, quindi le email inviate non usano il layout di Mint: {templates}.",
+        "overridesReset": "Usa layout Mint",
+        "overridesResetTitle": "Usa il layout email di Mint",
+        "overridesResetConfirm": "Sostituire l'HTML di {templates} con il layout di Mint? Oggetti, interruttori di attivazione e variabili di testo vengono mantenuti.",
+        "overridesResetDone": "Questi modelli email ora usano il layout di Mint.",
         "previewFrame": "Anteprima email",
         "previewTemplate": "Modello email",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Rimosso dal server",
           "server_installed": "Server installato",
           "server_restored": "Server ripristinato"
-        },
-        "overridesTitle": "Alcuni modelli non usano il layout di Mint",
-        "overridesDescription": "Questi modelli hanno un proprio HTML salvato, o sono stati ripristinati a quelli originali del pannello, in Admin → Impostazioni → Modelli email, quindi le email inviate non usano il layout di Mint: {templates}.",
-        "overridesReset": "Usa layout Mint",
-        "overridesResetTitle": "Usa il layout email di Mint",
-        "overridesResetConfirm": "Sostituire l'HTML di {templates} con il layout di Mint? Oggetti, interruttori di attivazione e variabili di testo vengono mantenuti.",
-        "overridesResetDone": "Questi modelli email ora usano il layout di Mint."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Smetti di offrire agli utenti",
       "offered": "Offerto agli utenti",
       "apply": "Applica {name}",
+      "applyAction": "Applica",
+      "active": "Attivo",
+      "kindColours": "Colori",
+      "kindFull": "Stile completo",
+      "offeredCount": "{count} offerti agli utenti",
+      "saveBehaviorHint": "Cliccare un preset aggiorna la bozza. Offrirlo agli utenti, dal suo menu, salva subito.",
+      "includeLayout": "Includi il layout di navigazione",
+      "includeLayoutDescription": "Disattivato mantiene il layout della barra laterale della bozza, il dock, la navigazione su telefono, la ricerca, lo stile dei link del menu e le sezioni del menu.",
+      "applied": "{name} applicato. Modificato: {sections}.",
+      "appliedNothing": "{name} applicato. Nessuna modifica.",
       "overwrite": "Salva la bozza in questo preset",
       "overwriteTitle": "Salva bozza nel preset",
       "overwriteConfirm": "Sostituire l'aspetto di {name} con la bozza attuale? Gli utenti che l'hanno scelto vedranno il nuovo aspetto.",
@@ -921,17 +1000,7 @@
         "label": "Il tuo tema",
         "description": "L'aspetto del pannello per te. Solo tu lo vedi, su ogni dispositivo con cui accedi.",
         "default": "Predefinito del pannello"
-      },
-      "applyAction": "Applica",
-      "active": "Attivo",
-      "kindColours": "Colori",
-      "kindFull": "Stile completo",
-      "offeredCount": "{count} offerti agli utenti",
-      "saveBehaviorHint": "Cliccare un preset aggiorna la bozza. Offrirlo agli utenti, dal suo menu, salva subito.",
-      "includeLayout": "Includi il layout di navigazione",
-      "includeLayoutDescription": "Disattivato mantiene il layout della barra laterale della bozza, il dock, la navigazione su telefono, la ricerca, lo stile dei link del menu e le sezioni del menu.",
-      "applied": "{name} applicato. Modificato: {sections}.",
-      "appliedNothing": "{name} applicato. Nessuna modifica."
+      }
     },
     "share": {
       "copyCode": "Copia codice di condivisione",

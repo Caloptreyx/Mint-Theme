@@ -5,7 +5,8 @@ Up to 1.2.1 it was `dev.s4way.nebula`; the migration in `migrations/` copies tha
 announcement buttons to the new one. Names nobody sees keep the old name on purpose: `NebulaTheme`,
 `--nebula-*`, `nebula:` browser storage keys, the `nebula::account_banner` user setting and the
 `publicdata/nebula/banners` path (renaming the last two would lose every user's banner).
-Everything visible uses the new name: the editor is `/admin/mint`, its login preview `/mint/login-preview`,
+Everything visible uses the new name: the editor is `/admin/mint`, its auth page previews `/mint/login-preview`,
+`/mint/register-preview` and `/mint/forgot-password-preview`,
 the public theme route `/mint/theme`, activity events `mint:*`.
 An extension is a Rust crate plus a TypeScript frontend that the panel compiles into itself.
 
@@ -33,7 +34,7 @@ frontend/src/lib/presets.ts  the built-in presets
 frontend/src/lib/color.ts  colour maths (mix, shades, luminance, readable()) and derivedColors()
 frontend/src/lib/contrast.ts  contrastIssues(), fixContrast(), fixAllContrast(): the WCAG checks behind the editor's contrast warnings and their fixes
 frontend/src/lib/shareCode.ts  share codes (`mint1.`): encodeShareCode(), decodeShareCode()
-frontend/src/lib/css/     buildCss() (index.ts) from one module per area: colors, blocks, interface, motion, nav, console
+frontend/src/lib/css/     buildCss() (index.ts) from one module per area: colors, blocks, interface, motion, nav, page, console
 frontend/src/lib/apply.ts  applies CSS (the site theme or the user's pick), caches it, preview bridge, useNebulaTheme(), the local theme
 frontend/src/lib/paint.ts  apply.ts's DOM-free decisions: schemeFor() (the boot scheme), needsPendingGuard(), pickKey()
 frontend/src/lib/boot.ts   readBootTheme(): the site theme /mint/boot.css carries in `--nebula-boot-theme`
@@ -47,27 +48,33 @@ frontend/src/lib/serverListView.ts  the servers list layout choice (table or a c
 frontend/src/lib/previewViewport.ts  the editor preview's device widths, scale to fit and stored device choice
 frontend/src/lib/previewCard.ts  watchPreviewCards(): marks a hovered PreviewCard on its grid's first row (app.css)
 frontend/src/lib/editorReturn.ts  the pages visited (RouteTrail) and the one the editor's close button returns to
-frontend/src/lib/terminal.ts  xterm options from the theme (font, cursor, line height, palette) and attach/detach
+frontend/src/lib/terminal.ts  xterm options from the theme (font, cursor, line height, palette) and attach/detach; terminalIn() finds a card's terminal
+frontend/src/lib/terminalLog.ts  the 'Download log' button's bufferText() (xterm buffer to plain text) and logFileName()
 frontend/src/lib/mobileEditor.ts  the phone-friendly Monaco options and the active editor for the keys toolbar
 frontend/src/lib/permissions.ts  useCanSaveTheme(): settings.update or mint-theme.update
 frontend/src/lib/library.ts  presets, users' theme choices and history: ids, normalizers, resolveUserTheme()
 frontend/src/lib/editorSearch.ts  the editor's settings index (SETTINGS, COLOR_GROUPS) and searchSettings()
+frontend/src/lib/editorSections.ts  SECTION_FIELDS (from SETTINGS' fields), sectionChanges(), changedSections(), revertSection()
 frontend/src/lib/editorDraft.ts   checks on the editor's raw draft: urlValid, invalidUrls, isThemeFile, toHexColor
 frontend/src/lib/email.ts  resolveEmailPalette() (matches backend/src/mail.rs), renderEmailPreviewHtml() for the editor's live email preview, parseEmailTemplatesStatus()/templatesWithoutMint()
 frontend/src/lib/redact.ts  core's 'Hide server addresses' setting: useRedactAddresses(), shownAddress(), maskAddress()
-frontend/src/lib/initials.ts  railInitials(): the slim rail's server tile letters, as a CSS string
+frontend/src/lib/initials.ts  initials(): a server name's letters (game icon fallback); railInitials(): the same as a CSS string for the slim rail's tile
+frontend/src/lib/gameIcons.ts  gameGlyph(): an egg name's glyph family; serverEmblem(): uploaded icon, glyph or initials
 frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), emailTemplates, updateAnnouncementCta
 frontend/src/pages/        ServerHome, ServerConsole, ServerList and GroupedServerList (dashboard), ThemeEditor
 frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, theme choice), sidebar/, page/ pieces
 frontend/src/elements/sidebar/navTree.ts  the side menu's node logic (flatten, groupNav, arrangeMenu, isNavActive…) over injected React and Sidebar parts; nav.ts binds it to the real ones
+frontend/src/elements/console/quickCommands.ts  snippetCommands(): the commands widget's list of the visitor's own command snippets for the open server's egg
+frontend/src/elements/dashboard/powerUndo.ts  PendingPower: Stop and Restart from the servers pages wait UNDO_DELAY_MS for Undo; usePowerUndo.ts binds it to core's toasts and power requests
 frontend/src/app.css       static CSS: @font-face, flush sidebar, active link, sidebar sections, keyframes
 frontend/src/translations.ts  every user facing string
 tests/theme.test.ts        node:test cases for normalizeTheme() and buildCss() (not shipped)
 tests/cssSnapshot.test.ts  buildCss() output per built-in preset and for themes off every default, in its .snapshot (not shipped)
 tests/motion.test.ts       node:test cases for the Animations section's fields (not shipped)
-tests/console.test.ts      node:test cases for the console page's fields (not shipped)
+tests/console.test.ts      node:test cases for the console page's fields, the named terminal schemes and lib/terminalLog.ts (not shipped)
 tests/library.test.ts      node:test cases for lib/library.ts and the per user fields (not shipped)
 tests/editorSearch.test.ts node:test cases for the editor search's matching and ranking, and that every theme field is in some `SETTINGS` entry's `fields` (not shipped)
+tests/editorSections.test.ts node:test cases for lib/editorSections.ts: every theme field in exactly one section, changes, revert (not shipped)
 tests/editorDraft.test.ts  node:test cases for lib/editorDraft.ts (not shipped)
 tests/localTheme.test.ts   node:test cases for lib/localTheme.ts (not shipped)
 tests/contrast.test.ts, shareCode.test.ts  node:test cases for the contrast fixes and the share codes (not shipped)
@@ -75,10 +82,12 @@ tests/navOrder.test.ts     node:test cases for lib/navOrder.ts (not shipped)
 tests/nav.test.ts          node:test cases for elements/sidebar/navTree.ts on plain element objects (not shipped)
 tests/paint.test.ts        node:test cases for lib/paint.ts (not shipped)
 tests/boot.test.ts         node:test cases for backend/src/boot-cases.json against buildCss(), lib/boot.ts and app.css's import (not shipped)
-tests/initials.test.ts     node:test cases for lib/initials.ts (not shipped)
-tests/cta.test.ts, serverOrder.test.ts, routeOrder.test.ts  node:test cases for lib/cta.ts, the servers list ordering and lib/routeOrder.ts (not shipped)
+tests/initials.test.ts, gameIcons.test.ts  node:test cases for lib/initials.ts and lib/gameIcons.ts (not shipped)
+tests/cta.test.ts, serverOrder.test.ts, routeOrder.test.ts  node:test cases for lib/cta.ts, the servers list ordering and status filter counts, and lib/routeOrder.ts (not shipped)
+tests/quickCommands.test.ts, powerUndo.test.ts  node:test cases for the commands widget's snippets and the servers pages' power undo (not shipped)
 tests/email.test.ts        node:test cases for the email fields, palette parity with mail.rs, preview and template checks (not shipped)
 tests/themeVariant.test.ts, previewViewport.test.ts, serverListView.test.ts, editorReturn.test.ts  node:test cases for those lib/ modules (not shipped)
+tests/page.test.ts         node:test cases for tabStyle, contentWidth and the navigation switches (skipLink, schemeToggle, menuSupportLinks) (not shipped)
 tests/translations.test.ts every language file has exactly translations.ts's English keys; lists what is missing or extra (not shipped)
 tests/coreAnchors.test.ts  the core DOM anchors and strings Mint's CSS and code rely on, grepped in a panel checkout (`PANEL_SRC`, else `../panel`; skipped without one)
 docs/                      README images and CHANGELOG.md (not shipped)
@@ -209,6 +218,15 @@ editor can repaint the panel live without a reload.
   (inside `@media (hover:hover)`) and current.
   The accent is captured on the link (`--nebula-nav-accent`), not the button, so `buttonColor` leaves the menu
   alone; 'iconPill' pads FontAwesome's content-box svg into a tile. 'default' is `app.css`'s tint, no rules.
+- `tabStyle` and `contentWidth` (`lib/css/page.ts`; 'default' emits nothing). Core's sub navigation (admin pages, server
+  pages with sub pages, account) is a Mantine `Tabs` whose list holds each `Tabs.Tab` inside a router link, which nothing
+  else does, so every rule is scoped to `.mantine-Tabs-list:has(> a > .mantine-Tabs-tab)`. 'pills' hides the list's 2px
+  line (`::before`) and fills the current tab with the accent, 'segmented' draws Mantine's SegmentedControl track and
+  thumb (dark-8/dark-5, gray-1/white), 'underline' a hairline with a 3px accent bar and dimmed idle tabs; logical sides
+  only. `tabStyle` is in `USER_THEME_FIELDS`. Core's content column fills its width at any size, so `contentWidth`
+  caps core's `Container` (the root's `.min-w-full` child, normal layout only, not core's windows) at
+  `CONTENT_MAX_WIDTH` (narrow 70rem, medium 85rem, wide 100rem) with `min-width:0` and `margin-inline:auto`, page and
+  copyright together. Breakpoints still follow core's `page` container (body), not the capped width.
 - Light mode has its own palette (`lightBase()`): the dark background becomes the ink, the surfaces are
   near white with a hint of accent, and Mantine's `gray` scale plus `white`/`black` are repainted,
   because that is what Mantine's light styles draw cards, inputs, borders and hovers from. The dark only
@@ -414,10 +432,18 @@ and break silently when core moves a file. Everything here is runtime:
   closes the kill confirmation when the server goes offline, and while mounted sets `data-nebula-page-power` on html,
   which app.css turns into hiding the power row of core's server block (sidebar header, drawer, dock, rail).
   The console options (editor: `ConsoleLayoutField.tsx` with `ConsoleFields.tsx`, `tests/console.test.ts`; all site
-  wide, not in `USER_THEME_FIELDS`) are read by the page, so only the cursor adds CSS: `terminalFrame` restyles
-  core's terminal card (the terminal box's only element child; its drawers and modals portal out) with layered `!`
-  arbitrary variants on the box, because core pins the card's padding with `p-2!` and nothing unlayered beats a
-  layered `!important`; `terminalHeight` swaps the box's height classes, 'fill' measuring the room from its top to
+  wide, not in `USER_THEME_FIELDS`) are read by the page, so only the cursor and the 'crt' frame add CSS:
+  `terminalFrame` restyles core's terminal card (the terminal box's only element child but for 'window''s title bar;
+  its drawers and modals portal out) with layered `!` arbitrary variants on the box, because core pins the card's
+  padding with `p-2!` and nothing unlayered beats a layered `!important`. 'window' renders `WindowBar` (three dots
+  and the server's name, else core's 'Console') above the card, which then takes the rest of the box (`flex-1
+  min-h-0`, flat top); its border is Mantine's card border per scheme, only with `blockBorder`. 'crt' marks the box
+  `nebula-frame-crt` and `terminalFrameCss` (css/console.ts) paints its card: bezel, curved screen (radial gradient
+  as `background-image` over blockCss's card colour), vignette, accent glow, static scanlines in an `::after` with
+  `pointer-events:none` (text stays selectable; nothing animates, so reduced motion has nothing to stop) and a text
+  glow in dark mode only; light mode keeps a light screen because core's light terminal text is dark. Both frames
+  keep the box, so 'fill', the keyboard inset and the side columns work as with 'card'. `terminalHeight` swaps the
+  box's height classes, 'fill' measuring the room from its top to
   the window's bottom edge (page scrolled to the top: the window's and every ancestor's scroll are added back, since
   core's inset layout scrolls the content column) into `--nebula-terminal-fill` at every width, minus
   `--nebula-bottom-nav-h` (the phone bar). The terminal box (and Home's) carries `nebula-console`, which app.css gives
@@ -432,8 +458,16 @@ and break silently when core moves a file. Everything here is runtime:
   characters, control characters dropped so a button is one console line, buttons missing either text dropped) as
   buttons that send `SocketRequest.SEND_COMMAND` over the store's socket like core's console input, wrapped in
   `ServerCan action='control.console'` as that input is, and disabled while it would be (socket down or server
-  offline); the allocation and SFTP host, port and username (`<user>.<short id>`, as core's SFTP modal) with copy
-  buttons, masked with `shownAddress()`, and core's `sftp://` link.
+  offline). Under their own 'Your snippets' label (a rule above it when both show) follow the visitor's own command
+  snippets: core's server store `commandSnippets` (1.2.1+; core's ServerRouter fills it from
+  `getEggCommandSnippets`, so no Mint request or store), through `snippetCommands` (`quickCommands.ts`,
+  `tests/quickCommands.test.ts`): only snippets for the open server's egg (1.2.1's `eggs`, empty meaning every egg;
+  1.2.11+'s `matcher` tree, a kind Mint does not know left to the API's own filtering), since the store keeps the
+  previous server's list until the new one loads; the name as label, the command sent as core's console sends a
+  picked snippet (trimmed, line breaks kept); none repeating a site button's or an earlier snippet's command. Same
+  send path, permission and disabled rules as the site's buttons; the widget renders nothing while both lists are
+  empty. The connect widget: the allocation and SFTP host, port and username (`<user>.<short id>`, as core's SFTP
+  modal) with copy buttons, masked with `shownAddress()`, and core's `sftp://` link.
   Paths are also the keys of an egg configuration's `routeOrder`, and core hides (sidebar and router) every named
   route the order leaves out. `ConsoleRouteOrder` (`pages.global.prependComponent`, inside core's server store
   provider) subscribes to the server store and, inside `setServer`, fixes such orders both ways
@@ -450,9 +484,13 @@ and break silently when core moves a file. Everything here is runtime:
   and leaves the rest alone; an order with both shows the console in the slot of `/`. `ConsoleRedirect` sends every
   visit to the open server's `/console` to the root then. The editor's Server home section starts with the switch
   and rests (`inert`, dimmed) the Home settings below it while it is off.
+  The Home `extensions` card ('More stats') renders core's `pages.server.console.statCards` and `statBlocks`
+  registries (what core's console shows under its stats) through core's `ExtensionSlot`: the cards in an auto-fill
+  grid sized by the card's own width (the panel's breakpoints go by the page, not the column), the blocks full width
+  below. While both registries are empty the card is `null`, so no frame and no gap in its column.
   `homePhoneOrder` (site wide, default 'smart'): below `xl`, where Home's columns stack, the columns become
   `contents` and each card gets `max-xl:order-N` (`PHONE_ORDER` in ServerHome: console, usage, information,
-  network, installed, articles) in the one column grid; 'saved' keeps the layout's order. Below `sm` the Home
+  network, extensions, installed, articles) in the one column grid; 'saved' keeps the layout's order. Below `sm` the Home
   terminal drops the title card's padding and core's card frame, so xterm gets the phone's width.
   While a server installs, restores or transfers (`server.status !== null || server.isTransferring`), core's
   `ServerStateGuard` blocks every page except the server root, so Home always shows its console card then
@@ -504,7 +542,7 @@ and break silently when core moves a file. Everything here is runtime:
   with a confirmation, sending `{ theme: normalizeTheme(draft) }`. Applying a preset in the editor lays its
   **look** over the draft (`presetLook()`: `pickUserTheme()` minus `LAYOUT_FIELDS`, the navigation layout, unless the
   section's 'Include navigation layout' is ticked; users' picks still take every look field) and toasts the sections
-  it changed (`changedSections()`, from `SETTINGS`' `fields`) with Undo, which puts back the fields it set. The card's
+  it changed (`changedSections()`, `lib/editorSections.ts`) with Undo, which puts back the fields it set. The card's
   name and swatches are one 'Apply {name}' button; everything that saves at once (offer to users or stop, and for
   custom presets copy share code, rename, save draft into, delete) sits in the card's 'Actions for {name}' menu.
   Built-in presets (`lib/presets.ts`): every one sets `textOnAccent`, its `terminalColors` palette (each colour reads
@@ -570,12 +608,19 @@ and break silently when core moves a file. Everything here is runtime:
   in this browser' (and its Stop while a local theme is active), 'Discard changes' (only while dirty) and Save. Below
   it: the section menu (`elements/editor/EditorNav.tsx`: the settings search on top, then the sections under four
   foldable groups, Look, Navigation, Pages and Interface; a folded group holding the open section keeps its heading
-  in the accent colour), the settings panel (the section's title and description, the load and permission notices,
+  in the accent colour; a section whose fields differ from the saved theme gets a yellow dot, a folded group holding
+  one too, with 'Unsaved changes' as screen reader text), the settings panel (the section's title and description,
+  with Revert while that section changed, the load and permission notices,
   then `Sections`), the resize handle (`elements/editor/PanelResizer.tsx`: drag, arrow keys, Home/End, double click
   for the default; 320 to 720px, kept per browser in `nebula:editor-width`; the preview frame ignores the pointer
   while it drags) and the preview with its own toolbar (device, scheme or email template, page, a 'Live panel' chip,
-  zoom). The device is kept per browser and per layout in `nebula:editor-device` (`lib/previewViewport.ts`), Desktop
-  on wide screens and Mobile below until picked. Opening Login, Server home, Console or Servers list points
+  zoom, hold-to-compare). Hold-to-compare (pointer down, captured, or Space/Enter held; touch too; off while clean)
+  sends the saved theme through the preview bridge (`sendPreview`; the `compareTheme` ref makes the debounced draft
+  send and the READY reply use it too; the email preview renders the saved theme) with a 'Saved theme' badge over the
+  stage, and the draft again on release or blur; nothing is saved. The device is kept per browser and per layout in
+  `nebula:editor-device` (`lib/previewViewport.ts`), Desktop
+  on wide screens and Mobile below until picked. Opening Login (unless another auth preview is showing), Server home,
+  Console or Servers list points
   the preview at that page; the server is the admin's own first server, else another user's (`getServers(1)`, then
   `other`). Opening a section from the menu focuses its title (`tabIndex=-1`), the phone's back button the menu; the
   menu is one tab stop (roving tab index, arrows, Home, End). While searching the panel's header reads 'Search results'
@@ -591,8 +636,16 @@ and break silently when core moves a file. Everything here is runtime:
   reload the stored theme or overwrite it (resent without `base`). A load only replaces the draft if the draft has not
   changed since the request started, and a save only if the draft is the one sent. Unsaved drafts are guarded by
   core's `useBlocker` (in-app navigation, with a confirmation) and react-router's `useBeforeUnload`. Shortcuts
-  (core's `useKeyboardShortcuts`): Mod+S saves, also inside inputs; Mod+Z and Mod+Shift+Z undo and redo outside
-  text fields, and flush the pending draft first. 'Discard changes' returns to the saved theme; 'Reset to default'
+  (core's `useKeyboardShortcuts`): Mod+S saves like the Save button, also inside inputs; Mod+Z and Mod+Shift+Z undo
+  and redo outside text fields, and flush the pending draft first. Per section changes (`lib/editorSections.ts`):
+  `SECTION_FIELDS` is derived from `SETTINGS`' `fields` (no second list; tests/editorSections.test.ts fails unless
+  every theme field sits in exactly one section); `sectionChanges(saved, normalizeTheme(draft, saved))` compares each
+  field JSON-equal and feeds the menu's dots, the header's Revert and the review. Revert sets the section's fields to
+  the saved values as one undo step (`history.checkpoint()` ends the pending step first). Save while two or more
+  sections changed opens 'Review changes' (`elements/editor/SaveReview.tsx`: each section with its changed field
+  count and Revert, then 'Save changes'; Mod+S there confirms; it closes once nothing is left); changes inside one
+  section save at once, since its dot and Revert already show them. Permission, load and URL gating and the 409 flow
+  are the same either way. 'Discard changes' returns to the saved theme; 'Reset to default'
   asks first. `lib/editorDraft.ts` checks the raw draft: URL fields use `elements/editor/UrlInput.tsx`, which flags
   values `SAFE_URL` refuses, and Save is off while any are left; colour inputs convert `#fff`, `rgb()`, `hsl()` and
   the like to `#rrggbb` on blur (not on change, which would break typing) and flag what is still not hex; an import
@@ -663,13 +716,27 @@ and break silently when core moves a file. Everything here is runtime:
   tested in `tests/serverOrder.test.ts`) take each server's status from `rowStatus(server, usage)`: suspended
   first, then the panel's `server.status`, then the node's live state from core's `serverResourceUsage` (null
   until reported). The list reads that usage only when `needsUsage(sort, group, filter)` and passes it in as an
-  argument (React Compiler), and while it needs it subscribes the loaded servers' nodes itself (`subscribeToNode`).
+  argument (React Compiler), and subscribes the held servers' nodes itself (`subscribeToNode`) for the orderings and
+  the status filter's counts. Each filter option shows a count ('Online (3)'): `statusCounts` over the servers the
+  list holds, by the same `rowStatus` the filter uses (an unreported server is in none), through a `useShallow`
+  user store selector so a stats tick re-renders only when a count moves. `filterCounts`: while the list holds every
+  server (one API page, or every page fetched for an ordering) they are exact and 'All' is how many it holds; while it
+  holds one page of several, 'All' is the API's total and the statuses count that page only, shown as lower bounds
+  ('Online (3+)').
   Core's servers API has no sort parameter, so while an ordering is active and the list has 2 to 10 API pages
   (`FETCH_ALL_MAX_PAGES`) every page is fetched in parallel and paged in the browser (changing an ordering goes back
   to page 1); above that, or if the fetch fails, only the loaded page is ordered and `servers.pageOnly` says so.
   Row and card badges come from `StatusBadge.tsx`. `ServerRow` is a real `NavLink` on the name with an
   `after:absolute after:inset-0` overlay (as `ServerCard`), with the checkbox above it. `ServerCard`'s power menu
   copies core `ServerItem`'s permission (`control.*`) and state checks, including Kill (confirmed) while stopping.
+  Stop and Restart from the servers pages (card menus, both bulk bars, group power) go through `usePowerUndo`
+  (`elements/dashboard/powerUndo.ts`, `tests/powerUndo.test.ts`): the request waits `UNDO_DELAY_MS` (4 s) under core's
+  progress toast (1.2.1's API: `addProgressToast`, `updateToast`, `dismissToast`, an action with an icon and name)
+  counting down, whose Undo cancels it before anything is sent and whose close button sends it at once. Sending Start
+  after a Stop would not undo it (players are already thrown off) and a Restart has no inverse, hence the delay.
+  Start and Kill go straight out and take their servers out of a waiting request first (a request left empty ends
+  without sending). The waiting list is module wide, so a request still goes out after its card or page unmounts;
+  while one waits, `beforeunload` asks before the tab closes or reloads, which would drop it.
   Group headings are siblings of the rows (grid: `col-span-full`), so a row changing group moves, not
   remounts. Sort, group and view persist as `nebula:server-sort`, `nebula:server-group`, `nebula:server-view`.
   The toolbar is one shape in both views (the sort select and direction stay in the list too; the 'other users'
@@ -706,9 +773,15 @@ and break silently when core moves a file. Everything here is runtime:
   cursor still wins. Backgrounds go in plain `html:root`; text colours go in the dark block as given and in the light
   block through `readable(c, light.text, light.surface)`, because light mode's terminal is transparent over the card.
   Core's palette emits nothing. The editor's Console section has 'Terminal colours' (`TerminalColorsField.tsx`):
-  `TERMINAL_PALETTES` tiles (core's first, then one per preset) patch the draft and show as selected while it has
-  exactly their colours; below them 16 colour inputs in Normal and Bright groups, prefilled with core's palette while
-  none are stored; editing one stores all 16.
+  `TERMINAL_PALETTES` tiles (core's first, then one per preset, then `TERMINAL_SCHEMES`: Dracula, Nord, Gruvbox Dark,
+  One Dark, Monokai, Tokyo Night, Catppuccin Mocha, Rosé Pine with their published ANSI colours, palettes only) patch
+  the draft and show as selected while it has exactly their colours; below them 16 colour inputs in Normal and Bright
+  groups, prefilled with core's palette while none are stored; editing one stores all 16.
+  `pages.server.console.terminalHeaderRightComponents` (every panel since 1.2.1, no detection needed) gets
+  `elements/console/DownloadLogButton.tsx` appended: it finds the terminal Mint attached inside its own card
+  (`terminalIn`, so the console page, Home's live console and the popout each save theirs) and downloads its active
+  buffer as `<server name>-<yyyy-mm-dd-hhmm>.log` (lib/terminalLog.ts: wrapped rows rejoined, trailing spaces and
+  blank rows dropped; file system characters in the name become `-`). Always shown; it is not a theme option.
   Core hides the cursor: it writes `ESC[?25l` right after the after open handlers, strips `?25h`/`?25l` from the
   output and paints the cursor transparent. `terminalCursor: 'none'` (the default) touches none of that. Another
   shape sets `cursorStyle` and `cursorInactiveStyle` (so it shows without focus too) and, in a microtask after core's
@@ -747,21 +820,26 @@ and break silently when core moves a file. Everything here is runtime:
   `cursorSurroundingLines` (Pierre: the host's `padding-bottom`). Keys `preventDefault` pointer and mouse down so the
   editor keeps focus.
 - `pages.auth.prependComponent(AuthScope)` (`elements/auth/AuthScope.tsx`) puts `nebula-auth` on html
-  while any auth page is mounted; `buildCss` scopes `loginBackground` to it. `AppIcon.addRenderInterceptor`
+  while any auth page is mounted; `buildCss` scopes `loginBackground` to it, and `loginBackgroundLight` to it under
+  `[data-mantine-color-scheme="light"]` (empty: the first one in both schemes). `AppIcon.addRenderInterceptor`
   wraps core's logo in `AuthLogo`, which shows `loginLogo` instead only while that scope is active.
-  Auth routes redirect signed in users, so `routes.addGlobalRoute` serves core's real `Login` page at
-  `/mint/login-preview` for the editor's preview.
+  Auth routes redirect signed in users, so `routes.addGlobalRoute` serves core's real `Login`, `Register` and
+  `ForgotPassword` pages (lazy imported in index.ts) at the `AUTH_PREVIEWS` paths for the editor's preview page menu.
   Every auth page renders through core's hookable `AuthWrapper` (a scroller sized to the window below its
   top edge, the logo, the form in a `Card`, the copyright). `AuthWrapper.addRenderInterceptor` wraps it in
   `AuthLayout` (`elements/auth/AuthLayout.tsx`), which returns it untouched for the defaults and otherwise
   puts it in a column: `[&>div]:h-full!` sizes core's scroller to that column so a top bar fits above it,
   the form's `Card` is flattened by class (phones get `px-2` on top of core's 8px, the panel's 16px edges), and the
   banner (`loginBackground`, else `backgroundImage`, each under its own dim via `dimmedImage()`, else an accent
-  gradient, whose light mode end is the highlight mixed 45% into white: light mode's highlight is darkened for text)
+  gradient, whose light mode end is the highlight mixed 45% into white: light mode's highlight is darkened for text;
+  `loginBackgroundLight` replaces any of them in light mode through `light:` and a CSS variable)
   sits beside it from `lg` up; the banner
   layouts cover the page, so there the dim only reaches the image through the banner. With `authLogoPosition: 'header'` the top bar renders
-  its own `AppIcon` inside the `HeaderLogo` context and `AuthLogo` hides core's copy. Support links placed
-  above the form come from `AuthWrapper.addPropsInterceptor(withFormLinks)`, first in the page's children.
+  its own `AppIcon` inside the `HeaderLogo` context and `AuthLogo` hides core's copy.
+  `AuthWrapper.addPropsInterceptor(withAuthContent)` wraps the page's children: `authTitle` (an `h1`) and
+  `authSubtitle`, then support links placed above the form, first; `authFooter` last, under the form. The texts are
+  plain React text with `dir='auto'`, one line each (`normalizeTheme()` drops control characters, trims and cuts to
+  `MAX_AUTH_TITLE`/`MAX_AUTH_TEXT` code points); each renders nothing while empty.
 - Announcement call to action buttons. Core's `announcements` table has no room for them, so
   `backend/src/cta.rs` keeps a map `announcement uuid -> { title, url }` in the `announcement_ctas`
   setting. A user only ever receives buttons of announcements core shows them: the client GET
@@ -860,6 +938,29 @@ and break silently when core moves a file. Everything here is runtime:
   `.selection-area-preview` still win; Chrome clips a row's fill to its cells' radii. The file list's
   virtual padding rows (one empty cell) are excluded. The extension's own list view renders each
   `ServerRow` as a core `Card` instead, so it follows block opacity, glass and borders.
+- Navigation extras, all off by default and rendering nothing then (site wide, not in `USER_THEME_FIELDS`).
+  `skipLink` (`elements/page/SkipLink.tsx`, the first `global.prependComponent`): 'Skip to content', off screen until
+  focused (app.css `.nebula-skip-link`), focuses the content root (`#server-root`/`#dashboard-root`/`#admin-root`, on
+  auth pages the form) with a temporary `tabindex=-1` that goes on blur. `schemeToggle` (`elements/sidebar/SchemeToggle.tsx`,
+  a Sidebar props interceptor) puts a button after the header's logo link (the node whose child is core's `AppIcon`):
+  app.css sets it at the logo row's inline end, last in the dock bar, under the icon in the slim rail. It flips to the
+  scheme not showing ('auto' resolved) with Mantine's `setColorScheme`, as core's theme menu (1.2.11+; 1.2.1 has none)
+  does, so both share `mantine-color-scheme-value`; like core it clears 1.2.11's `theme_auto_scheme` flag
+  (`clearAutoScheme()`, lib/themeVariant.ts, a synthetic `storage` event for core's store; never set on older panels,
+  skipped in the preview frame). `menuSupportLinks` (`elements/sidebar/SupportNav.tsx`) lists `supportLinks` after
+  'Arrange menu' in GroupedNav under a labelled `Sidebar.Divider`, each in core's link markup (a link around a subtle
+  button) so menu styles and the rail apply, with a rail tooltip; the top bar gets a life ring menu in its `end`;
+  the bottom bar none. Links off the panel open in a new tab (`noopener noreferrer`), root relative ones in place.
+- Game icons (`lib/gameIcons.ts`, `elements/dashboard/GameIcon.tsx`, `tests/gameIcons.test.ts`). Every server
+  emblem (the cards, the list rows, `HeroCard`'s egg pill) is a `GameIcon`: the egg's uploaded icon (`eggs[uuid].icon`)
+  always wins, then the egg art where a card style used it, then `gameGlyph(egg name)` (an ordered table of
+  case-insensitive patterns, specific before generic: apps, named games, the Minecraft proxies, Bedrock and modded
+  servers, plain Minecraft-like servers, loose words like "survival" or "java" last) drawn as a FontAwesome icon
+  (solid; Discord, Node, Python and Java from the brands set, a direct panel dependency since 1.2.1), else the
+  server name's `initials()` on an accent tile (`--mantine-color-blue-filled`, `--mantine-primary-color-contrast`
+  text), else the gamepad. The glyph families are plain names (`GAME_GLYPHS`) so the module stays testable; a new
+  family gets its icon in `GameIcon`'s `GLYPH_ICONS` and a case in the test. Decorative (`aria-hidden`): the names
+  are written beside it.
 
 Core components are reused wherever possible: the console terminal, power controls, charts, stats hooks, modals and
 the drag and drop kit. Every core import goes through `frontend/src/lib/core.ts`, a single re-export module, so the
@@ -867,7 +968,8 @@ paths Mint depends on are in one place and a core move is one edit; its two type
 as the hookable component it is, `ChartBlock` with `action`) only retype core's object. Every path must exist on the
 1.2.1 floor, the newest release and panel main (check with `git show release-1.2.1:<path>` and `origin/main`); no
 deprecated shim is used. Avoid core page modules (`@/pages/...`): main deleted `BulkActionBar` and the server group
-modals, so Mint owns copies; only `Login`, `AuthWrapper`, `AvatarContainer` and the console's `Console` remain.
+modals, so Mint owns copies; only `AuthWrapper`, `AvatarContainer`, the console's `Console` and, lazy imported in
+index.ts for the preview routes, `Login`, `Register` and `ForgotPassword` remain.
 Core's `t()` keys are typed per panel, so a core string that main drops fails the typecheck there: move it into
 `translations.ts` (main dropped `networkIn/Out`, `stats.offline`, the group delete/remove texts, and changed
 `groupFull.description` to `{items}`). Core DOM anchors (ids, class combinations) have no type: `tests/coreAnchors.test.ts`
@@ -891,10 +993,12 @@ tests/coreAnchors.test.ts`; the shared CI's checkout at `../panel` is found with
 `normalizeTheme()` and `buildCss()` have tests in `tests/theme.test.ts` (the Animations section's fields in
 `tests/motion.test.ts`, the console page's in `tests/console.test.ts`), the announcement button checks
 in `tests/cta.test.ts`, presets, user choices and history in `tests/library.test.ts`, the editor search in
-`tests/editorSearch.test.ts`, the editor's draft checks in `tests/editorDraft.test.ts`, the local theme in
+`tests/editorSearch.test.ts`, the editor's sections over fields (changes, revert) in `tests/editorSections.test.ts`,
+the editor's draft checks in `tests/editorDraft.test.ts`, the local theme in
 `tests/localTheme.test.ts`, the side menu orders in `tests/navOrder.test.ts`, the contrast fixes in
 `tests/contrast.test.ts`, the share codes in `tests/shareCode.test.ts`, the servers list
-ordering in `tests/serverOrder.test.ts`, the route order fix in `tests/routeOrder.test.ts`, the side menu's node
+ordering and status filter counts in `tests/serverOrder.test.ts`, the power undo in `tests/powerUndo.test.ts`, the
+commands widget's snippets in `tests/quickCommands.test.ts`, the game icons in `tests/gameIcons.test.ts`, the route order fix in `tests/routeOrder.test.ts`, the side menu's node
 logic in `tests/nav.test.ts`, apply.ts's decisions in `tests/paint.test.ts`, the first-frame stylesheet in
 `tests/boot.test.ts` and the language files' keys in `tests/translations.test.ts` (plain `node:test`, no
 dependencies, kept outside `frontend/src` so the panel never compiles them). Run them with

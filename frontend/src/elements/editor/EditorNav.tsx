@@ -73,9 +73,12 @@ export const SECTION_ICONS = Object.fromEntries(
  * the open section keeps its heading in the accent colour, so the open section is never lost. `fill` is the
  * phone layout, where the menu is a pane of its own. `section` is null while search results show. The list is one
  * tab stop (roving tab index): the arrow keys, Home and End move between the headings and the shown sections.
+ * `changed` sections (the draft differs from the saved theme there) get a dot, and so does a folded group holding
+ * one; the dot's text, 'Unsaved changes', is for screen readers only.
  */
 export default function EditorNav({
   section,
+  changed,
   onSection,
   search,
   fill = false,
@@ -83,6 +86,7 @@ export default function EditorNav({
   navRef,
 }: {
   section: Section | null;
+  changed: readonly Section[];
   onSection: (id: Section) => void;
   search: React.ReactNode;
   fill?: boolean;
@@ -90,6 +94,12 @@ export default function EditorNav({
   navRef?: React.Ref<HTMLElement>;
 }) {
   const { t } = useExtTranslations();
+  const changedDot = (
+    <span className='ms-auto flex shrink-0 items-center' title={t('editor.status.unsaved', {})}>
+      <span aria-hidden className='size-2 rounded-full bg-(--mantine-color-yellow-filled)' />
+      <span className='sr-only'>{t('editor.status.unsaved', {})}</span>
+    </span>
+  );
   const [folded, setFolded] = useState<SectionGroup[]>([]);
   // the entry that last had focus; the tab stop stays there while it is shown
   const [focused, setFocused] = useState<string | null>(null);
@@ -144,6 +154,7 @@ export default function EditorNav({
         {SECTION_GROUPS.map(({ id, sections }) => {
           const open = !folded.includes(id);
           const holdsSection = sections.some((entry) => entry.id === section);
+          const holdsChanged = sections.some((entry) => changed.includes(entry.id));
 
           return (
             <div key={id} className='mb-2'>
@@ -160,10 +171,13 @@ export default function EditorNav({
                 }`}
               >
                 {t(`editor.groups.${id}`, {})}
-                <FontAwesomeIcon
-                  icon={faChevronDown}
-                  className={`text-[10px] transition-transform motion-reduce:transition-none ${open ? '' : '-rotate-90'}`}
-                />
+                <span className='flex items-center gap-2'>
+                  {!open && holdsChanged && changedDot}
+                  <FontAwesomeIcon
+                    icon={faChevronDown}
+                    className={`text-[10px] transition-transform motion-reduce:transition-none ${open ? '' : '-rotate-90'}`}
+                  />
+                </span>
               </button>
               <Collapse expanded={open}>
                 <div className='flex flex-col gap-0.5 pt-0.5'>
@@ -190,6 +204,7 @@ export default function EditorNav({
                           className={active ? undefined : 'text-(--mantine-color-dimmed)'}
                         />
                         <span className='truncate'>{t(`editor.section.${entry.id}`, {})}</span>
+                        {changed.includes(entry.id) && changedDot}
                       </button>
                     );
                   })}

@@ -7,6 +7,7 @@ import { Card, Sidebar, useRelativePageStore } from '../../lib/core.ts';
 import ArrangeMenu from './ArrangeMenu.tsx';
 import GroupedNav from './GroupedNav.tsx';
 import { arrangeMenu, flatten, type SidebarProps, splitHeader, useNavOrders } from './nav.ts';
+import { SupportMenu } from './SupportNav.tsx';
 import TopNav from './TopNav.tsx';
 
 type Bar = 'header' | 'floating' | 'pill' | 'nav';
@@ -117,7 +118,12 @@ export default function SidebarShell({ element, ...sidebar }: SidebarProps & { e
           <TopNav
             items={[...nav, ...arrangeMenu(menu, [site, own])]}
             groups={sidebarGroups}
-            end={<ArrangeMenu nodes={menu} header={sidebar.header} compact />}
+            end={
+              <>
+                <SupportMenu />
+                <ArrangeMenu nodes={menu} header={sidebar.header} compact />
+              </>
+            }
           />
         </ContentBar>
       </>

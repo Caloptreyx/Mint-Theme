@@ -2,7 +2,7 @@
 name = "dev_caloptreyx_mint"
 description = "A theme for Calagopus Panel with dark and light palettes, opt-in email templates and a live, built-in theme editor."
 authors = ["Caloptreyx"]
-version = "2.4.11"
+version = "2.5.0"
 edition = { workspace = true }
 
 [dependencies]

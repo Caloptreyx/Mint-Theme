@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
+  AUTO_SCHEME_STORAGE_KEY,
+  clearAutoScheme,
   clearStaleThemeVariant,
   clearStoredThemeVariant,
   DEFAULT_THEME_VARIANT,
@@ -123,5 +125,46 @@ describe('clearStoredThemeVariant', () => {
       },
     };
     assert.equal(clearStoredThemeVariant(throwing), false);
+  });
+});
+
+describe('clearAutoScheme', () => {
+  test("clears panel 1.2.11+'s auto flag and tells core's store", () => {
+    const storage = fakeStorage({ [AUTO_SCHEME_STORAGE_KEY]: '1', [THEME_VARIANT_STORAGE_KEY]: 'pure-black' });
+    const notified: string[] = [];
+    assert.equal(
+      clearAutoScheme(storage, (key) => notified.push(key)),
+      true,
+    );
+    assert.equal(storage.getItem(AUTO_SCHEME_STORAGE_KEY), null);
+    // the variant the user picked stays
+    assert.equal(storage.getItem(THEME_VARIANT_STORAGE_KEY), 'pure-black');
+    assert.deepEqual(notified, [AUTO_SCHEME_STORAGE_KEY]);
+  });
+
+  test('older panels never set the flag: nothing changes, nobody is told', () => {
+    const notified: string[] = [];
+    assert.equal(
+      clearAutoScheme(fakeStorage(), (key) => notified.push(key)),
+      false,
+    );
+    assert.deepEqual(notified, []);
+  });
+
+  test('blocked storage is left alone', () => {
+    const notified: string[] = [];
+    const throwing = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      removeItem: () => {
+        throw new Error('blocked');
+      },
+    };
+    assert.equal(
+      clearAutoScheme(throwing, (key) => notified.push(key)),
+      false,
+    );
+    assert.deepEqual(notified, []);
   });
 });

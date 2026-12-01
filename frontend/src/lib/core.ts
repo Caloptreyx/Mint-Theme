@@ -6,7 +6,9 @@
  *
  * Every path below exists on the 1.2.1 floor, 1.2.11 and panel main. Page level modules core may move are
  * avoided: the bulk power bar and the server group modals are Mint's own (`elements/dashboard/`), since main
- * deleted or moved core's. Deprecated flat-path shims (core 1.2.3) are not used.
+ * deleted or moved core's. Deprecated flat-path shims (core 1.2.3) are not used. The one exception to this
+ * module: index.ts lazy imports core's auth pages (`@/pages/auth/Login.tsx`, `Register.tsx`, `ForgotPassword.tsx`,
+ * default exports on all three panels) for the editor's preview routes, so they stay out of the entry chunk.
  */
 import type { ComponentProps, FC, ReactNode } from 'react';
 import type { HookableComponent } from 'shared';

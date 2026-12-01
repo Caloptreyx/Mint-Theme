@@ -26,7 +26,8 @@
       "network": "網路",
       "inbound": "傳入",
       "outbound": "傳出",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "更多統計"
     },
     "servers": {
       "title": "我的伺服器",
@@ -58,6 +59,14 @@
         "offline": "離線",
         "suspended": "已停權",
         "other": "其他"
+      },
+      "filterCount": "{label}（{count}）",
+      "filterCountAtLeast": "{label}（{count}+）",
+      "undo": {
+        "stop": "{seconds} 秒後停止 {target}",
+        "restart": "{seconds} 秒後重新啟動 {target}",
+        "undo": "復原",
+        "cancelled": "已取消，未傳送任何內容。"
       },
       "view": {
         "list": "清單檢視",
@@ -154,6 +163,16 @@
       "navigation": "主選單",
       "more": "更多"
     },
+    "menuSupport": {
+      "label": "支援"
+    },
+    "schemeToggle": {
+      "toLight": "切換為淺色模式",
+      "toDark": "切換為深色模式"
+    },
+    "skipLink": {
+      "label": "跳至內容"
+    },
     "bottomNav": {
       "label": "手機導覽",
       "menu": "選單"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "快速指令",
+      "snippets": "你的程式碼片段",
       "connect": "連線",
+      "downloadLog": "下载日志",
       "history": "資源歷史",
       "networkIn": "網路（傳入）",
       "networkOut": "網路（傳出）",
@@ -261,9 +282,33 @@
       "previewPage": "預覽頁面",
       "previewDevice": "預覽寬度",
       "previewScheme": "預覽配色",
+      "previewZoom": "缩放至 {percent}% ({width}px)",
+      "live": {
+        "chip": "即時面板",
+        "chipDescription": "預覽是你真實的面板，並以你的身分登入。其中的電源按鈕與指令會先詢問，然後真正執行。",
+        "confirmTitle": "要在即時面板上執行嗎？",
+        "confirmPower": "預覽是你真實的面板：{action} 會真正傳送到伺服器。",
+        "confirmCommand": "預覽是你真實的面板：指令「{command}」會真正傳送到伺服器。",
+        "confirm": "執行"
+      },
+      "collapseNav": "隐藏分类菜单",
+      "expandNav": "显示分类菜单",
+      "expandPreview": "展开预览",
+      "restorePreview": "显示设置",
       "status": {
         "unsaved": "未儲存的變更",
         "saved": "所有變更已儲存"
+      },
+      "changes": {
+        "revert": "復原",
+        "revertSection": "將 {section} 復原為已儲存的設定",
+        "reviewTitle": "檢查變更",
+        "reviewDescription": "這些區段與已儲存的主題不同。請復原不想儲存的區段，然後確認。",
+        "fields": "已變更的設定：{count}",
+        "confirm": "儲存變更",
+        "keepEditing": "繼續編輯",
+        "compare": "按住以顯示已儲存的主題",
+        "comparing": "已儲存的主題"
       },
       "more": "更多動作",
       "resizePanel": "調整設定面板大小",
@@ -297,6 +342,8 @@
         "account": "帳戶",
         "admin": "管理",
         "login": "登入頁面",
+        "register": "注册页面",
+        "forgotPassword": "忘记密码页面",
         "emails": "邮件"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "圖示圖片 URL",
       "layoutDescription": "拖曳以重新排序、將卡片移到另一欄，或將其隱藏。",
       "homePhoneOrder": "手機上即時卡片優先",
-      "homePhoneOrderDescription": "當兩欄堆疊時（手機與窄視窗），在橫幅之後立即顯示主控台與用量，接著是資訊、網路、已安裝與連結。關閉時，卡片保持上方順序，左欄優先。",
+      "homePhoneOrderDescription": "當兩欄堆疊時（手機與窄視窗），在橫幅之後立即顯示主控台與用量，接著是資訊、網路、更多統計、已安裝與連結。關閉時，卡片保持上方順序，左欄優先。",
       "columnEmpty": "這裡還沒有卡片。",
       "moveColumn": "移到另一欄",
       "reorderCard": "重新排序 {name}",
@@ -470,15 +517,18 @@
         "articles": "快速入門連結",
         "console": "主控台",
         "usage": "使用量",
-        "network": "網路"
+        "network": "網路",
+        "extensions": "更多統計（來自其他擴充功能）"
       },
       "login": {
         "background": "背景圖片 URL",
         "backgroundDescription": "留空則使用一般背景。",
+        "backgroundLight": "浅色模式背景图片 URL",
+        "backgroundLightDescription": "在浅色模式下改为显示此图片。留空则两种模式都使用上方的图片。",
         "dim": "暗化",
         "logo": "標誌 URL",
         "logoDescription": "取代這些頁面上的面板標誌。留空則保留原標誌。",
-        "preview": "預覽會以未登入訪客所見的樣子顯示登入頁面。"
+        "previewPages": "预览按未登录访客看到的样子显示这些页面。其页面菜单可在登录、注册和忘记密码页面之间切换。"
       },
       "authLayout": {
         "layoutTitle": "版面配置",
@@ -514,7 +564,14 @@
         "addLink": "新增連結",
         "removeLink": "移除連結",
         "linksPosition": "連結位置",
-        "mockTitle": "登入"
+        "mockTitle": "登入",
+        "textsTitle": "文字",
+        "authTitle": "标题",
+        "authTitleDescription": "显示在每个登录、注册和密码页面的表单上方。纯文本，最多 {max} 个字符。留空则不显示。",
+        "authSubtitle": "副标题",
+        "authSubtitleDescription": "标题下方的一行文字。纯文本，最多 {max} 个字符。",
+        "authFooter": "页脚文字",
+        "authFooterDescription": "表单下方的一行文字。纯文本，最多 {max} 个字符。"
       },
       "interface": {
         "toastStyle": "通知樣式",
@@ -540,7 +597,25 @@
         "mobileEditor": "手機友善的檔案編輯器",
         "mobileEditorDescription": "在手機上，程式碼編輯器會自動換行、隱藏縮圖與彈出視窗、使用 16px 字型，並在鍵盤上方顯示一排按鍵：復原、縮排、尋找、符號與方向鍵。桌面裝置維持不變。",
         "allowPureBlack": "允許 Pure Black",
-        "allowPureBlackDescription": "讓使用者在側邊欄主題選單中選擇 Calagopus Panel 的 Pure Black（OLED）深色變體。關閉則保留 Mint 自己的深色配色。"
+        "allowPureBlackDescription": "讓使用者在側邊欄主題選單中選擇 Calagopus Panel 的 Pure Black（OLED）深色變體。關閉則保留 Mint 自己的深色配色。",
+        "skipLink": "跳至內容連結",
+        "skipLinkDescription": "鍵盤使用者在每個頁面的第一個停留點會得到一個略過選單、直達頁面內容的連結。只有在取得焦點時才會顯示。",
+        "contentWidth": "內容寬度",
+        "contentWidthDescription": "頁面在大螢幕上能延展多寬。較窄的寬度會將頁面置中:窄 1120px、中 1360px、寬 1600px。",
+        "contentWidths": {
+          "default": "全寬",
+          "narrow": "窄",
+          "medium": "中",
+          "wide": "寬"
+        },
+        "tabStyle": "頁面分頁",
+        "tabStyleDescription": "管理頁面、伺服器設定以及其他含有子頁面的頁面上的分頁列。",
+        "tabStyles": {
+          "default": "預設",
+          "pills": "膠囊",
+          "segmented": "分段",
+          "underline": "底線"
+        }
       },
       "motion": {
         "cardEntrance": "卡片進場",
@@ -643,7 +718,7 @@
           "networkChart": "即時傳入與傳出流量圖表。",
           "extensionCards": "其他擴充功能新增至主控台的統計卡片。",
           "gauges": "相對於伺服器限制的 CPU、記憶體與磁碟環形儀表。",
-          "commands": "在下方「快速指令按鈕」中設定的按鈕；僅限有主控台存取權的使用者。",
+          "commands": "在下方「快速指令按鈕」中設定的按鈕，接著是每位使用者自己針對此伺服器遊戲的指令片段；僅限有主控台存取權的使用者。",
           "connect": "附複製按鈕的位址與 SFTP 資訊，以及一個 SFTP 連結。"
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "卡片",
           "flush": "貼齊",
-          "glass": "玻璃"
+          "glass": "玻璃",
+          "window": "窗口",
+          "crt": "CRT 显示器"
         },
         "height": "終端機高度",
         "heightDescription": "填滿會讓終端機延伸至視窗底部，手機上則位於手機列上方。",
@@ -747,7 +824,12 @@
           "palette": "面板的「快速操作」按鈕。其伺服器切換器仍保留在選單底部。",
           "serverSelector": "位於選單頂部、用來跳至其他伺服器的下拉選單，取代「快速操作」。",
           "searchBar": "輸入時即列出伺服器的搜尋欄位；在管理區域中還會列出所有伺服器與使用者。最後一列會開啟「快速操作」。"
-        }
+        },
+        "schemeToggle": "淺色與深色按鈕",
+        "schemeToggleDescription": "位於標誌旁、在淺色與深色模式之間切換的按鈕。它與面板本身的主題選單共用同一個設定。",
+        "menuSupportLinks": "選單中的支援連結",
+        "menuSupportLinksDescription": "在選單末端列出登入頁面區段中的支援連結(頂部列中為圖示)。前往其他網站的連結會在新分頁開啟。",
+        "menuSupportLinksEmpty": "尚無支援連結:請在登入頁面區段中新增。"
       },
       "serverCards": {
         "cardStyle": "伺服器清單版面",
@@ -811,19 +893,6 @@
         "empty": "管理菜单尚未加载。",
         "reset": "恢复面板的顺序"
       },
-      "previewZoom": "缩放至 {percent}% ({width}px)",
-      "live": {
-        "chip": "即時面板",
-        "chipDescription": "預覽是你真實的面板，並以你的身分登入。其中的電源按鈕與指令會先詢問，然後真正執行。",
-        "confirmTitle": "要在即時面板上執行嗎？",
-        "confirmPower": "預覽是你真實的面板：{action} 會真正傳送到伺服器。",
-        "confirmCommand": "預覽是你真實的面板：指令「{command}」會真正傳送到伺服器。",
-        "confirm": "執行"
-      },
-      "collapseNav": "隐藏分类菜单",
-      "expandNav": "显示分类菜单",
-      "expandPreview": "展开预览",
-      "restorePreview": "显示设置",
       "email": {
         "enabled": "使用 Mint 邮件模板",
         "enabledDescription": "默认关闭。开启后，Mint 会将其布局保存到面板的邮件模板中，并使颜色与主题保持一致。关闭后将恢复面板的默认模板。在管理 → 设置 → 邮件模板中手动编辑过的模板在任何情况下都不会被更改。",
@@ -855,6 +924,12 @@
         "footer": "页脚备注",
         "footerDescription": "显示在邮件卡片下方的可选简短说明（最多 {max} 个字符）。",
         "adminHint": "可在管理 → 设置 → 邮件模板中修改文案、翻译或单个模板 HTML。除非你选择“使用 Mint 布局”，Mint 不会覆盖手动编辑过的模板。",
+        "overridesTitle": "部分模板未使用 Mint 布局",
+        "overridesDescription": "这些模板在管理 → 设置 → 邮件模板中保存了自己的 HTML，或已重置为面板默认模板，因此发送的邮件不会使用 Mint 布局：{templates}。",
+        "overridesReset": "使用 Mint 布局",
+        "overridesResetTitle": "使用 Mint 邮件布局",
+        "overridesResetConfirm": "将 {templates} 的 HTML 替换为 Mint 布局？主题、启用开关和文案变量将保留。",
+        "overridesResetDone": "这些邮件模板现已使用 Mint 布局。",
         "previewFrame": "邮件预览",
         "previewTemplate": "邮件模板",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "已从服务器移除",
           "server_installed": "服务器安装完成",
           "server_restored": "服务器已恢复"
-        },
-        "overridesTitle": "部分模板未使用 Mint 布局",
-        "overridesDescription": "这些模板在管理 → 设置 → 邮件模板中保存了自己的 HTML，或已重置为面板默认模板，因此发送的邮件不会使用 Mint 布局：{templates}。",
-        "overridesReset": "使用 Mint 布局",
-        "overridesResetTitle": "使用 Mint 邮件布局",
-        "overridesResetConfirm": "将 {templates} 的 HTML 替换为 Mint 布局？主题、启用开关和文案变量将保留。",
-        "overridesResetDone": "这些邮件模板现已使用 Mint 布局。"
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "停止提供給使用者",
       "offered": "已提供給使用者",
       "apply": "套用 {name}",
+      "applyAction": "应用",
+      "active": "当前使用",
+      "kindColours": "配色",
+      "kindFull": "完整样式",
+      "offeredCount": "{count} 个对用户开放",
+      "saveBehaviorHint": "點擊預設集會更新草稿。在其選單中提供給使用者會立即儲存。",
+      "includeLayout": "包含導覽版面",
+      "includeLayoutDescription": "關閉時保留草稿的側邊欄版面、Dock、手機導覽、搜尋、選單連結樣式與選單分區。",
+      "applied": "已套用 {name}。已變更：{sections}。",
+      "appliedNothing": "已套用 {name}。沒有任何變更。",
       "overwrite": "將草稿儲存到此預設集",
       "overwriteTitle": "將草稿儲存到預設集",
       "overwriteConfirm": "要以目前的草稿取代 {name} 的外觀嗎？已選擇它的使用者將看到新外觀。",
@@ -921,17 +1000,7 @@
         "label": "你的主題",
         "description": "面板在你眼中的外觀。僅你自己看得到，並套用於你登入的每部裝置。",
         "default": "面板預設"
-      },
-      "applyAction": "应用",
-      "active": "当前使用",
-      "kindColours": "配色",
-      "kindFull": "完整样式",
-      "offeredCount": "{count} 个对用户开放",
-      "saveBehaviorHint": "點擊預設集會更新草稿。在其選單中提供給使用者會立即儲存。",
-      "includeLayout": "包含導覽版面",
-      "includeLayoutDescription": "關閉時保留草稿的側邊欄版面、Dock、手機導覽、搜尋、選單連結樣式與選單分區。",
-      "applied": "已套用 {name}。已變更：{sections}。",
-      "appliedNothing": "已套用 {name}。沒有任何變更。"
+      }
     },
     "share": {
       "copyCode": "複製分享代碼",

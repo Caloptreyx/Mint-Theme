@@ -1,7 +1,7 @@
 import { faFolder, faTerminal } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Radio } from '@mantine/core';
-import { Stack } from '../../lib/core.ts';
+import { Stack, Switch, Text } from '../../lib/core.ts';
 import { NAV_HOVERS, type NavHover, type NebulaTheme, SEARCH_COMPONENTS } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import ChoiceCards from './ChoiceCards.tsx';
@@ -112,6 +112,25 @@ export default function NavStyleFields({ theme, set }: Props) {
           ))}
         </Stack>
       </Radio.Group>
+      <Switch
+        label={t('editor.navStyle.schemeToggle', {})}
+        description={t('editor.navStyle.schemeToggleDescription', {})}
+        checked={theme.schemeToggle}
+        onChange={(e) => set({ schemeToggle: e.currentTarget.checked })}
+      />
+      <div>
+        <Switch
+          label={t('editor.navStyle.menuSupportLinks', {})}
+          description={t('editor.navStyle.menuSupportLinksDescription', {})}
+          checked={theme.menuSupportLinks}
+          onChange={(e) => set({ menuSupportLinks: e.currentTarget.checked })}
+        />
+        {theme.menuSupportLinks && !theme.supportLinks.length && (
+          <Text size='xs' c='dimmed' mt={4}>
+            {t('editor.navStyle.menuSupportLinksEmpty', {})}
+          </Text>
+        )}
+      </div>
     </Stack>
   );
 }

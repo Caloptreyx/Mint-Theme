@@ -150,6 +150,46 @@ export function filterServers(servers: Server[], filter: StatusFilter, ctx: Orde
   return servers.filter((server) => rowStatus(server, ctx.usage(server.uuid)) === filter);
 }
 
+/**
+ * How many of the servers are in each status, by `rowStatus` as `filterServers` goes; one the node has not reported
+ * yet is in none. A flat record, so a store selector returning it can be compared shallowly.
+ */
+export function statusCounts(servers: Server[], ctx: OrderContext): Record<RowStatus, number> {
+  const counts: Record<RowStatus, number> = { running: 0, offline: 0, suspended: 0, other: 0 };
+  for (const server of servers) {
+    const status = rowStatus(server, ctx.usage(server.uuid));
+    if (status) counts[status]++;
+  }
+  return counts;
+}
+
+export interface FilterCount {
+  count: number;
+  /** The list holds only some of the servers, so the count is a lower bound. */
+  atLeast: boolean;
+}
+
+/**
+ * The status filter's option counts. While the list holds every server (`partial` false), each is exact and 'all'
+ * is how many it holds. While it holds one API page of several, 'all' is the API's `total` and the statuses count
+ * the held page only, so they are marked as lower bounds.
+ */
+export function filterCounts(
+  counts: Record<RowStatus, number>,
+  held: number,
+  total: number,
+  partial: boolean,
+): Record<StatusFilter, FilterCount> {
+  const status = (count: number): FilterCount => ({ count, atLeast: partial });
+  return {
+    all: { count: partial ? Math.max(total, held) : held, atLeast: false },
+    running: status(counts.running),
+    offline: status(counts.offline),
+    suspended: status(counts.suspended),
+    other: status(counts.other),
+  };
+}
+
 /** One page of an ordered list, cut across its groups; a group split by a page break shows on both pages. */
 export function pageOfGroups(groups: ServerGroup[], page: number, perPage: number): ServerGroup[] {
   const start = (page - 1) * perPage;

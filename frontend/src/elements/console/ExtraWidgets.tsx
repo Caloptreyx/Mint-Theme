@@ -1,4 +1,4 @@
-import { faCopy, faExternalLink, faTerminal } from '@fortawesome/free-solid-svg-icons';
+import { faCode, faCopy, faExternalLink, faTerminal } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button as MantineButton, RingProgress } from '@mantine/core';
 import { useShallow } from 'zustand/react/shallow';
@@ -22,6 +22,7 @@ import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { guardLive } from '../page/LiveGuard.tsx';
 import { Row, useResourceSeed, type WidgetProps } from './ConsoleWidgets.tsx';
+import { snippetCommands } from './quickCommands.ts';
 
 const NONE = '--';
 
@@ -99,40 +100,80 @@ export function GaugesWidget({ className }: WidgetProps) {
 }
 
 /**
- * The theme's quick commands as buttons, sent over the server's websocket like core's console input, for the
- * users core gives that input (`control.console`) and only while it would be enabled.
+ * The theme's quick commands, then the visitor's own command snippets for this server's egg (core's server store
+ * list, `snippetCommands`), as buttons sent over the server's websocket like core's console input, for the users core
+ * gives that input (`control.console`) and only while it would be enabled. Nothing while both lists are empty.
  */
 export function CommandsWidget({ placement, className }: WidgetProps) {
   const { t } = useExtTranslations();
   const { consoleCommands } = useNebulaTheme();
-  const { socketInstance, socketConnected, state } = useServerStore(
-    useShallow((s) => ({ socketInstance: s.socketInstance, socketConnected: s.socketConnected, state: s.state })),
+  const { socketInstance, socketConnected, state, snippets, egg } = useServerStore(
+    useShallow((s) => ({
+      socketInstance: s.socketInstance,
+      socketConnected: s.socketConnected,
+      state: s.state,
+      snippets: s.commandSnippets,
+      // core's own snippet query reads it as `server.egg?.uuid` too: the store's server is empty until it loads
+      egg: s.server.egg?.uuid ?? '',
+    })),
   );
-  if (consoleCommands.length === 0) return null;
+  const mine = snippetCommands(snippets, egg, consoleCommands);
+  if (consoleCommands.length === 0 && mine.length === 0) return null;
   const disabled = !socketConnected || state === 'offline';
+  const list = placement === 'row' ? 'flex flex-wrap gap-2' : 'grid gap-2';
+  const heading = 'mb-2 block text-xs font-semibold uppercase tracking-wider text-(--mantine-color-dimmed)';
+  const send = (command: string) =>
+    guardLive({ command }, () => socketInstance?.send(SocketRequest.SEND_COMMAND, command));
 
   return (
     <ServerCan action='control.console'>
       <Card className={className} p='sm'>
-        <span className='mb-2 block text-xs font-semibold uppercase tracking-wider text-(--mantine-color-dimmed)'>
-          {t('console.commands', {})}
-        </span>
-        <div className={placement === 'row' ? 'flex flex-wrap gap-2' : 'grid gap-2'}>
-          {consoleCommands.map(({ label, command }, index) => (
-            // the operator's list, only changed in the theme editor; labels may repeat
-            <Tooltip key={index} label={command}>
-              <Button
-                variant='light'
-                size='xs'
-                disabled={disabled}
-                leftSection={<FontAwesomeIcon icon={faTerminal} />}
-                onClick={() => guardLive({ command }, () => socketInstance?.send(SocketRequest.SEND_COMMAND, command))}
-              >
-                {label}
-              </Button>
-            </Tooltip>
-          ))}
-        </div>
+        {consoleCommands.length > 0 && (
+          <>
+            <span className={heading}>{t('console.commands', {})}</span>
+            <div className={list}>
+              {consoleCommands.map(({ label, command }, index) => (
+                // the operator's list, only changed in the theme editor; labels may repeat
+                <Tooltip key={index} label={command}>
+                  <Button
+                    variant='light'
+                    size='xs'
+                    disabled={disabled}
+                    leftSection={<FontAwesomeIcon icon={faTerminal} />}
+                    onClick={() => send(command)}
+                  >
+                    {label}
+                  </Button>
+                </Tooltip>
+              ))}
+            </div>
+          </>
+        )}
+        {mine.length > 0 && (
+          <div
+            className={
+              consoleCommands.length > 0 ? 'mt-3 border-t border-(--mantine-color-default-border) pt-3' : undefined
+            }
+          >
+            <span className={heading}>{t('console.snippets', {})}</span>
+            <div className={list}>
+              {mine.map(({ key, label, command }) => (
+                // a snippet's command runs up to 1024 characters, so its tooltip wraps
+                <Tooltip key={key} label={command} multiline maw={360} className='break-words leading-snug!'>
+                  <Button
+                    variant='default'
+                    size='xs'
+                    disabled={disabled}
+                    leftSection={<FontAwesomeIcon icon={faCode} />}
+                    onClick={() => send(command)}
+                  >
+                    {label}
+                  </Button>
+                </Tooltip>
+              ))}
+            </div>
+          </div>
+        )}
       </Card>
     </ServerCan>
   );

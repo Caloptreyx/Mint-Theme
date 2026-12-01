@@ -33,7 +33,7 @@ import {
   UnstyledButton,
   useToast,
 } from '../../lib/core.ts';
-import { changedSections } from '../../lib/editorSearch.ts';
+import { changedSections } from '../../lib/editorSections.ts';
 import {
   builtinId,
   type CustomPreset,

@@ -26,7 +26,8 @@
       "network": "Sieť",
       "inbound": "Príjem",
       "outbound": "Odosielanie",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Ďalšie štatistiky"
     },
     "servers": {
       "title": "Moje servery",
@@ -58,6 +59,14 @@
         "offline": "Offline",
         "suspended": "Pozastavené",
         "other": "Ostatné"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Zastavenie {target} o {seconds} s",
+        "restart": "Reštart {target} o {seconds} s",
+        "undo": "Vrátiť späť",
+        "cancelled": "Zrušené. Nič sa neodoslalo."
       },
       "view": {
         "list": "Zobrazenie zoznamu",
@@ -154,6 +163,16 @@
       "navigation": "Hlavná ponuka",
       "more": "Viac"
     },
+    "menuSupport": {
+      "label": "Podpora"
+    },
+    "schemeToggle": {
+      "toLight": "Prepnúť na svetlý režim",
+      "toDark": "Prepnúť na tmavý režim"
+    },
+    "skipLink": {
+      "label": "Preskočiť na obsah"
+    },
     "bottomNav": {
       "label": "Navigácia na telefóne",
       "menu": "Ponuka"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Rýchle príkazy",
+      "snippets": "Vaše úryvky",
       "connect": "Pripojenie",
+      "downloadLog": "Stiahnuť záznam",
       "history": "História zdrojov",
       "networkIn": "Sieť (príjem)",
       "networkOut": "Sieť (odosielanie)",
@@ -261,9 +282,33 @@
       "previewPage": "Stránka ukážky",
       "previewDevice": "Šírka ukážky",
       "previewScheme": "Farebná schéma ukážky",
+      "previewZoom": "Zmenšené na {percent}% ({width}px)",
+      "live": {
+        "chip": "Živý panel",
+        "chipDescription": "Náhľad je váš skutočný panel, prihlásený za vás. Tlačidlá napájania a príkazy v ňom sa najprv opýtajú a potom sa naozaj vykonajú.",
+        "confirmTitle": "Spustiť to na živom paneli?",
+        "confirmPower": "Náhľad je váš skutočný panel: {action} naozaj ide na server.",
+        "confirmCommand": "Náhľad je váš skutočný panel: príkaz „{command}“ naozaj ide na server.",
+        "confirm": "Spustiť"
+      },
+      "collapseNav": "Skryť ponuku sekcií",
+      "expandNav": "Zobraziť ponuku sekcií",
+      "expandPreview": "Rozšíriť náhľad",
+      "restorePreview": "Zobraziť nastavenia",
       "status": {
         "unsaved": "Neuložené zmeny",
         "saved": "Všetky zmeny uložené"
+      },
+      "changes": {
+        "revert": "Vrátiť",
+        "revertSection": "Vrátiť {section} na uložené nastavenia",
+        "reviewTitle": "Skontrolovať zmeny",
+        "reviewDescription": "Tieto sekcie sa líšia od uloženej témy. Vráťte tie, ktoré nechcete uložiť, a potom potvrďte.",
+        "fields": "Zmenené nastavenia: {count}",
+        "confirm": "Uložiť zmeny",
+        "keepEditing": "Pokračovať v úpravách",
+        "compare": "Podržte na zobrazenie uloženej témy",
+        "comparing": "Uložená téma"
       },
       "more": "Ďalšie akcie",
       "resizePanel": "Zmeniť veľkosť panela nastavení",
@@ -297,6 +342,8 @@
         "account": "Účet",
         "admin": "Administrácia",
         "login": "Prihlasovacia stránka",
+        "register": "Registračná stránka",
+        "forgotPassword": "Stránka zabudnutého hesla",
         "emails": "E-maily"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL obrázka ikony",
       "layoutDescription": "Potiahnutím zmeníte poradie, kartu môžete presunúť do druhého stĺpca alebo ju skryť.",
       "homePhoneOrder": "Živé karty najprv na telefónoch",
-      "homePhoneOrderDescription": "Tam, kde sa dva stĺpce skladajú pod seba (telefóny a úzke okná), zobrazí konzolu a využitie hneď po banneri, potom informácie, sieť, inštalované a odkazy. Vypnuté: karty si ponechajú poradie vyššie, najprv ľavý stĺpec.",
+      "homePhoneOrderDescription": "Tam, kde sa dva stĺpce skladajú pod seba (telefóny a úzke okná), zobrazí konzolu a využitie hneď po banneri, potom informácie, sieť, ďalšie štatistiky, inštalované a odkazy. Vypnuté: karty si ponechajú poradie vyššie, najprv ľavý stĺpec.",
       "columnEmpty": "Zatiaľ tu nie sú žiadne karty.",
       "moveColumn": "Presunúť do druhého stĺpca",
       "reorderCard": "Zmeniť poradie: {name}",
@@ -470,15 +517,18 @@
         "articles": "Odkazy Začíname",
         "console": "Konzola",
         "usage": "Využitie",
-        "network": "Sieť"
+        "network": "Sieť",
+        "extensions": "Ďalšie štatistiky (z iných rozšírení)"
       },
       "login": {
         "background": "URL obrázka pozadia",
         "backgroundDescription": "Ak chcete použiť bežné pozadie, nechajte prázdne.",
+        "backgroundLight": "URL obrázka pozadia vo svetlom režime",
+        "backgroundLightDescription": "Zobrazí sa namiesto neho vo svetlom režime. Nechajte prázdne, ak chcete v oboch režimoch použiť obrázok vyššie.",
         "dim": "Stmavenie",
         "logo": "URL loga",
         "logoDescription": "Nahradí logo panela na týchto stránkach. Ak ho chcete ponechať, nechajte prázdne.",
-        "preview": "Ukážka zobrazuje prihlasovaciu stránku tak, ako ju vidia neprihlásení návštevníci."
+        "previewPages": "Náhľad zobrazuje tieto stránky tak, ako ich vidia neprihlásení návštevníci. Jeho ponuka stránok prepína medzi prihlasovacou, registračnou stránkou a stránkou zabudnutého hesla."
       },
       "authLayout": {
         "layoutTitle": "Rozloženie",
@@ -514,7 +564,14 @@
         "addLink": "Pridať odkaz",
         "removeLink": "Odstrániť odkaz",
         "linksPosition": "Umiestnenie odkazov",
-        "mockTitle": "Prihlásenie"
+        "mockTitle": "Prihlásenie",
+        "textsTitle": "Texty",
+        "authTitle": "Nadpis",
+        "authTitleDescription": "Zobrazuje sa nad formulárom na každej prihlasovacej, registračnej a heslovej stránke. Obyčajný text, najviac {max} znakov. Nechajte prázdne, ak nechcete žiadny.",
+        "authSubtitle": "Podnadpis",
+        "authSubtitleDescription": "Riadok pod nadpisom. Obyčajný text, najviac {max} znakov.",
+        "authFooter": "Riadok päty",
+        "authFooterDescription": "Riadok pod formulárom. Obyčajný text, najviac {max} znakov."
       },
       "interface": {
         "toastStyle": "Štýl oznámení",
@@ -540,7 +597,25 @@
         "mobileEditor": "Editor súborov vhodný pre mobil",
         "mobileEditorDescription": "Na telefónoch editor kódu zalamuje riadky, skryje minimapu a vyskakovacie okná, použije písmo 16px a nad klávesnicou zobrazí rad kláves: späť, odsadenie, hľadať, symboly a šípky. Na počítačoch zostáva všetko po starom.",
         "allowPureBlack": "Povoliť Pure Black",
-        "allowPureBlackDescription": "Umožní používateľom vybrať tmavý variant Pure Black (OLED) panelu Calagopus v ponuke motívov bočného panela. Vypnuté zachová vlastnú tmavú paletu Mint."
+        "allowPureBlackDescription": "Umožní používateľom vybrať tmavý variant Pure Black (OLED) panelu Calagopus v ponuke motívov bočného panela. Vypnuté zachová vlastnú tmavú paletu Mint.",
+        "skipLink": "Odkaz „Preskočiť na obsah“",
+        "skipLinkDescription": "Používatelia klávesnice dostanú na každej stránke ako prvú zastávku odkaz, ktorý preskočí menu a vedie na obsah stránky. Zobrazí sa len po zameraní.",
+        "contentWidth": "Šírka obsahu",
+        "contentWidthDescription": "Ako široko sa stránky roztiahnu na veľkých obrazovkách. Užšie šírky stránku vycentrujú: Úzka 1120px, Stredná 1360px, Široká 1600px.",
+        "contentWidths": {
+          "default": "Plná šírka",
+          "narrow": "Úzka",
+          "medium": "Stredná",
+          "wide": "Široká"
+        },
+        "tabStyle": "Karty stránok",
+        "tabStyleDescription": "Rady kariet na stránkach administrácie, v nastaveniach servera a na ďalších stránkach s podstránkami.",
+        "tabStyles": {
+          "default": "Predvolený",
+          "pills": "Pilulky",
+          "segmented": "Segmentovaný",
+          "underline": "Podčiarknutý"
+        }
       },
       "motion": {
         "cardEntrance": "Nábeh kariet",
@@ -643,7 +718,7 @@
           "networkChart": "Živý graf prichádzajúcej a odchádzajúcej prevádzky.",
           "extensionCards": "Štatistické karty, ktoré do konzoly pridávajú iné rozšírenia.",
           "gauges": "Kruhové ukazovatele CPU, pamäte a disku voči limitom servera.",
-          "commands": "Tlačidlá nastavené v časti Tlačidlá rýchlych príkazov nižšie; len pre používateľov s prístupom ku konzole.",
+          "commands": "Tlačidlá nastavené v časti Tlačidlá rýchlych príkazov nižšie a potom vlastné úryvky príkazov každého používateľa pre hru servera; len pre používateľov s prístupom ku konzole.",
           "connect": "Adresa a údaje SFTP s tlačidlami na kopírovanie a odkaz SFTP."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Karta",
           "flush": "Zarovnané",
-          "glass": "Sklo"
+          "glass": "Sklo",
+          "window": "Okno",
+          "crt": "CRT"
         },
         "height": "Výška terminálu",
         "heightDescription": "Vyplniť roztiahne terminál po spodok okna, na telefónoch nad lištu telefónu.",
@@ -747,7 +824,12 @@
           "palette": "Tlačidlo Rýchle akcie panela. Jeho prepínač serverov zostáva v dolnej časti ponuky.",
           "serverSelector": "Rozbaľovací zoznam na prechod na iný server v hornej časti ponuky namiesto Rýchlych akcií.",
           "searchBar": "Vyhľadávacie pole, ktoré počas písania zobrazuje servery; v administrácii aj všetky servery a používateľov. Jeho posledný riadok otvorí Rýchle akcie."
-        }
+        },
+        "schemeToggle": "Tlačidlo svetlého a tmavého režimu",
+        "schemeToggleDescription": "Tlačidlo vedľa loga, ktoré prepína medzi svetlým a tmavým režimom. Zdieľa nastavenie s vlastným menu témy panela.",
+        "menuSupportLinks": "Odkazy na podporu v menu",
+        "menuSupportLinksDescription": "Zobrazí odkazy na podporu zo sekcie Prihlasovacia stránka na konci menu (ikona v hornej lište). Odkazy na iné weby sa otvoria na novej karte.",
+        "menuSupportLinksEmpty": "Zatiaľ žiadne odkazy na podporu: pridajte ich v sekcii Prihlasovacia stránka."
       },
       "serverCards": {
         "cardStyle": "Rozloženie zoznamu serverov",
@@ -811,19 +893,6 @@
         "empty": "Administrátorské menu sa ešte nenačítalo.",
         "reset": "Späť na poradie panela"
       },
-      "previewZoom": "Zmenšené na {percent}% ({width}px)",
-      "live": {
-        "chip": "Živý panel",
-        "chipDescription": "Náhľad je váš skutočný panel, prihlásený za vás. Tlačidlá napájania a príkazy v ňom sa najprv opýtajú a potom sa naozaj vykonajú.",
-        "confirmTitle": "Spustiť to na živom paneli?",
-        "confirmPower": "Náhľad je váš skutočný panel: {action} naozaj ide na server.",
-        "confirmCommand": "Náhľad je váš skutočný panel: príkaz „{command}“ naozaj ide na server.",
-        "confirm": "Spustiť"
-      },
-      "collapseNav": "Skryť ponuku sekcií",
-      "expandNav": "Zobraziť ponuku sekcií",
-      "expandPreview": "Rozšíriť náhľad",
-      "restorePreview": "Zobraziť nastavenia",
       "email": {
         "enabled": "Používať e-mailové šablóny Mint",
         "enabledDescription": "Predvolene vypnuté. Keď je zapnuté, Mint uloží svoje rozloženie do e-mailových šablón panelu a udržiava ich farby v súlade s témou. Vypnutím sa obnovia štandardné šablóny panelu. Šablóny upravené ručne v Admin → Nastavenia → E-mailové šablóny sa nikdy nemenia.",
@@ -855,6 +924,12 @@
         "footer": "Poznámka v pätičke",
         "footerDescription": "Voliteľný krátky riadok pod kartou e-mailu (do {max} znakov).",
         "adminHint": "Texty, preklady alebo HTML jednotlivých šablón upravte v Admin → Nastavenia → E-mailové šablóny. Mint nikdy neprepíše ručne upravené šablóny, pokiaľ nezvolíte „Použiť rozloženie Mint“.",
+        "overridesTitle": "Niektoré šablóny nepoužívajú rozloženie Mint",
+        "overridesDescription": "Tieto šablóny majú uložené vlastné HTML alebo boli obnovené na štandard panelu v Admin → Nastavenia → E-mailové šablóny, takže odoslané e-maily nepoužívajú rozloženie Mint: {templates}.",
+        "overridesReset": "Použiť rozloženie Mint",
+        "overridesResetTitle": "Použiť e-mailové rozloženie Mint",
+        "overridesResetConfirm": "Nahradiť HTML šablón {templates} rozložením Mint? Predmety, prepínače aktivácie a textové premenné zostanú zachované.",
+        "overridesResetDone": "Tieto e-mailové šablóny teraz používajú rozloženie Mint.",
         "previewFrame": "Náhľad e-mailu",
         "previewTemplate": "E-mailová šablóna",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Odobraný zo servera",
           "server_installed": "Server nainštalovaný",
           "server_restored": "Server obnovený"
-        },
-        "overridesTitle": "Niektoré šablóny nepoužívajú rozloženie Mint",
-        "overridesDescription": "Tieto šablóny majú uložené vlastné HTML alebo boli obnovené na štandard panelu v Admin → Nastavenia → E-mailové šablóny, takže odoslané e-maily nepoužívajú rozloženie Mint: {templates}.",
-        "overridesReset": "Použiť rozloženie Mint",
-        "overridesResetTitle": "Použiť e-mailové rozloženie Mint",
-        "overridesResetConfirm": "Nahradiť HTML šablón {templates} rozložením Mint? Predmety, prepínače aktivácie a textové premenné zostanú zachované.",
-        "overridesResetDone": "Tieto e-mailové šablóny teraz používajú rozloženie Mint."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Prestať ponúkať používateľom",
       "offered": "Ponúknuté používateľom",
       "apply": "Použiť {name}",
+      "applyAction": "Použiť",
+      "active": "Aktívny",
+      "kindColours": "Farby",
+      "kindFull": "Plný štýl",
+      "offeredCount": "{count} ponúkaných používateľom",
+      "saveBehaviorHint": "Kliknutím na predvoľbu sa aktualizuje koncept. Ponúknutie používateľom v jej menu sa uloží okamžite.",
+      "includeLayout": "Zahrnúť rozloženie navigácie",
+      "includeLayoutDescription": "Vypnuté ponechá rozloženie bočného panela konceptu, dock, navigáciu v telefóne, vyhľadávanie, štýl odkazov v menu a sekcie menu.",
+      "applied": "{name} použité. Zmenené: {sections}.",
+      "appliedNothing": "{name} použité. Nič sa nezmenilo.",
       "overwrite": "Uložiť koncept do tejto predvoľby",
       "overwriteTitle": "Uložiť koncept do predvoľby",
       "overwriteConfirm": "Nahradiť vzhľad {name} aktuálnym konceptom? Používatelia, ktorí si ju vybrali, uvidia nový vzhľad.",
@@ -921,17 +1000,7 @@
         "label": "Vaša téma",
         "description": "Ako panel vyzerá pre vás. Vidíte ju iba vy, na každom zariadení, na ktorom sa prihlásite.",
         "default": "Predvolená téma panela"
-      },
-      "applyAction": "Použiť",
-      "active": "Aktívny",
-      "kindColours": "Farby",
-      "kindFull": "Plný štýl",
-      "offeredCount": "{count} ponúkaných používateľom",
-      "saveBehaviorHint": "Kliknutím na predvoľbu sa aktualizuje koncept. Ponúknutie používateľom v jej menu sa uloží okamžite.",
-      "includeLayout": "Zahrnúť rozloženie navigácie",
-      "includeLayoutDescription": "Vypnuté ponechá rozloženie bočného panela konceptu, dock, navigáciu v telefóne, vyhľadávanie, štýl odkazov v menu a sekcie menu.",
-      "applied": "{name} použité. Zmenené: {sections}.",
-      "appliedNothing": "{name} použité. Nič sa nezmenilo."
+      }
     },
     "share": {
       "copyCode": "Kopírovať kód na zdieľanie",

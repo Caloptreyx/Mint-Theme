@@ -1,7 +1,7 @@
 import { faDiscord, faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faBook, faEnvelope, faHeartPulse, faLink, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { createElement, Fragment, type ReactElement } from 'react';
+import { type CSSProperties, createElement, Fragment, type ReactElement } from 'react';
 import type { SupportLink, SupportLinkIcon } from '../../lib/theme.ts';
 import { useNebulaTheme } from '../../lib/apply.ts';
 import { AppIcon, type AuthWrapperProps, Card } from '../../lib/core.ts';
@@ -67,9 +67,55 @@ function FormLinks() {
   return <SupportLinks links={supportLinks} variant='aboveForm' />;
 }
 
-/** AuthWrapper props interceptor: renders nothing extra unless links are set to sit above the form. */
-export function withFormLinks(props: AuthWrapperProps): AuthWrapperProps {
-  return { ...props, children: createElement(Fragment, null, createElement(FormLinks), props.children) };
+/** The theme's heading and line above the form; plain text, its direction taken from its own words. */
+function AuthIntro() {
+  const { authTitle, authSubtitle } = useNebulaTheme();
+  if (!authTitle && !authSubtitle) return null;
+
+  return (
+    <div className='mb-4 w-full text-center break-words'>
+      {authTitle && (
+        <h1 dir='auto' className='text-2xl font-bold text-(--mantine-color-text)'>
+          {authTitle}
+        </h1>
+      )}
+      {authSubtitle && (
+        <p dir='auto' className={`text-sm text-(--mantine-color-dimmed) ${authTitle ? 'mt-1' : ''}`}>
+          {authSubtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The theme's line under the form, above core's copyright. */
+function AuthFooter() {
+  const { authFooter } = useNebulaTheme();
+  if (!authFooter) return null;
+
+  return (
+    <p dir='auto' className='mt-4 w-full text-center text-sm break-words text-(--mantine-color-dimmed)'>
+      {authFooter}
+    </p>
+  );
+}
+
+/**
+ * AuthWrapper props interceptor: the heading, then support links set to sit above the form, then the page's own
+ * content, then the footer line. Each renders nothing while unset.
+ */
+export function withAuthContent(props: AuthWrapperProps): AuthWrapperProps {
+  return {
+    ...props,
+    children: createElement(
+      Fragment,
+      null,
+      createElement(AuthIntro),
+      createElement(FormLinks),
+      props.children,
+      createElement(AuthFooter),
+    ),
+  };
 }
 
 /** The top bar: the logo on the left when it moved there, support links on the right. */
@@ -87,22 +133,24 @@ function AuthHeader({ logo, links }: { logo: boolean; links: SupportLink[] }) {
 }
 
 /**
- * The login background, else the panel background, each under its own dim, else an accent gradient.
- * The layouts with a banner cover the page, so the dimmed page image in buildCss never shows. Decorative, and
- * gone on phones.
+ * The login background (light mode's own when set), else the panel background, each under its own dim, else an
+ * accent gradient. The layouts with a banner cover the page, so the dimmed page image in buildCss never shows.
+ * Decorative, and gone on phones.
  */
 function AuthBanner({ className }: { className: string }) {
-  const { loginBackground, loginDim, backgroundImage, backgroundDim } = useNebulaTheme();
-  // both passed SAFE_URL in normalizeTheme
-  const image = loginBackground
+  const { loginBackground, loginBackgroundLight, loginDim, backgroundImage, backgroundDim } = useNebulaTheme();
+  // all passed SAFE_URL in normalizeTheme
+  const dark = loginBackground
     ? dimmedImage(loginBackground, loginDim)
     : backgroundImage && dimmedImage(backgroundImage, backgroundDim);
+  const light = loginBackgroundLight ? dimmedImage(loginBackgroundLight, loginDim) : dark;
+  const images = { '--nebula-banner': dark || undefined, '--nebula-banner-light': light || undefined };
 
   return (
     <div
       aria-hidden
-      className={`bg-cover bg-center ${image ? '' : 'bg-linear-to-br from-(--mantine-color-blue-filled) to-(--nebula-highlight) light:to-[color:color-mix(in_srgb,var(--nebula-highlight)_45%,white)]'} ${className}`}
-      style={image ? { backgroundImage: image } : undefined}
+      className={`bg-cover bg-center ${dark ? '[background-image:var(--nebula-banner)]' : 'bg-linear-to-br from-(--mantine-color-blue-filled) to-(--nebula-highlight) light:to-[color:color-mix(in_srgb,var(--nebula-highlight)_45%,white)]'} ${light ? 'light:[background-image:var(--nebula-banner-light)]' : ''} ${className}`}
+      style={images as CSSProperties}
     />
   );
 }

@@ -1,6 +1,5 @@
 import {
   faEllipsisVertical,
-  faGamepad,
   faHardDrive,
   faMemory,
   faMicrochip,
@@ -31,14 +30,15 @@ import {
   Title,
   Tooltip,
   useAuth,
-  useBulkPowerActions,
   useServerStats,
   useTranslations,
 } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { guardLive } from '../page/LiveGuard.tsx';
+import GameIcon from './GameIcon.tsx';
 import StatusBadge from './StatusBadge.tsx';
+import { usePowerUndo } from './usePowerUndo.ts';
 
 const SHADE = 'var(--nebula-card)';
 
@@ -54,20 +54,6 @@ export const GRID_CLASS: Record<ServerCardStyle, string> = {
   minimal: 'gap-3 grid sm:grid-cols-2 xl:grid-cols-3',
   compact: 'gap-2 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
 };
-
-/** The egg's icon, else its art (both sanitised URLs, see normalizeTheme), else a gamepad tile. */
-function Emblem({ icon, art, className }: { icon?: string; art?: string; className: string }) {
-  const src = icon || art;
-  return src ? (
-    <img src={src} alt='' className={`${className} shrink-0 rounded-md object-cover`} />
-  ) : (
-    <span
-      className={`${className} flex shrink-0 items-center justify-center rounded-md bg-(--mantine-color-blue-light) text-(--mantine-color-blue-light-color)`}
-    >
-      <FontAwesomeIcon icon={faGamepad} />
-    </span>
-  );
-}
 
 interface Props {
   server: Server;
@@ -96,7 +82,7 @@ export default function ServerCard({
   const { user } = useAuth();
   const stats = useServerStats(server);
   const redact = useRedactAddresses();
-  const { handleBulkPowerAction, bulkActionLoading } = useBulkPowerActions();
+  const { handleBulkPowerAction, bulkActionLoading } = usePowerUndo();
   const [confirmKill, setConfirmKill] = useState(false);
 
   const state = stats?.state;
@@ -206,7 +192,7 @@ export default function ServerCard({
               disabled={blocked || !state}
               onClick={() =>
                 guardLive({ power: t('common.enum.serverPowerAction.restart', {}) }, () =>
-                  handleBulkPowerAction([server.uuid], 'restart'),
+                  handleBulkPowerAction([server.uuid], 'restart', server.name),
                 )
               }
             >
@@ -219,7 +205,7 @@ export default function ServerCard({
               disabled={blocked || !state || state === 'offline'}
               onClick={() =>
                 guardLive({ power: t('common.enum.serverPowerAction.stop', {}) }, () =>
-                  handleBulkPowerAction([server.uuid], 'stop'),
+                  handleBulkPowerAction([server.uuid], 'stop', server.name),
                 )
               }
             >
@@ -330,7 +316,7 @@ export default function ServerCard({
           {link(
             '',
             <Group gap='sm' wrap='nowrap'>
-              <Emblem icon={icon} className='size-9' />
+              <GameIcon server={server} icon={icon} className='size-9 rounded-md' />
               <div className='min-w-0'>
                 <div className='flex min-w-0 items-center gap-1.5'>
                   <Title order={4} className='truncate!'>
@@ -360,7 +346,7 @@ export default function ServerCard({
           {link(
             'flex-1',
             <Group gap='sm' wrap='nowrap'>
-              <Emblem icon={icon} art={art} className='size-10' />
+              <GameIcon server={server} icon={icon} art={art} className='size-10 rounded-md' />
               <div className='min-w-0'>{names}</div>
             </Group>,
           )}
@@ -398,7 +384,7 @@ export default function ServerCard({
           {link(
             'flex-1',
             <Group gap='sm' wrap='nowrap'>
-              <Emblem icon={icon} className='size-9' />
+              <GameIcon server={server} icon={icon} className='size-9 rounded-md' />
               <div className='min-w-0'>{names}</div>
             </Group>,
           )}
@@ -424,7 +410,7 @@ export default function ServerCard({
           {link(
             'flex flex-1 items-center gap-2',
             <>
-              <Emblem icon={icon} art={art} className='size-6 text-xs' />
+              <GameIcon server={server} icon={icon} art={art} className='size-6 rounded-md text-xs' />
               <Text fw={600} truncate>
                 {server.name}
               </Text>
@@ -443,7 +429,7 @@ export default function ServerCard({
       <Card p='xs' hoverable className={`relative ${outline}`}>
         <div className='flex items-center gap-2'>
           <div className='relative z-1 shrink-0'>{checkbox}</div>
-          <Emblem icon={icon} art={art} className='size-8 text-sm' />
+          <GameIcon server={server} icon={icon} art={art} className='size-8 rounded-md text-sm' />
           <div className='flex min-w-0 flex-1 flex-col items-start gap-0.5'>
             {link(
               'max-w-full',
@@ -473,11 +459,13 @@ export default function ServerCard({
       <div className='flex items-end justify-between gap-3 p-4 min-h-32 bg-cover bg-center' style={{ backgroundImage }}>
         <NavLink to={to} onClick={handleLinkClick} className='min-w-0 after:absolute after:inset-0'>
           <Group gap='xs' wrap='nowrap'>
-            {icon ? (
-              <img src={icon} alt='' className='size-8 rounded-md object-cover shrink-0' />
-            ) : (
-              <FontAwesomeIcon icon={faGamepad} className='text-(--mantine-color-dimmed)' />
-            )}
+            <GameIcon
+              server={server}
+              icon={icon}
+              className='size-8 rounded-md text-sm'
+              glyph='bare'
+              glyphClassName='text-(--mantine-color-dimmed)'
+            />
             <div className='min-w-0'>
               <div className='flex min-w-0 items-center gap-1.5'>
                 <Title order={4} className='truncate'>

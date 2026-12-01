@@ -26,7 +26,8 @@
       "network": "Sieć",
       "inbound": "Przychodzące",
       "outbound": "Wychodzące",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Więcej statystyk"
     },
     "servers": {
       "title": "Moje serwery",
@@ -58,6 +59,14 @@
         "offline": "Wyłączone",
         "suspended": "Zawieszone",
         "other": "Inne"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Zatrzymanie {target} za {seconds} s",
+        "restart": "Ponowne uruchomienie {target} za {seconds} s",
+        "undo": "Cofnij",
+        "cancelled": "Anulowano. Nic nie zostało wysłane."
       },
       "view": {
         "list": "Widok listy",
@@ -154,6 +163,16 @@
       "navigation": "Menu główne",
       "more": "Więcej"
     },
+    "menuSupport": {
+      "label": "Pomoc"
+    },
+    "schemeToggle": {
+      "toLight": "Przełącz na tryb jasny",
+      "toDark": "Przełącz na tryb ciemny"
+    },
+    "skipLink": {
+      "label": "Przejdź do treści"
+    },
     "bottomNav": {
       "label": "Nawigacja na telefonie",
       "menu": "Menu"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Szybkie polecenia",
+      "snippets": "Twoje fragmenty",
       "connect": "Połącz",
+      "downloadLog": "Pobierz log",
       "history": "Historia zasobów",
       "networkIn": "Sieć (przych.)",
       "networkOut": "Sieć (wych.)",
@@ -261,9 +282,33 @@
       "previewPage": "Strona podglądu",
       "previewDevice": "Szerokość podglądu",
       "previewScheme": "Schemat kolorów podglądu",
+      "previewZoom": "Skalowanie do {percent}% ({width}px)",
+      "live": {
+        "chip": "Panel na żywo",
+        "chipDescription": "Podgląd to twój prawdziwy panel, zalogowany jako ty. Przyciski zasilania i polecenia najpierw pytają, a potem naprawdę się wykonują.",
+        "confirmTitle": "Wykonać to na panelu na żywo?",
+        "confirmPower": "Podgląd to twój prawdziwy panel: {action} naprawdę trafia do serwera.",
+        "confirmCommand": "Podgląd to twój prawdziwy panel: polecenie „{command}” naprawdę trafia do serwera.",
+        "confirm": "Wykonaj"
+      },
+      "collapseNav": "Ukryj menu sekcji",
+      "expandNav": "Pokaż menu sekcji",
+      "expandPreview": "Rozwiń podgląd",
+      "restorePreview": "Pokaż ustawienia",
       "status": {
         "unsaved": "Niezapisane zmiany",
         "saved": "Wszystkie zmiany zapisane"
+      },
+      "changes": {
+        "revert": "Przywróć",
+        "revertSection": "Przywróć {section} do zapisanych ustawień",
+        "reviewTitle": "Przejrzyj zmiany",
+        "reviewDescription": "Te sekcje różnią się od zapisanego motywu. Przywróć te, których nie chcesz zapisać, a potem potwierdź.",
+        "fields": "Zmienione ustawienia: {count}",
+        "confirm": "Zapisz zmiany",
+        "keepEditing": "Edytuj dalej",
+        "compare": "Przytrzymaj, aby zobaczyć zapisany motyw",
+        "comparing": "Zapisany motyw"
       },
       "more": "Więcej akcji",
       "resizePanel": "Zmień rozmiar panelu ustawień",
@@ -297,6 +342,8 @@
         "account": "Konto",
         "admin": "Administracja",
         "login": "Strona logowania",
+        "register": "Strona rejestracji",
+        "forgotPassword": "Strona przypomnienia hasła",
         "emails": "E-maile"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL obrazu ikony",
       "layoutDescription": "Przeciągnij, aby zmienić kolejność, przenieś kartę do drugiej kolumny lub ją ukryj.",
       "homePhoneOrder": "Karty na żywo najpierw na telefonach",
-      "homePhoneOrderDescription": "Tam, gdzie dwie kolumny układają się jedna pod drugą (telefony i wąskie okna), konsola i użycie są pokazywane zaraz po banerze, potem informacje, sieć, instalacja i linki. Po wyłączeniu karty zachowują kolejność powyżej, najpierw lewa kolumna.",
+      "homePhoneOrderDescription": "Tam, gdzie dwie kolumny układają się jedna pod drugą (telefony i wąskie okna), konsola i użycie są pokazywane zaraz po banerze, potem informacje, sieć, więcej statystyk, instalacja i linki. Po wyłączeniu karty zachowują kolejność powyżej, najpierw lewa kolumna.",
       "columnEmpty": "Brak kart.",
       "moveColumn": "Przenieś do drugiej kolumny",
       "reorderCard": "Zmień kolejność: {name}",
@@ -470,15 +517,18 @@
         "articles": "Linki „Pierwsze kroki”",
         "console": "Konsola",
         "usage": "Użycie",
-        "network": "Sieć"
+        "network": "Sieć",
+        "extensions": "Więcej statystyk (z innych rozszerzeń)"
       },
       "login": {
         "background": "URL obrazu tła",
         "backgroundDescription": "Pozostaw puste, aby użyć zwykłego tła.",
+        "backgroundLight": "URL obrazu tła w trybie jasnym",
+        "backgroundLightDescription": "Wyświetlany zamiast niego w trybie jasnym. Pozostaw puste, aby w obu trybach używać obrazu powyżej.",
         "dim": "Przyciemnienie",
         "logo": "URL logo",
         "logoDescription": "Zastępuje logo panelu na tych stronach. Pozostaw puste, aby je zachować.",
-        "preview": "Podgląd pokazuje stronę logowania tak, jak widzą ją niezalogowani odwiedzający."
+        "previewPages": "Podgląd pokazuje te strony tak, jak widzą je niezalogowani odwiedzający. Jego menu stron przełącza między stronami logowania, rejestracji i przypomnienia hasła."
       },
       "authLayout": {
         "layoutTitle": "Układ",
@@ -514,7 +564,14 @@
         "addLink": "Dodaj link",
         "removeLink": "Usuń link",
         "linksPosition": "Położenie linków",
-        "mockTitle": "Zaloguj się"
+        "mockTitle": "Zaloguj się",
+        "textsTitle": "Teksty",
+        "authTitle": "Nagłówek",
+        "authTitleDescription": "Wyświetlany nad formularzem na każdej stronie logowania, rejestracji i hasła. Zwykły tekst, do {max} znaków. Pozostaw puste, aby go nie było.",
+        "authSubtitle": "Podtytuł",
+        "authSubtitleDescription": "Wiersz pod nagłówkiem. Zwykły tekst, do {max} znaków.",
+        "authFooter": "Wiersz stopki",
+        "authFooterDescription": "Wiersz pod formularzem. Zwykły tekst, do {max} znaków."
       },
       "interface": {
         "toastStyle": "Styl powiadomień",
@@ -540,7 +597,25 @@
         "mobileEditor": "Edytor plików przyjazny telefonom",
         "mobileEditorDescription": "Na telefonach edytor kodu zawija wiersze, ukrywa minimapę i wyskakujące okienka, używa czcionki 16px i pokazuje nad klawiaturą rząd klawiszy: cofnij, wcięcie, znajdź, symbole i strzałki. Na komputerach nic się nie zmienia.",
         "allowPureBlack": "Zezwól na Pure Black",
-        "allowPureBlackDescription": "Pozwala użytkownikom wybrać ciemny wariant Pure Black (OLED) panelu Calagopus w menu motywów na pasku bocznym. Wyłączenie zachowuje własną ciemną paletę Mint."
+        "allowPureBlackDescription": "Pozwala użytkownikom wybrać ciemny wariant Pure Black (OLED) panelu Calagopus w menu motywów na pasku bocznym. Wyłączenie zachowuje własną ciemną paletę Mint.",
+        "skipLink": "Link „Przejdź do treści”",
+        "skipLinkDescription": "Osoby korzystające z klawiatury dostają na każdej stronie, jako pierwszy przystanek, link pomijający menu i prowadzący do treści. Widać go tylko po zaznaczeniu.",
+        "contentWidth": "Szerokość treści",
+        "contentWidthDescription": "Jak szeroko rozciągają się strony na dużych ekranach. Węższe szerokości wyśrodkowują stronę: Wąska 1120px, Średnia 1360px, Szeroka 1600px.",
+        "contentWidths": {
+          "default": "Pełna szerokość",
+          "narrow": "Wąska",
+          "medium": "Średnia",
+          "wide": "Szeroka"
+        },
+        "tabStyle": "Karty stron",
+        "tabStyleDescription": "Rzędy kart na stronach administracji, w ustawieniach serwera i na innych stronach z podstronami.",
+        "tabStyles": {
+          "default": "Domyślny",
+          "pills": "Pigułki",
+          "segmented": "Segmentowy",
+          "underline": "Podkreślenie"
+        }
       },
       "motion": {
         "cardEntrance": "Pojawianie się kart",
@@ -643,7 +718,7 @@
           "networkChart": "Wykres ruchu przychodzącego i wychodzącego na żywo.",
           "extensionCards": "Karty statystyk dodawane do konsoli przez inne rozszerzenia.",
           "gauges": "Wskaźniki pierścieniowe CPU, pamięci i dysku względem limitów serwera.",
-          "commands": "Przyciski ustawione w sekcji Przyciski szybkich poleceń poniżej; tylko dla użytkowników z dostępem do konsoli.",
+          "commands": "Przyciski ustawione w sekcji Przyciski szybkich poleceń poniżej, a potem własne fragmenty poleceń każdego użytkownika dla gry serwera; tylko dla użytkowników z dostępem do konsoli.",
           "connect": "Adres i dane SFTP z przyciskami kopiowania oraz link SFTP."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Karta",
           "flush": "Bez odstępów",
-          "glass": "Szkło"
+          "glass": "Szkło",
+          "window": "Okno",
+          "crt": "CRT"
         },
         "height": "Wysokość terminala",
         "heightDescription": "Wypełnij rozciąga terminal do dołu okna, nad paskiem telefonu na telefonach.",
@@ -747,7 +824,12 @@
           "palette": "Przycisk szybkich akcji panelu. Przełącznik serwerów pozostaje na dole menu.",
           "serverSelector": "Lista rozwijana do przechodzenia na inny serwer, na górze menu zamiast szybkich akcji.",
           "searchBar": "Pole wyszukiwania, które wyświetla serwery podczas pisania; w panelu administracyjnym także wszystkie serwery i użytkowników. Jego ostatni wiersz otwiera szybkie akcje."
-        }
+        },
+        "schemeToggle": "Przycisk trybu jasnego i ciemnego",
+        "schemeToggleDescription": "Przycisk obok logo, który przełącza między trybem jasnym a ciemnym. Korzysta z tego samego ustawienia co menu motywu panelu.",
+        "menuSupportLinks": "Linki pomocy w menu",
+        "menuSupportLinksDescription": "Pokazuje linki pomocy z sekcji Strona logowania na końcu menu (ikona na górnym pasku). Linki do innych witryn otwierają się w nowej karcie.",
+        "menuSupportLinksEmpty": "Brak linków pomocy: dodaj je w sekcji Strona logowania."
       },
       "serverCards": {
         "cardStyle": "Układ listy serwerów",
@@ -811,19 +893,6 @@
         "empty": "Menu administracyjne jeszcze się nie wczytało.",
         "reset": "Wróć do kolejności panelu"
       },
-      "previewZoom": "Skalowanie do {percent}% ({width}px)",
-      "live": {
-        "chip": "Panel na żywo",
-        "chipDescription": "Podgląd to twój prawdziwy panel, zalogowany jako ty. Przyciski zasilania i polecenia najpierw pytają, a potem naprawdę się wykonują.",
-        "confirmTitle": "Wykonać to na panelu na żywo?",
-        "confirmPower": "Podgląd to twój prawdziwy panel: {action} naprawdę trafia do serwera.",
-        "confirmCommand": "Podgląd to twój prawdziwy panel: polecenie „{command}” naprawdę trafia do serwera.",
-        "confirm": "Wykonaj"
-      },
-      "collapseNav": "Ukryj menu sekcji",
-      "expandNav": "Pokaż menu sekcji",
-      "expandPreview": "Rozwiń podgląd",
-      "restorePreview": "Pokaż ustawienia",
       "email": {
         "enabled": "Używaj szablonów e-maili Mint",
         "enabledDescription": "Domyślnie wyłączone. Po włączeniu Mint zapisuje swój układ w szablonach e-maili panelu i utrzymuje ich kolory zgodne z motywem. Wyłączenie przywraca domyślne szablony panelu. Szablony edytowane ręcznie w Admin → Ustawienia → Szablony e-maili nigdy nie są zmieniane.",
@@ -855,6 +924,12 @@
         "footer": "Notatka w stopce",
         "footerDescription": "Opcjonalna krótka linia pod kartą e-maila (do {max} znaków).",
         "adminHint": "Treść, tłumaczenia lub kod HTML szablonów edytuj w Admin → Ustawienia → Szablony e-maili. Mint nigdy nie nadpisuje ręcznie edytowanych szablonów, chyba że wybierzesz „Użyj układu Mint”.",
+        "overridesTitle": "Niektóre szablony nie używają układu Mint",
+        "overridesDescription": "Te szablony mają zapisany własny kod HTML lub zostały przywrócone do domyślnych szablonów panelu w Admin → Ustawienia → Szablony e-maili, więc wysyłane e-maile nie używają układu Mint: {templates}.",
+        "overridesReset": "Użyj układu Mint",
+        "overridesResetTitle": "Użyj układu e-maili Mint",
+        "overridesResetConfirm": "Zastąpić kod HTML szablonów {templates} układem Mint? Tematy, przełączniki włączenia i zmienne tekstowe zostaną zachowane.",
+        "overridesResetDone": "Te szablony e-maili korzystają teraz z układu Mint.",
         "previewFrame": "Podgląd e-maila",
         "previewTemplate": "Szablon e-maila",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Usunięto z serwera",
           "server_installed": "Serwer zainstalowany",
           "server_restored": "Serwer przywrócony"
-        },
-        "overridesTitle": "Niektóre szablony nie używają układu Mint",
-        "overridesDescription": "Te szablony mają zapisany własny kod HTML lub zostały przywrócone do domyślnych szablonów panelu w Admin → Ustawienia → Szablony e-maili, więc wysyłane e-maile nie używają układu Mint: {templates}.",
-        "overridesReset": "Użyj układu Mint",
-        "overridesResetTitle": "Użyj układu e-maili Mint",
-        "overridesResetConfirm": "Zastąpić kod HTML szablonów {templates} układem Mint? Tematy, przełączniki włączenia i zmienne tekstowe zostaną zachowane.",
-        "overridesResetDone": "Te szablony e-maili korzystają teraz z układu Mint."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Przestań udostępniać użytkownikom",
       "offered": "Udostępniony użytkownikom",
       "apply": "Zastosuj {name}",
+      "applyAction": "Zastosuj",
+      "active": "Aktywny",
+      "kindColours": "Kolory",
+      "kindFull": "Pełny styl",
+      "offeredCount": "{count} udostępnionych użytkownikom",
+      "saveBehaviorHint": "Kliknięcie motywu aktualizuje szkic. Udostępnienie go użytkownikom, w jego menu, zapisuje się od razu.",
+      "includeLayout": "Uwzględnij układ nawigacji",
+      "includeLayoutDescription": "Wyłączone zachowuje układ paska bocznego wersji roboczej, dock, nawigację na telefonie, wyszukiwanie, styl linków menu i sekcje menu.",
+      "applied": "Zastosowano {name}. Zmieniono: {sections}.",
+      "appliedNothing": "Zastosowano {name}. Nic się nie zmieniło.",
       "overwrite": "Zapisz szkic w tym presecie",
       "overwriteTitle": "Zapisz szkic w presecie",
       "overwriteConfirm": "Zastąpić wygląd {name} bieżącym szkicem? Użytkownicy, którzy go wybrali, zobaczą nowy wygląd.",
@@ -921,17 +1000,7 @@
         "label": "Twój motyw",
         "description": "Jak wygląda panel dla Ciebie. Widzisz go tylko Ty, na każdym urządzeniu, na którym się logujesz.",
         "default": "Domyślny panelu"
-      },
-      "applyAction": "Zastosuj",
-      "active": "Aktywny",
-      "kindColours": "Kolory",
-      "kindFull": "Pełny styl",
-      "offeredCount": "{count} udostępnionych użytkownikom",
-      "saveBehaviorHint": "Kliknięcie motywu aktualizuje szkic. Udostępnienie go użytkownikom, w jego menu, zapisuje się od razu.",
-      "includeLayout": "Uwzględnij układ nawigacji",
-      "includeLayoutDescription": "Wyłączone zachowuje układ paska bocznego wersji roboczej, dock, nawigację na telefonie, wyszukiwanie, styl linków menu i sekcje menu.",
-      "applied": "Zastosowano {name}. Zmieniono: {sections}.",
-      "appliedNothing": "Zastosowano {name}. Nic się nie zmieniło."
+      }
     },
     "share": {
       "copyCode": "Kopiuj kod udostępniania",

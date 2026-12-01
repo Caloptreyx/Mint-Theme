@@ -6,6 +6,8 @@ import {
   AUTH_POSITIONS,
   type AuthLayout,
   type AuthPosition,
+  MAX_AUTH_TEXT,
+  MAX_AUTH_TITLE,
   MAX_SUPPORT_LINK_LABEL,
   MAX_SUPPORT_LINKS,
   type NebulaTheme,
@@ -173,6 +175,40 @@ export default function AuthLayoutFields({ theme, set }: Props) {
           preview: <PositionMock position={position} mark='logo' title={title} />,
         }))}
         onChange={(authLogoPosition) => set({ authLogoPosition })}
+      />
+    </Stack>
+  );
+}
+
+/** A heading and a line above the form and a line under it on every auth page; empty ones show nothing. */
+export function AuthTextFields({ theme, set }: Props) {
+  const { t } = useExtTranslations();
+
+  return (
+    <Stack gap='md'>
+      <Text size='xs' fw={600} tt='uppercase' c='dimmed' className='tracking-wider'>
+        {t('editor.authLayout.textsTitle', {})}
+      </Text>
+      <TextInput
+        label={t('editor.authLayout.authTitle', {})}
+        description={t('editor.authLayout.authTitleDescription', { max: MAX_AUTH_TITLE })}
+        maxLength={MAX_AUTH_TITLE}
+        value={theme.authTitle}
+        onChange={(e) => set({ authTitle: e.target.value })}
+      />
+      <TextInput
+        label={t('editor.authLayout.authSubtitle', {})}
+        description={t('editor.authLayout.authSubtitleDescription', { max: MAX_AUTH_TEXT })}
+        maxLength={MAX_AUTH_TEXT}
+        value={theme.authSubtitle}
+        onChange={(e) => set({ authSubtitle: e.target.value })}
+      />
+      <TextInput
+        label={t('editor.authLayout.authFooter', {})}
+        description={t('editor.authLayout.authFooterDescription', { max: MAX_AUTH_TEXT })}
+        maxLength={MAX_AUTH_TEXT}
+        value={theme.authFooter}
+        onChange={(e) => set({ authFooter: e.target.value })}
       />
     </Stack>
   );

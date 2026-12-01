@@ -26,7 +26,8 @@
       "network": "Mạng",
       "inbound": "Băng thông vào",
       "outbound": "Băng thông ra",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Thêm thống kê"
     },
     "servers": {
       "title": "Máy chủ của tôi",
@@ -58,6 +59,14 @@
         "offline": "Ngoại tuyến",
         "suspended": "Bị đình chỉ",
         "other": "Khác"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Dừng {target} sau {seconds} giây",
+        "restart": "Khởi động lại {target} sau {seconds} giây",
+        "undo": "Hoàn tác",
+        "cancelled": "Đã hủy. Không có gì được gửi."
       },
       "view": {
         "list": "Dạng danh sách",
@@ -154,6 +163,16 @@
       "navigation": "Menu chính",
       "more": "Thêm"
     },
+    "menuSupport": {
+      "label": "Hỗ trợ"
+    },
+    "schemeToggle": {
+      "toLight": "Chuyển sang chế độ sáng",
+      "toDark": "Chuyển sang chế độ tối"
+    },
+    "skipLink": {
+      "label": "Bỏ qua đến nội dung"
+    },
     "bottomNav": {
       "label": "Điều hướng trên điện thoại",
       "menu": "Menu"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Lệnh nhanh",
+      "snippets": "Đoạn lệnh của bạn",
       "connect": "Kết nối",
+      "downloadLog": "Tải xuống nhật ký",
       "history": "Lịch sử tài nguyên",
       "networkIn": "Mạng (Vào)",
       "networkOut": "Mạng (Ra)",
@@ -261,9 +282,33 @@
       "previewPage": "Trang xem trước",
       "previewDevice": "Chiều rộng xem trước",
       "previewScheme": "Bảng màu xem trước",
+      "previewZoom": "Thu phóng {percent}% ({width}px)",
+      "live": {
+        "chip": "Bảng điều khiển thật",
+        "chipDescription": "Bản xem trước là bảng điều khiển thật của bạn, đã đăng nhập bằng tài khoản của bạn. Nút nguồn và lệnh trong đó sẽ hỏi trước, rồi chạy thật.",
+        "confirmTitle": "Chạy việc này trên bảng điều khiển thật?",
+        "confirmPower": "Bản xem trước là bảng điều khiển thật của bạn: {action} thật sự được gửi tới máy chủ.",
+        "confirmCommand": "Bản xem trước là bảng điều khiển thật của bạn: lệnh \"{command}\" thật sự được gửi tới máy chủ.",
+        "confirm": "Chạy"
+      },
+      "collapseNav": "Ẩn menu mục",
+      "expandNav": "Hiện menu mục",
+      "expandPreview": "Mở rộng xem trước",
+      "restorePreview": "Hiện cài đặt",
       "status": {
         "unsaved": "Thay đổi chưa lưu",
         "saved": "Đã lưu mọi thay đổi"
+      },
+      "changes": {
+        "revert": "Khôi phục",
+        "revertSection": "Khôi phục {section} về cài đặt đã lưu",
+        "reviewTitle": "Xem lại thay đổi",
+        "reviewDescription": "Các mục này khác với giao diện đã lưu. Khôi phục những mục bạn không muốn lưu, rồi xác nhận.",
+        "fields": "Cài đặt đã thay đổi: {count}",
+        "confirm": "Lưu thay đổi",
+        "keepEditing": "Tiếp tục chỉnh sửa",
+        "compare": "Nhấn giữ để xem giao diện đã lưu",
+        "comparing": "Giao diện đã lưu"
       },
       "more": "Thao tác khác",
       "resizePanel": "Đổi kích thước bảng cài đặt",
@@ -297,6 +342,8 @@
         "account": "Tài khoản",
         "admin": "Quản trị",
         "login": "Trang đăng nhập",
+        "register": "Trang đăng ký",
+        "forgotPassword": "Trang quên mật khẩu",
         "emails": "Email"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL ảnh biểu tượng",
       "layoutDescription": "Kéo để sắp xếp lại, chuyển thẻ sang cột kia hoặc ẩn thẻ.",
       "homePhoneOrder": "Thẻ trực tiếp lên đầu trên điện thoại",
-      "homePhoneOrderDescription": "Ở nơi hai cột xếp chồng (điện thoại và cửa sổ hẹp), hiển thị bảng điều khiển console và mức sử dụng ngay sau banner, rồi đến thông tin, mạng, đã cài đặt và các liên kết. Khi tắt, các thẻ giữ thứ tự ở trên, cột trái trước.",
+      "homePhoneOrderDescription": "Ở nơi hai cột xếp chồng (điện thoại và cửa sổ hẹp), hiển thị bảng điều khiển console và mức sử dụng ngay sau banner, rồi đến thông tin, mạng, thêm thống kê, đã cài đặt và các liên kết. Khi tắt, các thẻ giữ thứ tự ở trên, cột trái trước.",
       "columnEmpty": "Chưa có thẻ nào ở đây.",
       "moveColumn": "Chuyển sang cột kia",
       "reorderCard": "Sắp xếp lại {name}",
@@ -470,15 +517,18 @@
         "articles": "Liên kết bắt đầu",
         "console": "Console",
         "usage": "Mức sử dụng",
-        "network": "Mạng"
+        "network": "Mạng",
+        "extensions": "Thêm thống kê (từ các tiện ích mở rộng khác)"
       },
       "login": {
         "background": "URL ảnh nền",
         "backgroundDescription": "Để trống để dùng nền thông thường.",
+        "backgroundLight": "URL ảnh nền ở chế độ sáng",
+        "backgroundLightDescription": "Được hiển thị thay thế ở chế độ sáng. Để trống để dùng ảnh phía trên cho cả hai chế độ.",
         "dim": "Làm tối",
         "logo": "URL logo",
         "logoDescription": "Thay logo của bảng điều khiển trên các trang này. Để trống để giữ nguyên.",
-        "preview": "Bản xem trước hiển thị trang đăng nhập như khách chưa đăng nhập nhìn thấy."
+        "previewPages": "Bản xem trước hiển thị các trang này như khách chưa đăng nhập nhìn thấy. Menu trang của nó chuyển giữa trang đăng nhập, đăng ký và quên mật khẩu."
       },
       "authLayout": {
         "layoutTitle": "Bố cục",
@@ -514,7 +564,14 @@
         "addLink": "Thêm liên kết",
         "removeLink": "Xóa liên kết",
         "linksPosition": "Vị trí liên kết",
-        "mockTitle": "Đăng nhập"
+        "mockTitle": "Đăng nhập",
+        "textsTitle": "Văn bản",
+        "authTitle": "Tiêu đề",
+        "authTitleDescription": "Hiển thị phía trên biểu mẫu trên mọi trang đăng nhập, đăng ký và mật khẩu. Văn bản thuần, tối đa {max} ký tự. Để trống nếu không cần.",
+        "authSubtitle": "Tiêu đề phụ",
+        "authSubtitleDescription": "Một dòng dưới tiêu đề. Văn bản thuần, tối đa {max} ký tự.",
+        "authFooter": "Dòng chân trang",
+        "authFooterDescription": "Một dòng dưới biểu mẫu. Văn bản thuần, tối đa {max} ký tự."
       },
       "interface": {
         "toastStyle": "Kiểu thông báo nổi",
@@ -540,7 +597,25 @@
         "mobileEditor": "Trình sửa tệp thân thiện với điện thoại",
         "mobileEditorDescription": "Trên điện thoại, trình soạn mã sẽ ngắt dòng, ẩn bản đồ thu nhỏ và cửa sổ bật lên, dùng phông chữ 16px và có một hàng phím phía trên bàn phím: hoàn tác, thụt lề, tìm, ký hiệu và mũi tên. Máy tính giữ nguyên.",
         "allowPureBlack": "Cho phép Pure Black",
-        "allowPureBlackDescription": "Cho phép người dùng chọn biến thể tối Pure Black (OLED) của Calagopus Panel trong menu giao diện ở thanh bên. Tắt để giữ bảng màu tối riêng của Mint."
+        "allowPureBlackDescription": "Cho phép người dùng chọn biến thể tối Pure Black (OLED) của Calagopus Panel trong menu giao diện ở thanh bên. Tắt để giữ bảng màu tối riêng của Mint.",
+        "skipLink": "Liên kết bỏ qua đến nội dung",
+        "skipLinkDescription": "Người dùng bàn phím có một liên kết bỏ qua menu để đến nội dung trang, là điểm dừng đầu tiên trên mọi trang. Liên kết chỉ hiện khi được focus.",
+        "contentWidth": "Độ rộng nội dung",
+        "contentWidthDescription": "Trang được mở rộng đến mức nào trên màn hình lớn. Các độ rộng hẹp hơn sẽ căn giữa trang: Hẹp 1120px, Vừa 1360px, Rộng 1600px.",
+        "contentWidths": {
+          "default": "Toàn chiều rộng",
+          "narrow": "Hẹp",
+          "medium": "Vừa",
+          "wide": "Rộng"
+        },
+        "tabStyle": "Tab của trang",
+        "tabStyleDescription": "Các hàng tab trên trang quản trị, cài đặt máy chủ và những trang khác có trang con.",
+        "tabStyles": {
+          "default": "Mặc định",
+          "pills": "Viên thuốc",
+          "segmented": "Phân đoạn",
+          "underline": "Gạch chân"
+        }
       },
       "motion": {
         "cardEntrance": "Thẻ xuất hiện",
@@ -643,7 +718,7 @@
           "networkChart": "Biểu đồ lưu lượng vào và ra trực tiếp.",
           "extensionCards": "Thẻ thống kê mà các tiện ích mở rộng khác thêm vào console.",
           "gauges": "Đồng hồ dạng vòng cho CPU, bộ nhớ và ổ đĩa so với giới hạn máy chủ.",
-          "commands": "Các nút được đặt trong Nút lệnh nhanh bên dưới; chỉ dành cho người dùng có quyền truy cập console.",
+          "commands": "Các nút được đặt trong Nút lệnh nhanh bên dưới, sau đó là các đoạn lệnh riêng của mỗi người dùng cho trò chơi của máy chủ; chỉ dành cho người dùng có quyền truy cập console.",
           "connect": "Địa chỉ và thông tin SFTP kèm nút sao chép, cùng một liên kết SFTP."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Thẻ",
           "flush": "Sát viền",
-          "glass": "Kính"
+          "glass": "Kính",
+          "window": "Cửa sổ",
+          "crt": "CRT"
         },
         "height": "Chiều cao terminal",
         "heightDescription": "Lấp đầy kéo terminal xuống tận đáy cửa sổ, phía trên thanh điện thoại trên điện thoại.",
@@ -747,7 +824,12 @@
           "palette": "Nút Thao tác nhanh của bảng điều khiển. Bộ chuyển máy chủ vẫn nằm ở cuối menu.",
           "serverSelector": "Danh sách thả xuống để chuyển sang máy chủ khác, ở đầu menu thay cho Thao tác nhanh.",
           "searchBar": "Ô tìm kiếm liệt kê máy chủ khi bạn gõ; trong khu vực quản trị còn có mọi máy chủ và người dùng. Hàng cuối cùng mở Thao tác nhanh."
-        }
+        },
+        "schemeToggle": "Nút sáng và tối",
+        "schemeToggleDescription": "Một nút cạnh logo để chuyển giữa chế độ sáng và tối. Nút dùng chung cài đặt với menu giao diện của chính bảng điều khiển.",
+        "menuSupportLinks": "Liên kết hỗ trợ trong menu",
+        "menuSupportLinksDescription": "Liệt kê các liên kết hỗ trợ của mục Trang đăng nhập ở cuối menu (một biểu tượng trên thanh trên cùng). Liên kết đến trang web khác mở trong tab mới.",
+        "menuSupportLinksEmpty": "Chưa có liên kết hỗ trợ: hãy thêm trong mục Trang đăng nhập."
       },
       "serverCards": {
         "cardStyle": "Bố cục danh sách máy chủ",
@@ -811,19 +893,6 @@
         "empty": "Menu quản trị chưa tải xong.",
         "reset": "Quay lại thứ tự của panel"
       },
-      "previewZoom": "Thu phóng {percent}% ({width}px)",
-      "live": {
-        "chip": "Bảng điều khiển thật",
-        "chipDescription": "Bản xem trước là bảng điều khiển thật của bạn, đã đăng nhập bằng tài khoản của bạn. Nút nguồn và lệnh trong đó sẽ hỏi trước, rồi chạy thật.",
-        "confirmTitle": "Chạy việc này trên bảng điều khiển thật?",
-        "confirmPower": "Bản xem trước là bảng điều khiển thật của bạn: {action} thật sự được gửi tới máy chủ.",
-        "confirmCommand": "Bản xem trước là bảng điều khiển thật của bạn: lệnh \"{command}\" thật sự được gửi tới máy chủ.",
-        "confirm": "Chạy"
-      },
-      "collapseNav": "Ẩn menu mục",
-      "expandNav": "Hiện menu mục",
-      "expandPreview": "Mở rộng xem trước",
-      "restorePreview": "Hiện cài đặt",
       "email": {
         "enabled": "Dùng mẫu email Mint",
         "enabledDescription": "Tắt theo mặc định. Khi bật, Mint lưu bố cục của nó vào các mẫu email của bảng điều khiển và giữ màu sắc khớp với giao diện. Tắt đi sẽ khôi phục các mẫu gốc của bảng điều khiển. Các mẫu đã chỉnh sửa thủ công tại Quản trị → Cài đặt → Mẫu email không bao giờ bị thay đổi.",
@@ -855,6 +924,12 @@
         "footer": "Ghi chú chân trang",
         "footerDescription": "Dòng ngắn tùy chọn hiển thị dưới thẻ email (tối đa {max} ký tự).",
         "adminHint": "Chỉnh nội dung, bản dịch hoặc HTML từng mẫu tại Quản trị → Cài đặt → Mẫu email. Mint không bao giờ ghi đè các mẫu đã chỉnh sửa thủ công trừ khi bạn chọn \"Dùng bố cục Mint\".",
+        "overridesTitle": "Một số mẫu không dùng bố cục của Mint",
+        "overridesDescription": "Các mẫu này đã lưu HTML riêng hoặc đã được đặt lại về mẫu gốc của bảng điều khiển tại Quản trị → Cài đặt → Mẫu email, nên email gửi đi không dùng bố cục của Mint: {templates}.",
+        "overridesReset": "Dùng bố cục Mint",
+        "overridesResetTitle": "Dùng bố cục email của Mint",
+        "overridesResetConfirm": "Thay HTML của {templates} bằng bố cục của Mint? Tiêu đề, công tắc bật và các biến nội dung được giữ nguyên.",
+        "overridesResetDone": "Các mẫu email này hiện đã dùng bố cục của Mint.",
         "previewFrame": "Xem trước email",
         "previewTemplate": "Mẫu email",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Đã xóa khỏi máy chủ",
           "server_installed": "Máy chủ đã cài xong",
           "server_restored": "Máy chủ đã khôi phục"
-        },
-        "overridesTitle": "Một số mẫu không dùng bố cục của Mint",
-        "overridesDescription": "Các mẫu này đã lưu HTML riêng hoặc đã được đặt lại về mẫu gốc của bảng điều khiển tại Quản trị → Cài đặt → Mẫu email, nên email gửi đi không dùng bố cục của Mint: {templates}.",
-        "overridesReset": "Dùng bố cục Mint",
-        "overridesResetTitle": "Dùng bố cục email của Mint",
-        "overridesResetConfirm": "Thay HTML của {templates} bằng bố cục của Mint? Tiêu đề, công tắc bật và các biến nội dung được giữ nguyên.",
-        "overridesResetDone": "Các mẫu email này hiện đã dùng bố cục của Mint."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Ngừng cung cấp cho người dùng",
       "offered": "Đã cung cấp cho người dùng",
       "apply": "Áp dụng {name}",
+      "applyAction": "Áp dụng",
+      "active": "Đang dùng",
+      "kindColours": "Màu sắc",
+      "kindFull": "Kiểu đầy đủ",
+      "offeredCount": "{count} hiển thị cho người dùng",
+      "saveBehaviorHint": "Nhấp vào mẫu sẵn sẽ cập nhật bản nháp. Cung cấp nó cho người dùng, trong menu của nó, sẽ lưu ngay.",
+      "includeLayout": "Bao gồm bố cục điều hướng",
+      "includeLayoutDescription": "Khi tắt sẽ giữ bố cục thanh bên của bản nháp, dock, điều hướng trên điện thoại, tìm kiếm, kiểu liên kết menu và các mục menu.",
+      "applied": "Đã áp dụng {name}. Đã thay đổi: {sections}.",
+      "appliedNothing": "Đã áp dụng {name}. Không có gì thay đổi.",
       "overwrite": "Lưu bản nháp vào mẫu này",
       "overwriteTitle": "Lưu bản nháp vào mẫu",
       "overwriteConfirm": "Thay diện mạo của {name} bằng bản nháp hiện tại? Người dùng đã chọn mẫu này sẽ thấy diện mạo mới.",
@@ -921,17 +1000,7 @@
         "label": "Giao diện của bạn",
         "description": "Bảng điều khiển trông như thế nào đối với bạn. Chỉ bạn nhìn thấy, trên mọi thiết bị bạn đăng nhập.",
         "default": "Mặc định của bảng điều khiển"
-      },
-      "applyAction": "Áp dụng",
-      "active": "Đang dùng",
-      "kindColours": "Màu sắc",
-      "kindFull": "Kiểu đầy đủ",
-      "offeredCount": "{count} hiển thị cho người dùng",
-      "saveBehaviorHint": "Nhấp vào mẫu sẵn sẽ cập nhật bản nháp. Cung cấp nó cho người dùng, trong menu của nó, sẽ lưu ngay.",
-      "includeLayout": "Bao gồm bố cục điều hướng",
-      "includeLayoutDescription": "Khi tắt sẽ giữ bố cục thanh bên của bản nháp, dock, điều hướng trên điện thoại, tìm kiếm, kiểu liên kết menu và các mục menu.",
-      "applied": "Đã áp dụng {name}. Đã thay đổi: {sections}.",
-      "appliedNothing": "Đã áp dụng {name}. Không có gì thay đổi."
+      }
     },
     "share": {
       "copyCode": "Sao chép mã chia sẻ",

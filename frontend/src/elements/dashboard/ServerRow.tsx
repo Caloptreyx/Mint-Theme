@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import type { z } from 'zod';
-import { faGamepad, faPlus, faUsers } from '@fortawesome/free-solid-svg-icons';
+import { faPlus, faUsers } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { NavLink } from 'react-router';
 import {
@@ -19,6 +19,7 @@ import {
   useTranslations,
 } from '../../lib/core.ts';
 import { useExtTranslations } from '../../translations.ts';
+import GameIcon from './GameIcon.tsx';
 import StatusBadge from './StatusBadge.tsx';
 
 export type Server = z.infer<typeof serverSchema>;
@@ -110,11 +111,14 @@ export default function ServerRow({
       <Code className={COLUMN_CLASS.id}>{server.uuidShort}</Code>
 
       <div className='flex items-center gap-2 min-w-0'>
-        {icon ? (
-          <img src={icon} alt='' className='size-4 rounded-sm object-cover shrink-0' />
-        ) : (
-          <FontAwesomeIcon icon={faGamepad} className='text-(--mantine-color-dimmed)' />
-        )}
+        <GameIcon
+          server={server}
+          icon={icon}
+          className='size-4 rounded-sm text-[0.625rem]'
+          letters={1}
+          glyph='bare'
+          glyphClassName='text-(--mantine-color-dimmed)'
+        />
         <Text size='sm' c='dimmed' truncate className='max-md:hidden!'>
           {server.egg.name}
         </Text>

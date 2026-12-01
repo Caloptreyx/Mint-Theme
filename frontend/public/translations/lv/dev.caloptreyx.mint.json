@@ -26,7 +26,8 @@
       "network": "Tīkls",
       "inbound": "Ienākošā",
       "outbound": "Izejošā",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Vairāk statistikas"
     },
     "servers": {
       "title": "Mani serveri",
@@ -58,6 +59,14 @@
         "offline": "Bezsaistē",
         "suspended": "Apturēti",
         "other": "Citi"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "{target} tiks apturēts pēc {seconds} s",
+        "restart": "{target} tiks restartēts pēc {seconds} s",
+        "undo": "Atsaukt",
+        "cancelled": "Atcelts. Nekas netika nosūtīts."
       },
       "view": {
         "list": "Saraksta skats",
@@ -154,6 +163,16 @@
       "navigation": "Galvenā izvēlne",
       "more": "Vairāk"
     },
+    "menuSupport": {
+      "label": "Atbalsts"
+    },
+    "schemeToggle": {
+      "toLight": "Pārslēgt uz gaišo režīmu",
+      "toDark": "Pārslēgt uz tumšo režīmu"
+    },
+    "skipLink": {
+      "label": "Pāriet uz saturu"
+    },
     "bottomNav": {
       "label": "Tālruņa navigācija",
       "menu": "Izvēlne"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Ātrās komandas",
+      "snippets": "Tavi fragmenti",
       "connect": "Savienot",
+      "downloadLog": "Lejupielādēt žurnālu",
       "history": "Resursu vēsture",
       "networkIn": "Tīkls (ienākošais)",
       "networkOut": "Tīkls (izejošais)",
@@ -261,9 +282,33 @@
       "previewPage": "Priekšskatījuma lapa",
       "previewDevice": "Priekšskatījuma platums",
       "previewScheme": "Priekšskatījuma krāsu shēma",
+      "previewZoom": "Mērogots uz {percent}% ({width}px)",
+      "live": {
+        "chip": "Tiešsaistes panelis",
+        "chipDescription": "Priekšskatījums ir tavs īstais panelis, kurā esi pierakstījies. Barošanas pogas un komandas tajā vispirms jautā, pēc tam tiešām izpildās.",
+        "confirmTitle": "Izpildīt to tiešsaistes panelī?",
+        "confirmPower": "Priekšskatījums ir tavs īstais panelis: {action} tiešām nonāk serverī.",
+        "confirmCommand": "Priekšskatījums ir tavs īstais panelis: komanda “{command}” tiešām nonāk serverī.",
+        "confirm": "Izpildīt"
+      },
+      "collapseNav": "Paslēpt sadaļu izvēlni",
+      "expandNav": "Rādīt sadaļu izvēlni",
+      "expandPreview": "Paplašināt priekšskatījumu",
+      "restorePreview": "Rādīt iestatījumus",
       "status": {
         "unsaved": "Nesaglabātas izmaiņas",
         "saved": "Visas izmaiņas saglabātas"
+      },
+      "changes": {
+        "revert": "Atjaunot",
+        "revertSection": "Atjaunot {section} uz saglabātajiem iestatījumiem",
+        "reviewTitle": "Pārskatīt izmaiņas",
+        "reviewDescription": "Šīs sadaļas atšķiras no saglabātā motīva. Atjauno tās, kuras nevēlies saglabāt, un pēc tam apstiprini.",
+        "fields": "Mainītie iestatījumi: {count}",
+        "confirm": "Saglabāt izmaiņas",
+        "keepEditing": "Turpināt rediģēt",
+        "compare": "Turi nospiestu, lai redzētu saglabāto motīvu",
+        "comparing": "Saglabātais motīvs"
       },
       "more": "Citas darbības",
       "resizePanel": "Mainīt iestatījumu paneļa izmēru",
@@ -297,6 +342,8 @@
         "account": "Konts",
         "admin": "Administrēšana",
         "login": "Pieteikšanās lapa",
+        "register": "Reģistrācijas lapa",
+        "forgotPassword": "Aizmirstas paroles lapa",
         "emails": "E-pasti"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "Ikonas attēla URL",
       "layoutDescription": "Velciet, lai mainītu secību, pārvietotu kartīti uz otru kolonnu vai paslēptu to.",
       "homePhoneOrder": "Tiešsaistes kartītes vispirms tālrunī",
-      "homePhoneOrderDescription": "Kur abas kolonnas sakrājas viena zem otras (tālruņi un šauri logi), rāda konsoli un lietojumu uzreiz pēc baneru, tad informāciju, tīklu, instalēto un saites. Izslēgts — kartītes saglabā augstāk norādīto secību, kreisā kolonna vispirms.",
+      "homePhoneOrderDescription": "Kur abas kolonnas sakrājas viena zem otras (tālruņi un šauri logi), rāda konsoli un lietojumu uzreiz pēc baneru, tad informāciju, tīklu, papildu statistiku, instalēto un saites. Izslēgts — kartītes saglabā augstāk norādīto secību, kreisā kolonna vispirms.",
       "columnEmpty": "Šeit vēl nav kartīšu.",
       "moveColumn": "Pārvietot uz otru kolonnu",
       "reorderCard": "Pārkārtot {name}",
@@ -470,15 +517,18 @@
         "articles": "Darba sākšanas saites",
         "console": "Konsole",
         "usage": "Noslodze",
-        "network": "Tīkls"
+        "network": "Tīkls",
+        "extensions": "Vairāk statistikas (no citiem paplašinājumiem)"
       },
       "login": {
         "background": "Fona attēla URL",
         "backgroundDescription": "Atstājiet tukšu, lai izmantotu parasto fonu.",
+        "backgroundLight": "Gaišā režīma fona attēla URL",
+        "backgroundLightDescription": "Gaišajā režīmā tiek rādīts šis attēls. Atstājiet tukšu, lai abos režīmos izmantotu augstāk norādīto attēlu.",
         "dim": "Aptumšojums",
         "logo": "Logotipa URL",
         "logoDescription": "Aizstāj paneļa logotipu šajās lapās. Atstājiet tukšu, lai to paturētu.",
-        "preview": "Priekšskatījums rāda pieteikšanās lapu tā, kā to redz neautorizēti apmeklētāji."
+        "previewPages": "Priekšskatījums rāda šīs lapas tā, kā tās redz neautorizēti apmeklētāji. Tā lapu izvēlne pārslēdz pieteikšanās, reģistrācijas un aizmirstas paroles lapas."
       },
       "authLayout": {
         "layoutTitle": "Izkārtojums",
@@ -514,7 +564,14 @@
         "addLink": "Pievienot saiti",
         "removeLink": "Noņemt saiti",
         "linksPosition": "Saišu novietojums",
-        "mockTitle": "Pieteikšanās"
+        "mockTitle": "Pieteikšanās",
+        "textsTitle": "Teksti",
+        "authTitle": "Virsraksts",
+        "authTitleDescription": "Tiek rādīts virs veidlapas katrā pieteikšanās, reģistrācijas un paroles lapā. Vienkāršs teksts, līdz {max} rakstzīmēm. Atstājiet tukšu, lai nerādītu.",
+        "authSubtitle": "Apakšvirsraksts",
+        "authSubtitleDescription": "Rinda zem virsraksta. Vienkāršs teksts, līdz {max} rakstzīmēm.",
+        "authFooter": "Kājenes rinda",
+        "authFooterDescription": "Rinda zem veidlapas. Vienkāršs teksts, līdz {max} rakstzīmēm."
       },
       "interface": {
         "toastStyle": "Paziņojumu stils",
@@ -540,7 +597,25 @@
         "mobileEditor": "Tālrunim piemērots failu redaktors",
         "mobileEditorDescription": "Tālruņos koda redaktors aplauž rindas, paslēpj minikarti un uznirstošos logus, izmanto 16px fontu un virs tastatūras rāda taustiņu rindu: atsaukt, atkāpe, meklēt, simboli un bultiņas. Datoros viss paliek kā bijis.",
         "allowPureBlack": "Atļaut Pure Black",
-        "allowPureBlackDescription": "Ļauj lietotājiem sānjoslas motīvu izvēlnē izvēlēties Calagopus Panel tumšo Pure Black (OLED) variantu. Izslēgtā stāvoklī tiek saglabāta Mint tumšā palete."
+        "allowPureBlackDescription": "Ļauj lietotājiem sānjoslas motīvu izvēlnē izvēlēties Calagopus Panel tumšo Pure Black (OLED) variantu. Izslēgtā stāvoklī tiek saglabāta Mint tumšā palete.",
+        "skipLink": "Saite „Pāriet uz saturu”",
+        "skipLinkDescription": "Tastatūras lietotāji katrā lapā kā pirmo pieturu saņem saiti, kas izlaiž izvēlni un ved uz lapas saturu. Tā redzama tikai fokusā.",
+        "contentWidth": "Satura platums",
+        "contentWidthDescription": "Cik plašas lapas kļūst lielos ekrānos. Šaurākie platumi novieto lapu centrā: Šaurs 1120px, Vidējs 1360px, Plats 1600px.",
+        "contentWidths": {
+          "default": "Pilns platums",
+          "narrow": "Šaurs",
+          "medium": "Vidējs",
+          "wide": "Plats"
+        },
+        "tabStyle": "Lapas cilnes",
+        "tabStyleDescription": "Ciļņu rindas administrēšanas lapās, servera iestatījumos un citās lapās ar apakšlapām.",
+        "tabStyles": {
+          "default": "Noklusējums",
+          "pills": "Tabletes",
+          "segmented": "Segmentēts",
+          "underline": "Pasvītrots"
+        }
       },
       "motion": {
         "cardEntrance": "Kartīšu parādīšanās",
@@ -643,7 +718,7 @@
           "networkChart": "Tiešraides ienākošās un izejošās datplūsmas grafiks.",
           "extensionCards": "Statistikas kartītes, ko konsolei pievieno citi paplašinājumi.",
           "gauges": "Apļveida rādītāji CPU, atmiņai un diskam attiecībā pret servera ierobežojumiem.",
-          "commands": "Pogas, kas iestatītas zemāk sadaļā Ātro komandu pogas; tikai lietotājiem ar piekļuvi konsolei.",
+          "commands": "Pogas, kas iestatītas zemāk sadaļā Ātro komandu pogas, un pēc tam katra lietotāja paša komandu fragmenti servera spēlei; tikai lietotājiem ar piekļuvi konsolei.",
           "connect": "Adrese un SFTP dati ar kopēšanas pogām, kā arī SFTP saite."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Kartīte",
           "flush": "Līdzens",
-          "glass": "Stikls"
+          "glass": "Stikls",
+          "window": "Logs",
+          "crt": "CRT"
         },
         "height": "Termināļa augstums",
         "heightDescription": "Aizpildīt izstiepj termināli līdz loga apakšai, tālruņos virs tālruņa joslas.",
@@ -747,7 +824,12 @@
           "palette": "Paneļa ātro darbību poga. Tās serveru pārslēdzējs paliek izvēlnes apakšā.",
           "serverSelector": "Nolaižamais saraksts, lai pārietu uz citu serveri, izvēlnes augšā ātro darbību vietā.",
           "searchBar": "Meklēšanas lauks, kas rakstot parāda serverus; administrēšanas sadaļā arī visus serverus un lietotājus. Tā pēdējā rinda atver ātrās darbības."
-        }
+        },
+        "schemeToggle": "Gaišā un tumšā režīma poga",
+        "schemeToggleDescription": "Poga blakus logotipam, kas pārslēdz gaišo un tumšo režīmu. Tās iestatījums ir kopīgs ar paneļa paša motīva izvēlni.",
+        "menuSupportLinks": "Atbalsta saites izvēlnē",
+        "menuSupportLinksDescription": "Parāda sadaļas Pieteikšanās lapa atbalsta saites izvēlnes beigās (augšējā joslā ikona). Saites uz citām vietnēm atveras jaunā cilnē.",
+        "menuSupportLinksEmpty": "Atbalsta saišu vēl nav: pievieno tās sadaļā Pieteikšanās lapa."
       },
       "serverCards": {
         "cardStyle": "Serveru saraksta izkārtojums",
@@ -811,19 +893,6 @@
         "empty": "Administrācijas izvēlne vēl nav ielādēta.",
         "reset": "Atpakaļ uz paneļa secību"
       },
-      "previewZoom": "Mērogots uz {percent}% ({width}px)",
-      "live": {
-        "chip": "Tiešsaistes panelis",
-        "chipDescription": "Priekšskatījums ir tavs īstais panelis, kurā esi pierakstījies. Barošanas pogas un komandas tajā vispirms jautā, pēc tam tiešām izpildās.",
-        "confirmTitle": "Izpildīt to tiešsaistes panelī?",
-        "confirmPower": "Priekšskatījums ir tavs īstais panelis: {action} tiešām nonāk serverī.",
-        "confirmCommand": "Priekšskatījums ir tavs īstais panelis: komanda “{command}” tiešām nonāk serverī.",
-        "confirm": "Izpildīt"
-      },
-      "collapseNav": "Paslēpt sadaļu izvēlni",
-      "expandNav": "Rādīt sadaļu izvēlni",
-      "expandPreview": "Paplašināt priekšskatījumu",
-      "restorePreview": "Rādīt iestatījumus",
       "email": {
         "enabled": "Izmantot Mint e-pasta veidnes",
         "enabledDescription": "Pēc noklusējuma izslēgts. Kad ieslēgts, Mint saglabā savu izkārtojumu paneļa e-pasta veidnēs un uztur to krāsas saskaņā ar tēmu. Izslēdzot tiek atjaunotas paneļa standarta veidnes. Veidnes, kas manuāli rediģētas sadaļā Admin → Iestatījumi → E-pasta veidnes, nekad netiek mainītas.",
@@ -855,6 +924,12 @@
         "footer": "Kājenes piezīme",
         "footerDescription": "Neobligāta īsa rinda zem e-pasta kartītes (līdz {max} rakstzīmēm).",
         "adminHint": "Rediģējiet tekstu, tulkojumus vai HTML katrai veidnei sadaļā Admin → Iestatījumi → E-pasta veidnes. Mint nekad nepārraksta manuāli rediģētas veidnes, ja vien neizvēlaties “Izmantot Mint izkārtojumu”.",
+        "overridesTitle": "Dažas veidnes neizmanto Mint izkārtojumu",
+        "overridesDescription": "Šīm veidnēm sadaļā Admin → Iestatījumi → E-pasta veidnes ir saglabāts savs HTML vai tās ir atiestatītas uz paneļa standartu, tāpēc nosūtītie e-pasti neizmanto Mint izkārtojumu: {templates}.",
+        "overridesReset": "Izmantot Mint izkārtojumu",
+        "overridesResetTitle": "Izmantot Mint e-pasta izkārtojumu",
+        "overridesResetConfirm": "Aizstāt {templates} HTML ar Mint izkārtojumu? Temati, aktivizēšanas slēdži un teksta mainīgie tiek saglabāti.",
+        "overridesResetDone": "Šīs e-pasta veidnes tagad izmanto Mint izkārtojumu.",
         "previewFrame": "E-pasta priekšskatījums",
         "previewTemplate": "E-pasta veidne",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Noņemts no servera",
           "server_installed": "Serveris instalēts",
           "server_restored": "Serveris atjaunots"
-        },
-        "overridesTitle": "Dažas veidnes neizmanto Mint izkārtojumu",
-        "overridesDescription": "Šīm veidnēm sadaļā Admin → Iestatījumi → E-pasta veidnes ir saglabāts savs HTML vai tās ir atiestatītas uz paneļa standartu, tāpēc nosūtītie e-pasti neizmanto Mint izkārtojumu: {templates}.",
-        "overridesReset": "Izmantot Mint izkārtojumu",
-        "overridesResetTitle": "Izmantot Mint e-pasta izkārtojumu",
-        "overridesResetConfirm": "Aizstāt {templates} HTML ar Mint izkārtojumu? Temati, aktivizēšanas slēdži un teksta mainīgie tiek saglabāti.",
-        "overridesResetDone": "Šīs e-pasta veidnes tagad izmanto Mint izkārtojumu."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Pārtraukt piedāvāt lietotājiem",
       "offered": "Piedāvāts lietotājiem",
       "apply": "Lietot {name}",
+      "applyAction": "Lietot",
+      "active": "Aktīvs",
+      "kindColours": "Krāsas",
+      "kindFull": "Pilns stils",
+      "offeredCount": "{count} pieejami lietotājiem",
+      "saveBehaviorHint": "Noklikšķinot uz sagataves, tiek atjaunināts melnraksts. Tās piedāvāšana lietotājiem tās izvēlnē tiek saglabāta uzreiz.",
+      "includeLayout": "Iekļaut navigācijas izkārtojumu",
+      "includeLayoutDescription": "Izslēgts saglabā melnraksta sānjoslas izkārtojumu, doku, tālruņa navigāciju, meklēšanu, izvēlnes saišu stilu un izvēlnes sadaļas.",
+      "applied": "{name} lietots. Mainīts: {sections}.",
+      "appliedNothing": "{name} lietots. Nekas nemainījās.",
       "overwrite": "Saglabāt melnrakstu šajā sagatavē",
       "overwriteTitle": "Saglabāt melnrakstu sagatavē",
       "overwriteConfirm": "Aizstāt {name} izskatu ar pašreizējo melnrakstu? Lietotāji, kas to izvēlējās, redzēs jauno izskatu.",
@@ -921,17 +1000,7 @@
         "label": "Jūsu motīvs",
         "description": "Kā panelis izskatās jums. To redzat tikai jūs, katrā ierīcē, kurā piesakāties.",
         "default": "Paneļa noklusējums"
-      },
-      "applyAction": "Lietot",
-      "active": "Aktīvs",
-      "kindColours": "Krāsas",
-      "kindFull": "Pilns stils",
-      "offeredCount": "{count} pieejami lietotājiem",
-      "saveBehaviorHint": "Noklikšķinot uz sagataves, tiek atjaunināts melnraksts. Tās piedāvāšana lietotājiem tās izvēlnē tiek saglabāta uzreiz.",
-      "includeLayout": "Iekļaut navigācijas izkārtojumu",
-      "includeLayoutDescription": "Izslēgts saglabā melnraksta sānjoslas izkārtojumu, doku, tālruņa navigāciju, meklēšanu, izvēlnes saišu stilu un izvēlnes sadaļas.",
-      "applied": "{name} lietots. Mainīts: {sections}.",
-      "appliedNothing": "{name} lietots. Nekas nemainījās."
+      }
     },
     "share": {
       "copyCode": "Kopēt kopīgošanas kodu",

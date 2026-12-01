@@ -7,6 +7,7 @@ import ServerCard from '../elements/dashboard/ServerCard.tsx';
 import ServerGroupCard, { type ServerGroupData } from '../elements/dashboard/ServerGroupCard.tsx';
 import { ServerGroupNameModal } from '../elements/dashboard/ServerGroupModals.tsx';
 import ServersHeader from '../elements/dashboard/ServersHeader.tsx';
+import { usePowerUndo } from '../elements/dashboard/usePowerUndo.ts';
 import { useSelectKeyHeld } from '../elements/dashboard/useSelectKeyHeld.ts';
 import { guardLive } from '../elements/page/LiveGuard.tsx';
 import { useNebulaTheme } from '../lib/apply.ts';
@@ -25,7 +26,6 @@ import {
   Text,
   Title,
   updateServerGroupsOrder,
-  useBulkPowerActions,
   useGlobalStore,
   useServerGroupsDnd,
   useToast,
@@ -47,7 +47,7 @@ export default function GroupedServerList() {
   const serverGroups = useUserStore((state) => state.serverGroups);
   const setServerGroups = useUserStore((state) => state.setServerGroups);
   const maxServerGroupCount = useGlobalStore((state) => state.settings.user.maxServerGroupCount);
-  const { handleBulkPowerAction, bulkActionLoading } = useBulkPowerActions();
+  const { handleBulkPowerAction, bulkActionLoading } = usePowerUndo();
 
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);

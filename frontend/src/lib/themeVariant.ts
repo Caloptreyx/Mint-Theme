@@ -87,3 +87,22 @@ export function clearStoredThemeVariant(storage?: StorageLike | null, notify?: (
   }
   return true;
 }
+
+export const AUTO_SCHEME_STORAGE_KEY = 'theme_auto_scheme';
+
+/**
+ * Panel 1.2.11+ keeps 'auto' picked while a one scheme variant (Pure Black) is selected as its own flag in
+ * `theme_auto_scheme`, and its theme menu clears that flag before setting light or dark. The theme's light/dark button
+ * does the same and tells core's `useThemeVariantStore` through a synthetic `storage` event, as core's own listener
+ * reads it. Older panels never write the key, so this does nothing there. Returns whether a flag was cleared.
+ */
+export function clearAutoScheme(storage: StorageLike, notify: (key: string) => void): boolean {
+  try {
+    if (storage.getItem(AUTO_SCHEME_STORAGE_KEY) === null) return false;
+    storage.removeItem(AUTO_SCHEME_STORAGE_KEY);
+  } catch {
+    return false;
+  }
+  notify(AUTO_SCHEME_STORAGE_KEY);
+  return true;
+}

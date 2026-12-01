@@ -82,8 +82,11 @@ describe('share codes', () => {
   });
 
   test('the share baseline never moves: codes shared before keep their colours', async () => {
-    // every mint1 code (the Cala-Extensions gallery's too) omits what equals this baseline; a change needs a new prefix
-    const sorted = Object.fromEntries(Object.entries(SHARE_BASE).sort(([a], [b]) => (a < b ? -1 : 1)));
+    // every mint1 code (the Cala-Extensions gallery's too) omits what equals this baseline; a change needs a new prefix.
+    // A look field added later only joins it at its default, which is what a code made before it meant.
+    const { tabStyle, ...frozen } = SHARE_BASE;
+    assert.equal(tabStyle, DEFAULT_THEME.tabStyle);
+    const sorted = Object.fromEntries(Object.entries(frozen).sort(([a], [b]) => (a < b ? -1 : 1)));
     assert.equal(
       createHash('sha256').update(JSON.stringify(sorted)).digest('hex'),
       '3c304a79f6871ffac08c1eff25f024d53d12c6d625f8616688d33e4c9bf7a6b0',

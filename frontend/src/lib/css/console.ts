@@ -66,3 +66,32 @@ export function terminalColorsCss(t: NebulaTheme): string[] {
     ),
   ];
 }
+
+/**
+ * 'crt' paints core's terminal card on the console page (its box carries `nebula-frame-crt`, pages/ServerConsole.tsx)
+ * as an old monitor: a bezel round a screen curving away under a vignette, static scanlines and a faint accent glow,
+ * plus a soft glow on the text in dark mode. The light scheme keeps a light screen, since core's terminal text is
+ * dark there. The scanlines are an `::after` over the card with `pointer-events:none`, so the text stays selectable
+ * and clickable; nothing moves, so reduced motion changes nothing. Its `background-image` sits over the card colour
+ * blockCss sets, and the selectors outrank blockCss's border colour. The other frames are classes only.
+ */
+export function terminalFrameCss(t: NebulaTheme): string[] {
+  if (t.terminalFrame !== 'crt') return [];
+  const SCREEN = '.nebula-frame-crt>.mantine-Card-root';
+  return [
+    `html:root ${SCREEN}{border:0.5rem solid var(--nebula-crt-bezel);border-radius:1.5rem/1.25rem;overflow:hidden;` +
+      'background-image:radial-gradient(ellipse at 50% 45%,var(--nebula-crt-center),var(--nebula-crt-edge));' +
+      'box-shadow:inset 0 0 2.5rem var(--nebula-crt-vignette),0 0 0 1px var(--mantine-color-default-border),' +
+      '0 0 1.75rem -0.5rem color-mix(in srgb,var(--mantine-color-blue-filled) 45%,transparent);}',
+    `html:root ${SCREEN}::after{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;` +
+      'background:repeating-linear-gradient(to bottom,var(--nebula-crt-line) 0 1px,transparent 1px 3px);}',
+    `html:root[data-mantine-color-scheme="dark"] ${SCREEN}{--nebula-crt-bezel:color-mix(in srgb,var(--nebula-card) 45%,#000);` +
+      '--nebula-crt-center:color-mix(in srgb,var(--nebula-card) 40%,#000);' +
+      '--nebula-crt-edge:color-mix(in srgb,var(--nebula-card) 12%,#000);' +
+      '--nebula-crt-vignette:rgb(0 0 0/0.6);--nebula-crt-line:rgb(0 0 0/0.22);}',
+    `html:root[data-mantine-color-scheme="dark"] ${SCREEN} .xterm-rows{text-shadow:0 0 0.3em color-mix(in srgb,currentColor 55%,transparent);}`,
+    `html:root[data-mantine-color-scheme="light"] ${SCREEN}{--nebula-crt-bezel:color-mix(in srgb,var(--nebula-card) 82%,#000);` +
+      '--nebula-crt-center:var(--nebula-card);--nebula-crt-edge:color-mix(in srgb,var(--nebula-card) 90%,#000);' +
+      '--nebula-crt-vignette:rgb(0 0 0/0.12);--nebula-crt-line:rgb(0 0 0/0.05);}',
+  ];
+}

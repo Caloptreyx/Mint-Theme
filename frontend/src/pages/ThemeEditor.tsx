@@ -6,6 +6,7 @@ import {
   faArrowUpRightFromSquare,
   faBars,
   faClockRotateLeft,
+  faCodeCompare,
   faCompress,
   faDisplay,
   faDownload,
@@ -28,9 +29,10 @@ import { useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExterna
 import { createPortal } from 'react-dom';
 import { useBeforeUnload, useLocation, useNavigate } from 'react-router';
 import updateTheme from '../api/updateTheme.ts';
-import { LOGIN_PREVIEW_PATH } from '../elements/auth/AuthScope.tsx';
+import { type AuthPreview, AUTH_PREVIEWS, isAuthPreview } from '../elements/auth/AuthScope.tsx';
 import EditorNav, { SECTION_ICONS } from '../elements/editor/EditorNav.tsx';
 import PanelResizer, { storedPanelWidth } from '../elements/editor/PanelResizer.tsx';
+import SaveReview from '../elements/editor/SaveReview.tsx';
 import Sections, { type Section } from '../elements/editor/Sections.tsx';
 import {
   revealLabel,
@@ -79,6 +81,7 @@ import {
 } from '../lib/core.ts';
 import { invalidUrls, isThemeFile } from '../lib/editorDraft.ts';
 import { editorReturnPath } from '../lib/editorReturn.ts';
+import { revertSection, sectionChanges } from '../lib/editorSections.ts';
 import { EMAIL_PREVIEW_PAGE, EMAIL_TEMPLATES, type EmailTemplateId, renderEmailPreviewHtml } from '../lib/email.ts';
 import { normalizeTheme } from '../lib/normalize.ts';
 import { useCanSaveTheme } from '../lib/permissions.ts';
@@ -190,6 +193,8 @@ function useHistory(draft: NebulaTheme, setDraft: (theme: NebulaTheme) => void) 
     canRedo: future.current.length > 0 && !pending,
     undo: () => step(past, future),
     redo: () => step(future, past),
+    /** Ends the pending step, so the next change is an undo step of its own. */
+    checkpoint: flush,
     restart: (theme: NebulaTheme) => {
       past.current = [];
       future.current = [];
@@ -243,6 +248,11 @@ export default function ThemeEditor() {
   // wide screens: collapse the section menu or expand the preview full-width on 1280-1440px screens
   const [navCollapsed, setNavCollapsed] = useState(false);
   const [previewExpanded, setPreviewExpanded] = useState(false);
+  // the 'Review changes' modal Save opens while more than one section changed
+  const [reviewing, setReviewing] = useState(false);
+  // hold-to-compare: the preview shows the saved theme while the button is held (`compareTheme` for the bridge)
+  const [comparing, setComparing] = useState(false);
+  const compareTheme = useRef<NebulaTheme | null>(null);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -266,7 +276,12 @@ export default function ThemeEditor() {
   const shareCode = useShareCode(valid);
 
   const set = (patch: Partial<NebulaTheme>) => setDraft((d) => ({ ...d, ...patch }));
-  const dirty = JSON.stringify(normalizeTheme(draft, saved)) !== JSON.stringify(saved);
+  // the draft as it would be saved; the sections where it differs from the saved theme get the menu's dot, a Revert in
+  // their header and a row in the save review
+  const normalized = useMemo(() => normalizeTheme(draft, saved), [draft, saved]);
+  const changes = useMemo(() => sectionChanges(saved, normalized), [saved, normalized]);
+  const changedIds = useMemo(() => changes.map((change) => change.section), [changes]);
+  const dirty = JSON.stringify(normalized) !== JSON.stringify(saved);
   const badUrls = invalidUrls(draft).length > 0;
   // without settings.update or mint-theme.update the draft can only be tried out with 'Apply in this browser'
   const canSaveTheme = useCanSaveTheme();
@@ -354,7 +369,7 @@ export default function ThemeEditor() {
   useEffect(() => {
     shown.current = normalizeTheme(draft, shown.current);
     setValid(shown.current);
-    const id = setTimeout(() => sendPreview(frame.current, shown.current, scheme), 60);
+    const id = setTimeout(() => sendPreview(frame.current, compareTheme.current ?? shown.current, scheme), 60);
     return () => clearTimeout(id);
   }, [draft, scheme]);
 
@@ -362,7 +377,7 @@ export default function ThemeEditor() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
       if ((event.data as { type?: string } | null)?.type === READY_MSG) {
-        sendPreview(frame.current, shown.current, scheme);
+        sendPreview(frame.current, compareTheme.current ?? shown.current, scheme);
       }
     };
     window.addEventListener('message', onMessage);
@@ -388,15 +403,18 @@ export default function ThemeEditor() {
       { value: '/', label: t('editor.pages.servers', {}) },
       { value: '/account', label: t('editor.pages.account', {}) },
       { value: '/admin', label: t('editor.pages.admin', {}) },
-      { value: LOGIN_PREVIEW_PATH, label: t('editor.pages.login', {}) },
+      ...(Object.keys(AUTH_PREVIEWS) as AuthPreview[]).map((key) => ({
+        value: AUTH_PREVIEWS[key],
+        label: t(`editor.pages.${key}`, {}),
+      })),
       { value: EMAIL_PREVIEW_PAGE, label: t('editor.pages.emails', {}) },
     ],
     [serverId, home, consolePage, t],
   );
   const isEmailPreview = page === EMAIL_PREVIEW_PAGE;
   const emailHtml = useMemo(
-    () => (isEmailPreview ? renderEmailPreviewHtml(emailTemplate, valid, app.name, app.url) : ''),
-    [isEmailPreview, emailTemplate, valid, app.name, app.url],
+    () => (isEmailPreview ? renderEmailPreviewHtml(emailTemplate, comparing ? saved : valid, app.name, app.url) : ''),
+    [isEmailPreview, emailTemplate, comparing, saved, valid, app.name, app.url],
   );
 
   // core builds the server routes once per server router, so turning Home on or off reloads the preview; without
@@ -433,13 +451,38 @@ export default function ThemeEditor() {
       .finally(() => setSaving(false));
   };
 
-  const doSave = () => {
-    if (canSave && !saving) store(normalizeTheme(draft, saved), draft, version.current);
+  /** Save and Mod+S. Changes in one section save at once (its dot and Revert already show them); more open the review
+   * first, whose Confirm (or Mod+S while it is open) passes `reviewed`. */
+  const doSave = (reviewed = false) => {
+    if (!canSave || saving) return;
+    if (!reviewed && changes.length > 1) return setReviewing(true);
+    setReviewing(false);
+    store(normalized, draft, version.current);
   };
+
+  /** Puts `id`'s fields back as saved, as an undo step of its own; the review closes once nothing is left. */
+  const revert = (id: Section) => {
+    history.checkpoint();
+    set(revertSection(saved, id));
+    if (changes.every((change) => change.section === id)) setReviewing(false);
+  };
+
+  /** Hold-to-compare: the preview shows the saved theme while held and the draft again on release; nothing is saved. */
+  const compare = (on: boolean) => {
+    if (on === (compareTheme.current !== null)) return;
+    compareTheme.current = on ? saved : null;
+    setComparing(on);
+    sendPreview(frame.current, compareTheme.current ?? shown.current, scheme);
+  };
+
+  // a save or a discard while the button is held leaves nothing to compare (the button is disabled then)
+  useEffect(() => {
+    if (!dirty) compare(false);
+  }, [dirty]);
 
   useKeyboardShortcuts({
     shortcuts: [
-      { key: 's', modifiers: ['ctrlOrMeta'], allowWhenInputFocused: true, callback: doSave },
+      { key: 's', modifiers: ['ctrlOrMeta'], allowWhenInputFocused: true, callback: () => doSave(reviewing) },
       // not while typing: there the field's own undo wins
       { key: 'z', modifiers: ['ctrlOrMeta', 'shift'], callback: history.redo },
       { key: 'z', modifiers: ['ctrlOrMeta'], callback: history.undo },
@@ -450,8 +493,9 @@ export default function ThemeEditor() {
     userNavigated.current = true;
     setSection(id);
     setListing(false);
-    // the real auth pages redirect signed in admins, so the login section jumps to its preview route
-    if (id === 'login') setPage(LOGIN_PREVIEW_PATH);
+    // the real auth pages redirect signed in admins, so the login section jumps to a preview route (login unless
+    // another auth page is showing)
+    if (id === 'login' && !isAuthPreview(page)) setPage(AUTH_PREVIEWS.login);
     if (id === 'emails') setPage(EMAIL_PREVIEW_PAGE);
     if (id === 'servers') setPage('/');
     if (id === 'home' && serverId) setPage(`/server/${serverId}`);
@@ -699,7 +743,7 @@ export default function ThemeEditor() {
         )}
         <Tooltip label={saveBlocked} disabled={!saveBlocked || (canSaveTheme && !dirty)} multiline w={280}>
           <div>
-            <Button disabled={!canSave} loading={saving} onClick={doSave}>
+            <Button disabled={!canSave} loading={saving} onClick={() => doSave()}>
               {t('editor.save', {})}
             </Button>
           </div>
@@ -727,6 +771,7 @@ export default function ThemeEditor() {
         <EditorNav
           navRef={navRef}
           section={searching ? null : section}
+          changed={changedIds}
           fill={!wide}
           hidden={!navShown}
           onSection={(id) => {
@@ -777,6 +822,25 @@ export default function ThemeEditor() {
                   {t(`editor.section.${section}Description`, {})}
                 </Text>
               </div>
+            )}
+            {!searching && changedIds.includes(section) && (
+              <Tooltip label={t('editor.changes.revertSection', { section: t(`editor.section.${section}`, {}) })}>
+                <Button
+                  size='xs'
+                  variant='subtle'
+                  color='gray'
+                  className='ms-auto shrink-0'
+                  leftSection={<FontAwesomeIcon icon={faArrowRotateLeft} />}
+                  aria-label={t('editor.changes.revertSection', { section: t(`editor.section.${section}`, {}) })}
+                  onClick={() => {
+                    revert(section);
+                    // the button goes with the change, so the focus moves to the section's title
+                    setFocusTarget({ to: 'title' });
+                  }}
+                >
+                  {t('editor.changes.revert', {})}
+                </Button>
+              </Tooltip>
             )}
           </div>
 
@@ -896,6 +960,38 @@ export default function ThemeEditor() {
                 </Badge>
               </Tooltip>
             )}
+            <Tooltip label={t('editor.changes.compare', {})}>
+              {/* held with the pointer (captured, so a release anywhere counts), a finger, Space or Enter */}
+              <ActionIcon
+                variant={comparing ? 'filled' : 'subtle'}
+                color='gray'
+                size='lg'
+                aria-label={t('editor.changes.compare', {})}
+                aria-pressed={comparing}
+                disabled={!dirty}
+                className='touch-none select-none [-webkit-touch-callout:none]'
+                onPointerDown={(e) => {
+                  if (e.button !== 0) return;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  compare(true);
+                }}
+                onPointerUp={() => compare(false)}
+                onPointerCancel={() => compare(false)}
+                onLostPointerCapture={() => compare(false)}
+                onKeyDown={(e) => {
+                  if (e.key !== ' ' && e.key !== 'Enter') return;
+                  e.preventDefault();
+                  compare(true);
+                }}
+                onKeyUp={(e) => {
+                  if (e.key === ' ' || e.key === 'Enter') compare(false);
+                }}
+                onBlur={() => compare(false)}
+                onContextMenu={(e) => e.preventDefault()}
+              >
+                <FontAwesomeIcon icon={faCodeCompare} />
+              </ActionIcon>
+            </Tooltip>
             {wide &&
               iconButton(
                 t(previewExpanded ? 'editor.restorePreview' : 'editor.expandPreview', {}),
@@ -912,9 +1008,18 @@ export default function ThemeEditor() {
 
           <div
             ref={stageRef}
-            className='flex-1 min-h-0 flex justify-center overflow-hidden'
+            className='relative flex-1 min-h-0 flex justify-center overflow-hidden'
             style={{ padding: stagePadding }}
           >
+            {comparing && (
+              <Badge
+                variant='filled'
+                color='yellow'
+                className='pointer-events-none absolute top-2 left-1/2 z-10 -translate-x-1/2 shadow-md'
+              >
+                {t('editor.changes.comparing', {})}
+              </Badge>
+            )}
             <div
               className='shrink-0 overflow-hidden rounded-lg border border-(--mantine-color-default-border) shadow-xl'
               style={{ width: logicalWidth * scale, height: logicalHeight * scale }}
@@ -964,6 +1069,15 @@ export default function ThemeEditor() {
       >
         {t('editor.resetConfirm', {})}
       </ConfirmationModal>
+      <SaveReview
+        opened={reviewing}
+        changes={changes}
+        canSave={canSave}
+        saving={saving}
+        onRevert={revert}
+        onConfirm={() => doSave(true)}
+        onClose={() => setReviewing(false)}
+      />
       <Modal opened={!!conflict} onClose={() => setConflict(null)} title={t('editor.conflictTitle', {})}>
         <Text size='sm'>{t('editor.conflictDescription', {})}</Text>
         <ModalFooter>

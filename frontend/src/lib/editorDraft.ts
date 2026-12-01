@@ -12,6 +12,7 @@ export function invalidUrls(theme: NebulaTheme): string[] {
     theme.backgroundImage,
     theme.homeBanner,
     theme.loginBackground,
+    theme.loginBackgroundLight,
     theme.loginLogo,
     theme.favicon,
     theme.emailLogo,

@@ -13,6 +13,7 @@ import {
   bytesToString,
   Console,
   CopyOnClick,
+  ExtensionSlot,
   formatAllocation,
   formatMilliseconds,
   Group,
@@ -44,9 +45,13 @@ const PHONE_ORDER: Record<HomeCardId, string> = {
   usage: 'max-xl:order-2',
   information: 'max-xl:order-3',
   network: 'max-xl:order-4',
-  installed: 'max-xl:order-5',
-  articles: 'max-xl:order-6',
+  extensions: 'max-xl:order-5',
+  installed: 'max-xl:order-6',
+  articles: 'max-xl:order-7',
 };
+
+/** Fills the card's own width, whichever column it is in (the panel's `sm`/`md` go by the page, not the column). */
+const EXTENSION_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4';
 
 /**
  * Below sm the Home terminal drops the title card's padding and core's card around it (frame, fill, most of its
@@ -139,6 +144,7 @@ export default function ServerHome() {
 
   const smart = theme.homePhoneOrder === 'smart';
   const place = (id: HomeCardId) => (smart ? `min-w-0 ${PHONE_ORDER[id]}` : undefined);
+  const { statCards, statBlocks } = window.extensionContext.extensionRegistry.pages.server.console;
 
   const cards: Record<HomeCardId, React.ReactNode> = {
     information: (
@@ -299,6 +305,26 @@ export default function ServerHome() {
         </Row>
       </TitleCard>
     ),
+
+    // other extensions' console stat cards and blocks, the same registries core's console renders; the card
+    // (frame and gap) is left out while neither slot has anything
+    extensions:
+      statCards.length > 0 || statBlocks.length > 0 ? (
+        <TitleCard title={t('home.extensions', {})} className={place('extensions')}>
+          <div className='flex flex-col gap-4'>
+            {statCards.length > 0 && (
+              <div className={EXTENSION_GRID}>
+                <ExtensionSlot components={statCards} name='console-stat-card' />
+              </div>
+            )}
+            {statBlocks.length > 0 && (
+              <div className='grid gap-4'>
+                <ExtensionSlot components={statBlocks} name='console-stat-block' />
+              </div>
+            )}
+          </div>
+        </TitleCard>
+      ) : null,
   };
 
   const column = (side: HomeColumn) =>

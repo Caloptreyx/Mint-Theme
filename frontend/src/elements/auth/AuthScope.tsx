@@ -3,8 +3,18 @@ import { holdSiteTheme, useNebulaTheme } from '../../lib/apply.ts';
 import { useGlobalStore } from '../../lib/core.ts';
 
 const AUTH_CLASS = 'nebula-auth';
-/** A global route rendering core's login page, so signed in admins can preview it (auth routes redirect them). */
-export const LOGIN_PREVIEW_PATH = '/mint/login-preview';
+/**
+ * Global routes rendering core's auth pages, so signed in admins can preview them (auth routes redirect them).
+ * The editor's page picker lists them under `editor.pages.<key>`.
+ */
+export const AUTH_PREVIEWS = {
+  login: '/mint/login-preview',
+  register: '/mint/register-preview',
+  forgotPassword: '/mint/forgot-password-preview',
+} as const;
+export type AuthPreview = keyof typeof AUTH_PREVIEWS;
+
+export const isAuthPreview = (path: string) => Object.values<string>(AUTH_PREVIEWS).includes(path);
 
 let mounted = 0;
 const listeners = new Set<() => void>();

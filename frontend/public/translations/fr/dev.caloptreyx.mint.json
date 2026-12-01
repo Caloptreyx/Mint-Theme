@@ -26,7 +26,8 @@
       "network": "Réseau",
       "inbound": "Entrant",
       "outbound": "Sortant",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Plus de statistiques"
     },
     "servers": {
       "title": "Mes serveurs",
@@ -58,6 +59,14 @@
         "offline": "Hors ligne",
         "suspended": "Suspendus",
         "other": "Autres"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Arrêt de {target} dans {seconds} s",
+        "restart": "Redémarrage de {target} dans {seconds} s",
+        "undo": "Annuler",
+        "cancelled": "Annulé. Rien n'a été envoyé."
       },
       "view": {
         "list": "Vue en liste",
@@ -154,6 +163,16 @@
       "navigation": "Menu principal",
       "more": "Plus"
     },
+    "menuSupport": {
+      "label": "Assistance"
+    },
+    "schemeToggle": {
+      "toLight": "Passer en mode clair",
+      "toDark": "Passer en mode sombre"
+    },
+    "skipLink": {
+      "label": "Aller au contenu"
+    },
     "bottomNav": {
       "label": "Navigation mobile",
       "menu": "Menu"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Commandes rapides",
+      "snippets": "Vos extraits",
       "connect": "Connexion",
+      "downloadLog": "Télécharger le journal",
       "history": "Historique des ressources",
       "networkIn": "Réseau (entrant)",
       "networkOut": "Réseau (sortant)",
@@ -261,9 +282,33 @@
       "previewPage": "Page d'aperçu",
       "previewDevice": "Largeur de l'aperçu",
       "previewScheme": "Palette de couleurs de l'aperçu",
+      "previewZoom": "Mis à l’échelle à {percent}% ({width}px)",
+      "live": {
+        "chip": "Panel en direct",
+        "chipDescription": "L'aperçu est votre vrai panel, connecté en tant que vous. Les boutons d'alimentation et les commandes demandent d'abord confirmation, puis s'exécutent réellement.",
+        "confirmTitle": "Exécuter ceci sur le panel en direct ?",
+        "confirmPower": "L'aperçu est votre vrai panel : {action} est réellement envoyé au serveur.",
+        "confirmCommand": "L'aperçu est votre vrai panel : la commande « {command} » est réellement envoyée au serveur.",
+        "confirm": "Exécuter"
+      },
+      "collapseNav": "Masquer le menu des sections",
+      "expandNav": "Afficher le menu des sections",
+      "expandPreview": "Agrandir l’aperçu",
+      "restorePreview": "Afficher les paramètres",
       "status": {
         "unsaved": "Modifications non enregistrées",
         "saved": "Toutes les modifications sont enregistrées"
+      },
+      "changes": {
+        "revert": "Rétablir",
+        "revertSection": "Rétablir {section} aux réglages enregistrés",
+        "reviewTitle": "Vérifier les modifications",
+        "reviewDescription": "Ces sections diffèrent du thème enregistré. Rétablissez celles que vous ne voulez pas enregistrer, puis confirmez.",
+        "fields": "Réglages modifiés : {count}",
+        "confirm": "Enregistrer les modifications",
+        "keepEditing": "Continuer à modifier",
+        "compare": "Maintenir enfoncé pour afficher le thème enregistré",
+        "comparing": "Thème enregistré"
       },
       "more": "Plus d'actions",
       "resizePanel": "Redimensionner le panneau des paramètres",
@@ -297,6 +342,8 @@
         "account": "Compte",
         "admin": "Admin",
         "login": "Page de connexion",
+        "register": "Page d'inscription",
+        "forgotPassword": "Page de mot de passe oublié",
         "emails": "E-mails"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL de l'image d'icône",
       "layoutDescription": "Faites glisser pour réorganiser, déplacez une carte vers l'autre colonne ou masquez-la.",
       "homePhoneOrder": "Cartes en direct d'abord sur téléphone",
-      "homePhoneOrderDescription": "Là où les deux colonnes s'empilent (téléphones et fenêtres étroites), affiche la console et l'utilisation juste après la bannière, puis les informations, le réseau, l'installation et les liens. Désactivé, les cartes gardent l'ordre ci-dessus, colonne de gauche d'abord.",
+      "homePhoneOrderDescription": "Là où les deux colonnes s'empilent (téléphones et fenêtres étroites), affiche la console et l'utilisation juste après la bannière, puis les informations, le réseau, les statistiques supplémentaires, l'installation et les liens. Désactivé, les cartes gardent l'ordre ci-dessus, colonne de gauche d'abord.",
       "columnEmpty": "Aucune carte ici pour l'instant.",
       "moveColumn": "Déplacer vers l'autre colonne",
       "reorderCard": "Réorganiser {name}",
@@ -470,15 +517,18 @@
         "articles": "Liens Premiers pas",
         "console": "Console",
         "usage": "Utilisation",
-        "network": "Réseau"
+        "network": "Réseau",
+        "extensions": "Plus de statistiques (d'autres extensions)"
       },
       "login": {
         "background": "URL de l'image d'arrière-plan",
         "backgroundDescription": "Laissez vide pour utiliser l'arrière-plan normal.",
+        "backgroundLight": "URL de l'image de fond en mode clair",
+        "backgroundLightDescription": "Affichée à la place en mode clair. Laissez vide pour utiliser l'image ci-dessus dans les deux modes.",
         "dim": "Atténuation",
         "logo": "URL du logo",
         "logoDescription": "Remplace le logo du panel sur ces pages. Laissez vide pour le conserver.",
-        "preview": "L'aperçu montre la page de connexion telle que la voient les visiteurs non connectés."
+        "previewPages": "L'aperçu montre ces pages telles que les voient les visiteurs déconnectés. Son menu de pages passe de la page de connexion à celles d'inscription et de mot de passe oublié."
       },
       "authLayout": {
         "layoutTitle": "Disposition",
@@ -514,7 +564,14 @@
         "addLink": "Ajouter un lien",
         "removeLink": "Retirer le lien",
         "linksPosition": "Position des liens",
-        "mockTitle": "Connexion"
+        "mockTitle": "Connexion",
+        "textsTitle": "Textes",
+        "authTitle": "Titre",
+        "authTitleDescription": "Affiché au-dessus du formulaire sur chaque page de connexion, d'inscription et de mot de passe. Texte brut, jusqu'à {max} caractères. Laissez vide pour aucun.",
+        "authSubtitle": "Sous-titre",
+        "authSubtitleDescription": "Une ligne sous le titre. Texte brut, jusqu'à {max} caractères.",
+        "authFooter": "Ligne de pied de page",
+        "authFooterDescription": "Une ligne sous le formulaire. Texte brut, jusqu'à {max} caractères."
       },
       "interface": {
         "toastStyle": "Style des notifications",
@@ -540,7 +597,25 @@
         "mobileEditor": "Éditeur de fichiers adapté aux téléphones",
         "mobileEditorDescription": "Sur téléphone, l'éditeur de code renvoie les lignes à la ligne, masque la minimap et les fenêtres contextuelles, utilise une police de 16px et affiche une rangée de touches au-dessus du clavier : annuler, retrait, rechercher, symboles et flèches. Rien ne change sur ordinateur.",
         "allowPureBlack": "Autoriser Pure Black",
-        "allowPureBlackDescription": "Permet aux utilisateurs de choisir la variante sombre Pure Black (OLED) de Calagopus Panel dans le menu des thèmes de la barre latérale. Désactivé conserve la palette sombre propre à Mint."
+        "allowPureBlackDescription": "Permet aux utilisateurs de choisir la variante sombre Pure Black (OLED) de Calagopus Panel dans le menu des thèmes de la barre latérale. Désactivé conserve la palette sombre propre à Mint.",
+        "skipLink": "Lien « Aller au contenu »",
+        "skipLinkDescription": "Les utilisateurs du clavier ont, en premier arrêt de chaque page, un lien qui passe le menu pour aller au contenu. Il n'apparaît qu'une fois sélectionné.",
+        "contentWidth": "Largeur du contenu",
+        "contentWidthDescription": "Jusqu'où les pages s'élargissent sur les grands écrans. Les largeurs plus étroites centrent la page : Étroite 1120px, Moyenne 1360px, Large 1600px.",
+        "contentWidths": {
+          "default": "Pleine largeur",
+          "narrow": "Étroite",
+          "medium": "Moyenne",
+          "wide": "Large"
+        },
+        "tabStyle": "Onglets de page",
+        "tabStyleDescription": "Les rangées d'onglets des pages d'administration, des paramètres du serveur et des autres pages à sous-pages.",
+        "tabStyles": {
+          "default": "Par défaut",
+          "pills": "Pastilles",
+          "segmented": "Segmenté",
+          "underline": "Souligné"
+        }
       },
       "motion": {
         "cardEntrance": "Arrivée des cartes",
@@ -643,7 +718,7 @@
           "networkChart": "Graphique du trafic entrant et sortant en direct.",
           "extensionCards": "Cartes de statistiques ajoutées à la console par d'autres extensions.",
           "gauges": "Anneaux pour le CPU, la mémoire et le disque par rapport aux limites du serveur.",
-          "commands": "Les boutons définis dans « Boutons de commandes rapides » ci-dessous ; uniquement pour les utilisateurs ayant accès à la console.",
+          "commands": "Les boutons définis dans « Boutons de commandes rapides » ci-dessous, puis les extraits de commandes de chaque utilisateur pour le jeu du serveur ; uniquement pour les utilisateurs ayant accès à la console.",
           "connect": "L'adresse et les informations SFTP avec des boutons de copie, et un lien SFTP."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Carte",
           "flush": "Affleurant",
-          "glass": "Verre"
+          "glass": "Verre",
+          "window": "Fenêtre",
+          "crt": "Écran cathodique"
         },
         "height": "Hauteur du terminal",
         "heightDescription": "Remplir étend le terminal jusqu'en bas de la fenêtre, au-dessus de la barre mobile sur téléphone.",
@@ -747,7 +824,12 @@
           "palette": "Le bouton Actions rapides du panel. Son sélecteur de serveur reste en bas du menu.",
           "serverSelector": "Une liste déroulante pour passer à un autre serveur, en haut du menu à la place des Actions rapides.",
           "searchBar": "Un champ de recherche qui liste les serveurs pendant la saisie ; dans l'administration, aussi tous les serveurs et utilisateurs. Sa dernière ligne ouvre les Actions rapides."
-        }
+        },
+        "schemeToggle": "Bouton clair et sombre",
+        "schemeToggleDescription": "Un bouton à côté du logo qui bascule entre le mode clair et le mode sombre. Il partage son réglage avec le menu de thème du panneau.",
+        "menuSupportLinks": "Liens d'assistance dans le menu",
+        "menuSupportLinksDescription": "Affiche les liens d'assistance de la section Page de connexion à la fin du menu (une icône dans la barre supérieure). Les liens vers d'autres sites s'ouvrent dans un nouvel onglet.",
+        "menuSupportLinksEmpty": "Aucun lien d'assistance pour l'instant : ajoutez-les dans la section Page de connexion."
       },
       "serverCards": {
         "cardStyle": "Disposition de la liste des serveurs",
@@ -811,19 +893,6 @@
         "empty": "Le menu d'administration n'est pas encore chargé.",
         "reset": "Revenir à l'ordre du panel"
       },
-      "previewZoom": "Mis à l’échelle à {percent}% ({width}px)",
-      "live": {
-        "chip": "Panel en direct",
-        "chipDescription": "L'aperçu est votre vrai panel, connecté en tant que vous. Les boutons d'alimentation et les commandes demandent d'abord confirmation, puis s'exécutent réellement.",
-        "confirmTitle": "Exécuter ceci sur le panel en direct ?",
-        "confirmPower": "L'aperçu est votre vrai panel : {action} est réellement envoyé au serveur.",
-        "confirmCommand": "L'aperçu est votre vrai panel : la commande « {command} » est réellement envoyée au serveur.",
-        "confirm": "Exécuter"
-      },
-      "collapseNav": "Masquer le menu des sections",
-      "expandNav": "Afficher le menu des sections",
-      "expandPreview": "Agrandir l’aperçu",
-      "restorePreview": "Afficher les paramètres",
       "email": {
         "enabled": "Utiliser les modèles d'e-mails Mint",
         "enabledDescription": "Désactivé par défaut. Une fois activé, Mint enregistre sa mise en page dans les modèles d'e-mails du panel et aligne leurs couleurs sur le thème. Le désactiver restaure les modèles d'origine du panel. Les modèles modifiés à la main dans Admin → Paramètres → Modèles d'e-mails ne sont jamais touchés.",
@@ -855,6 +924,12 @@
         "footer": "Note de pied de page",
         "footerDescription": "Courte ligne facultative affichée sous la carte d'e-mail (jusqu'à {max} caractères).",
         "adminHint": "Modifiez le texte, les traductions ou le HTML de chaque modèle dans Admin → Paramètres → Modèles d'e-mails. Mint n'écrase jamais les modèles modifiés à la main, sauf si vous choisissez « Utiliser la mise en page Mint ».",
+        "overridesTitle": "Certains modèles n'utilisent pas la mise en page Mint",
+        "overridesDescription": "Ces modèles ont leur propre HTML enregistré, ou ont été réinitialisés aux modèles d'origine du panel, dans Admin → Paramètres → Modèles d'e-mails ; les e-mails envoyés n'utilisent donc pas la mise en page Mint : {templates}.",
+        "overridesReset": "Utiliser la mise en page Mint",
+        "overridesResetTitle": "Utiliser la mise en page d'e-mail Mint",
+        "overridesResetConfirm": "Remplacer le HTML de {templates} par la mise en page Mint ? Les objets, les interrupteurs d'activation et les variables de texte sont conservés.",
+        "overridesResetDone": "Ces modèles d'e-mails utilisent désormais la mise en page Mint.",
         "previewFrame": "Aperçu de l'e-mail",
         "previewTemplate": "Modèle d'e-mail",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Retiré du serveur",
           "server_installed": "Serveur installé",
           "server_restored": "Serveur restauré"
-        },
-        "overridesTitle": "Certains modèles n'utilisent pas la mise en page Mint",
-        "overridesDescription": "Ces modèles ont leur propre HTML enregistré, ou ont été réinitialisés aux modèles d'origine du panel, dans Admin → Paramètres → Modèles d'e-mails ; les e-mails envoyés n'utilisent donc pas la mise en page Mint : {templates}.",
-        "overridesReset": "Utiliser la mise en page Mint",
-        "overridesResetTitle": "Utiliser la mise en page d'e-mail Mint",
-        "overridesResetConfirm": "Remplacer le HTML de {templates} par la mise en page Mint ? Les objets, les interrupteurs d'activation et les variables de texte sont conservés.",
-        "overridesResetDone": "Ces modèles d'e-mails utilisent désormais la mise en page Mint."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Ne plus proposer aux utilisateurs",
       "offered": "Proposé aux utilisateurs",
       "apply": "Appliquer {name}",
+      "applyAction": "Appliquer",
+      "active": "Actif",
+      "kindColours": "Couleurs",
+      "kindFull": "Style complet",
+      "offeredCount": "{count} proposés aux utilisateurs",
+      "saveBehaviorHint": "Cliquer sur un préréglage met à jour le brouillon. Le proposer aux utilisateurs, depuis son menu, enregistre immédiatement.",
+      "includeLayout": "Inclure la disposition de navigation",
+      "includeLayoutDescription": "Désactivé conserve la disposition de la barre latérale du brouillon, le dock, la navigation mobile, la recherche, le style des liens du menu et les sections du menu.",
+      "applied": "{name} appliqué. Modifié : {sections}.",
+      "appliedNothing": "{name} appliqué. Rien n'a changé.",
       "overwrite": "Enregistrer le brouillon dans ce préréglage",
       "overwriteTitle": "Enregistrer le brouillon dans le préréglage",
       "overwriteConfirm": "Remplacer l'apparence de {name} par le brouillon actuel ? Les utilisateurs qui l'ont choisi verront la nouvelle apparence.",
@@ -921,17 +1000,7 @@
         "label": "Votre thème",
         "description": "L'apparence du panel pour vous. Vous seul la voyez, sur chaque appareil où vous vous connectez.",
         "default": "Par défaut du panel"
-      },
-      "applyAction": "Appliquer",
-      "active": "Actif",
-      "kindColours": "Couleurs",
-      "kindFull": "Style complet",
-      "offeredCount": "{count} proposés aux utilisateurs",
-      "saveBehaviorHint": "Cliquer sur un préréglage met à jour le brouillon. Le proposer aux utilisateurs, depuis son menu, enregistre immédiatement.",
-      "includeLayout": "Inclure la disposition de navigation",
-      "includeLayoutDescription": "Désactivé conserve la disposition de la barre latérale du brouillon, le dock, la navigation mobile, la recherche, le style des liens du menu et les sections du menu.",
-      "applied": "{name} appliqué. Modifié : {sections}.",
-      "appliedNothing": "{name} appliqué. Rien n'a changé."
+      }
     },
     "share": {
       "copyCode": "Copier le code de partage",

@@ -114,3 +114,11 @@ export function detachTerminal(term: Terminal) {
   unsubscribes.get(term)?.();
   unsubscribes.delete(term);
 }
+
+/** The attached terminal inside `root` (core's terminal card), for the header's 'Download log' button. */
+export function terminalIn(root: Element): Terminal | undefined {
+  for (const term of unsubscribes.keys()) {
+    if (term.element && root.contains(term.element)) return term;
+  }
+  return undefined;
+}

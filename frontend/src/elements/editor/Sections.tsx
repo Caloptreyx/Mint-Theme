@@ -19,7 +19,7 @@ import {
 } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import PresetsSection from '../library/PresetsSection.tsx';
-import AuthLayoutFields, { SupportLinksFields } from './AuthLayoutFields.tsx';
+import AuthLayoutFields, { AuthTextFields, SupportLinksFields } from './AuthLayoutFields.tsx';
 import BoxFields from './BoxFields.tsx';
 import ChoiceCards from './ChoiceCards.tsx';
 import ConsoleLayoutField from './ConsoleLayoutField.tsx';
@@ -27,7 +27,7 @@ import { ContrastSummary, ContrastWarnings } from './ContrastWarnings.tsx';
 import EggImagesField from './EggImagesField.tsx';
 import EmailFields from './EmailFields.tsx';
 import FaviconField from './FaviconField.tsx';
-import InterfaceField, { ToastStyleField } from './InterfaceField.tsx';
+import InterfaceField, { TabStyleField, ToastStyleField } from './InterfaceField.tsx';
 import LayoutField from './LayoutField.tsx';
 import MotionFields from './MotionFields.tsx';
 import NavOrderField from './NavOrderField.tsx';
@@ -320,6 +320,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
       return (
         <Stack gap='xl'>
           <AuthLayoutFields theme={theme} set={set} />
+          <AuthTextFields theme={theme} set={set} />
           <Stack gap='md'>
             <Heading>{t('editor.authLayout.appearanceTitle', {})}</Heading>
             <UrlInput
@@ -328,12 +329,18 @@ export default function Sections({ section, theme, valid, set }: Props) {
               value={theme.loginBackground}
               onChange={(loginBackground) => set({ loginBackground })}
             />
+            <UrlInput
+              label={t('editor.login.backgroundLight', {})}
+              description={t('editor.login.backgroundLightDescription', {})}
+              value={theme.loginBackgroundLight}
+              onChange={(loginBackgroundLight) => set({ loginBackgroundLight })}
+            />
             <Labelled label={t('editor.login.dim', {})} value={`${theme.loginDim}%`}>
               <Slider
                 min={0}
                 max={100}
                 thumbLabel={t('editor.login.dim', {})}
-                disabled={!theme.loginBackground}
+                disabled={!theme.loginBackground && !theme.loginBackgroundLight}
                 value={theme.loginDim}
                 onChange={(loginDim) => set({ loginDim })}
               />
@@ -347,7 +354,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
           </Stack>
           <SupportLinksFields theme={theme} set={set} />
           <Text size='xs' c='dimmed'>
-            {t('editor.login.preview', {})}
+            {t('editor.login.previewPages', {})}
           </Text>
         </Stack>
       );
@@ -452,6 +459,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
         <Stack gap='xl'>
           <BoxFields theme={theme} set={set} />
           <TableStyleField theme={theme} set={set} />
+          <TabStyleField theme={theme} set={set} />
           <ToastStyleField theme={theme} set={set} />
         </Stack>
       );

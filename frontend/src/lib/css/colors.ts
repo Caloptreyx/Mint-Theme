@@ -339,6 +339,12 @@ export function colorCss(t: NebulaTheme): string[] {
   if (t.loginBackground) {
     css.push(`html:root.nebula-auth{background-image:${dimmedImage(t.loginBackground, t.loginDim)};}`);
   }
+  // light mode's own image, else the one above in both schemes
+  if (t.loginBackgroundLight) {
+    css.push(
+      `html:root.nebula-auth[data-mantine-color-scheme="light"]{background-image:${dimmedImage(t.loginBackgroundLight, t.loginDim)};}`,
+    );
+  }
 
   return css;
 }

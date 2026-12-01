@@ -26,7 +26,8 @@
       "network": "Ağ",
       "inbound": "Gelen",
       "outbound": "Giden",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Diğer istatistikler"
     },
     "servers": {
       "title": "Sunucularım",
@@ -58,6 +59,14 @@
         "offline": "Çevrimdışı",
         "suspended": "Askıya Alındı",
         "other": "Diğer"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "{target} {seconds} sn içinde durdurulacak",
+        "restart": "{target} {seconds} sn içinde yeniden başlatılacak",
+        "undo": "Geri al",
+        "cancelled": "İptal edildi. Hiçbir şey gönderilmedi."
       },
       "view": {
         "list": "Liste görünümü",
@@ -154,6 +163,16 @@
       "navigation": "Ana menü",
       "more": "Daha fazla"
     },
+    "menuSupport": {
+      "label": "Destek"
+    },
+    "schemeToggle": {
+      "toLight": "Açık moda geç",
+      "toDark": "Koyu moda geç"
+    },
+    "skipLink": {
+      "label": "İçeriğe atla"
+    },
     "bottomNav": {
       "label": "Telefon gezinmesi",
       "menu": "Menü"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Hızlı komutlar",
+      "snippets": "Kod parçacıklarınız",
       "connect": "Bağlan",
+      "downloadLog": "Günlüğü indir",
       "history": "Kaynak geçmişi",
       "networkIn": "Ağ (Giriş)",
       "networkOut": "Ağ (Çıkış)",
@@ -261,9 +282,33 @@
       "previewPage": "Önizleme sayfası",
       "previewDevice": "Önizleme genişliği",
       "previewScheme": "Önizleme renk şeması",
+      "previewZoom": "%{percent} ölçeklendi ({width}px)",
+      "live": {
+        "chip": "Canlı panel",
+        "chipDescription": "Önizleme, sizin adınıza oturum açılmış gerçek panelinizdir. İçindeki güç düğmeleri ve komutlar önce sorar, sonra gerçekten çalışır.",
+        "confirmTitle": "Bu canlı panelde çalıştırılsın mı?",
+        "confirmPower": "Önizleme gerçek panelinizdir: {action} gerçekten sunucuya gider.",
+        "confirmCommand": "Önizleme gerçek panelinizdir: \"{command}\" komutu gerçekten sunucuya gider.",
+        "confirm": "Çalıştır"
+      },
+      "collapseNav": "Bölüm menüsünü gizle",
+      "expandNav": "Bölüm menüsünü göster",
+      "expandPreview": "Önizlemeyi genişlet",
+      "restorePreview": "Ayarları göster",
       "status": {
         "unsaved": "Kaydedilmemiş değişiklikler",
         "saved": "Tüm değişiklikler kaydedildi"
+      },
+      "changes": {
+        "revert": "Geri döndür",
+        "revertSection": "{section} bölümünü kayıtlı ayarlara geri döndür",
+        "reviewTitle": "Değişiklikleri gözden geçir",
+        "reviewDescription": "Bu bölümler kayıtlı temadan farklı. Kaydetmek istemediklerinizi geri döndürün, sonra onaylayın.",
+        "fields": "Değişen ayarlar: {count}",
+        "confirm": "Değişiklikleri kaydet",
+        "keepEditing": "Düzenlemeye devam et",
+        "compare": "Kayıtlı temayı görmek için basılı tutun",
+        "comparing": "Kayıtlı tema"
       },
       "more": "Diğer işlemler",
       "resizePanel": "Ayarlar panelini yeniden boyutlandır",
@@ -297,6 +342,8 @@
         "account": "Hesap",
         "admin": "Yönetici",
         "login": "Giriş sayfası",
+        "register": "Kayıt sayfası",
+        "forgotPassword": "Şifremi unuttum sayfası",
         "emails": "E-postalar"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "Simge görseli URL'si",
       "layoutDescription": "Yeniden sıralamak için sürükleyin, bir kartı diğer sütuna taşıyın veya gizleyin.",
       "homePhoneOrder": "Telefonlarda önce canlı kartlar",
-      "homePhoneOrderDescription": "İki sütunun alt alta dizildiği yerlerde (telefonlar ve dar pencereler), konsol ve kullanım bannerın hemen ardından, sonra bilgi, ağ, kurulum ve bağlantılar gösterilir. Kapalıyken kartlar yukarıdaki sırayı korur, önce sol sütun.",
+      "homePhoneOrderDescription": "İki sütunun alt alta dizildiği yerlerde (telefonlar ve dar pencereler), konsol ve kullanım bannerın hemen ardından, sonra bilgi, ağ, diğer istatistikler, kurulum ve bağlantılar gösterilir. Kapalıyken kartlar yukarıdaki sırayı korur, önce sol sütun.",
       "columnEmpty": "Burada henüz kart yok.",
       "moveColumn": "Diğer sütuna taşı",
       "reorderCard": "{name} öğesini yeniden sırala",
@@ -470,15 +517,18 @@
         "articles": "Başlarken bağlantıları",
         "console": "Konsol",
         "usage": "Kullanım",
-        "network": "Ağ"
+        "network": "Ağ",
+        "extensions": "Diğer istatistikler (diğer eklentilerden)"
       },
       "login": {
         "background": "Arka plan görseli URL'si",
         "backgroundDescription": "Normal arka planı kullanmak için boş bırakın.",
+        "backgroundLight": "Açık mod arka plan görseli URL'si",
+        "backgroundLightDescription": "Açık modda onun yerine gösterilir. Her iki modda da yukarıdaki görseli kullanmak için boş bırakın.",
         "dim": "Karartma",
         "logo": "Logo URL'si",
         "logoDescription": "Bu sayfalarda panelin logosunun yerini alır. Korumak için boş bırakın.",
-        "preview": "Önizleme, giriş sayfasını oturum açmamış ziyaretçilerin gördüğü şekilde gösterir."
+        "previewPages": "Önizleme bu sayfaları oturum açmamış ziyaretçilerin gördüğü gibi gösterir. Sayfa menüsü giriş, kayıt ve şifremi unuttum sayfaları arasında geçiş yapar."
       },
       "authLayout": {
         "layoutTitle": "Düzen",
@@ -514,7 +564,14 @@
         "addLink": "Bağlantı ekle",
         "removeLink": "Bağlantıyı kaldır",
         "linksPosition": "Bağlantı konumu",
-        "mockTitle": "Giriş Yap"
+        "mockTitle": "Giriş Yap",
+        "textsTitle": "Metinler",
+        "authTitle": "Başlık",
+        "authTitleDescription": "Her giriş, kayıt ve şifre sayfasında formun üstünde gösterilir. Düz metin, en fazla {max} karakter. Hiçbiri için boş bırakın.",
+        "authSubtitle": "Alt başlık",
+        "authSubtitleDescription": "Başlığın altında bir satır. Düz metin, en fazla {max} karakter.",
+        "authFooter": "Alt bilgi satırı",
+        "authFooterDescription": "Formun altında bir satır. Düz metin, en fazla {max} karakter."
       },
       "interface": {
         "toastStyle": "Bildirim stili",
@@ -540,7 +597,25 @@
         "mobileEditor": "Telefon dostu dosya düzenleyici",
         "mobileEditorDescription": "Telefonlarda kod düzenleyici satırları kaydırır, mini haritayı ve açılır pencereleri gizler, 16px yazı tipi kullanır ve klavyenin üstünde bir tuş sırası gösterir: geri al, girinti, bul, semboller ve oklar. Masaüstü olduğu gibi kalır.",
         "allowPureBlack": "Pure Black'e izin ver",
-        "allowPureBlackDescription": "Kullanıcıların kenar çubuğu tema menüsünden Calagopus Panel'in Pure Black (OLED) koyu varyantını seçmesine izin verir. Kapalıyken Mint'in kendi koyu paleti korunur."
+        "allowPureBlackDescription": "Kullanıcıların kenar çubuğu tema menüsünden Calagopus Panel'in Pure Black (OLED) koyu varyantını seçmesine izin verir. Kapalıyken Mint'in kendi koyu paleti korunur.",
+        "skipLink": "İçeriğe atla bağlantısı",
+        "skipLinkDescription": "Klavye kullanıcıları her sayfada ilk durak olarak menüyü atlayıp sayfa içeriğine giden bir bağlantı alır. Yalnızca odaklandığında görünür.",
+        "contentWidth": "İçerik genişliği",
+        "contentWidthDescription": "Sayfaların büyük ekranlarda ne kadar genişleyeceği. Daha dar genişlikler sayfayı ortalar: Dar 1120px, Orta 1360px, Geniş 1600px.",
+        "contentWidths": {
+          "default": "Tam genişlik",
+          "narrow": "Dar",
+          "medium": "Orta",
+          "wide": "Geniş"
+        },
+        "tabStyle": "Sayfa sekmeleri",
+        "tabStyleDescription": "Yönetim sayfalarındaki, sunucu ayarlarındaki ve alt sayfaları olan diğer sayfalardaki sekme satırları.",
+        "tabStyles": {
+          "default": "Varsayılan",
+          "pills": "Hap",
+          "segmented": "Bölümlü",
+          "underline": "Alt çizgi"
+        }
       },
       "motion": {
         "cardEntrance": "Kart girişi",
@@ -643,7 +718,7 @@
           "networkChart": "Canlı gelen ve giden trafik grafiği.",
           "extensionCards": "Diğer eklentilerin konsola eklediği istatistik kartları.",
           "gauges": "Sunucu limitlerine göre CPU, bellek ve disk için halka göstergeler.",
-          "commands": "Aşağıdaki Hızlı komut düğmeleri bölümünde ayarlanan düğmeler; yalnızca konsol erişimi olan kullanıcılar için.",
+          "commands": "Aşağıdaki Hızlı komut düğmeleri bölümünde ayarlanan düğmeler, ardından her kullanıcının sunucunun oyunu için kendi komut parçacıkları; yalnızca konsol erişimi olan kullanıcılar için.",
           "connect": "Kopyalama düğmeleriyle adres ve SFTP bilgileri ile bir SFTP bağlantısı."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Kart",
           "flush": "Kenarsız",
-          "glass": "Cam"
+          "glass": "Cam",
+          "window": "Pencere",
+          "crt": "CRT"
         },
         "height": "Terminal yüksekliği",
         "heightDescription": "Doldur, terminali pencerenin altına kadar uzatır; telefonlarda telefon çubuğunun üstünde kalır.",
@@ -747,7 +824,12 @@
           "palette": "Panelin Hızlı işlemler butonu. Sunucu değiştiricisi menünün altında kalır.",
           "serverSelector": "Hızlı işlemler yerine menünün en üstünde, başka bir sunucuya geçmek için bir açılır liste.",
           "searchBar": "Yazdıkça sunucuları listeleyen bir arama alanı; yönetici alanında ayrıca tüm sunucuları ve kullanıcıları da listeler. Son satırı Hızlı işlemler'i açar."
-        }
+        },
+        "schemeToggle": "Açık ve koyu mod düğmesi",
+        "schemeToggleDescription": "Logonun yanında açık ve koyu mod arasında geçiş yapan bir düğme. Ayarını panelin kendi tema menüsüyle paylaşır.",
+        "menuSupportLinks": "Menüde destek bağlantıları",
+        "menuSupportLinksDescription": "Giriş sayfası bölümündeki destek bağlantılarını menünün sonunda listeler (üst çubukta bir simge). Diğer sitelere giden bağlantılar yeni sekmede açılır.",
+        "menuSupportLinksEmpty": "Henüz destek bağlantısı yok: Giriş sayfası bölümünden ekleyin."
       },
       "serverCards": {
         "cardStyle": "Sunucu listesi düzeni",
@@ -811,19 +893,6 @@
         "empty": "Yönetim menüsü henüz yüklenmedi.",
         "reset": "Panelin sırasına dön"
       },
-      "previewZoom": "%{percent} ölçeklendi ({width}px)",
-      "live": {
-        "chip": "Canlı panel",
-        "chipDescription": "Önizleme, sizin adınıza oturum açılmış gerçek panelinizdir. İçindeki güç düğmeleri ve komutlar önce sorar, sonra gerçekten çalışır.",
-        "confirmTitle": "Bu canlı panelde çalıştırılsın mı?",
-        "confirmPower": "Önizleme gerçek panelinizdir: {action} gerçekten sunucuya gider.",
-        "confirmCommand": "Önizleme gerçek panelinizdir: \"{command}\" komutu gerçekten sunucuya gider.",
-        "confirm": "Çalıştır"
-      },
-      "collapseNav": "Bölüm menüsünü gizle",
-      "expandNav": "Bölüm menüsünü göster",
-      "expandPreview": "Önizlemeyi genişlet",
-      "restorePreview": "Ayarları göster",
       "email": {
         "enabled": "Mint e-posta şablonlarını kullan",
         "enabledDescription": "Varsayılan olarak kapalı. Açıkken Mint kendi düzenini panelin e-posta şablonlarına kaydeder ve renklerini temayla uyumlu tutar. Kapatmak panelin varsayılan şablonlarını geri yükler. Yönetici → Ayarlar → Posta Şablonları bölümünde elle düzenlenen şablonlar hiçbir durumda değiştirilmez.",
@@ -855,6 +924,12 @@
         "footer": "Alt bilgi notu",
         "footerDescription": "E-posta kartının altında gösterilen isteğe bağlı kısa satır (en fazla {max} karakter).",
         "adminHint": "Metinleri, çevirileri veya şablon HTML'lerini Yönetici → Ayarlar → Posta Şablonları bölümünden düzenleyin. Mint, \"Mint düzenini kullan\" seçmediğiniz sürece elle düzenlenmiş şablonların üzerine asla yazmaz.",
+        "overridesTitle": "Bazı şablonlar Mint düzenini kullanmıyor",
+        "overridesDescription": "Bu şablonların Yönetici → Ayarlar → Posta Şablonları bölümünde kendi HTML'i kayıtlı ya da panelin varsayılanına sıfırlanmış, bu yüzden gönderilen e-postalar Mint düzenini kullanmıyor: {templates}.",
+        "overridesReset": "Mint düzenini kullan",
+        "overridesResetTitle": "Mint e-posta düzenini kullan",
+        "overridesResetConfirm": "{templates} HTML'i Mint düzeniyle değiştirilsin mi? Konular, etkinleştirme anahtarları ve metin değişkenleri korunur.",
+        "overridesResetDone": "Bu e-posta şablonları artık Mint düzenini kullanıyor.",
         "previewFrame": "E-posta önizlemesi",
         "previewTemplate": "E-posta şablonu",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Sunucudan çıkarıldı",
           "server_installed": "Sunucu kuruldu",
           "server_restored": "Sunucu geri yüklendi"
-        },
-        "overridesTitle": "Bazı şablonlar Mint düzenini kullanmıyor",
-        "overridesDescription": "Bu şablonların Yönetici → Ayarlar → Posta Şablonları bölümünde kendi HTML'i kayıtlı ya da panelin varsayılanına sıfırlanmış, bu yüzden gönderilen e-postalar Mint düzenini kullanmıyor: {templates}.",
-        "overridesReset": "Mint düzenini kullan",
-        "overridesResetTitle": "Mint e-posta düzenini kullan",
-        "overridesResetConfirm": "{templates} HTML'i Mint düzeniyle değiştirilsin mi? Konular, etkinleştirme anahtarları ve metin değişkenleri korunur.",
-        "overridesResetDone": "Bu e-posta şablonları artık Mint düzenini kullanıyor."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Kullanıcılara sunmayı durdur",
       "offered": "Kullanıcılara sunuldu",
       "apply": "{name} uygula",
+      "applyAction": "Uygula",
+      "active": "Etkin",
+      "kindColours": "Renkler",
+      "kindFull": "Tam stil",
+      "offeredCount": "{count} kullanıcıya sunuluyor",
+      "saveBehaviorHint": "Bir ön ayara tıklamak taslağı günceller. Menüsünden kullanıcılara sunmak anında kaydedilir.",
+      "includeLayout": "Gezinme düzenini dahil et",
+      "includeLayoutDescription": "Kapalıyken taslağın kenar çubuğu düzeni, dock, telefon gezinmesi, arama, menü bağlantı stili ve menü bölümleri korunur.",
+      "applied": "{name} uygulandı. Değişenler: {sections}.",
+      "appliedNothing": "{name} uygulandı. Hiçbir şey değişmedi.",
       "overwrite": "Taslağı bu hazır ayara kaydet",
       "overwriteTitle": "Taslağı hazır ayara kaydet",
       "overwriteConfirm": "{name} görünümü mevcut taslakla değiştirilsin mi? Bunu seçen kullanıcılar yeni görünümü görür.",
@@ -921,17 +1000,7 @@
         "label": "Temanız",
         "description": "Panelin size nasıl göründüğü. Yalnızca siz görürsünüz, oturum açtığınız her cihazda.",
         "default": "Panel varsayılanı"
-      },
-      "applyAction": "Uygula",
-      "active": "Etkin",
-      "kindColours": "Renkler",
-      "kindFull": "Tam stil",
-      "offeredCount": "{count} kullanıcıya sunuluyor",
-      "saveBehaviorHint": "Bir ön ayara tıklamak taslağı günceller. Menüsünden kullanıcılara sunmak anında kaydedilir.",
-      "includeLayout": "Gezinme düzenini dahil et",
-      "includeLayoutDescription": "Kapalıyken taslağın kenar çubuğu düzeni, dock, telefon gezinmesi, arama, menü bağlantı stili ve menü bölümleri korunur.",
-      "applied": "{name} uygulandı. Değişenler: {sections}.",
-      "appliedNothing": "{name} uygulandı. Hiçbir şey değişmedi."
+      }
     },
     "share": {
       "copyCode": "Paylaşım kodunu kopyala",

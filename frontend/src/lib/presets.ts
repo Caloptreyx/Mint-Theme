@@ -235,7 +235,50 @@ export const PRESETS: { name: string; theme: Partial<NebulaTheme> & { terminalCo
   },
 ];
 
-/** The editor's terminal palettes: core's own (`[]`, nothing stored) first, then one per preset. */
+/**
+ * Well-known terminal colour schemes, each its published 16 ANSI colours (normal 0-7, then bright 8-15), picked
+ * among the dark ones whose text reads on Mint's dark card. Only palettes: applying one sets `terminalColors` alone.
+ */
+// prettier-ignore
+export const TERMINAL_SCHEMES: { id: string; name: string; colors: string[] }[] = [
+  { id: 'dracula', name: 'Dracula', colors: [
+    '#21222c', '#ff5555', '#50fa7b', '#f1fa8c', '#bd93f9', '#ff79c6', '#8be9fd', '#f8f8f2',
+    '#6272a4', '#ff6e6e', '#69ff94', '#ffffa5', '#d6acff', '#ff92df', '#a4ffff', '#ffffff',
+  ] },
+  { id: 'nord', name: 'Nord', colors: [
+    '#3b4252', '#bf616a', '#a3be8c', '#ebcb8b', '#81a1c1', '#b48ead', '#88c0d0', '#e5e9f0',
+    '#4c566a', '#bf616a', '#a3be8c', '#ebcb8b', '#81a1c1', '#b48ead', '#8fbcbb', '#eceff4',
+  ] },
+  { id: 'gruvbox-dark', name: 'Gruvbox Dark', colors: [
+    '#282828', '#cc241d', '#98971a', '#d79921', '#458588', '#b16286', '#689d6a', '#a89984',
+    '#928374', '#fb4934', '#b8bb26', '#fabd2f', '#83a598', '#d3869b', '#8ec07c', '#ebdbb2',
+  ] },
+  { id: 'one-dark', name: 'One Dark', colors: [
+    '#21252b', '#e06c75', '#98c379', '#e5c07b', '#61afef', '#c678dd', '#56b6c2', '#abb2bf',
+    '#767676', '#e06c75', '#98c379', '#e5c07b', '#61afef', '#c678dd', '#56b6c2', '#abb2bf',
+  ] },
+  { id: 'monokai', name: 'Monokai', colors: [
+    '#272822', '#f92672', '#a6e22e', '#e6db74', '#fd971f', '#ae81ff', '#66d9ef', '#fdfff1',
+    '#6e7066', '#f92672', '#a6e22e', '#e6db74', '#fd971f', '#ae81ff', '#66d9ef', '#fdfff1',
+  ] },
+  { id: 'tokyo-night', name: 'Tokyo Night', colors: [
+    '#15161e', '#f7768e', '#9ece6a', '#e0af68', '#7aa2f7', '#bb9af7', '#7dcfff', '#a9b1d6',
+    '#414868', '#f7768e', '#9ece6a', '#e0af68', '#7aa2f7', '#9d7cd8', '#7dcfff', '#c0caf5',
+  ] },
+  { id: 'catppuccin-mocha', name: 'Catppuccin Mocha', colors: [
+    '#45475a', '#f38ba8', '#a6e3a1', '#f9e2af', '#89b4fa', '#f5c2e7', '#94e2d5', '#bac2de',
+    '#585b70', '#f38ba8', '#a6e3a1', '#f9e2af', '#89b4fa', '#f5c2e7', '#94e2d5', '#a6adc8',
+  ] },
+  { id: 'rose-pine', name: 'Rosé Pine', colors: [
+    '#26233a', '#eb6f92', '#31748f', '#f6c177', '#9ccfd8', '#c4a7e7', '#ebbcba', '#e0def4',
+    '#6e6a86', '#eb6f92', '#31748f', '#f6c177', '#9ccfd8', '#c4a7e7', '#ebbcba', '#e0def4',
+  ] },
+];
+
+/**
+ * The editor's terminal palettes: core's own (`[]`, nothing stored) first, then one per preset, then the named
+ * schemes.
+ */
 export const TERMINAL_PALETTES: { id: string; name: string; colors: string[] }[] = [
   { id: 'core', name: 'Core', colors: [] },
   ...PRESETS.map((preset) => ({
@@ -243,6 +286,7 @@ export const TERMINAL_PALETTES: { id: string; name: string; colors: string[] }[]
     name: preset.name,
     colors: preset.theme.terminalColors,
   })),
+  ...TERMINAL_SCHEMES,
 ];
 
 const COLOR_ONLY_KEYS = new Set<keyof NebulaTheme>([

@@ -1,16 +1,17 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { faHandPointer, faHouse, faPalette } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { createElement, lazy, Suspense } from 'react';
+import { type ComponentType, createElement, lazy, Suspense } from 'react';
 import { Extension, type ExtensionContext } from 'shared';
 import ProfileCard from './elements/account/ProfileCard.tsx';
 import { withAnnouncementCta, withServerAnnouncements } from './elements/announcements/AnnouncementCta.tsx';
 import AnnouncementCtaTab from './elements/announcements/AnnouncementCtaTab.tsx';
-import { AuthLayout, withFormLinks } from './elements/auth/AuthLayout.tsx';
-import { AuthLogo, AuthScope, LOGIN_PREVIEW_PATH } from './elements/auth/AuthScope.tsx';
+import { AuthLayout, withAuthContent } from './elements/auth/AuthLayout.tsx';
+import { type AuthPreview, AUTH_PREVIEWS, AuthLogo, AuthScope } from './elements/auth/AuthScope.tsx';
 import ConsoleRedirect, { withConsoleFallback } from './elements/console/ConsoleFallback.tsx';
 import ConsoleRouteOrder from './elements/console/ConsoleRouteOrder.tsx';
 import { noteResourceHistory, RESOURCE_HISTORY_PATH } from './elements/console/ConsoleWidgets.tsx';
+import DownloadLogButton from './elements/console/DownloadLogButton.tsx';
 import RouteTrail from './elements/editor/RouteTrail.tsx';
 import EditorKeys from './elements/files/EditorKeys.tsx';
 import ThemeChoiceCard from './elements/library/ThemeChoiceCard.tsx';
@@ -18,10 +19,12 @@ import LiveGuard from './elements/page/LiveGuard.tsx';
 import LocalThemeNotice from './elements/page/LocalThemeNotice.tsx';
 import { hidePageTitle } from './elements/page/PageTitles.tsx';
 import PageTransition from './elements/page/PageTransition.tsx';
+import SkipLink from './elements/page/SkipLink.tsx';
 import BottomNav from './elements/sidebar/BottomNav.tsx';
 import GroupedNav from './elements/sidebar/GroupedNav.tsx';
 import { withNavSearch } from './elements/sidebar/NavSearch.tsx';
 import { RailLogo, RailTip, withRailServer } from './elements/sidebar/Rail.tsx';
+import { withSchemeToggle } from './elements/sidebar/SchemeToggle.tsx';
 import SidebarShell from './elements/sidebar/SidebarShell.tsx';
 import { bootTheme, currentTheme, listenForPreview, savedTheme, startTheme, watchUserTheme } from './lib/apply.ts';
 import { Alert, AppIcon, AuthWrapper, Notification, ServerContentContainer, Sidebar, Spinner } from './lib/core.ts';
@@ -41,8 +44,12 @@ import { getExtTranslations } from './translations.ts';
 // mounts, its boot spinner in the stock colours meanwhile: the cached theme paints as this module loads instead
 bootTheme();
 
-// the preview route is the only place that loads it outside core's own lazy auth router
-const Login = lazy(() => import('@/pages/auth/Login.tsx'));
+// the preview routes are the only place that loads them outside core's own lazy auth router
+const AUTH_PAGES: Record<AuthPreview, ComponentType> = {
+  login: lazy(() => import('@/pages/auth/Login.tsx')),
+  register: lazy(() => import('@/pages/auth/Register.tsx')),
+  forgotPassword: lazy(() => import('@/pages/auth/ForgotPassword.tsx')),
+};
 
 // the admin-only editor (presets, search, share codes, contrast fixes, email preview) loads on its first open, not
 // with every page; buildCss, normalizeTheme and apply.ts stay in the entry chunk for the boot paint
@@ -75,6 +82,8 @@ class DevCaloptreyxMintExtension extends Extension {
     Sidebar.addPropsInterceptor(withNavSearch);
     // the slim rail shows core's server block as an initials tile with icon-only power buttons, named in a tooltip
     Sidebar.addPropsInterceptor(withRailServer);
+    // `schemeToggle`: a light/dark button after core's logo (renders nothing while off)
+    Sidebar.addPropsInterceptor(withSchemeToggle);
     // `sidebarLayout` and `dockPosition`: the shell adds the bars across the content (a render interceptor, so it
     // sees the props above), the slim rail names its links in tooltips and shows the square app icon
     Sidebar.addRenderInterceptor((element, props) => createElement(SidebarShell, { ...props, element }));
@@ -129,21 +138,22 @@ class DevCaloptreyxMintExtension extends Extension {
       createElement(AuthLogo, { fallback: element, className: props.className }),
     );
     // every auth page renders through AuthWrapper: the theme's layout wraps it (the defaults leave it as is)
-    // and support links placed above the form go first in its content
+    // and the theme's heading, support links placed above the form and footer line go into its content
     AuthWrapper.addRenderInterceptor((element) => createElement(AuthLayout, { children: element }));
-    AuthWrapper.addPropsInterceptor(withFormLinks);
+    AuthWrapper.addPropsInterceptor(withAuthContent);
 
-    // auth routes redirect signed in users, so the editor previews the real login page here instead
-    ctx.extensionRegistry.routes.addGlobalRoute({
-      path: LOGIN_PREVIEW_PATH,
-      element: () => createElement(Login),
-    });
+    // auth routes redirect signed in users, so the editor previews the real auth pages here instead
+    for (const [page, path] of Object.entries(AUTH_PREVIEWS) as [AuthPreview, string][]) {
+      ctx.extensionRegistry.routes.addGlobalRoute({ path, element: () => createElement(AUTH_PAGES[page]) });
+    }
 
     // xterm takes its font, cursor and line height from its options, not the CSS, so the theme hands them over
     ctx.extensionRegistry.pages.server.console.xterm
       .addInitHandler(initTerminal)
       .addAfterOpenHandler(attachTerminal)
       .addOnUnmountHandler(detachTerminal);
+    // core's terminal header (every panel since 1.2.1) ends in a 'Download log' button for that terminal's buffer
+    ctx.extensionRegistry.pages.server.console.terminalHeaderRightComponents.appendComponent(DownloadLogButton);
 
     // `mobileEditor`: every Monaco editor gets phone settings on a phone, and the file editor page a row of the
     // keys phone keyboards lack, above the on-screen keyboard
@@ -154,6 +164,8 @@ class DevCaloptreyxMintExtension extends Extension {
       .addOnMountHandler(mountMonacoTheme)
       .addDiffOnMountHandler(mountDiffMonacoTheme);
 
+    // `skipLink`: 'Skip to content' as the first tab stop of every page, registered before the other global slots
+    ctx.extensionRegistry.global.prependComponent(SkipLink);
     // route changes animate the content column; the theme's CSS picks the animation, 'none' has no rule
     ctx.extensionRegistry.global.prependComponent(PageTransition);
     // 'Apply in this browser' (the editor) is on: a corner card says only this browser shows that theme, with Stop

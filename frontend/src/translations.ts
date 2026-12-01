@@ -29,6 +29,7 @@ const translations = defineTranslations({
       inbound: 'Inbound',
       outbound: 'Outbound',
       sftp: 'SFTP',
+      extensions: 'More stats',
     },
     servers: {
       title: 'My Servers',
@@ -60,6 +61,14 @@ const translations = defineTranslations({
         offline: 'Offline',
         suspended: 'Suspended',
         other: 'Other',
+      },
+      filterCount: '{label} ({count})',
+      filterCountAtLeast: '{label} ({count}+)',
+      undo: {
+        stop: 'Stopping {target} in {seconds}s',
+        restart: 'Restarting {target} in {seconds}s',
+        undo: 'Undo',
+        cancelled: 'Cancelled. Nothing was sent.',
       },
       view: {
         list: 'List view',
@@ -158,6 +167,16 @@ const translations = defineTranslations({
       navigation: 'Main menu',
       more: 'More',
     },
+    menuSupport: {
+      label: 'Support',
+    },
+    schemeToggle: {
+      toLight: 'Switch to light mode',
+      toDark: 'Switch to dark mode',
+    },
+    skipLink: {
+      label: 'Skip to content',
+    },
     bottomNav: {
       label: 'Phone navigation',
       menu: 'Menu',
@@ -197,7 +216,9 @@ const translations = defineTranslations({
     },
     console: {
       commands: 'Quick commands',
+      snippets: 'Your snippets',
       connect: 'Connect',
+      downloadLog: 'Download log',
       history: 'Resource history',
       networkIn: 'Network (In)',
       networkOut: 'Network (Out)',
@@ -290,6 +311,18 @@ const translations = defineTranslations({
         unsaved: 'Unsaved changes',
         saved: 'All changes saved',
       },
+      changes: {
+        revert: 'Revert',
+        revertSection: 'Revert {section} to the saved settings',
+        reviewTitle: 'Review changes',
+        reviewDescription:
+          'These sections differ from the saved theme. Revert any you do not want to save, then confirm.',
+        fields: 'Settings changed: {count}',
+        confirm: 'Save changes',
+        keepEditing: 'Keep editing',
+        compare: 'Hold to show the saved theme',
+        comparing: 'Saved theme',
+      },
       more: 'More actions',
       resizePanel: 'Resize the settings panel',
       sections: 'Settings sections',
@@ -322,6 +355,8 @@ const translations = defineTranslations({
         account: 'Account',
         admin: 'Admin',
         login: 'Login page',
+        register: 'Registration page',
+        forgotPassword: 'Forgot password page',
         emails: 'Emails',
       },
       groups: {
@@ -485,7 +520,7 @@ const translations = defineTranslations({
       layoutDescription: 'Drag to reorder, move a card to the other column or hide it.',
       homePhoneOrder: 'Live cards first on phones',
       homePhoneOrderDescription:
-        'Where the two columns stack (phones and narrow windows), show the console and usage right after the banner, then information, network, installed and the links. Turned off, the cards keep the order above, left column first.',
+        'Where the two columns stack (phones and narrow windows), show the console and usage right after the banner, then information, network, more stats, installed and the links. Turned off, the cards keep the order above, left column first.',
       columnEmpty: 'No cards here yet.',
       moveColumn: 'Move to the other column',
       reorderCard: 'Reorder {name}',
@@ -502,14 +537,18 @@ const translations = defineTranslations({
         console: 'Console',
         usage: 'Usage',
         network: 'Network',
+        extensions: 'More stats (from other extensions)',
       },
       login: {
         background: 'Background image URL',
         backgroundDescription: 'Leave empty to use the normal background.',
+        backgroundLight: 'Light mode background image URL',
+        backgroundLightDescription: 'Shown instead in light mode. Leave empty to use the image above in both modes.',
         dim: 'Dim',
         logo: 'Logo URL',
         logoDescription: "Replaces the panel's logo on these pages. Leave empty to keep it.",
-        preview: 'The preview shows the login page as signed out visitors see it.',
+        previewPages:
+          'The preview shows these pages as signed out visitors see them. Its page menu switches between the login, registration and forgot password pages.',
       },
       authLayout: {
         layoutTitle: 'Layout',
@@ -548,6 +587,14 @@ const translations = defineTranslations({
         removeLink: 'Remove link',
         linksPosition: 'Link position',
         mockTitle: 'Login',
+        textsTitle: 'Texts',
+        authTitle: 'Heading',
+        authTitleDescription:
+          'Shown above the form on every login, registration and password page. Plain text, up to {max} characters. Leave empty for none.',
+        authSubtitle: 'Subheading',
+        authSubtitleDescription: 'A line under the heading. Plain text, up to {max} characters.',
+        authFooter: 'Footer line',
+        authFooterDescription: 'A line under the form. Plain text, up to {max} characters.',
       },
       interface: {
         toastStyle: 'Toast style',
@@ -576,6 +623,26 @@ const translations = defineTranslations({
         allowPureBlack: 'Allow Pure Black',
         allowPureBlackDescription:
           "Let users pick Calagopus Panel's Pure Black (OLED) dark variant in the sidebar theme menu. Off keeps Mint's own dark palette.",
+        skipLink: 'Skip to content link',
+        skipLinkDescription:
+          'Keyboard users get a link past the menu to the page content as the first stop on every page. It only shows once focused.',
+        contentWidth: 'Content width',
+        contentWidthDescription:
+          'How wide pages grow on large screens. The narrower widths centre the page: Narrow 1120px, Medium 1360px, Wide 1600px.',
+        contentWidths: {
+          default: 'Full width',
+          narrow: 'Narrow',
+          medium: 'Medium',
+          wide: 'Wide',
+        },
+        tabStyle: 'Page tabs',
+        tabStyleDescription: 'The rows of tabs on admin pages, server settings and other pages with sub pages.',
+        tabStyles: {
+          default: 'Default',
+          pills: 'Pills',
+          segmented: 'Segmented',
+          underline: 'Underline',
+        },
       },
       motion: {
         cardEntrance: 'Card entrance',
@@ -684,7 +751,8 @@ const translations = defineTranslations({
           networkChart: 'Live inbound and outbound traffic graph.',
           extensionCards: 'Stat cards other extensions add to the console.',
           gauges: 'Ring meters for CPU, memory and disk against the server limits.',
-          commands: 'The buttons set under Quick command buttons below; only for users with console access.',
+          commands:
+            "The buttons set under Quick command buttons below, then each user's own command snippets for the server's game; only for users with console access.",
           connect: 'The address and SFTP details with copy buttons, and an SFTP link.',
         },
       },
@@ -696,6 +764,8 @@ const translations = defineTranslations({
           card: 'Card',
           flush: 'Flush',
           glass: 'Glass',
+          window: 'Window',
+          crt: 'CRT',
         },
         height: 'Terminal height',
         heightDescription: 'Fill runs the terminal to the bottom of the window, above the phone bar on phones.',
@@ -795,6 +865,13 @@ const translations = defineTranslations({
           searchBar:
             'A search field that lists servers as you type; in the admin area also every server and user. Its last row opens Quick actions.',
         },
+        schemeToggle: 'Light and dark button',
+        schemeToggleDescription:
+          "A button beside the logo that switches between light and dark mode. It shares its setting with the panel's own theme menu.",
+        menuSupportLinks: 'Support links in the menu',
+        menuSupportLinksDescription:
+          "Lists the Login section's support links at the end of the menu (an icon in the top bar). Links to other sites open in a new tab.",
+        menuSupportLinksEmpty: 'No support links yet: add them in the Login section.',
       },
       serverCards: {
         cardStyle: 'Servers list layout',

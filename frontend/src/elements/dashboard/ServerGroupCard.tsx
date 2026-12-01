@@ -46,7 +46,6 @@ import {
   TextInput,
   Tooltip,
   updateServerGroup,
-  useBulkPowerActions,
   type userServerGroupSchema,
   useSearchablePaginatedTable,
   useToast,
@@ -58,6 +57,7 @@ import { useExtTranslations } from '../../translations.ts';
 import { guardLive } from '../page/LiveGuard.tsx';
 import ServerCard, { GRID_CLASS } from './ServerCard.tsx';
 import { GroupAddServersModal, ServerGroupNameModal } from './ServerGroupModals.tsx';
+import { usePowerUndo } from './usePowerUndo.ts';
 
 export type ServerGroupData = z.infer<typeof userServerGroupSchema>;
 
@@ -109,7 +109,7 @@ export default function ServerGroupCard({
   const { addToast } = useToast();
   const updateStoredGroup = useUserStore((state) => state.updateServerGroup);
   const removeStoredGroup = useUserStore((state) => state.removeServerGroup);
-  const { handleBulkPowerAction, bulkActionLoading } = useBulkPowerActions();
+  const { handleBulkPowerAction, bulkActionLoading } = usePowerUndo();
 
   const [expanded, setExpanded] = useUserSettingMapEntry(EXPANDED_KEY, serverGroup.uuid, expandedSchema, true);
   const [servers, setServers] = useState(getEmptyPaginationSet<Server>());

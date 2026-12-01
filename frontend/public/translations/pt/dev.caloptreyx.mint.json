@@ -26,7 +26,8 @@
       "network": "Rede",
       "inbound": "Entrada",
       "outbound": "Saída",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Mais estatísticas"
     },
     "servers": {
       "title": "Meus Servidores",
@@ -58,6 +59,14 @@
         "offline": "Offline",
         "suspended": "Suspensos",
         "other": "Outros"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Parando {target} em {seconds} s",
+        "restart": "Reiniciando {target} em {seconds} s",
+        "undo": "Desfazer",
+        "cancelled": "Cancelado. Nada foi enviado."
       },
       "view": {
         "list": "Visualização em lista",
@@ -154,6 +163,16 @@
       "navigation": "Menu principal",
       "more": "Mais"
     },
+    "menuSupport": {
+      "label": "Suporte"
+    },
+    "schemeToggle": {
+      "toLight": "Mudar para o modo claro",
+      "toDark": "Mudar para o modo escuro"
+    },
+    "skipLink": {
+      "label": "Pular para o conteúdo"
+    },
     "bottomNav": {
       "label": "Navegação no celular",
       "menu": "Menu"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Comandos rápidos",
+      "snippets": "Seus snippets",
       "connect": "Conectar",
+      "downloadLog": "Transferir registo",
       "history": "Histórico de recursos",
       "networkIn": "Rede (entrada)",
       "networkOut": "Rede (saída)",
@@ -261,9 +282,33 @@
       "previewPage": "Página da prévia",
       "previewDevice": "Largura da prévia",
       "previewScheme": "Esquema de cores da prévia",
+      "previewZoom": "Escalado para {percent}% ({width}px)",
+      "live": {
+        "chip": "Painel ao vivo",
+        "chipDescription": "A pré-visualização é o seu painel real, conectado como você. Botões de energia e comandos nela pedem confirmação e depois são executados de verdade.",
+        "confirmTitle": "Executar isto no painel ao vivo?",
+        "confirmPower": "A pré-visualização é o seu painel real: {action} vai de verdade para o servidor.",
+        "confirmCommand": "A pré-visualização é o seu painel real: o comando \"{command}\" vai de verdade para o servidor.",
+        "confirm": "Executar"
+      },
+      "collapseNav": "Ocultar menu de seções",
+      "expandNav": "Mostrar menu de seções",
+      "expandPreview": "Expandir pré-visualização",
+      "restorePreview": "Mostrar configurações",
       "status": {
         "unsaved": "Alterações não guardadas",
         "saved": "Todas as alterações guardadas"
+      },
+      "changes": {
+        "revert": "Reverter",
+        "revertSection": "Reverter {section} para as configurações salvas",
+        "reviewTitle": "Revisar alterações",
+        "reviewDescription": "Estas seções diferem do tema salvo. Reverta as que você não quer salvar e depois confirme.",
+        "fields": "Configurações alteradas: {count}",
+        "confirm": "Salvar alterações",
+        "keepEditing": "Continuar editando",
+        "compare": "Mantenha pressionado para ver o tema salvo",
+        "comparing": "Tema salvo"
       },
       "more": "Mais ações",
       "resizePanel": "Redimensionar o painel de definições",
@@ -297,6 +342,8 @@
         "account": "Conta",
         "admin": "Admin",
         "login": "Página de login",
+        "register": "Página de registo",
+        "forgotPassword": "Página de palavra-passe esquecida",
         "emails": "E-mails"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL da imagem do ícone",
       "layoutDescription": "Arraste para reordenar, mover um card para a outra coluna ou ocultá-lo.",
       "homePhoneOrder": "Cartões ao vivo primeiro no celular",
-      "homePhoneOrderDescription": "Onde as duas colunas se empilham (celulares e janelas estreitas), mostra o console e o uso logo após o banner, depois informações, rede, instalado e os links. Desligado, os cartões mantêm a ordem acima, coluna esquerda primeiro.",
+      "homePhoneOrderDescription": "Onde as duas colunas se empilham (celulares e janelas estreitas), mostra o console e o uso logo após o banner, depois informações, rede, mais estatísticas, instalado e os links. Desligado, os cartões mantêm a ordem acima, coluna esquerda primeiro.",
       "columnEmpty": "Nenhum card aqui ainda.",
       "moveColumn": "Mover para a outra coluna",
       "reorderCard": "Reordenar {name}",
@@ -470,15 +517,18 @@
         "articles": "Links de primeiros passos",
         "console": "Console",
         "usage": "Uso",
-        "network": "Rede"
+        "network": "Rede",
+        "extensions": "Mais estatísticas (de outras extensões)"
       },
       "login": {
         "background": "URL da imagem de fundo",
         "backgroundDescription": "Deixe vazio para usar o fundo normal.",
+        "backgroundLight": "URL da imagem de fundo no modo claro",
+        "backgroundLightDescription": "Mostrada em vez da outra no modo claro. Deixe vazio para usar a imagem acima nos dois modos.",
         "dim": "Escurecimento",
         "logo": "URL do logo",
         "logoDescription": "Substitui o logo do painel nestas páginas. Deixe vazio para mantê-lo.",
-        "preview": "A prévia mostra a página de login como os visitantes não logados a veem."
+        "previewPages": "A pré-visualização mostra estas páginas como os visitantes sem sessão iniciada as veem. O menu de páginas alterna entre as páginas de início de sessão, registo e palavra-passe esquecida."
       },
       "authLayout": {
         "layoutTitle": "Layout",
@@ -514,7 +564,14 @@
         "addLink": "Adicionar link",
         "removeLink": "Remover link",
         "linksPosition": "Posição dos links",
-        "mockTitle": "Login"
+        "mockTitle": "Login",
+        "textsTitle": "Textos",
+        "authTitle": "Título",
+        "authTitleDescription": "Mostrado acima do formulário em todas as páginas de início de sessão, registo e palavra-passe. Texto simples, até {max} caracteres. Deixe vazio para nenhum.",
+        "authSubtitle": "Subtítulo",
+        "authSubtitleDescription": "Uma linha sob o título. Texto simples, até {max} caracteres.",
+        "authFooter": "Linha de rodapé",
+        "authFooterDescription": "Uma linha sob o formulário. Texto simples, até {max} caracteres."
       },
       "interface": {
         "toastStyle": "Estilo das notificações",
@@ -540,7 +597,25 @@
         "mobileEditor": "Editor de arquivos para celular",
         "mobileEditorDescription": "Nos celulares, o editor de código quebra as linhas, esconde o minimapa e os pop-ups, usa uma fonte de 16px e ganha uma fileira de teclas acima do teclado: desfazer, recuo, localizar, símbolos e setas. No desktop nada muda.",
         "allowPureBlack": "Permitir Pure Black",
-        "allowPureBlackDescription": "Permite que os usuários escolham a variante escura Pure Black (OLED) do Calagopus Panel no menu de temas da barra lateral. Desativado mantém a paleta escura própria do Mint."
+        "allowPureBlackDescription": "Permite que os usuários escolham a variante escura Pure Black (OLED) do Calagopus Panel no menu de temas da barra lateral. Desativado mantém a paleta escura própria do Mint.",
+        "skipLink": "Link para pular para o conteúdo",
+        "skipLinkDescription": "Quem usa o teclado ganha, como primeira parada de cada página, um link que pula o menu e vai ao conteúdo. Ele só aparece quando recebe o foco.",
+        "contentWidth": "Largura do conteúdo",
+        "contentWidthDescription": "O quanto as páginas se alargam em telas grandes. As larguras menores centralizam a página: Estreita 1120px, Média 1360px, Larga 1600px.",
+        "contentWidths": {
+          "default": "Largura total",
+          "narrow": "Estreita",
+          "medium": "Média",
+          "wide": "Larga"
+        },
+        "tabStyle": "Abas da página",
+        "tabStyleDescription": "As fileiras de abas nas páginas de administração, nas configurações do servidor e em outras páginas com subpáginas.",
+        "tabStyles": {
+          "default": "Padrão",
+          "pills": "Pílulas",
+          "segmented": "Segmentado",
+          "underline": "Sublinhado"
+        }
       },
       "motion": {
         "cardEntrance": "Entrada dos cards",
@@ -643,7 +718,7 @@
           "networkChart": "Gráfico ao vivo do tráfego de entrada e saída.",
           "extensionCards": "Cards de estatísticas que outras extensões adicionam ao console.",
           "gauges": "Medidores em anel de CPU, memória e disco em relação aos limites do servidor.",
-          "commands": "Os botões definidos em \"Botões de comandos rápidos\" abaixo; apenas para usuários com acesso ao console.",
+          "commands": "Os botões definidos em \"Botões de comandos rápidos\" abaixo e, depois, os snippets de comandos de cada usuário para o jogo do servidor; apenas para usuários com acesso ao console.",
           "connect": "O endereço e os dados de SFTP com botões de copiar, e um link SFTP."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Card",
           "flush": "Rente",
-          "glass": "Vidro"
+          "glass": "Vidro",
+          "window": "Janela",
+          "crt": "CRT"
         },
         "height": "Altura do terminal",
         "heightDescription": "Preencher estende o terminal até o fim da janela, acima da barra do celular nos celulares.",
@@ -747,7 +824,12 @@
           "palette": "O botão de Ações rápidas do painel. O seletor de servidores dele fica na parte inferior do menu.",
           "serverSelector": "Um menu suspenso para ir a outro servidor, no topo do menu em vez de Ações rápidas.",
           "searchBar": "Um campo de pesquisa que lista servidores enquanto você digita; na área de admin, também todos os servidores e usuários. A última linha abre as Ações rápidas."
-        }
+        },
+        "schemeToggle": "Botão claro e escuro",
+        "schemeToggleDescription": "Um botão ao lado do logo que alterna entre o modo claro e o escuro. Ele compartilha a configuração com o menu de tema do próprio painel.",
+        "menuSupportLinks": "Links de suporte no menu",
+        "menuSupportLinksDescription": "Mostra os links de suporte da seção Página de login no fim do menu (um ícone na barra superior). Links para outros sites abrem em uma nova aba.",
+        "menuSupportLinksEmpty": "Ainda não há links de suporte: adicione-os na seção Página de login."
       },
       "serverCards": {
         "cardStyle": "Layout da lista de servidores",
@@ -811,19 +893,6 @@
         "empty": "O menu de administração ainda não carregou.",
         "reset": "Voltar à ordem do painel"
       },
-      "previewZoom": "Escalado para {percent}% ({width}px)",
-      "live": {
-        "chip": "Painel ao vivo",
-        "chipDescription": "A pré-visualização é o seu painel real, conectado como você. Botões de energia e comandos nela pedem confirmação e depois são executados de verdade.",
-        "confirmTitle": "Executar isto no painel ao vivo?",
-        "confirmPower": "A pré-visualização é o seu painel real: {action} vai de verdade para o servidor.",
-        "confirmCommand": "A pré-visualização é o seu painel real: o comando \"{command}\" vai de verdade para o servidor.",
-        "confirm": "Executar"
-      },
-      "collapseNav": "Ocultar menu de seções",
-      "expandNav": "Mostrar menu de seções",
-      "expandPreview": "Expandir pré-visualização",
-      "restorePreview": "Mostrar configurações",
       "email": {
         "enabled": "Usar modelos de e-mail do Mint",
         "enabledDescription": "Desativado por padrão. Quando ativado, o Mint salva seu layout nos modelos de e-mail do painel e mantém as cores alinhadas ao tema. Desativar restaura os modelos padrão do painel. Modelos editados manualmente em Admin → Configurações → Modelos de e-mail nunca são alterados.",
@@ -855,6 +924,12 @@
         "footer": "Nota de rodapé",
         "footerDescription": "Linha curta opcional exibida abaixo do cartão do e-mail (até {max} caracteres).",
         "adminHint": "Edite textos, traduções ou HTML por modelo em Admin → Configurações → Modelos de e-mail. O Mint nunca sobrescreve modelos editados manualmente, a menos que você escolha \"Usar layout do Mint\".",
+        "overridesTitle": "Alguns modelos não usam o layout do Mint",
+        "overridesDescription": "Estes modelos têm HTML próprio salvo, ou foram redefinidos para o padrão do painel, em Admin → Configurações → Modelos de e-mail, então os e-mails enviados não usam o layout do Mint: {templates}.",
+        "overridesReset": "Usar layout do Mint",
+        "overridesResetTitle": "Usar o layout de e-mail do Mint",
+        "overridesResetConfirm": "Substituir o HTML de {templates} pelo layout do Mint? Assuntos, chaves de ativação e variáveis de texto são mantidos.",
+        "overridesResetDone": "Estes modelos de e-mail agora usam o layout do Mint.",
         "previewFrame": "Pré-visualização do e-mail",
         "previewTemplate": "Modelo de e-mail",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Removido do servidor",
           "server_installed": "Servidor instalado",
           "server_restored": "Servidor restaurado"
-        },
-        "overridesTitle": "Alguns modelos não usam o layout do Mint",
-        "overridesDescription": "Estes modelos têm HTML próprio salvo, ou foram redefinidos para o padrão do painel, em Admin → Configurações → Modelos de e-mail, então os e-mails enviados não usam o layout do Mint: {templates}.",
-        "overridesReset": "Usar layout do Mint",
-        "overridesResetTitle": "Usar o layout de e-mail do Mint",
-        "overridesResetConfirm": "Substituir o HTML de {templates} pelo layout do Mint? Assuntos, chaves de ativação e variáveis de texto são mantidos.",
-        "overridesResetDone": "Estes modelos de e-mail agora usam o layout do Mint."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Parar de oferecer aos usuários",
       "offered": "Oferecido aos usuários",
       "apply": "Aplicar {name}",
+      "applyAction": "Aplicar",
+      "active": "Ativo",
+      "kindColours": "Cores",
+      "kindFull": "Estilo completo",
+      "offeredCount": "{count} oferecidos aos usuários",
+      "saveBehaviorHint": "Clicar em uma predefinição atualiza o rascunho. Oferecê-la aos usuários, no menu dela, salva na hora.",
+      "includeLayout": "Incluir layout de navegação",
+      "includeLayoutDescription": "Desligado mantém o layout da barra lateral do rascunho, o dock, a navegação no celular, a pesquisa, o estilo dos links do menu e as seções do menu.",
+      "applied": "{name} aplicado. Alterado: {sections}.",
+      "appliedNothing": "{name} aplicado. Nada mudou.",
       "overwrite": "Salvar rascunho nesta predefinição",
       "overwriteTitle": "Salvar rascunho na predefinição",
       "overwriteConfirm": "Substituir a aparência de {name} pelo rascunho atual? Os usuários que a escolheram verão a nova aparência.",
@@ -921,17 +1000,7 @@
         "label": "Seu tema",
         "description": "Como o painel aparece para você. Só você vê, em todos os dispositivos em que fizer login.",
         "default": "Padrão do painel"
-      },
-      "applyAction": "Aplicar",
-      "active": "Ativo",
-      "kindColours": "Cores",
-      "kindFull": "Estilo completo",
-      "offeredCount": "{count} oferecidos aos usuários",
-      "saveBehaviorHint": "Clicar em uma predefinição atualiza o rascunho. Oferecê-la aos usuários, no menu dela, salva na hora.",
-      "includeLayout": "Incluir layout de navegação",
-      "includeLayoutDescription": "Desligado mantém o layout da barra lateral do rascunho, o dock, a navegação no celular, a pesquisa, o estilo dos links do menu e as seções do menu.",
-      "applied": "{name} aplicado. Alterado: {sections}.",
-      "appliedNothing": "{name} aplicado. Nada mudou."
+      }
     },
     "share": {
       "copyCode": "Copiar código de compartilhamento",

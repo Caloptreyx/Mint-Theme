@@ -8,7 +8,13 @@ import { contrastIssues, MIN_TEXT_CONTRAST, MIN_UI_CONTRAST } from '../frontend/
 import { buildCss } from '../frontend/src/lib/css/index.ts';
 import { PAGE_ANIMATIONS } from '../frontend/src/lib/css/motion.ts';
 import { normalizeTheme, withUserTheme } from '../frontend/src/lib/normalize.ts';
-import { isFullStylePreset, PRESETS, presetMatchesTheme, TERMINAL_PALETTES } from '../frontend/src/lib/presets.ts';
+import {
+  isFullStylePreset,
+  PRESETS,
+  presetMatchesTheme,
+  TERMINAL_PALETTES,
+  TERMINAL_SCHEMES,
+} from '../frontend/src/lib/presets.ts';
 import {
   AUTH_LAYOUTS,
   AUTH_POSITIONS,
@@ -24,6 +30,8 @@ import {
   HOME_CARDS,
   HOME_PHONE_ORDERS,
   MAX_ARTICLES,
+  MAX_AUTH_TEXT,
+  MAX_AUTH_TITLE,
   MAX_SUPPORT_LINKS,
   MONO_FONTS,
   MOBILE_NAVS,
@@ -64,7 +72,14 @@ const OPTIONAL_COLORS = [
   'chartOne',
   'chartTwo',
 ] as const;
-const URL_FIELDS = ['backgroundImage', 'homeBanner', 'loginBackground', 'loginLogo', 'favicon'] as const;
+const URL_FIELDS = [
+  'backgroundImage',
+  'homeBanner',
+  'loginBackground',
+  'loginBackgroundLight',
+  'loginLogo',
+  'favicon',
+] as const;
 
 const BAD_COLORS: unknown[] = [
   '#abc',
@@ -609,8 +624,16 @@ describe('buildCss', () => {
 
       const theme = normalizeTheme(hostile);
       const serialized = JSON.stringify(theme);
-      // article titles and the email footer are plain text (never placed in CSS), so they may carry the payload; nothing else may
-      const { articles: _articles, emailFooter: _emailFooter, ...styled } = theme;
+      // article titles, the email footer and the sign-in texts are plain text (never placed in CSS), so they may carry
+      // the payload; nothing else may
+      const {
+        articles: _articles,
+        emailFooter: _emailFooter,
+        authTitle: _authTitle,
+        authSubtitle: _authSubtitle,
+        authFooter: _authFooter,
+        ...styled
+      } = theme;
       assert.equal(JSON.stringify(styled).includes(MARK), false, JSON.stringify(styled));
       assert.ok(serialized.length > 0);
 
@@ -1019,6 +1042,10 @@ describe('auth pages', () => {
       assert.equal(theme.authLogoPosition, 'aboveForm');
       assert.deepEqual(theme.supportLinks, []);
       assert.equal(theme.supportLinksPosition, 'header');
+      assert.equal(theme.authTitle, '');
+      assert.equal(theme.authSubtitle, '');
+      assert.equal(theme.authFooter, '');
+      assert.equal(theme.loginBackgroundLight, '');
     }
   });
 
@@ -1104,6 +1131,47 @@ describe('auth pages', () => {
     assert.equal(out.authLogoPosition, 'header');
     assert.deepEqual(out.supportLinks, [link({ icon: 'discord' })]);
     assert.equal(out.supportLinksPosition, 'aboveForm');
+  });
+
+  test('the heading, subheading and footer are one trimmed line of plain text, cut by code points', () => {
+    const limits = { authTitle: MAX_AUTH_TITLE, authSubtitle: MAX_AUTH_TEXT, authFooter: MAX_AUTH_TEXT } as const;
+    for (const [field, max] of Object.entries(limits) as [keyof typeof limits, number][]) {
+      assert.equal(normalizeTheme({ [field]: 'x'.repeat(max + 50) })[field], 'x'.repeat(max), field);
+      // an emoji counts once and is never cut in half
+      assert.equal(normalizeTheme({ [field]: `a${'🚀'.repeat(max)}` })[field], `a${'🚀'.repeat(max - 1)}`, field);
+      assert.equal(normalizeTheme({ [field]: '  Welcome back \u0007\n' })[field], 'Welcome back', field);
+      assert.equal(normalizeTheme({ [field]: 'one\r\ntwo\tthree' })[field], 'onetwothree', field);
+      // markup stays text: React renders it, nothing parses it
+      assert.equal(normalizeTheme({ [field]: '<b>Hi</b>' })[field], '<b>Hi</b>', field);
+      // a cut that ends on a space is trimmed, so normalising again changes nothing and the editor's unsaved check
+      // settles
+      const cut = normalizeTheme({ [field]: `${'y'.repeat(max - 1)} z` });
+      assert.equal(cut[field], 'y'.repeat(max - 1), field);
+      assert.deepEqual(normalizeTheme(JSON.parse(JSON.stringify(cut))), cut);
+      const d = { ...DEFAULT_THEME, [field]: 'Kept' };
+      for (const bad of [42, null, true, ['x'], { text: 'x' }]) {
+        assert.equal(normalizeTheme({ [field]: bad }, d)[field], 'Kept', `${field} ${String(bad)}`);
+      }
+      assert.equal(normalizeTheme({ [field]: '' }, d)[field], '', field);
+    }
+  });
+
+  test('light mode gets its own login image only when one is set', () => {
+    const LIGHT = 'html:root.nebula-auth[data-mantine-color-scheme="light"]{';
+    assert.equal(buildCss(DEFAULT_THEME).includes('nebula-auth'), false);
+    // without it the dark image shows in both schemes, as before the option existed
+    assert.equal(buildCss(normalizeTheme({ loginBackground: '/dark.png' })).includes(LIGHT), false);
+
+    const both = buildCss(
+      normalizeTheme({ loginBackground: '/dark.png', loginBackgroundLight: '/light.png', loginDim: 30 }),
+    );
+    assert.match(both, /html:root\.nebula-auth\{[^}]*30%[^}]*url\("\/dark\.png"\);\}/);
+    assert.match(both.slice(both.indexOf(LIGHT)), /^[^}]*30%[^}]*url\("\/light\.png"\);\}/);
+
+    // a light image alone leaves dark mode on the panel background as today
+    const lightOnly = buildCss(normalizeTheme({ loginBackgroundLight: '/light.png' }));
+    assert.ok(lightOnly.includes(LIGHT));
+    assert.equal(lightOnly.includes('html:root.nebula-auth{'), false);
   });
 });
 
@@ -2022,12 +2090,13 @@ describe('built-in presets', () => {
     }
   });
 
-  test('the editor\'s palettes are core\'s first, then one per preset', () => {
+  test('the editor\'s palettes are core\'s first, then one per preset, then the named schemes', () => {
     assert.deepEqual(TERMINAL_PALETTES[0], { id: 'core', name: 'Core', colors: [] });
     assert.deepEqual(
-      TERMINAL_PALETTES.slice(1).map(({ name, colors }) => ({ name, colors })),
+      TERMINAL_PALETTES.slice(1, PRESETS.length + 1).map(({ name, colors }) => ({ name, colors })),
       PRESETS.map((preset) => ({ name: preset.name, colors: preset.theme.terminalColors })),
     );
+    assert.deepEqual(TERMINAL_PALETTES.slice(PRESETS.length + 1), TERMINAL_SCHEMES);
     assert.equal(new Set(TERMINAL_PALETTES.map((palette) => palette.id)).size, TERMINAL_PALETTES.length);
   });
 

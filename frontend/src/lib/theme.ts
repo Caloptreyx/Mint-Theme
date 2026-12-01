@@ -81,8 +81,29 @@ export interface SupportLink {
 
 export const MAX_SUPPORT_LINKS = 4;
 export const MAX_SUPPORT_LINK_LABEL = 30;
+export const MAX_AUTH_TITLE = 80;
+export const MAX_AUTH_TEXT = 200;
 
-export const HOME_CARDS = ['information', 'installed', 'articles', 'console', 'usage', 'network'] as const;
+/** Page tab rows (core's sub navigation): 'default' is core's own underlined Mantine tabs. */
+export const TAB_STYLES = ['default', 'pills', 'segmented', 'underline'] as const;
+export type TabStyle = (typeof TAB_STYLES)[number];
+/**
+ * The page content's maximum width, centred: 'default' is core's, which fills the column at any width, so every other
+ * option is a cap (`CONTENT_MAX_WIDTH` in lib/css/page.ts).
+ */
+export const CONTENT_WIDTHS = ['default', 'narrow', 'medium', 'wide'] as const;
+export type ContentWidth = (typeof CONTENT_WIDTHS)[number];
+
+/** `extensions` holds other extensions' stat cards and blocks (core's `statCards`/`statBlocks`), hidden while empty. */
+export const HOME_CARDS = [
+  'information',
+  'installed',
+  'articles',
+  'console',
+  'usage',
+  'network',
+  'extensions',
+] as const;
 export type HomeCardId = (typeof HOME_CARDS)[number];
 export type HomeColumn = 'left' | 'right';
 /**
@@ -106,6 +127,7 @@ export const DEFAULT_LAYOUT: HomeCard[] = [
   { id: 'console', column: 'right', enabled: true },
   { id: 'usage', column: 'right', enabled: true },
   { id: 'network', column: 'right', enabled: true },
+  { id: 'extensions', column: 'right', enabled: true },
 ];
 
 /** Console page pieces; the terminal is fixed in the middle, these go in the slots around it. */
@@ -134,8 +156,11 @@ export const DEFAULT_CONSOLE_LAYOUT: ConsoleLayout = {
   bottom: ['extensionCards', 'cpuChart', 'memoryChart', 'networkChart'],
 };
 
-/** Around core's terminal: 'card' is core's card, 'flush' drops its fill, border and padding, 'glass' blurs. */
-export const TERMINAL_FRAMES = ['card', 'flush', 'glass'] as const;
+/**
+ * Around core's terminal: 'card' is core's card, 'flush' drops its fill, border and padding, 'glass' blurs, 'window'
+ * adds a title bar with three dots, 'crt' a curved dark screen with scanlines.
+ */
+export const TERMINAL_FRAMES = ['card', 'flush', 'glass', 'window', 'crt'] as const;
 export type TerminalFrame = (typeof TERMINAL_FRAMES)[number];
 /** 'auto' is the console's 62vh; 'fill' runs to the bottom of the window, 'tall' is a taller fixed height. */
 export const TERMINAL_HEIGHTS = ['auto', 'fill', 'tall'] as const;
@@ -288,6 +313,22 @@ export interface NebulaTheme {
   authLogoPosition: AuthPosition;
   supportLinks: SupportLink[];
   supportLinksPosition: AuthPosition;
+  /** Auth pages: a heading and a line above the form and a line under it; '' shows nothing (core's look). */
+  authTitle: string;
+  authSubtitle: string;
+  authFooter: string;
+  /** The auth pages' image in light mode; '' uses `loginBackground` in both schemes. */
+  loginBackgroundLight: string;
+  /** Also lists `supportLinks` at the end of the side menu (every signed in page). */
+  menuSupportLinks: boolean;
+  /** A light/dark button in the navigation (sidebar header, top bar, rail). */
+  schemeToggle: boolean;
+  /** Core's page tab rows. */
+  tabStyle: TabStyle;
+  /** The page content's maximum width. */
+  contentWidth: ContentWidth;
+  /** A 'Skip to content' link, shown when focused by keyboard, as the page's first tab stop. */
+  skipLink: boolean;
   /** The servers list's default view before a user toggles their own locally. */
   serverListView: ServerListView;
   /** The servers grid's cards; the grid's columns follow the style. */
@@ -400,6 +441,15 @@ export const DEFAULT_THEME: NebulaTheme = {
   authLogoPosition: 'aboveForm',
   supportLinks: [],
   supportLinksPosition: 'header',
+  authTitle: '',
+  authSubtitle: '',
+  authFooter: '',
+  loginBackgroundLight: '',
+  menuSupportLinks: false,
+  schemeToggle: false,
+  tabStyle: 'default',
+  contentWidth: 'default',
+  skipLink: false,
   serverListView: 'list',
   serverCardStyle: 'default',
   tableStyle: 'table',
@@ -476,6 +526,7 @@ export const USER_THEME_FIELDS: readonly (keyof NebulaTheme)[] = [
   'pageTitles',
   'boxStyle',
   'statStyle',
+  'tabStyle',
   'serverListView',
   'serverCardStyle',
   'tableStyle',

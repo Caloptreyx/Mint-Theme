@@ -26,7 +26,8 @@
       "network": "Nätverk",
       "inbound": "Inkommande",
       "outbound": "Utgående",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Mer statistik"
     },
     "servers": {
       "title": "Mina servrar",
@@ -58,6 +59,14 @@
         "offline": "Offline",
         "suspended": "Suspenderade",
         "other": "Övriga"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Stoppar {target} om {seconds} s",
+        "restart": "Startar om {target} om {seconds} s",
+        "undo": "Ångra",
+        "cancelled": "Avbrutet. Inget skickades."
       },
       "view": {
         "list": "Listvy",
@@ -154,6 +163,16 @@
       "navigation": "Huvudmeny",
       "more": "Mer"
     },
+    "menuSupport": {
+      "label": "Support"
+    },
+    "schemeToggle": {
+      "toLight": "Byt till ljust läge",
+      "toDark": "Byt till mörkt läge"
+    },
+    "skipLink": {
+      "label": "Hoppa till innehållet"
+    },
     "bottomNav": {
       "label": "Mobilnavigering",
       "menu": "Meny"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Snabbkommandon",
+      "snippets": "Dina snippets",
       "connect": "Anslut",
+      "downloadLog": "Ladda ned logg",
       "history": "Resurshistorik",
       "networkIn": "Nätverk (in)",
       "networkOut": "Nätverk (ut)",
@@ -261,9 +282,33 @@
       "previewPage": "Sida att förhandsvisa",
       "previewDevice": "Bredd på förhandsvisning",
       "previewScheme": "Färgschema för förhandsvisning",
+      "previewZoom": "Skalad till {percent}% ({width}px)",
+      "live": {
+        "chip": "Livepanel",
+        "chipDescription": "Förhandsvisningen är din riktiga panel, inloggad som du. Strömknappar och kommandon i den frågar först och körs sedan på riktigt.",
+        "confirmTitle": "Köra detta på livepanelen?",
+        "confirmPower": "Förhandsvisningen är din riktiga panel: {action} går på riktigt till servern.",
+        "confirmCommand": "Förhandsvisningen är din riktiga panel: kommandot \"{command}\" går på riktigt till servern.",
+        "confirm": "Kör"
+      },
+      "collapseNav": "Dölj sektionsmeny",
+      "expandNav": "Visa sektionsmeny",
+      "expandPreview": "Expandera förhandsgranskning",
+      "restorePreview": "Visa inställningar",
       "status": {
         "unsaved": "Osparade ändringar",
         "saved": "Alla ändringar sparade"
+      },
+      "changes": {
+        "revert": "Återställ",
+        "revertSection": "Återställ {section} till de sparade inställningarna",
+        "reviewTitle": "Granska ändringar",
+        "reviewDescription": "De här avsnitten skiljer sig från det sparade temat. Återställ dem du inte vill spara och bekräfta sedan.",
+        "fields": "Ändrade inställningar: {count}",
+        "confirm": "Spara ändringar",
+        "keepEditing": "Fortsätt redigera",
+        "compare": "Håll nedtryckt för att visa det sparade temat",
+        "comparing": "Sparat tema"
       },
       "more": "Fler åtgärder",
       "resizePanel": "Ändra storlek på inställningspanelen",
@@ -297,6 +342,8 @@
         "account": "Konto",
         "admin": "Admin",
         "login": "Inloggningssida",
+        "register": "Registreringssida",
+        "forgotPassword": "Sida för glömt lösenord",
         "emails": "E-post"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL till ikonbild",
       "layoutDescription": "Dra för att ändra ordning, flytta ett kort till den andra kolumnen eller dölj det.",
       "homePhoneOrder": "Livekort först i mobilen",
-      "homePhoneOrderDescription": "Där de två kolumnerna staplas (mobiler och smala fönster) visas konsol och användning direkt efter bannern, sedan information, nätverk, installerat och länkarna. Avstängt behåller korten ordningen ovan, vänster kolumn först.",
+      "homePhoneOrderDescription": "Där de två kolumnerna staplas (mobiler och smala fönster) visas konsol och användning direkt efter bannern, sedan information, nätverk, mer statistik, installerat och länkarna. Avstängt behåller korten ordningen ovan, vänster kolumn först.",
       "columnEmpty": "Inga kort här än.",
       "moveColumn": "Flytta till den andra kolumnen",
       "reorderCard": "Ändra ordning på {name}",
@@ -470,15 +517,18 @@
         "articles": "Kom igång-länkar",
         "console": "Konsol",
         "usage": "Användning",
-        "network": "Nätverk"
+        "network": "Nätverk",
+        "extensions": "Mer statistik (från andra tillägg)"
       },
       "login": {
         "background": "URL till bakgrundsbild",
         "backgroundDescription": "Lämna tomt för att använda den vanliga bakgrunden.",
+        "backgroundLight": "URL till bakgrundsbild i ljust läge",
+        "backgroundLightDescription": "Visas i stället i ljust läge. Lämna tomt för att använda bilden ovan i båda lägena.",
         "dim": "Nedtoning",
         "logo": "Logotyp-URL",
         "logoDescription": "Ersätter panelens logotyp på dessa sidor. Lämna tomt för att behålla den.",
-        "preview": "Förhandsvisningen visar inloggningssidan så som utloggade besökare ser den."
+        "previewPages": "Förhandsvisningen visar de här sidorna som utloggade besökare ser dem. Dess sidmeny växlar mellan inloggnings-, registrerings- och glömt lösenord-sidan."
       },
       "authLayout": {
         "layoutTitle": "Layout",
@@ -514,7 +564,14 @@
         "addLink": "Lägg till länk",
         "removeLink": "Ta bort länk",
         "linksPosition": "Länkarnas placering",
-        "mockTitle": "Logga in"
+        "mockTitle": "Logga in",
+        "textsTitle": "Texter",
+        "authTitle": "Rubrik",
+        "authTitleDescription": "Visas ovanför formuläret på varje inloggnings-, registrerings- och lösenordssida. Vanlig text, upp till {max} tecken. Lämna tomt för ingen.",
+        "authSubtitle": "Underrubrik",
+        "authSubtitleDescription": "En rad under rubriken. Vanlig text, upp till {max} tecken.",
+        "authFooter": "Sidfotsrad",
+        "authFooterDescription": "En rad under formuläret. Vanlig text, upp till {max} tecken."
       },
       "interface": {
         "toastStyle": "Notisstil",
@@ -540,7 +597,25 @@
         "mobileEditor": "Mobilvänlig filredigerare",
         "mobileEditorDescription": "På telefoner radbryter kodredigeraren rader, döljer minikartan och popup-fönster, använder ett 16px-teckensnitt och får en rad tangenter ovanför tangentbordet: ångra, indrag, sök, symboler och pilar. Datorer förblir som de är.",
         "allowPureBlack": "Tillåt Pure Black",
-        "allowPureBlackDescription": "Låt användare välja Calagopus Panels mörka Pure Black-variant (OLED) i sidomenyns temameny. Avstängt behåller Mints egen mörka palett."
+        "allowPureBlackDescription": "Låt användare välja Calagopus Panels mörka Pure Black-variant (OLED) i sidomenyns temameny. Avstängt behåller Mints egen mörka palett.",
+        "skipLink": "Länk för att hoppa till innehållet",
+        "skipLinkDescription": "Tangentbordsanvändare får en länk förbi menyn till sidans innehåll som första stopp på varje sida. Den syns bara när den har fokus.",
+        "contentWidth": "Innehållsbredd",
+        "contentWidthDescription": "Hur breda sidorna blir på stora skärmar. De smalare bredderna centrerar sidan: Smal 1120px, Mellan 1360px, Bred 1600px.",
+        "contentWidths": {
+          "default": "Full bredd",
+          "narrow": "Smal",
+          "medium": "Mellan",
+          "wide": "Bred"
+        },
+        "tabStyle": "Sidflikar",
+        "tabStyleDescription": "Raderna med flikar på adminsidor, serverinställningar och andra sidor med undersidor.",
+        "tabStyles": {
+          "default": "Standard",
+          "pills": "Piller",
+          "segmented": "Segmenterad",
+          "underline": "Understruken"
+        }
       },
       "motion": {
         "cardEntrance": "Kortintåg",
@@ -643,7 +718,7 @@
           "networkChart": "Graf över inkommande och utgående trafik i realtid.",
           "extensionCards": "Statistikkort som andra tillägg lägger till i konsolen.",
           "gauges": "Ringmätare för CPU, minne och disk mot serverns gränser.",
-          "commands": "Knapparna som anges under Snabbkommandoknappar nedan; bara för användare med konsolåtkomst.",
+          "commands": "Knapparna som anges under Snabbkommandoknappar nedan, sedan varje användares egna kommando-snippets för serverns spel; bara för användare med konsolåtkomst.",
           "connect": "Adressen och SFTP-uppgifterna med kopieringsknappar, samt en SFTP-länk."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Kort",
           "flush": "Kant i kant",
-          "glass": "Glas"
+          "glass": "Glas",
+          "window": "Fönster",
+          "crt": "CRT"
         },
         "height": "Terminalhöjd",
         "heightDescription": "Fyll låter terminalen gå till fönstrets botten, ovanför mobilfältet i mobiler.",
@@ -747,7 +824,12 @@
           "palette": "Panelens knapp för Snabbåtgärder. Dess serverväxlare stannar längst ned i menyn.",
           "serverSelector": "En rullgardinsmeny för att hoppa till en annan server, högst upp i menyn i stället för Snabbåtgärder.",
           "searchBar": "Ett sökfält som listar servrar medan du skriver; i adminområdet även alla servrar och användare. Dess sista rad öppnar Snabbåtgärder."
-        }
+        },
+        "schemeToggle": "Knapp för ljust och mörkt",
+        "schemeToggleDescription": "En knapp bredvid logotypen som växlar mellan ljust och mörkt läge. Den delar inställning med panelens egen temameny.",
+        "menuSupportLinks": "Supportlänkar i menyn",
+        "menuSupportLinksDescription": "Visar supportlänkarna från avsnittet Inloggningssida sist i menyn (en ikon i toppfältet). Länkar till andra webbplatser öppnas i en ny flik.",
+        "menuSupportLinksEmpty": "Inga supportlänkar ännu: lägg till dem under Inloggningssida."
       },
       "serverCards": {
         "cardStyle": "Layout för serverlistan",
@@ -811,19 +893,6 @@
         "empty": "Adminmenyn har inte laddats än.",
         "reset": "Tillbaka till panelens ordning"
       },
-      "previewZoom": "Skalad till {percent}% ({width}px)",
-      "live": {
-        "chip": "Livepanel",
-        "chipDescription": "Förhandsvisningen är din riktiga panel, inloggad som du. Strömknappar och kommandon i den frågar först och körs sedan på riktigt.",
-        "confirmTitle": "Köra detta på livepanelen?",
-        "confirmPower": "Förhandsvisningen är din riktiga panel: {action} går på riktigt till servern.",
-        "confirmCommand": "Förhandsvisningen är din riktiga panel: kommandot \"{command}\" går på riktigt till servern.",
-        "confirm": "Kör"
-      },
-      "collapseNav": "Dölj sektionsmeny",
-      "expandNav": "Visa sektionsmeny",
-      "expandPreview": "Expandera förhandsgranskning",
-      "restorePreview": "Visa inställningar",
       "email": {
         "enabled": "Använd Mints e-postmallar",
         "enabledDescription": "Av som standard. När det är på sparar Mint sin layout i panelens e-postmallar och håller deras färger i takt med temat. Om du stänger av det återställs panelens standardmallar. Mallar som redigerats för hand under Admin → Inställningar → E-postmallar ändras aldrig.",
@@ -855,6 +924,12 @@
         "footer": "Sidfotstext",
         "footerDescription": "Valfri kort rad under e-postkortet (upp till {max} tecken).",
         "adminHint": "Redigera text, översättningar eller HTML per mall under Admin → Inställningar → E-postmallar. Mint skriver aldrig över handredigerade mallar om du inte väljer \"Använd Mint-layout\".",
+        "overridesTitle": "Vissa mallar använder inte Mints layout",
+        "overridesDescription": "Dessa mallar har egen HTML sparad, eller har återställts till panelens standard, under Admin → Inställningar → E-postmallar, så skickad e-post använder inte Mints layout: {templates}.",
+        "overridesReset": "Använd Mint-layout",
+        "overridesResetTitle": "Använd Mints e-postlayout",
+        "overridesResetConfirm": "Ersätta HTML:en för {templates} med Mints layout? Ämnesrader, aktiveringsreglage och textvariabler behålls.",
+        "overridesResetDone": "Dessa e-postmallar använder nu Mints layout.",
         "previewFrame": "Förhandsvisning av e-post",
         "previewTemplate": "E-postmall",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Borttagen från server",
           "server_installed": "Server installerad",
           "server_restored": "Server återställd"
-        },
-        "overridesTitle": "Vissa mallar använder inte Mints layout",
-        "overridesDescription": "Dessa mallar har egen HTML sparad, eller har återställts till panelens standard, under Admin → Inställningar → E-postmallar, så skickad e-post använder inte Mints layout: {templates}.",
-        "overridesReset": "Använd Mint-layout",
-        "overridesResetTitle": "Använd Mints e-postlayout",
-        "overridesResetConfirm": "Ersätta HTML:en för {templates} med Mints layout? Ämnesrader, aktiveringsreglage och textvariabler behålls.",
-        "overridesResetDone": "Dessa e-postmallar använder nu Mints layout."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Sluta erbjuda användare",
       "offered": "Erbjuds användare",
       "apply": "Använd {name}",
+      "applyAction": "Använd",
+      "active": "Aktiv",
+      "kindColours": "Färger",
+      "kindFull": "Full stil",
+      "offeredCount": "{count} erbjudna till användare",
+      "saveBehaviorHint": "Klick på en förinställning uppdaterar utkastet. Att erbjuda den till användare, i dess meny, sparas direkt.",
+      "includeLayout": "Inkludera navigeringslayout",
+      "includeLayoutDescription": "Av behåller utkastets sidofältslayout, docka, mobilnavigering, sökning, stil för menylänkar och menyavsnitt.",
+      "applied": "{name} tillämpad. Ändrat: {sections}.",
+      "appliedNothing": "{name} tillämpad. Inget ändrades.",
       "overwrite": "Spara utkastet i den här förinställningen",
       "overwriteTitle": "Spara utkast i förinställning",
       "overwriteConfirm": "Ersätta utseendet för {name} med det nuvarande utkastet? Användare som valt den ser det nya utseendet.",
@@ -921,17 +1000,7 @@
         "label": "Ditt tema",
         "description": "Hur panelen ser ut för dig. Bara du ser det, på alla enheter du loggar in på.",
         "default": "Panelens standard"
-      },
-      "applyAction": "Använd",
-      "active": "Aktiv",
-      "kindColours": "Färger",
-      "kindFull": "Full stil",
-      "offeredCount": "{count} erbjudna till användare",
-      "saveBehaviorHint": "Klick på en förinställning uppdaterar utkastet. Att erbjuda den till användare, i dess meny, sparas direkt.",
-      "includeLayout": "Inkludera navigeringslayout",
-      "includeLayoutDescription": "Av behåller utkastets sidofältslayout, docka, mobilnavigering, sökning, stil för menylänkar och menyavsnitt.",
-      "applied": "{name} tillämpad. Ändrat: {sections}.",
-      "appliedNothing": "{name} tillämpad. Inget ändrades."
+      }
     },
     "share": {
       "copyCode": "Kopiera delningskod",

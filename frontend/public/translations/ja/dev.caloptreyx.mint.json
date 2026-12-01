@@ -26,7 +26,8 @@
       "network": "ネットワーク",
       "inbound": "受信",
       "outbound": "送信",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "その他の統計"
     },
     "servers": {
       "title": "マイサーバー",
@@ -58,6 +59,14 @@
         "offline": "オフライン",
         "suspended": "停止中",
         "other": "その他"
+      },
+      "filterCount": "{label}（{count}）",
+      "filterCountAtLeast": "{label}（{count}+）",
+      "undo": {
+        "stop": "{seconds} 秒後に {target} を停止します",
+        "restart": "{seconds} 秒後に {target} を再起動します",
+        "undo": "元に戻す",
+        "cancelled": "キャンセルしました。何も送信されていません。"
       },
       "view": {
         "list": "リスト表示",
@@ -154,6 +163,16 @@
       "navigation": "メインメニュー",
       "more": "その他"
     },
+    "menuSupport": {
+      "label": "サポート"
+    },
+    "schemeToggle": {
+      "toLight": "ライトモードに切り替え",
+      "toDark": "ダークモードに切り替え"
+    },
+    "skipLink": {
+      "label": "コンテンツへスキップ"
+    },
     "bottomNav": {
       "label": "スマートフォン用ナビゲーション",
       "menu": "メニュー"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "クイックコマンド",
+      "snippets": "あなたのスニペット",
       "connect": "接続",
+      "downloadLog": "ログをダウンロード",
       "history": "リソース履歴",
       "networkIn": "ネットワーク (受信)",
       "networkOut": "ネットワーク (送信)",
@@ -261,9 +282,33 @@
       "previewPage": "プレビューするページ",
       "previewDevice": "プレビューの幅",
       "previewScheme": "プレビューの配色",
+      "previewZoom": "{percent}% に縮小表示 ({width}px)",
+      "live": {
+        "chip": "ライブパネル",
+        "chipDescription": "プレビューはあなたとしてログインした実際のパネルです。中の電源ボタンやコマンドは確認のあと、実際に実行されます。",
+        "confirmTitle": "ライブパネルで実行しますか？",
+        "confirmPower": "プレビューは実際のパネルです：{action} は本当にサーバーへ送られます。",
+        "confirmCommand": "プレビューは実際のパネルです：コマンド「{command}」は本当にサーバーへ送られます。",
+        "confirm": "実行する"
+      },
+      "collapseNav": "セクションメニューを隠す",
+      "expandNav": "セクションメニューを表示",
+      "expandPreview": "プレビューを拡大",
+      "restorePreview": "設定を表示",
       "status": {
         "unsaved": "未保存の変更",
         "saved": "すべての変更を保存済み"
+      },
+      "changes": {
+        "revert": "復元",
+        "revertSection": "{section} を保存済みの設定に復元",
+        "reviewTitle": "変更を確認",
+        "reviewDescription": "これらのセクションは保存済みのテーマと異なります。保存したくないものを復元してから確定してください。",
+        "fields": "変更された設定: {count}",
+        "confirm": "変更を保存",
+        "keepEditing": "編集を続ける",
+        "compare": "押している間、保存済みのテーマを表示",
+        "comparing": "保存済みのテーマ"
       },
       "more": "その他の操作",
       "resizePanel": "設定パネルのサイズを変更",
@@ -297,6 +342,8 @@
         "account": "アカウント",
         "admin": "管理",
         "login": "ログインページ",
+        "register": "登録ページ",
+        "forgotPassword": "パスワード再設定ページ",
         "emails": "メール"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "アイコン画像 URL",
       "layoutDescription": "ドラッグで並べ替えたり、カードをもう一方の列に移動したり、非表示にしたりできます。",
       "homePhoneOrder": "スマホではライブカードを先に",
-      "homePhoneOrderDescription": "2 列が縦に並ぶ場合（スマホや狭いウィンドウ）、バナーの直後にコンソールと使用状況を表示し、その後に情報、ネットワーク、インストール、リンクを表示します。オフにすると、カードは上の順序（左列が先）のままです。",
+      "homePhoneOrderDescription": "2 列が縦に並ぶ場合（スマホや狭いウィンドウ）、バナーの直後にコンソールと使用状況を表示し、その後に情報、ネットワーク、その他の統計、インストール、リンクを表示します。オフにすると、カードは上の順序（左列が先）のままです。",
       "columnEmpty": "まだカードがありません。",
       "moveColumn": "もう一方の列に移動",
       "reorderCard": "{name} を並べ替え",
@@ -470,15 +517,18 @@
         "articles": "「はじめに」のリンク",
         "console": "コンソール",
         "usage": "使用状況",
-        "network": "ネットワーク"
+        "network": "ネットワーク",
+        "extensions": "その他の統計（他の拡張機能から）"
       },
       "login": {
         "background": "背景画像 URL",
         "backgroundDescription": "空欄のままにすると通常の背景を使用します。",
+        "backgroundLight": "ライトモードの背景画像 URL",
+        "backgroundLightDescription": "ライトモードではこちらが表示されます。空欄にすると、上の画像が両方のモードで使われます。",
         "dim": "暗さ",
         "logo": "ロゴ URL",
         "logoDescription": "これらのページでパネルのロゴを置き換えます。空欄のままにするとそのまま使用します。",
-        "preview": "プレビューには、ログアウト状態の訪問者から見たログインページが表示されます。"
+        "previewPages": "プレビューには、サインインしていない訪問者に見えるとおりにこれらのページが表示されます。ページメニューでログイン、登録、パスワード再設定のページを切り替えられます。"
       },
       "authLayout": {
         "layoutTitle": "レイアウト",
@@ -514,7 +564,14 @@
         "addLink": "リンクを追加",
         "removeLink": "リンクを削除",
         "linksPosition": "リンクの位置",
-        "mockTitle": "ログイン"
+        "mockTitle": "ログイン",
+        "textsTitle": "テキスト",
+        "authTitle": "見出し",
+        "authTitleDescription": "すべてのログイン、登録、パスワードのページでフォームの上に表示されます。プレーンテキスト、最大 {max} 文字。空欄にすると表示されません。",
+        "authSubtitle": "サブ見出し",
+        "authSubtitleDescription": "見出しの下の 1 行。プレーンテキスト、最大 {max} 文字。",
+        "authFooter": "フッターの行",
+        "authFooterDescription": "フォームの下の 1 行。プレーンテキスト、最大 {max} 文字。"
       },
       "interface": {
         "toastStyle": "トーストのスタイル",
@@ -540,7 +597,25 @@
         "mobileEditor": "スマホ向けファイルエディター",
         "mobileEditorDescription": "スマートフォンではコードエディターが行を折り返し、ミニマップとポップアップを隠し、16px のフォントを使い、キーボードの上にキーの列（元に戻す、インデント、検索、記号、矢印）を表示します。デスクトップは変わりません。",
         "allowPureBlack": "Pure Black を許可",
-        "allowPureBlackDescription": "サイドバーのテーマメニューから Calagopus Panel の Pure Black（OLED）ダークバリアントを選択できるようにします。オフにすると Mint 独自のダークパレットを維持します。"
+        "allowPureBlackDescription": "サイドバーのテーマメニューから Calagopus Panel の Pure Black（OLED）ダークバリアントを選択できるようにします。オフにすると Mint 独自のダークパレットを維持します。",
+        "skipLink": "コンテンツへスキップするリンク",
+        "skipLinkDescription": "キーボード利用者向けに、各ページの最初のフォーカス先としてメニューを飛ばしてページ内容へ移動するリンクを置きます。フォーカスされたときだけ表示されます。",
+        "contentWidth": "コンテンツ幅",
+        "contentWidthDescription": "大きな画面でページをどこまで広げるか。狭い幅ではページを中央に配置します:狭い 1120px、中 1360px、広い 1600px。",
+        "contentWidths": {
+          "default": "全幅",
+          "narrow": "狭い",
+          "medium": "中",
+          "wide": "広い"
+        },
+        "tabStyle": "ページのタブ",
+        "tabStyleDescription": "管理ページ、サーバー設定、サブページを持つその他のページにあるタブの列。",
+        "tabStyles": {
+          "default": "デフォルト",
+          "pills": "ピル",
+          "segmented": "セグメント",
+          "underline": "下線"
+        }
       },
       "motion": {
         "cardEntrance": "カードの登場",
@@ -643,7 +718,7 @@
           "networkChart": "受信・送信トラフィックのリアルタイムグラフ。",
           "extensionCards": "他の拡張機能がコンソールに追加する統計カード。",
           "gauges": "サーバーの上限に対する CPU、メモリ、ディスクのリングメーター。",
-          "commands": "下の「クイックコマンドボタン」で設定したボタン。コンソールにアクセスできるユーザーのみ。",
+          "commands": "下の「クイックコマンドボタン」で設定したボタンと、各ユーザー自身のこのサーバーのゲーム用コマンドスニペット。コンソールにアクセスできるユーザーのみ。",
           "connect": "コピーボタン付きのアドレスと SFTP 情報、および SFTP リンク。"
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "カード",
           "flush": "フラット",
-          "glass": "ガラス"
+          "glass": "ガラス",
+          "window": "ウィンドウ",
+          "crt": "ブラウン管"
         },
         "height": "ターミナルの高さ",
         "heightDescription": "「埋める」はターミナルをウィンドウ下端まで広げます。スマホではスマホバーの上までです。",
@@ -747,7 +824,12 @@
           "palette": "パネルのクイックアクションボタン。サーバー切り替えはメニューの下部に残ります。",
           "serverSelector": "クイックアクションの代わりにメニューの上部に表示される、別のサーバーへ移動するためのドロップダウン。",
           "searchBar": "入力に応じてサーバーを一覧表示する検索フィールド。管理エリアではすべてのサーバーとユーザーも表示します。最後の行からクイックアクションを開けます。"
-        }
+        },
+        "schemeToggle": "ライト/ダーク切り替えボタン",
+        "schemeToggleDescription": "ロゴの横に置く、ライトモードとダークモードを切り替えるボタン。パネル自体のテーマメニューと設定を共有します。",
+        "menuSupportLinks": "メニューのサポートリンク",
+        "menuSupportLinksDescription": "ログインページのセクションで設定したサポートリンクをメニューの最後に表示します(トップバーではアイコン)。他サイトへのリンクは新しいタブで開きます。",
+        "menuSupportLinksEmpty": "サポートリンクがまだありません:ログインページのセクションで追加してください。"
       },
       "serverCards": {
         "cardStyle": "サーバー一覧のレイアウト",
@@ -811,19 +893,6 @@
         "empty": "管理メニューはまだ読み込まれていません。",
         "reset": "パネルの順序に戻す"
       },
-      "previewZoom": "{percent}% に縮小表示 ({width}px)",
-      "live": {
-        "chip": "ライブパネル",
-        "chipDescription": "プレビューはあなたとしてログインした実際のパネルです。中の電源ボタンやコマンドは確認のあと、実際に実行されます。",
-        "confirmTitle": "ライブパネルで実行しますか？",
-        "confirmPower": "プレビューは実際のパネルです：{action} は本当にサーバーへ送られます。",
-        "confirmCommand": "プレビューは実際のパネルです：コマンド「{command}」は本当にサーバーへ送られます。",
-        "confirm": "実行する"
-      },
-      "collapseNav": "セクションメニューを隠す",
-      "expandNav": "セクションメニューを表示",
-      "expandPreview": "プレビューを拡大",
-      "restorePreview": "設定を表示",
       "email": {
         "enabled": "Mint のメールテンプレートを使う",
         "enabledDescription": "既定ではオフです。オンの間、Mint はパネルのメールテンプレートに独自のレイアウトを保存し、色をテーマと揃えます。オフにするとパネル標準のテンプレートに戻ります。管理 → 設定 → メールテンプレートで手動編集したテンプレートはどちらの場合も変更されません。",
@@ -855,6 +924,12 @@
         "footer": "フッター注記",
         "footerDescription": "メールカードの下に表示する任意の短いテキスト（最大 {max} 文字）。",
         "adminHint": "文言・翻訳・各テンプレートの HTML は管理 → 設定 → メールテンプレートで編集できます。「Mint レイアウトを使う」を選ばない限り、Mint が手動編集したテンプレートを上書きすることはありません。",
+        "overridesTitle": "一部のテンプレートは Mint のレイアウトを使っていません",
+        "overridesDescription": "これらのテンプレートは管理 → 設定 → メールテンプレートで独自の HTML が保存されているか、パネル標準にリセットされているため、送信メールに Mint のレイアウトが使われません: {templates}。",
+        "overridesReset": "Mint レイアウトを使う",
+        "overridesResetTitle": "Mint のメールレイアウトを使う",
+        "overridesResetConfirm": "{templates} の HTML を Mint のレイアウトに置き換えますか？件名、有効化スイッチ、文言変数は保持されます。",
+        "overridesResetDone": "これらのメールテンプレートは Mint のレイアウトを使うようになりました。",
         "previewFrame": "メールプレビュー",
         "previewTemplate": "メールテンプレート",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "サーバーから削除",
           "server_installed": "サーバーインストール完了",
           "server_restored": "サーバー復元完了"
-        },
-        "overridesTitle": "一部のテンプレートは Mint のレイアウトを使っていません",
-        "overridesDescription": "これらのテンプレートは管理 → 設定 → メールテンプレートで独自の HTML が保存されているか、パネル標準にリセットされているため、送信メールに Mint のレイアウトが使われません: {templates}。",
-        "overridesReset": "Mint レイアウトを使う",
-        "overridesResetTitle": "Mint のメールレイアウトを使う",
-        "overridesResetConfirm": "{templates} の HTML を Mint のレイアウトに置き換えますか？件名、有効化スイッチ、文言変数は保持されます。",
-        "overridesResetDone": "これらのメールテンプレートは Mint のレイアウトを使うようになりました。"
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "ユーザーへの提供を停止",
       "offered": "ユーザーに提供中",
       "apply": "{name} を適用",
+      "applyAction": "適用",
+      "active": "有効",
+      "kindColours": "カラー",
+      "kindFull": "フルスタイル",
+      "offeredCount": "{count} 件をユーザーに提供中",
+      "saveBehaviorHint": "プリセットをクリックすると下書きが更新されます。メニューからユーザーに提供すると即座に保存されます。",
+      "includeLayout": "ナビゲーションレイアウトを含める",
+      "includeLayoutDescription": "オフにすると、下書きのサイドバーレイアウト、ドック、スマホのナビゲーション、検索、メニューリンクのスタイル、メニューのセクションを保持します。",
+      "applied": "{name} を適用しました。変更：{sections}。",
+      "appliedNothing": "{name} を適用しました。変更はありません。",
       "overwrite": "下書きをこのプリセットに保存",
       "overwriteTitle": "下書きをプリセットに保存",
       "overwriteConfirm": "{name} の外観を現在の下書きで置き換えますか？ これを選んでいたユーザーには新しい外観が表示されます。",
@@ -921,17 +1000,7 @@
         "label": "あなたのテーマ",
         "description": "あなたに表示されるパネルの見た目です。あなただけに適用され、サインインするすべてのデバイスで反映されます。",
         "default": "パネルのデフォルト"
-      },
-      "applyAction": "適用",
-      "active": "有効",
-      "kindColours": "カラー",
-      "kindFull": "フルスタイル",
-      "offeredCount": "{count} 件をユーザーに提供中",
-      "saveBehaviorHint": "プリセットをクリックすると下書きが更新されます。メニューからユーザーに提供すると即座に保存されます。",
-      "includeLayout": "ナビゲーションレイアウトを含める",
-      "includeLayoutDescription": "オフにすると、下書きのサイドバーレイアウト、ドック、スマホのナビゲーション、検索、メニューリンクのスタイル、メニューのセクションを保持します。",
-      "applied": "{name} を適用しました。変更：{sections}。",
-      "appliedNothing": "{name} を適用しました。変更はありません。"
+      }
     },
     "share": {
       "copyCode": "共有コードをコピー",

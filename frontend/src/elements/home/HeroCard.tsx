@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { faCopy, faGamepad, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faCopy, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   Badge,
@@ -12,6 +12,7 @@ import {
   useTranslations,
 } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
+import GameIcon from '../dashboard/GameIcon.tsx';
 import ServerState from '../ServerState.tsx';
 import Indicators from './Indicators.tsx';
 import PowerButtons from './PowerButtons.tsx';
@@ -94,11 +95,13 @@ export default function HeroCard({
               <ServerState />
               <Pill
                 left={
-                  icon ? (
-                    <img src={icon} alt='' className='size-4 rounded-sm object-cover' />
-                  ) : (
-                    <FontAwesomeIcon icon={faGamepad} />
-                  )
+                  <GameIcon
+                    server={server}
+                    icon={icon}
+                    className='size-4 rounded-sm text-[0.625rem]'
+                    letters={1}
+                    glyph='bare'
+                  />
                 }
               >
                 {server.egg.name}

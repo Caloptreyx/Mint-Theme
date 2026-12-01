@@ -43,6 +43,21 @@ const ANCHORS: Anchor[] = [
   { pattern: /id='server-root'/, in: `${SRC}/routers/ServerRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   { pattern: /id='dashboard-root'/, in: `${SRC}/routers/DashboardRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   { pattern: /id='admin-root'/, in: `${SRC}/routers/AdminRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
+  {
+    pattern: /isNormal\s*\?\s*'flex flex-col justify-between min-w-full h-full'/,
+    in: `${SRC}/elements/layout/Container.tsx`,
+    uses: 'css/page.ts (contentWidth: the content root > .min-w-full)',
+  },
+  {
+    pattern: /<NavLink to='\/' className='w-full'>\s*<AppIcon \/>/,
+    in: `${SRC}/routers/DashboardRouter.tsx`,
+    uses: "SchemeToggle.tsx (after the header's logo link), app.css (a:has(+ .nebula-scheme-toggle))",
+  },
+  {
+    pattern: /<NavLink[^>]*>\s*<Tabs\.Tab\b/,
+    in: `${SRC}/elements/navigation/SubNavigation.tsx`,
+    uses: 'css/page.ts (tabStyle: .mantine-Tabs-list:has(> a > .mantine-Tabs-tab))',
+  },
   // cards, charts, stat cards and tables
   { pattern: /id='title-card-header'/, in: `${SRC}/elements/data-display/TitleCard.tsx`, uses: 'css/blocks.ts (boxStyle)' },
   {

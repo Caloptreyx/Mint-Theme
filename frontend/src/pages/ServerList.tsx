@@ -13,11 +13,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Pagination } from '@mantine/core';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import type { ServerListView } from '../lib/theme.ts';
 import BulkPowerBar from '../elements/dashboard/BulkPowerBar.tsx';
 import ServerCard, { GRID_CLASS } from '../elements/dashboard/ServerCard.tsx';
 import { ServerAddGroupModal } from '../elements/dashboard/ServerGroupModals.tsx';
 import {
+  filterCounts,
   filterServers,
   GROUP_KEYS,
   GROUP_STORAGE_KEY,
@@ -40,9 +42,11 @@ import {
   type StatusFilter,
   serializeSort,
   sortServers,
+  statusCounts,
 } from '../elements/dashboard/serverOrder.ts';
 import ServerRow, { COLUMN_CLASS, COLUMNS, ROW_GRID, type Server } from '../elements/dashboard/ServerRow.tsx';
 import ServersHeader from '../elements/dashboard/ServersHeader.tsx';
+import { usePowerUndo } from '../elements/dashboard/usePowerUndo.ts';
 import { useSelectKeyHeld } from '../elements/dashboard/useSelectKeyHeld.ts';
 import { guardLive } from '../elements/page/LiveGuard.tsx';
 import { useNebulaTheme } from '../lib/apply.ts';
@@ -64,7 +68,6 @@ import {
   Text,
   TextInput,
   Tooltip,
-  useBulkPowerActions,
   useSearchablePaginatedTable,
   useServerListShowOthers,
   useTranslations,
@@ -126,7 +129,7 @@ export default function ServerList() {
   const [selected, setSelected] = useState<string[]>([]);
   const [addGroupModal, setAddGroupModal] = useState<{ server: Server; opened: boolean } | null>(null);
   const sKeyPressedRef = useSelectKeyHeld();
-  const { handleBulkPowerAction, bulkActionLoading } = useBulkPowerActions();
+  const { handleBulkPowerAction, bulkActionLoading } = usePowerUndo();
 
   // Status and the live values come from core's resource usage store, which core's useServerStats fills per node.
   // The list reads it only while an ordering needs it, so it does not re-render on every stats tick otherwise.
@@ -169,9 +172,10 @@ export default function ServerList() {
   const rows = (clientPaged ? everything.data : servers?.data) ?? [];
   const fetchingAll = allPages > 0 && everything.data === undefined && everything.isFetching;
 
-  // servers that never rendered (another page, filtered out) still need their status, so the list subscribes
-  // their nodes itself; core counts subscribers per node, so the rows' own subscriptions share the polling
-  const nodeKey = wantsUsage ? [...new Set(rows.map((server) => server.nodeUuid))].sort().join(',') : '';
+  // servers that never rendered (another page, filtered out) still need their status, for the orderings and the
+  // status filter's counts, so the list subscribes their nodes itself; core counts subscribers per node, so the
+  // rows' own subscriptions share the polling
+  const nodeKey = [...new Set(rows.map((server) => server.nodeUuid))].sort().join(',');
   useEffect(() => {
     if (!nodeKey) return;
     const unsubscribe = nodeKey.split(',').map((node) => subscribeToNode(node));
@@ -179,6 +183,13 @@ export default function ServerList() {
       for (const stop of unsubscribe) stop();
     };
   }, [nodeKey, subscribeToNode]);
+
+  // the filter's counts over the servers the list holds (every page when it fetched them all, else the loaded
+  // one); shallowly compared, so a stats tick re-renders only when a count moves
+  const counts = useUserStore(
+    useShallow((state) => statusCounts(rows, { usage: (uuid) => state.serverResourceUsage[uuid] })),
+  );
+  const optionCounts = filterCounts(counts, rows.length, total, !clientPaged && serverPages > 1);
 
   const changeView = (next: ServerListView) => {
     if (inPreview) {
@@ -238,7 +249,11 @@ export default function ServerList() {
 
   const onBulkAction = (action: z.infer<typeof serverPowerAction>) =>
     guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, async () => {
-      await handleBulkPowerAction(chosen, action);
+      await handleBulkPowerAction(
+        chosen,
+        action,
+        chosen.length === 1 ? visible.find((server) => server.uuid === chosen[0])?.name : undefined,
+      );
       setSelected([]);
     });
 
@@ -356,10 +371,17 @@ export default function ServerList() {
           className='w-full md:w-62.5'
         />
         <Select
-          data={STATUS_FILTERS.map((value) => ({ value, label: tExt(`servers.filter.${value}`, {}) }))}
+          data={STATUS_FILTERS.map((value) => {
+            const { count, atLeast } = optionCounts[value];
+            const label = tExt(`servers.filter.${value}`, {});
+            return {
+              value,
+              label: tExt(atLeast ? 'servers.filterCountAtLeast' : 'servers.filterCount', { label, count }),
+            };
+          })}
           value={filter}
           onChange={(value) => changeFilter(STATUS_FILTERS.find((option) => option === value) ?? 'all')}
-          w={150}
+          w={180}
         />
         <Select
           data={GROUP_KEYS.map((value) => ({ value, label: tExt(`serverSort.group.${value}`, {}) }))}

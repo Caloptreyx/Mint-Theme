@@ -6,6 +6,7 @@ import { describe, test } from 'node:test';
 import type { Server } from '../frontend/src/elements/dashboard/ServerRow.tsx';
 import {
   FETCH_ALL_MAX_PAGES,
+  filterCounts,
   filterServers,
   groupServers,
   needsUsage,
@@ -18,6 +19,7 @@ import {
   rowStatus,
   serializeSort,
   sortServers,
+  statusCounts,
   type Usage,
 } from '../frontend/src/elements/dashboard/serverOrder.ts';
 
@@ -148,6 +150,33 @@ describe('filterServers', () => {
 
   test("'all' keeps every server, unreported ones included", () => {
     assert.equal(filterServers(list, 'all', ctx).length, list.length);
+  });
+
+  test('each status count is exactly what its filter shows', () => {
+    const counts = statusCounts(list, ctx);
+    for (const status of ['running', 'offline', 'suspended'] as const) {
+      assert.equal(counts[status], filterServers(list, status, ctx).length, status);
+    }
+    // installing is 'other' whatever the node says; the unreported server is in no status
+    assert.deepEqual(counts, { running: 1, offline: 1, suspended: 1, other: 1 });
+  });
+});
+
+describe('filterCounts', () => {
+  const counts = { running: 3, offline: 1, suspended: 0, other: 1 };
+
+  test('a list holding every server counts exactly, all being what it holds', () => {
+    const options = filterCounts(counts, 6, 7, false);
+    // every page fetched: a server that moved pages between the requests came once, so `held` wins over `total`
+    assert.deepEqual(options.all, { count: 6, atLeast: false });
+    assert.deepEqual(options.running, { count: 3, atLeast: false });
+  });
+
+  test('a list holding one page of several gives the API total and marks the statuses as lower bounds', () => {
+    const options = filterCounts(counts, 25, 80, true);
+    assert.deepEqual(options.all, { count: 80, atLeast: false });
+    assert.deepEqual(options.running, { count: 3, atLeast: true });
+    assert.deepEqual(options.suspended, { count: 0, atLeast: true });
   });
 });
 

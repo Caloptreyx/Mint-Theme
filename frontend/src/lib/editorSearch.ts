@@ -172,6 +172,18 @@ export const SETTINGS: Setting[] = [
     also: ['editor.navStyle.searchDescription', 'editor.navStyle.searches.', 'editor.navStyle.searchHints.'],
     fields: ['searchComponent'],
   },
+  {
+    section: 'menu',
+    label: 'editor.navStyle.schemeToggle',
+    also: ['editor.navStyle.schemeToggleDescription'],
+    fields: ['schemeToggle'],
+  },
+  {
+    section: 'menu',
+    label: 'editor.navStyle.menuSupportLinks',
+    also: ['editor.navStyle.menuSupportLinksDescription'],
+    fields: ['menuSupportLinks'],
+  },
 
   {
     section: 'menuOrder',
@@ -344,9 +356,33 @@ export const SETTINGS: Setting[] = [
   },
   {
     section: 'login',
+    label: 'editor.authLayout.authTitle',
+    also: ['editor.authLayout.textsTitle', 'editor.authLayout.authTitleDescription'],
+    fields: ['authTitle'],
+  },
+  {
+    section: 'login',
+    label: 'editor.authLayout.authSubtitle',
+    also: ['editor.authLayout.authSubtitleDescription'],
+    fields: ['authSubtitle'],
+  },
+  {
+    section: 'login',
+    label: 'editor.authLayout.authFooter',
+    also: ['editor.authLayout.authFooterDescription'],
+    fields: ['authFooter'],
+  },
+  {
+    section: 'login',
     label: 'editor.login.background',
     also: ['editor.authLayout.appearanceTitle', 'editor.login.backgroundDescription'],
     fields: ['loginBackground'],
+  },
+  {
+    section: 'login',
+    label: 'editor.login.backgroundLight',
+    also: ['editor.login.backgroundLightDescription'],
+    fields: ['loginBackgroundLight'],
   },
   { section: 'login', label: 'editor.login.dim', fields: ['loginDim'] },
   { section: 'login', label: 'editor.login.logo', also: ['editor.login.logoDescription'], fields: ['loginLogo'] },
@@ -410,6 +446,18 @@ export const SETTINGS: Setting[] = [
     label: 'editor.interface.allowPureBlack',
     also: ['editor.interface.allowPureBlackDescription'],
     fields: ['allowPureBlack'],
+  },
+  {
+    section: 'interface',
+    label: 'editor.interface.contentWidth',
+    also: ['editor.interface.contentWidthDescription', 'editor.interface.contentWidths.'],
+    fields: ['contentWidth'],
+  },
+  {
+    section: 'interface',
+    label: 'editor.interface.skipLink',
+    also: ['editor.interface.skipLinkDescription'],
+    fields: ['skipLink'],
   },
 
   {
@@ -475,6 +523,12 @@ export const SETTINGS: Setting[] = [
   },
   {
     section: 'components',
+    label: 'editor.interface.tabStyle',
+    also: ['editor.interface.tabStyleDescription', 'editor.interface.tabStyles.'],
+    fields: ['tabStyle'],
+  },
+  {
+    section: 'components',
     label: 'editor.interface.toastStyle',
     also: ['editor.interface.toastStyleDescription', 'editor.interface.toasts.'],
     fields: ['toastStyle'],
@@ -533,6 +587,9 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   terminal: ['console'],
   animation: ['motion', 'transition'],
   icon: ['favicon'],
+  help: ['support'],
+  accessibility: ['skip', 'keyboard'],
+  container: ['width'],
 };
 
 /** The texts a query word finds: itself and its aliases. */
@@ -578,17 +635,4 @@ export function searchSettings<T extends SearchDoc>(
   }
 
   return scored.sort((a, b) => a.score - b.score).map(({ hit }) => hit);
-}
-
-/**
- * The editor sections whose fields differ between two drafts, in the editor's order (`SETTINGS`' `fields`): the
- * sections a preset changed, named in its toast.
- */
-export function changedSections(before: NebulaTheme, after: NebulaTheme): Section[] {
-  const out: Section[] = [];
-  for (const { section, fields } of SETTINGS) {
-    if (out.includes(section) || !fields) continue;
-    if (fields.some((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]))) out.push(section);
-  }
-  return out;
 }

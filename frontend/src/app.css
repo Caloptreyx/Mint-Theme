@@ -577,6 +577,77 @@ html[data-nebula-page-power]
   min-width: 12rem;
 }
 
+/* the top bar's end: the support links' menu (SupportNav.tsx) and 'Arrange menu' */
+.nebula-topnav-end {
+  gap: 0.25rem;
+}
+
+/* the theme's light/dark button (elements/sidebar/SchemeToggle.tsx) follows core's logo link. In the sidebar header
+   (and the drawer's copy of a moved dock) it sits at the inline end of the logo's 4rem row and the logo keeps clear
+   of it; the dock bar shows it last in its row, the slim rail under the square icon */
+:is(#sidebar-content > .shrink-0:first-child, .nebula-dock-origin):has(> .nebula-scheme-toggle) {
+  position: relative;
+}
+
+:is(#sidebar-content > .shrink-0:first-child, .nebula-dock-origin) > .nebula-scheme-toggle {
+  position: absolute;
+  top: 0.25rem;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  height: 4rem;
+}
+
+:is(#sidebar-content > .shrink-0:first-child, .nebula-dock-origin) > a:has(+ .nebula-scheme-toggle) {
+  padding-inline-end: 2.5rem;
+}
+
+.nebula-dock > .nebula-scheme-toggle {
+  order: 1;
+}
+
+html[data-nebula-layout='slim'] #sidebar-desktop #sidebar-content > .shrink-0:first-child > .nebula-scheme-toggle {
+  position: static;
+  justify-content: center;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+html[data-nebula-layout='slim']
+  #sidebar-desktop
+  #sidebar-content
+  > .shrink-0:first-child
+  > a:has(+ .nebula-scheme-toggle) {
+  padding-inline-end: 0;
+}
+
+/* 'Skip to content' (elements/page/SkipLink.tsx, `skipLink`): above the window's top corner until it has focus */
+.nebula-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1000;
+  padding: 0.5rem 1rem;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-blue-filled);
+  color: var(--mantine-primary-color-contrast);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.nebula-skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--nebula-focus, var(--mantine-color-text));
+  outline-offset: 2px;
+}
+
+/* the content column it moved focus to: a ring around the whole column says nothing */
+[data-nebula-skip-target]:focus {
+  outline: none;
+}
+
 /* BottomNav (`mobileNav` 'bottomBar' or 'floatingBar'): core's floating menu button, the element after the bar's
    marker, gives way to the bar, whose Menu button still clicks it. While the bar shows, html carries the room it
    covers (its height, its gap and the system navigation bar's inset), which the content column, core's bottom action

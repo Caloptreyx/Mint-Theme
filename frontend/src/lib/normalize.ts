@@ -13,6 +13,7 @@ import {
   CHART_STYLES,
   CLICK_EFFECTS,
   CONSOLE_BANNERS,
+  CONTENT_WIDTHS,
   CONSOLE_SLOTS,
   CONSOLE_WIDGETS,
   type ConsoleCommand,
@@ -33,6 +34,8 @@ import {
   MAX_COMMAND_LABEL,
   MAX_COMMAND_LENGTH,
   MAX_CONSOLE_COMMANDS,
+  MAX_AUTH_TEXT,
+  MAX_AUTH_TITLE,
   MAX_EMAIL_FOOTER,
   MAX_SUPPORT_LINK_LABEL,
   MAX_SUPPORT_LINKS,
@@ -50,6 +53,7 @@ import {
   STAT_STYLES,
   SUPPORT_LINK_ICONS,
   type SupportLink,
+  TAB_STYLES,
   TABLE_STYLES,
   TERMINAL_COLOR_COUNT,
   TERMINAL_CURSORS,
@@ -200,6 +204,10 @@ function consoleCommands(v: unknown, fallback: ConsoleCommand[]): ConsoleCommand
   return out;
 }
 
+/** One line of plain text (React renders it, never CSS): control characters dropped, cut to `max` characters. */
+const line = (v: unknown, max: number, fallback: string) =>
+  typeof v === 'string' ? [...v.replace(CONTROL, '')].slice(0, max).join('').trim() : fallback;
+
 export function normalizeTheme(raw: unknown, d: NebulaTheme = DEFAULT_THEME): NebulaTheme {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
 
@@ -276,6 +284,15 @@ export function normalizeTheme(raw: unknown, d: NebulaTheme = DEFAULT_THEME): Ne
     supportLinks: supportLinks(r.supportLinks, d.supportLinks),
     supportLinksPosition:
       AUTH_POSITIONS.find((position) => position === r.supportLinksPosition) ?? d.supportLinksPosition,
+    authTitle: line(r.authTitle, MAX_AUTH_TITLE, d.authTitle),
+    authSubtitle: line(r.authSubtitle, MAX_AUTH_TEXT, d.authSubtitle),
+    authFooter: line(r.authFooter, MAX_AUTH_TEXT, d.authFooter),
+    loginBackgroundLight: url(r.loginBackgroundLight, d.loginBackgroundLight),
+    menuSupportLinks: typeof r.menuSupportLinks === 'boolean' ? r.menuSupportLinks : d.menuSupportLinks,
+    schemeToggle: typeof r.schemeToggle === 'boolean' ? r.schemeToggle : d.schemeToggle,
+    tabStyle: TAB_STYLES.find((style) => style === r.tabStyle) ?? d.tabStyle,
+    contentWidth: CONTENT_WIDTHS.find((width) => width === r.contentWidth) ?? d.contentWidth,
+    skipLink: typeof r.skipLink === 'boolean' ? r.skipLink : d.skipLink,
     serverListView: SERVER_LIST_VIEWS.find((view) => view === r.serverListView) ?? d.serverListView,
     serverCardStyle: SERVER_CARD_STYLES.find((style) => style === r.serverCardStyle) ?? d.serverCardStyle,
     tableStyle: TABLE_STYLES.find((style) => style === r.tableStyle) ?? d.tableStyle,

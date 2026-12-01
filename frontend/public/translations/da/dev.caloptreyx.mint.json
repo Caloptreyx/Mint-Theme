@@ -26,7 +26,8 @@
       "network": "Netværk",
       "inbound": "Indgående",
       "outbound": "Udgående",
-      "sftp": "SFTP"
+      "sftp": "SFTP",
+      "extensions": "Flere statistikker"
     },
     "servers": {
       "title": "Mine servere",
@@ -58,6 +59,14 @@
         "offline": "Offline",
         "suspended": "Suspenderet",
         "other": "Andet"
+      },
+      "filterCount": "{label} ({count})",
+      "filterCountAtLeast": "{label} ({count}+)",
+      "undo": {
+        "stop": "Stopper {target} om {seconds} s",
+        "restart": "Genstarter {target} om {seconds} s",
+        "undo": "Fortryd",
+        "cancelled": "Annulleret. Intet blev sendt."
       },
       "view": {
         "list": "Listevisning",
@@ -154,6 +163,16 @@
       "navigation": "Hovedmenu",
       "more": "Mere"
     },
+    "menuSupport": {
+      "label": "Support"
+    },
+    "schemeToggle": {
+      "toLight": "Skift til lys tilstand",
+      "toDark": "Skift til mørk tilstand"
+    },
+    "skipLink": {
+      "label": "Spring til indhold"
+    },
     "bottomNav": {
       "label": "Mobilnavigation",
       "menu": "Menu"
@@ -191,7 +210,9 @@
     },
     "console": {
       "commands": "Hurtigkommandoer",
+      "snippets": "Dine snippets",
       "connect": "Forbind",
+      "downloadLog": "Download log",
       "history": "Ressourcehistorik",
       "networkIn": "Netværk (ind)",
       "networkOut": "Netværk (ud)",
@@ -261,9 +282,33 @@
       "previewPage": "Side til forhåndsvisning",
       "previewDevice": "Bredde på forhåndsvisning",
       "previewScheme": "Farveskema for forhåndsvisning",
+      "previewZoom": "Skaleret til {percent}% ({width}px)",
+      "live": {
+        "chip": "Live-panel",
+        "chipDescription": "Forhåndsvisningen er dit rigtige panel, logget ind som dig. Strømknapper og kommandoer i den spørger først og køres derefter for alvor.",
+        "confirmTitle": "Kør dette på live-panelet?",
+        "confirmPower": "Forhåndsvisningen er dit rigtige panel: {action} sendes for alvor til serveren.",
+        "confirmCommand": "Forhåndsvisningen er dit rigtige panel: kommandoen \"{command}\" sendes for alvor til serveren.",
+        "confirm": "Kør den"
+      },
+      "collapseNav": "Skjul sektionsmenu",
+      "expandNav": "Vis sektionsmenu",
+      "expandPreview": "Udvid forhåndsvisning",
+      "restorePreview": "Vis indstillinger",
       "status": {
         "unsaved": "Ikke-gemte ændringer",
         "saved": "Alle ændringer er gemt"
+      },
+      "changes": {
+        "revert": "Gendan",
+        "revertSection": "Gendan {section} til de gemte indstillinger",
+        "reviewTitle": "Gennemse ændringer",
+        "reviewDescription": "Disse sektioner afviger fra det gemte tema. Gendan dem, du ikke vil gemme, og bekræft derefter.",
+        "fields": "Ændrede indstillinger: {count}",
+        "confirm": "Gem ændringer",
+        "keepEditing": "Fortsæt redigering",
+        "compare": "Hold nede for at vise det gemte tema",
+        "comparing": "Gemt tema"
       },
       "more": "Flere handlinger",
       "resizePanel": "Tilpas størrelsen på indstillingspanelet",
@@ -297,6 +342,8 @@
         "account": "Konto",
         "admin": "Admin",
         "login": "Loginside",
+        "register": "Registreringsside",
+        "forgotPassword": "Side for glemt adgangskode",
         "emails": "E-mails"
       },
       "groups": {
@@ -454,7 +501,7 @@
       "eggIcon": "URL til ikonbillede",
       "layoutDescription": "Træk for at ændre rækkefølgen, flyt et kort til den anden kolonne, eller skjul det.",
       "homePhoneOrder": "Live-kort først på telefoner",
-      "homePhoneOrderDescription": "Hvor de to kolonner stables (telefoner og smalle vinduer), vises konsol og forbrug lige efter banneret, derefter information, netværk, installeret og links. Slået fra beholder kortene rækkefølgen ovenfor, venstre kolonne først.",
+      "homePhoneOrderDescription": "Hvor de to kolonner stables (telefoner og smalle vinduer), vises konsol og forbrug lige efter banneret, derefter information, netværk, flere statistikker, installeret og links. Slået fra beholder kortene rækkefølgen ovenfor, venstre kolonne først.",
       "columnEmpty": "Ingen kort her endnu.",
       "moveColumn": "Flyt til den anden kolonne",
       "reorderCard": "Omarranger {name}",
@@ -470,15 +517,18 @@
         "articles": "Kom godt i gang-links",
         "console": "Konsol",
         "usage": "Forbrug",
-        "network": "Netværk"
+        "network": "Netværk",
+        "extensions": "Flere statistikker (fra andre udvidelser)"
       },
       "login": {
         "background": "URL til baggrundsbillede",
         "backgroundDescription": "Lad feltet stå tomt for at bruge den normale baggrund.",
+        "backgroundLight": "URL til baggrundsbillede i lys tilstand",
+        "backgroundLightDescription": "Vises i stedet i lys tilstand. Lad feltet stå tomt for at bruge billedet ovenfor i begge tilstande.",
         "dim": "Nedtoning",
         "logo": "Logo-URL",
         "logoDescription": "Erstatter panelets logo på disse sider. Lad feltet stå tomt for at beholde det.",
-        "preview": "Forhåndsvisningen viser loginsiden, som den ser ud for besøgende, der ikke er logget ind."
+        "previewPages": "Forhåndsvisningen viser disse sider, som besøgende der ikke er logget ind, ser dem. Dens sidemenu skifter mellem login-, registrerings- og glemt adgangskode-siden."
       },
       "authLayout": {
         "layoutTitle": "Layout",
@@ -514,7 +564,14 @@
         "addLink": "Tilføj link",
         "removeLink": "Fjern link",
         "linksPosition": "Linkplacering",
-        "mockTitle": "Log ind"
+        "mockTitle": "Log ind",
+        "textsTitle": "Tekster",
+        "authTitle": "Overskrift",
+        "authTitleDescription": "Vises over formularen på alle login-, registrerings- og adgangskodesider. Ren tekst, op til {max} tegn. Lad feltet stå tomt for ingen.",
+        "authSubtitle": "Underoverskrift",
+        "authSubtitleDescription": "En linje under overskriften. Ren tekst, op til {max} tegn.",
+        "authFooter": "Sidefodslinje",
+        "authFooterDescription": "En linje under formularen. Ren tekst, op til {max} tegn."
       },
       "interface": {
         "toastStyle": "Notifikationsstil",
@@ -540,7 +597,25 @@
         "mobileEditor": "Telefonvenlig fileditor",
         "mobileEditorDescription": "På telefoner ombryder kodeeditoren linjer, skjuler minikortet og pop op-vinduer, bruger en 16px skrift og får en række taster over tastaturet: fortryd, indryk, søg, symboler og pile. Computere forbliver som de er.",
         "allowPureBlack": "Tillad Pure Black",
-        "allowPureBlackDescription": "Lad brugere vælge Calagopus Panels mørke Pure Black-variant (OLED) i sidepanelets temamenu. Slået fra beholder Mints egen mørke palet."
+        "allowPureBlackDescription": "Lad brugere vælge Calagopus Panels mørke Pure Black-variant (OLED) i sidepanelets temamenu. Slået fra beholder Mints egen mørke palet.",
+        "skipLink": "Link til at springe til indhold",
+        "skipLinkDescription": "Tastaturbrugere får et link forbi menuen til sidens indhold som første stop på hver side. Det vises kun, når det har fokus.",
+        "contentWidth": "Indholdsbredde",
+        "contentWidthDescription": "Hvor brede siderne bliver på store skærme. De smallere bredder centrerer siden: Smal 1120px, Mellem 1360px, Bred 1600px.",
+        "contentWidths": {
+          "default": "Fuld bredde",
+          "narrow": "Smal",
+          "medium": "Mellem",
+          "wide": "Bred"
+        },
+        "tabStyle": "Sidefaner",
+        "tabStyleDescription": "Rækkerne af faner på adminsider, serverindstillinger og andre sider med undersider.",
+        "tabStyles": {
+          "default": "Standard",
+          "pills": "Piller",
+          "segmented": "Segmenteret",
+          "underline": "Understreget"
+        }
       },
       "motion": {
         "cardEntrance": "Kortindgang",
@@ -643,7 +718,7 @@
           "networkChart": "Live-graf over indgående og udgående trafik.",
           "extensionCards": "Statistikkort, som andre udvidelser tilføjer til konsollen.",
           "gauges": "Ringmålere for CPU, hukommelse og disk i forhold til serverens grænser.",
-          "commands": "Knapperne angivet under Hurtigkommandoknapper nedenfor; kun for brugere med konsoladgang.",
+          "commands": "Knapperne angivet under Hurtigkommandoknapper nedenfor og derefter hver brugers egne kommando-snippets til serverens spil; kun for brugere med konsoladgang.",
           "connect": "Adressen og SFTP-oplysningerne med kopiknapper samt et SFTP-link."
         }
       },
@@ -654,7 +729,9 @@
         "frames": {
           "card": "Kort",
           "flush": "Kant til kant",
-          "glass": "Glas"
+          "glass": "Glas",
+          "window": "Vindue",
+          "crt": "CRT"
         },
         "height": "Terminalhøjde",
         "heightDescription": "Udfyld lader terminalen gå til bunden af vinduet, over telefonbjælken på telefoner.",
@@ -747,7 +824,12 @@
           "palette": "Panelets knap til Hurtige handlinger. Dens serverskifter bliver nederst i menuen.",
           "serverSelector": "En rullemenu til at hoppe til en anden server, øverst i menuen i stedet for Hurtige handlinger.",
           "searchBar": "Et søgefelt, der viser servere, mens du skriver; i adminområdet også alle servere og brugere. Den sidste række åbner Hurtige handlinger."
-        }
+        },
+        "schemeToggle": "Lys/mørk-knap",
+        "schemeToggleDescription": "En knap ved siden af logoet, der skifter mellem lys og mørk tilstand. Den deler indstilling med panelets egen temamenu.",
+        "menuSupportLinks": "Supportlinks i menuen",
+        "menuSupportLinksDescription": "Viser Loginsidens supportlinks i bunden af menuen (et ikon i topbjælken). Links til andre sider åbner i en ny fane.",
+        "menuSupportLinksEmpty": "Ingen supportlinks endnu: tilføj dem under Loginside."
       },
       "serverCards": {
         "cardStyle": "Serverlistens layout",
@@ -811,19 +893,6 @@
         "empty": "Adminmenuen er ikke indlæst endnu.",
         "reset": "Tilbage til panelets rækkefølge"
       },
-      "previewZoom": "Skaleret til {percent}% ({width}px)",
-      "live": {
-        "chip": "Live-panel",
-        "chipDescription": "Forhåndsvisningen er dit rigtige panel, logget ind som dig. Strømknapper og kommandoer i den spørger først og køres derefter for alvor.",
-        "confirmTitle": "Kør dette på live-panelet?",
-        "confirmPower": "Forhåndsvisningen er dit rigtige panel: {action} sendes for alvor til serveren.",
-        "confirmCommand": "Forhåndsvisningen er dit rigtige panel: kommandoen \"{command}\" sendes for alvor til serveren.",
-        "confirm": "Kør den"
-      },
-      "collapseNav": "Skjul sektionsmenu",
-      "expandNav": "Vis sektionsmenu",
-      "expandPreview": "Udvid forhåndsvisning",
-      "restorePreview": "Vis indstillinger",
       "email": {
         "enabled": "Brug Mints e-mailskabeloner",
         "enabledDescription": "Slået fra som standard. Når den er slået til, gemmer Mint sit layout i panelets e-mailskabeloner og holder deres farver i takt med temaet. Når den slås fra, gendannes panelets standardskabeloner. Skabeloner redigeret manuelt under Admin → Indstillinger → Mail-skabeloner ændres aldrig.",
@@ -855,6 +924,12 @@
         "footer": "Sidefodsnote",
         "footerDescription": "Valgfri kort linje vist under e-mailkortet (op til {max} tegn).",
         "adminHint": "Rediger tekst, oversættelser eller HTML pr. skabelon under Admin → Indstillinger → Mail-skabeloner. Mint overskriver aldrig manuelt redigerede skabeloner, medmindre du vælger \"Brug Mint-layout\".",
+        "overridesTitle": "Nogle skabeloner bruger ikke Mints layout",
+        "overridesDescription": "Disse skabeloner har deres egen HTML gemt eller er nulstillet til panelets standard under Admin → Indstillinger → Mail-skabeloner, så sendte e-mails bruger ikke Mints layout: {templates}.",
+        "overridesReset": "Brug Mint-layout",
+        "overridesResetTitle": "Brug Mints e-maillayout",
+        "overridesResetConfirm": "Erstat HTML'en i {templates} med Mints layout? Emner, aktiveringskontakter og tekstvariabler bevares.",
+        "overridesResetDone": "Disse e-mailskabeloner bruger nu Mints layout.",
         "previewFrame": "E-mailforhåndsvisning",
         "previewTemplate": "E-mailskabelon",
         "templates": {
@@ -868,13 +943,7 @@
           "removed_from_server": "Fjernet fra server",
           "server_installed": "Server installeret",
           "server_restored": "Server gendannet"
-        },
-        "overridesTitle": "Nogle skabeloner bruger ikke Mints layout",
-        "overridesDescription": "Disse skabeloner har deres egen HTML gemt eller er nulstillet til panelets standard under Admin → Indstillinger → Mail-skabeloner, så sendte e-mails bruger ikke Mints layout: {templates}.",
-        "overridesReset": "Brug Mint-layout",
-        "overridesResetTitle": "Brug Mints e-maillayout",
-        "overridesResetConfirm": "Erstat HTML'en i {templates} med Mints layout? Emner, aktiveringskontakter og tekstvariabler bevares.",
-        "overridesResetDone": "Disse e-mailskabeloner bruger nu Mints layout."
+        }
       }
     },
     "library": {
@@ -898,6 +967,16 @@
       "stopOffering": "Stop med at tilbyde til brugere",
       "offered": "Tilbudt til brugere",
       "apply": "Anvend {name}",
+      "applyAction": "Anvend",
+      "active": "Aktiv",
+      "kindColours": "Farver",
+      "kindFull": "Fuld stil",
+      "offeredCount": "{count} tilbudt til brugere",
+      "saveBehaviorHint": "Klik på en forudindstilling opdaterer kladden. At tilbyde en til brugere i dens menu gemmes med det samme.",
+      "includeLayout": "Medtag navigationslayout",
+      "includeLayoutDescription": "Fra beholder kladdens sidebjælkelayout, dock, telefonnavigation, søgning, stil for menulinks og menusektioner.",
+      "applied": "{name} anvendt. Ændret: {sections}.",
+      "appliedNothing": "{name} anvendt. Intet ændret.",
       "overwrite": "Gem kladden i denne forudindstilling",
       "overwriteTitle": "Gem kladde i forudindstilling",
       "overwriteConfirm": "Erstat udseendet af {name} med den nuværende kladde? Brugere, der har valgt den, ser det nye udseende.",
@@ -921,17 +1000,7 @@
         "label": "Dit tema",
         "description": "Sådan ser panelet ud for dig. Kun du kan se det, på alle enheder, du logger ind på.",
         "default": "Panelets standard"
-      },
-      "applyAction": "Anvend",
-      "active": "Aktiv",
-      "kindColours": "Farver",
-      "kindFull": "Fuld stil",
-      "offeredCount": "{count} tilbudt til brugere",
-      "saveBehaviorHint": "Klik på en forudindstilling opdaterer kladden. At tilbyde en til brugere i dens menu gemmes med det samme.",
-      "includeLayout": "Medtag navigationslayout",
-      "includeLayoutDescription": "Fra beholder kladdens sidebjælkelayout, dock, telefonnavigation, søgning, stil for menulinks og menusektioner.",
-      "applied": "{name} anvendt. Ændret: {sections}.",
-      "appliedNothing": "{name} anvendt. Intet ændret."
+      }
     },
     "share": {
       "copyCode": "Kopiér delingskode",
