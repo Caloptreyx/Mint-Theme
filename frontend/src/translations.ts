@@ -74,6 +74,10 @@ const translations = defineTranslations({
         reorder: 'Drag to reorder {name}',
         selectGroup: 'Select every server in {name}',
         limitReached: 'You are limited to {max} server groups.',
+        deleteConfirm: 'Are you sure you want to delete **{group}** from your account?',
+        removeConfirm: 'Are you sure you want to remove **{server}** from **{group}**?',
+        full: 'A group cannot hold more than {max} servers.',
+        servers: 'Servers',
       },
     },
     serverSort: {
@@ -104,6 +108,7 @@ const translations = defineTranslations({
       changeBanner: 'Change banner',
       removeBanner: 'Remove banner',
       changeAvatar: 'Change avatar',
+      avatarTitle: 'Avatar',
       bannerFile: 'Image',
       bannerHint: 'PNG, JPEG, WebP or GIF. Drag it to pick the part that shows. Only you see it.',
       admin: 'Administrator',
@@ -139,6 +144,8 @@ const translations = defineTranslations({
     },
     navSearch: {
       placeholder: 'Search...',
+      searchServers: 'Search servers…',
+      searchServersUsers: 'Search servers and users…',
       servers: 'Servers',
       allServers: 'All servers',
       users: 'Users',
@@ -149,6 +156,7 @@ const translations = defineTranslations({
     },
     topBar: {
       navigation: 'Main menu',
+      more: 'More',
     },
     bottomNav: {
       label: 'Phone navigation',
@@ -166,6 +174,7 @@ const translations = defineTranslations({
       },
       move: 'Move {name}',
       moveSection: 'Move the {name} section',
+      barEnd: 'Above this line: on the bottom bar',
       reset: 'Reset',
       cancel: 'Cancel',
       save: 'Save',
@@ -190,6 +199,9 @@ const translations = defineTranslations({
       commands: 'Quick commands',
       connect: 'Connect',
       history: 'Resource history',
+      networkIn: 'Network (In)',
+      networkOut: 'Network (Out)',
+      offline: 'Server is offline',
     },
     editor: {
       contrast: {
@@ -206,7 +218,12 @@ const translations = defineTranslations({
         roles: {
           links: 'links',
           dimmed: 'dimmed text',
-          accentFills: 'badges, checkboxes and switches',
+          accentFills: 'badges, menu labels, checkboxes and switches',
+          placeholder: 'placeholders',
+          inputBorder: 'input borders',
+          focus: 'focus ring',
+          buttonLabel: 'button labels',
+          badges: 'badge text',
         },
       },
       favicon: {
@@ -256,6 +273,15 @@ const translations = defineTranslations({
       previewDevice: 'Preview width',
       previewScheme: 'Preview colour scheme',
       previewZoom: 'Scaled to {percent}% ({width}px)',
+      live: {
+        chip: 'Live panel',
+        chipDescription:
+          'The preview is your real panel, signed in as you. Power buttons and commands in it ask first, then really run.',
+        confirmTitle: 'Run this on the live panel?',
+        confirmPower: 'The preview is your real panel: {action} really goes to the server.',
+        confirmCommand: 'The preview is your real panel: the command "{command}" really goes to the server.',
+        confirm: 'Run it',
+      },
       collapseNav: 'Hide sections menu',
       expandNav: 'Show sections menu',
       expandPreview: 'Expand preview',
@@ -277,6 +303,8 @@ const translations = defineTranslations({
         placeholder: 'Search settings',
         clear: 'Clear search',
         empty: 'No setting matches "{query}".',
+        title: 'Search results',
+        resultsFor: 'Settings matching "{query}"',
       },
       device: {
         desktop: 'Desktop',
@@ -331,12 +359,12 @@ const translations = defineTranslations({
         emails: 'Emails',
         emailsDescription: 'Optional branded email templates synced to your theme colours, with a live preview.',
         interface: 'Behaviour',
-        interfaceDescription: 'Toasts, page titles and the phone file editor.',
+        interfaceDescription: 'Page titles, the phone file editor and Pure Black.',
         motion: 'Animations',
         motionDescription:
           'Page transitions, cards coming in, hover and click effects, how dialogs and menus open, and the speed of it all.',
         components: 'Components',
-        componentsDescription: 'Boxes, stat cards and tables across the panel.',
+        componentsDescription: 'Boxes, stat cards, tables and toasts across the panel.',
       },
       accent: 'Accent',
       accentDescription: 'Buttons, links and the active menu item',
@@ -349,7 +377,8 @@ const translations = defineTranslations({
       text: 'Text',
       textDescription: 'Dimmed text and borders are mixed from this',
       derived: 'Derived from the colours above',
-      clearColor: 'Back to the derived colour',
+      clearColor: 'Set {name} back to the derived colour',
+      pickColor: 'Pick {name} from the screen',
       group: {
         accents: 'Accents',
         surfaces: 'Surfaces',
@@ -408,6 +437,8 @@ const translations = defineTranslations({
         opacityDescription: 'Below 100% the page background, or its image, shows through cards and the sidebar.',
         glass: 'Glassy effect',
         glassHint: 'For a glassy look set block opacity to about 80%, enable Glassy effect and Block border.',
+        glassOpaque: 'Glassy shows nothing while blocks are fully opaque: lower Block opacity to see through them.',
+        glassUseOpacity: 'Use {percent}%',
         glassOff: 'Default',
         glassOn: 'Glassy',
         border: 'Block border',
@@ -452,6 +483,9 @@ const translations = defineTranslations({
       eggBanner: 'Banner image URL',
       eggIcon: 'Icon image URL',
       layoutDescription: 'Drag to reorder, move a card to the other column or hide it.',
+      homePhoneOrder: 'Live cards first on phones',
+      homePhoneOrderDescription:
+        'Where the two columns stack (phones and narrow windows), show the console and usage right after the banner, then information, network, installed and the links. Turned off, the cards keep the order above, left column first.',
       columnEmpty: 'No cards here yet.',
       moveColumn: 'Move to the other column',
       reorderCard: 'Reorder {name}',
@@ -664,8 +698,7 @@ const translations = defineTranslations({
           glass: 'Glass',
         },
         height: 'Terminal height',
-        heightDescription:
-          'Fill runs the terminal to the bottom of the window on wide screens; narrow screens keep the normal height.',
+        heightDescription: 'Fill runs the terminal to the bottom of the window, above the phone bar on phones.',
         heights: {
           auto: 'Normal',
           fill: 'Fill the window',
@@ -684,7 +717,8 @@ const translations = defineTranslations({
         lineHeight: 'Line height',
         bannerTitle: 'Banner',
         banner: 'Banner style',
-        bannerDescription: 'The banner component: the Home banner with live stats, one row, or a slim status line.',
+        bannerDescription:
+          'The banner component: the Home banner with live stats, one row, or a slim status line. On phones the full banner drops its stats and image height, so the terminal stays in view.',
         banners: {
           full: 'Full',
           compact: 'Compact',
@@ -736,7 +770,7 @@ const translations = defineTranslations({
         },
       },
       navStyle: {
-        hover: 'Hover effect',
+        linkStyle: 'Menu link style',
         hoverDescription:
           'How menu links look under the pointer and while their page is open. Hover a tile to see both.',
         hovers: {
@@ -908,14 +942,22 @@ const translations = defineTranslations({
       delete: 'Delete',
       deleteTitle: 'Delete preset',
       deleteConfirm: 'Delete {name}? Users who picked it go back to the panel default.',
-      users: 'Users can choose this',
+      actionsFor: 'Actions for {name}',
+      offer: 'Offer to users',
+      stopOffering: 'Stop offering to users',
+      offered: 'Offered to users',
       apply: 'Apply {name}',
       applyAction: 'Apply',
       active: 'Active',
       kindColours: 'Colours',
       kindFull: 'Full style',
       offeredCount: '{count} offered to users',
-      saveBehaviorHint: 'Clicking a preset updates the draft; user choice toggles save immediately.',
+      saveBehaviorHint: 'Clicking a preset updates the draft. Offering one to users, in its menu, saves at once.',
+      includeLayout: 'Include navigation layout',
+      includeLayoutDescription:
+        "Off keeps the draft's sidebar layout, dock, phone navigation, search, menu link style and menu sections.",
+      applied: '{name} applied. Changed: {sections}.',
+      appliedNothing: '{name} applied. Nothing changed.',
       overwrite: 'Save draft into this preset',
       overwriteTitle: 'Save draft into preset',
       overwriteConfirm: "Replace {name}'s look with the current draft? Users who picked it see the new look.",

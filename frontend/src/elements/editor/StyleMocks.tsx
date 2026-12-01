@@ -1,4 +1,5 @@
-import type { ClickEffect } from '../../lib/theme.ts';
+import type { ButtonStyle, ClickEffect } from '../../lib/theme.ts';
+import { BUTTON_MIX } from '../../lib/color.ts';
 
 // Tiny previews for the Style section's ChoiceCards (and the Animations section's click effect), drawn with the
 // panel's live variables.
@@ -78,6 +79,51 @@ export function ClickMock({ effect, label }: { effect: ClickEffect; label: strin
       >
         {label}
       </span>
+    </span>
+  );
+}
+
+/** A short line of text in one of the font choices; the panel's font when `family` is unset. */
+export function FontMock({ family, mono }: { family?: string; mono?: boolean }) {
+  return (
+    <span
+      className={`text-lg leading-none text-(--mantine-color-text) ${mono ? 'font-mono' : ''}`}
+      style={family ? { fontFamily: family } : undefined}
+    >
+      {mono ? '{ x: 1 }' : 'Aa 123'}
+    </span>
+  );
+}
+
+const ACCENT = 'var(--mantine-color-blue-filled)';
+const INK = 'var(--nebula-button-ink, #fff)';
+const mixed = (share: number, into: string) => `color-mix(in srgb,${ACCENT} ${Math.round(share * 100)}%,${into})`;
+
+/** A filled button in one of the button styles, with the same mixes buildCss() paints (lib/css/colors.ts). */
+export function ButtonStyleMock({ style, label }: { style: ButtonStyle; label: string }) {
+  const { tinted, outline, glass } = BUTTON_MIX;
+  const look: Record<ButtonStyle, React.CSSProperties> = {
+    filled: { background: ACCENT, color: 'var(--mantine-primary-color-contrast)', border: `1px solid ${ACCENT}` },
+    tinted: {
+      background: mixed(tinted.fill, 'transparent'),
+      color: mixed(tinted.label, INK),
+      border: `1px solid ${ACCENT}`,
+    },
+    outline: {
+      background: 'transparent',
+      color: mixed(outline.label, INK),
+      border: `1px solid ${mixed(0.7, 'transparent')}`,
+    },
+    glass: {
+      background: mixed(glass.fill, 'transparent'),
+      color: mixed(glass.label, INK),
+      border: `1px solid color-mix(in srgb,${INK} 22%,transparent)`,
+      backdropFilter: 'blur(10px)',
+    },
+  };
+  return (
+    <span className='rounded-(--mantine-radius-sm) px-3 py-1 text-xs font-medium' style={look[style]}>
+      {label}
     </span>
   );
 }

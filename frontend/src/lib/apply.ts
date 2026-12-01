@@ -1,10 +1,12 @@
 import { useSyncExternalStore } from 'react';
 import { z } from 'zod';
+import { BOOT_THEME_PROPERTY, readBootTheme } from './boot.ts';
 import { axiosInstance, getUserSetting, useUserSettingsStore } from './core.ts';
 import { buildCss } from './css/index.ts';
 import { normalizeChoices, type PresetLibrary, THEME_CHOICE_KEY, type ThemeChoice } from './library.ts';
 import { LOCAL_THEME_KEY, paintedTheme, parseLocalTheme } from './localTheme.ts';
 import { normalizeTheme } from './normalize.ts';
+import { needsPendingGuard, pickKey, schemeFor } from './paint.ts';
 import { DEFAULT_THEME, type NebulaTheme } from './theme.ts';
 import { clearStaleThemeVariant, clearStoredThemeVariant, syncPanelThemeVariants } from './themeVariant.ts';
 
@@ -29,8 +31,9 @@ let signedOut = false;
 let siteHolds = 0;
 let shownKey = '';
 /**
- * A first visit has no cached theme: the page stays hidden (`data-nebula-pending`, app.css) until loadTheme()
- * settles, and at most this long, so a slow or failing request never leaves it blank.
+ * A first visit with no theme from /mint/boot.css (the stylesheet failed) and none cached: the page stays hidden
+ * (`data-nebula-pending`, app.css) until loadTheme() settles, and at most this long, so a slow or failing request
+ * never leaves it blank.
  */
 const PENDING_MS = 1500;
 let pendingTimer: number | undefined;
@@ -54,6 +57,9 @@ export const useLocalTheme = () => useSyncExternalStore(subscribeTheme, () => lo
 /** The theme on screen right now, a draft included while the editor previews one. */
 export const currentTheme = () => current;
 
+/** True inside the theme editor's preview frame, once the editor has sent it a draft (the bridge below). */
+export const inPreviewFrame = () => previewing;
+
 export const subscribeTheme = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
@@ -74,8 +80,7 @@ const CHOICE_SCHEMA = z.string();
 
 /** What decides between the site theme and the user's pick; a repaint is only needed when it changes. */
 function userKey() {
-  if (signedOut || siteHolds > 0) return '';
-  return getUserSetting(THEME_CHOICE_KEY, CHOICE_SCHEMA, '');
+  return pickKey(signedOut, siteHolds, () => getUserSetting(THEME_CHOICE_KEY, CHOICE_SCHEMA, ''));
 }
 
 /** The site theme (or this browser's local one), or the preset the user picked while it is still offered. */
@@ -252,13 +257,17 @@ function applyTheme(theme: NebulaTheme) {
   notify();
 }
 
-export function rememberTheme(theme: NebulaTheme) {
-  saved = theme;
+function storeTheme(theme: NebulaTheme) {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(theme));
   } catch {
-    // private mode or full storage, the next load waits for the fetch again
+    // private mode or full storage, the next load waits for the fetch again unless /mint/boot.css carries the theme
   }
+}
+
+export function rememberTheme(theme: NebulaTheme) {
+  saved = theme;
+  storeTheme(theme);
   repaint();
 }
 
@@ -306,8 +315,11 @@ export function setChoicesFromLibrary(lib: PresetLibrary) {
   repaint();
 }
 
-/** Paints the last known theme (or the user's pick) right away so a custom look doesn't flash in after the fetch. */
-function applyCachedTheme() {
+/**
+ * Paints the site theme /mint/boot.css carried (`boot`), else the last known one, or the user's pick, right away so a
+ * custom look doesn't flash in after the fetch. The boot theme is cached too, for a load whose stylesheet fails.
+ */
+function applyCachedTheme(boot: NebulaTheme | null) {
   let cachedTheme: string | null = null;
   try {
     cachedTheme = localStorage.getItem(CACHE_KEY);
@@ -316,9 +328,10 @@ function applyCachedTheme() {
   } catch {
     // storage blocked: nothing cached
   }
-  saved = (cachedTheme !== null && readTheme(cachedTheme)) || DEFAULT_THEME;
-  // painting the default would only swap to the real look a moment later; a local theme is the look here already
-  if (cachedTheme === null && !local) {
+  saved = boot ?? ((cachedTheme !== null && readTheme(cachedTheme)) || DEFAULT_THEME);
+  if (boot) {
+    storeTheme(boot);
+  } else if (needsPendingGuard(cachedTheme, local)) {
     document.documentElement.dataset.nebulaPending = '';
     pendingTimer = window.setTimeout(reveal, PENDING_MS);
   }
@@ -342,8 +355,8 @@ function seedScheme() {
   } catch {
     // storage blocked: Mantine falls back to the default too
   }
-  const light = stored === 'light' || (stored === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches);
-  root.setAttribute(SCHEME_ATTR, light ? 'light' : 'dark');
+  const light = () => window.matchMedia('(prefers-color-scheme: light)').matches;
+  root.setAttribute(SCHEME_ATTR, schemeFor(stored, light));
 }
 
 /** Takes back what bootTheme() painted, for a Mint core never initialised. */
@@ -359,20 +372,23 @@ function dropTheme() {
 
 /**
  * Runs while core's entry imports the extensions, before its startup requests, which core awaits before initialising
- * extensions and mounting, its boot spinner in the stock colours meanwhile. Paints the cached theme (or the user's
- * pick, from core's settings replica) in the scheme Mantine will pick and starts the fetch, so the spinner already
- * wears the site's look and a stale cache is usually corrected before the page mounts. A disabled Mint paints nothing:
- * from panel 1.2.9 index.html says so; before, core mounts without calling initialize(), and its first render into
- * `#root` takes the paint back.
+ * extensions and mounting, its boot spinner meanwhile. Stylesheets load before core's script runs, so the site theme
+ * /mint/boot.css carries is there (absent only when that request failed): it paints that (or the user's pick, from
+ * core's settings replica) in the scheme Mantine will pick, without a fetch. Without it, it paints the cached theme and
+ * fetches, so a stale cache is usually corrected before the page mounts. A disabled Mint paints nothing: from panel
+ * 1.2.9 index.html says so; before, core mounts without calling initialize(), and its first render into `#root` takes
+ * the paint back.
  */
 export function bootTheme() {
   const inactive = document.querySelector<HTMLMetaElement>('meta[name="inactive-extensions"]')?.content.split(',');
   if (inactive?.includes(IDENTIFIER)) return;
   booted = true;
+  // read before applyTheme() sets `data-nebula-layout`, which ends the boot stylesheet's rules
+  const boot = readBootTheme(getComputedStyle(document.documentElement).getPropertyValue(BOOT_THEME_PROPERTY));
   seedScheme();
-  applyCachedTheme();
+  applyCachedTheme(boot);
   if (!siteTheme().allowPureBlack) clearStaleThemeVariant(document.documentElement);
-  void loadTheme();
+  if (!boot) void loadTheme();
 
   const root = document.getElementById('root');
   if (!root) return;
@@ -383,11 +399,14 @@ export function bootTheme() {
   mount.observe(root, { childList: true });
 }
 
-/** Core initialised Mint: keeps what bootTheme() painted, or paints now if index.html had listed it as inactive. */
+/**
+ * Core initialised Mint: keeps what bootTheme() painted, or paints now if index.html had listed it as inactive (its
+ * stylesheet, the boot one included, was disabled then).
+ */
 export function startTheme() {
   started = true;
   if (booted) return;
-  applyCachedTheme();
+  applyCachedTheme(null);
   void loadTheme();
 }
 

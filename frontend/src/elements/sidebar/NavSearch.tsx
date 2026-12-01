@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Combobox, TextInput, useCombobox } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { createElement, type ReactNode, useEffect, useRef, useState } from 'react';
+import { createElement, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router';
 import type { SearchComponent } from '../../lib/theme.ts';
 import { useNebulaTheme } from '../../lib/apply.ts';
@@ -34,6 +34,7 @@ import {
   useShortcutOverrides,
   useToast,
 } from '../../lib/core.ts';
+import { coarsePointer, subscribeCoarse } from '../../lib/mobileEditor.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { swapElements } from './nav.ts';
 
@@ -51,11 +52,12 @@ const MODIFIER_LABELS: [ModifierKey, string, string][] = [
   ['shift', 'Shift', 'Shift'],
 ];
 
-/** The palette's shortcut as the user has it bound, or null when they turned it off. */
+/** The palette's shortcut as the user has it bound, or null when they turned it off or use a touch screen. */
 function useQuickActionsHint(): string | null {
   const overrides = useShortcutOverrides();
+  const touch = useSyncExternalStore(subscribeCoarse, () => coarsePointer().matches);
   const definition = getShortcutDefinition('general.quickActions');
-  const binding = definition ? effectiveBinding(definition, overrides) : null;
+  const binding = definition && !touch ? effectiveBinding(definition, overrides) : null;
   if (!binding) return null;
 
   const mac = navigator.platform.toUpperCase().includes('MAC');
@@ -250,8 +252,8 @@ function SearchBar() {
             // Mantine closes an open list itself; on a closed one Escape clears the field and keeps focus
             if (event.key === 'Escape' && !combobox.dropdownOpened && query) setQuery('');
           }}
-          placeholder={t('navSearch.placeholder', {})}
-          aria-label={t('navSearch.placeholder', {})}
+          placeholder={t(adminUsers ? 'navSearch.searchServersUsers' : 'navSearch.searchServers', {})}
+          aria-label={t(adminUsers ? 'navSearch.searchServersUsers' : 'navSearch.searchServers', {})}
           leftSection={<FontAwesomeIcon icon={faMagnifyingGlass} size='sm' />}
           rightSection={loading ? <Spinner size={14} /> : showHint ? <Kbd size='xs'>{hint}</Kbd> : null}
           rightSectionWidth={showHint && hint ? hint.length * 7 + 16 : undefined}

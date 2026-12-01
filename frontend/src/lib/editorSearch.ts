@@ -61,11 +61,13 @@ export const COLOR_GROUPS: { group: ColorGroup; keys: ColorKey[]; optional?: boo
 /**
  * One setting the editor's search finds: its section, its label (the text the editor scrolls to, so it must be
  * rendered in that section exactly like this) and more text that also finds it: descriptions, headings, options.
+ * `fields` names the theme fields it edits (tests/editorSearch.test.ts checks every field has a setting).
  */
 export interface Setting {
   section: Section;
   label: Key;
   also?: Term[];
+  fields?: (keyof NebulaTheme)[];
 }
 
 export const SETTINGS: Setting[] = [
@@ -75,13 +77,18 @@ export const SETTINGS: Setting[] = [
     label: 'library.custom',
     also: ['library.rename', 'library.delete', 'library.overwrite'],
   },
-  { section: 'presets', label: 'library.builtin', also: ['library.users'] },
+  {
+    section: 'presets',
+    label: 'library.builtin',
+    also: ['library.offer', 'library.offered', 'library.includeLayout', 'library.includeLayoutDescription'],
+  },
 
   ...COLOR_GROUPS.flatMap(({ group, keys, optional }) =>
     keys.map((key): Setting => ({
       section: 'colours',
       label: `editor.${key}`,
       also: optional ? [`editor.group.${group}`] : [`editor.group.${group}`, `editor.${key}Description` as Key],
+      fields: [key],
     })),
   ),
 
@@ -89,76 +96,133 @@ export const SETTINGS: Setting[] = [
     section: 'style',
     label: 'editor.font',
     also: ['editor.fontExo', 'editor.fontMontserrat', 'editor.fontOutfit', 'editor.fontJakarta', 'editor.fontSpace'],
+    fields: ['font'],
   },
   {
     section: 'style',
     label: 'editor.monoFont',
     also: ['editor.monoFontDescription', 'editor.monoFontJetbrains', 'editor.monoFontFira'],
+    fields: ['monoFont'],
   },
-  { section: 'style', label: 'editor.buttonStyle', also: ['editor.buttons.'] },
-  { section: 'style', label: 'editor.radius', also: ['editor.blocks.title'] },
+  { section: 'style', label: 'editor.buttonStyle', also: ['editor.buttons.'], fields: ['buttonStyle'] },
+  { section: 'style', label: 'editor.radius', also: ['editor.blocks.title'], fields: ['radius'] },
   {
     section: 'style',
     label: 'editor.blocks.opacity',
     also: ['editor.blocks.title', 'editor.blocks.opacityDescription'],
+    fields: ['blockOpacity'],
   },
-  { section: 'style', label: 'editor.blocks.glass', also: ['editor.blocks.glassHint', 'editor.blocks.glassOn'] },
-  { section: 'style', label: 'editor.blocks.border', also: ['editor.blocks.title'] },
-  { section: 'style', label: 'editor.elementRadius', also: ['editor.elements.title'] },
-  { section: 'style', label: 'editor.elements.inputBorder', also: ['editor.elements.title'] },
+  {
+    section: 'style',
+    label: 'editor.blocks.glass',
+    also: ['editor.blocks.glassHint', 'editor.blocks.glassOn'],
+    fields: ['glass'],
+  },
+  { section: 'style', label: 'editor.blocks.border', also: ['editor.blocks.title'], fields: ['blockBorder'] },
+  { section: 'style', label: 'editor.elementRadius', also: ['editor.elements.title'], fields: ['elementRadius'] },
+  {
+    section: 'style',
+    label: 'editor.elements.inputBorder',
+    also: ['editor.elements.title'],
+    fields: ['inputBorder'],
+  },
 
-  { section: 'background', label: 'editor.backgroundImage', also: ['editor.backgroundImageDescription'] },
-  { section: 'background', label: 'editor.backgroundDim' },
-  { section: 'background', label: 'editor.favicon.label', also: ['editor.favicon.description'] },
+  {
+    section: 'background',
+    label: 'editor.backgroundImage',
+    also: ['editor.backgroundImageDescription'],
+    fields: ['backgroundImage'],
+  },
+  { section: 'background', label: 'editor.backgroundDim', fields: ['backgroundDim'] },
+  {
+    section: 'background',
+    label: 'editor.favicon.label',
+    also: ['editor.favicon.description'],
+    fields: ['favicon'],
+  },
 
   {
     section: 'sidebar',
     label: 'editor.navLayout.layout',
     also: ['editor.navLayout.layoutDescription', 'editor.navLayout.layouts.'],
+    fields: ['sidebarLayout'],
   },
   {
     section: 'sidebar',
     label: 'editor.navLayout.dock',
     also: ['editor.navLayout.dockDescription', 'editor.navLayout.dockHorizontal', 'editor.navLayout.docks.'],
+    fields: ['dockPosition'],
   },
   {
     section: 'sidebar',
     label: 'editor.mobileNav.label',
     also: ['editor.mobileNav.description', 'editor.mobileNav.options.'],
+    fields: ['mobileNav'],
   },
 
   {
     section: 'menu',
-    label: 'editor.navStyle.hover',
+    label: 'editor.navStyle.linkStyle',
     also: ['editor.navStyle.hoverDescription', 'editor.navStyle.hovers.'],
+    fields: ['navHover'],
   },
   {
     section: 'menu',
     label: 'editor.navStyle.search',
     also: ['editor.navStyle.searchDescription', 'editor.navStyle.searches.', 'editor.navStyle.searchHints.'],
+    fields: ['searchComponent'],
   },
 
-  { section: 'menuOrder', label: 'editor.sidebarGroups', also: ['editor.sidebarGroupsDescription'] },
+  {
+    section: 'menuOrder',
+    label: 'editor.sidebarGroups',
+    also: ['editor.sidebarGroupsDescription'],
+    fields: ['sidebarGroups'],
+  },
   {
     section: 'menuOrder',
     label: 'editor.navOrder.userArrange',
     also: ['editor.navOrder.userArrangeDescription', 'editor.navOrder.menus.'],
+    fields: ['userArrange'],
   },
-  { section: 'menuOrder', label: 'editor.navOrder.label', also: ['editor.navOrder.description'] },
+  {
+    section: 'menuOrder',
+    label: 'editor.navOrder.label',
+    also: ['editor.navOrder.description'],
+    fields: ['adminNavOrder'],
+  },
 
-  { section: 'home', label: 'editor.serverHome', also: ['editor.serverHomeDescription'] },
+  { section: 'home', label: 'editor.serverHome', also: ['editor.serverHomeDescription'], fields: ['serverHome'] },
   {
     section: 'home',
     label: 'editor.column.left',
     also: ['editor.homeCards', 'editor.layoutDescription', 'editor.column.right', 'editor.card.', 'editor.hideCard'],
+    fields: ['layout'],
   },
-  { section: 'home', label: 'editor.homeBanner', also: ['editor.homeImages', 'editor.homeBannerDescription'] },
+  {
+    section: 'home',
+    label: 'editor.homePhoneOrder',
+    also: ['editor.homeCards', 'editor.homePhoneOrderDescription'],
+    fields: ['homePhoneOrder'],
+  },
+  {
+    section: 'home',
+    label: 'editor.homeBanner',
+    also: ['editor.homeImages', 'editor.homeBannerDescription'],
+    fields: ['homeBanner'],
+  },
   {
     section: 'home',
     label: 'editor.eggImages',
     also: ['editor.homeImages', 'editor.eggImagesDescription', 'editor.egg', 'editor.eggBanner', 'editor.eggIcon'],
+    fields: ['eggs'],
   },
-  { section: 'home', label: 'editor.articles', also: ['editor.articlesDescription', 'editor.addArticle'] },
+  {
+    section: 'home',
+    label: 'editor.articles',
+    also: ['editor.articlesDescription', 'editor.addArticle'],
+    fields: ['articles'],
+  },
 
   {
     section: 'console',
@@ -169,6 +233,7 @@ export const SETTINGS: Setting[] = [
       'editor.consoleLayout.slot.',
       'editor.consoleLayout.widget.',
     ],
+    fields: ['consoleLayout'],
   },
   {
     section: 'console',
@@ -179,23 +244,32 @@ export const SETTINGS: Setting[] = [
     section: 'console',
     label: 'editor.console.frame',
     also: ['editor.console.terminalTitle', 'editor.console.frameDescription', 'editor.console.frames.'],
+    fields: ['terminalFrame'],
   },
   {
     section: 'console',
     label: 'editor.console.height',
     also: ['editor.console.terminalTitle', 'editor.console.heightDescription', 'editor.console.heights.'],
+    fields: ['terminalHeight'],
   },
   {
     section: 'console',
     label: 'editor.console.cursor',
     also: ['editor.console.terminalTitle', 'editor.console.cursorDescription', 'editor.console.cursors.'],
+    fields: ['terminalCursor'],
   },
   {
     section: 'console',
     label: 'editor.console.cursorBlink',
     also: ['editor.console.terminalTitle', 'editor.console.cursorBlinkDescription'],
+    fields: ['terminalCursorBlink'],
   },
-  { section: 'console', label: 'editor.console.lineHeight', also: ['editor.console.terminalTitle'] },
+  {
+    section: 'console',
+    label: 'editor.console.lineHeight',
+    also: ['editor.console.terminalTitle'],
+    fields: ['terminalLineHeight'],
+  },
   {
     section: 'console',
     label: 'editor.console.terminalColors',
@@ -207,21 +281,25 @@ export const SETTINGS: Setting[] = [
       'editor.console.terminalBright',
       'editor.console.terminalColorNames.',
     ],
+    fields: ['terminalColors'],
   },
   {
     section: 'console',
     label: 'editor.console.banner',
     also: ['editor.console.bannerTitle', 'editor.console.bannerDescription', 'editor.console.banners.'],
+    fields: ['consoleBanner'],
   },
   {
     section: 'console',
     label: 'editor.console.chartStyle',
     also: ['editor.console.chartsTitle', 'editor.console.chartStyles.'],
+    fields: ['chartStyle'],
   },
   {
     section: 'console',
     label: 'editor.console.chartHeight',
     also: ['editor.console.chartsTitle', 'editor.console.chartHeights.'],
+    fields: ['chartHeight'],
   },
   {
     section: 'console',
@@ -231,6 +309,7 @@ export const SETTINGS: Setting[] = [
       'editor.console.chartArrangementDescription',
       'editor.console.chartArrangements.',
     ],
+    fields: ['chartArrangement'],
   },
   {
     section: 'console',
@@ -241,40 +320,55 @@ export const SETTINGS: Setting[] = [
       'editor.console.command',
       'editor.console.addCommand',
     ],
+    fields: ['consoleCommands'],
   },
 
   {
     section: 'servers',
     label: 'editor.serverCards.cardStyle',
     also: ['editor.serverCards.cardStyleDescription', 'editor.serverCards.styles.'],
+    fields: ['serverListView', 'serverCardStyle'],
   },
 
   {
     section: 'login',
     label: 'editor.authLayout.layout',
     also: ['editor.authLayout.layoutDescription', 'editor.authLayout.layouts.'],
+    fields: ['authLayout'],
   },
-  { section: 'login', label: 'editor.authLayout.logoPosition', also: ['editor.authLayout.positions.'] },
+  {
+    section: 'login',
+    label: 'editor.authLayout.logoPosition',
+    also: ['editor.authLayout.positions.'],
+    fields: ['authLogoPosition'],
+  },
   {
     section: 'login',
     label: 'editor.login.background',
     also: ['editor.authLayout.appearanceTitle', 'editor.login.backgroundDescription'],
+    fields: ['loginBackground'],
   },
-  { section: 'login', label: 'editor.login.dim' },
-  { section: 'login', label: 'editor.login.logo', also: ['editor.login.logoDescription'] },
+  { section: 'login', label: 'editor.login.dim', fields: ['loginDim'] },
+  { section: 'login', label: 'editor.login.logo', also: ['editor.login.logoDescription'], fields: ['loginLogo'] },
   {
     section: 'login',
     label: 'editor.authLayout.linksTitle',
     also: ['editor.authLayout.linksDescription', 'editor.authLayout.icons.', 'editor.authLayout.addLink'],
+    fields: ['supportLinks'],
   },
-  { section: 'login', label: 'editor.authLayout.linksPosition', also: ['editor.authLayout.positions.'] },
+  {
+    section: 'login',
+    label: 'editor.authLayout.linksPosition',
+    also: ['editor.authLayout.positions.'],
+    fields: ['supportLinksPosition'],
+  },
 
   {
     section: 'emails',
     label: 'editor.email.enabled',
     also: ['editor.email.enabledDescription', 'editor.email.overridesReset'],
   },
-  { section: 'emails', label: 'editor.email.sync', also: ['editor.email.syncDescription'] },
+  { section: 'emails', label: 'editor.email.sync', also: ['editor.email.syncDescription'], fields: ['emailSync'] },
   {
     section: 'emails',
     label: 'editor.email.theme',
@@ -284,81 +378,106 @@ export const SETTINGS: Setting[] = [
       'editor.email.customColorsTitle',
       'editor.email.colors.',
     ],
+    fields: ['emailTheme', 'emailBackground', 'emailSurface', 'emailText', 'emailAccent', 'emailAccentText'],
   },
   {
     section: 'emails',
     label: 'editor.email.logo',
     also: ['editor.email.brandingTitle', 'editor.email.logoDescription'],
+    fields: ['emailLogo'],
   },
   {
     section: 'emails',
     label: 'editor.email.footer',
     also: ['editor.email.brandingTitle', 'editor.email.footerDescription'],
+    fields: ['emailFooter'],
   },
 
   {
     section: 'interface',
-    label: 'editor.interface.toastStyle',
-    also: ['editor.interface.toastStyleDescription', 'editor.interface.toasts.'],
+    label: 'editor.interface.pageTitles',
+    also: ['editor.interface.pageTitlesDescription'],
+    fields: ['pageTitles'],
   },
-  { section: 'interface', label: 'editor.interface.pageTitles', also: ['editor.interface.pageTitlesDescription'] },
   {
     section: 'interface',
     label: 'editor.interface.mobileEditor',
     also: ['editor.interface.mobileEditorDescription'],
+    fields: ['mobileEditor'],
   },
   {
     section: 'interface',
     label: 'editor.interface.allowPureBlack',
     also: ['editor.interface.allowPureBlackDescription'],
+    fields: ['allowPureBlack'],
   },
 
   {
     section: 'motion',
     label: 'editor.interface.pageTransition',
     also: ['editor.interface.pageTransitionDescription', 'editor.interface.transitions.'],
+    fields: ['pageTransition'],
   },
   {
     section: 'motion',
     label: 'editor.motion.cardEntrance',
     also: ['editor.motion.cardEntranceDescription', 'editor.motion.cardEntrances.'],
+    fields: ['cardEntrance'],
   },
   {
     section: 'motion',
     label: 'editor.motion.hoverEffect',
     also: ['editor.motion.hoverEffectDescription', 'editor.motion.hovers.'],
+    fields: ['hoverEffect'],
   },
   {
     section: 'motion',
     label: 'editor.elements.clickEffect',
     also: ['editor.elements.clickEffectDescription', 'editor.elements.click.'],
+    fields: ['clickEffect'],
   },
   {
     section: 'motion',
     label: 'editor.motion.overlayMotion',
     also: ['editor.motion.overlayMotionDescription', 'editor.motion.overlays.'],
+    fields: ['overlayMotion'],
   },
   {
     section: 'motion',
     label: 'editor.motion.animationSpeed',
     also: ['editor.motion.animationSpeedDescription', 'editor.motion.speeds.'],
+    fields: ['animationSpeed'],
   },
-  { section: 'motion', label: 'editor.motion.reduceMotion', also: ['editor.motion.reduceMotionDescription'] },
+  {
+    section: 'motion',
+    label: 'editor.motion.reduceMotion',
+    also: ['editor.motion.reduceMotionDescription'],
+    fields: ['reduceMotion'],
+  },
 
   {
     section: 'components',
     label: 'editor.boxes.boxStyle',
     also: ['editor.boxes.title', 'editor.boxes.boxStyleDescription', 'editor.boxes.styles.'],
+    fields: ['boxStyle'],
   },
   {
     section: 'components',
     label: 'editor.boxes.statStyle',
     also: ['editor.boxes.statsTitle', 'editor.boxes.statStyleDescription', 'editor.boxes.stats.'],
+    fields: ['statStyle'],
   },
   {
     section: 'components',
     label: 'editor.serverCards.tableStyle',
     also: ['editor.serverCards.tablesTitle', 'editor.serverCards.tableStyleDescription', 'editor.serverCards.tables.'],
+    fields: ['tableStyle'],
+  },
+  {
+    section: 'components',
+    label: 'editor.interface.toastStyle',
+    also: ['editor.interface.toastStyleDescription', 'editor.interface.toasts.'],
+    fields: ['toastStyle'],
   },
 ];
 
@@ -386,28 +505,90 @@ function fold(text: string): string {
 }
 
 /**
- * Settings holding every word of the query anywhere in their text, best first: label starting with the query,
- * every word in the label, every word in label and section, the rest. Ties keep the editor's order.
+ * Other words a query word also finds (English: every setting's English text is searched too). A word of four
+ * letters or more stands for the aliases of every key it starts, so 'mobi' already finds the Phone settings.
  */
-export function searchSettings<T extends SearchDoc>(docs: readonly T[], query: string): SearchHit<T>[] {
+export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  mobile: ['phone'],
+  smartphone: ['phone'],
+  cellphone: ['phone'],
+  touch: ['phone'],
+  phone: ['mobile'],
+  color: ['colour'],
+  colors: ['colours'],
+  gray: ['grey'],
+  grey: ['gray'],
+  notification: ['toast'],
+  popup: ['toast'],
+  navigation: ['menu', 'nav'],
+  navbar: ['menu'],
+  sidebar: ['menu'],
+  transparency: ['opacity'],
+  transparent: ['opacity'],
+  blur: ['glass'],
+  rounded: ['radius', 'corner'],
+  rounding: ['radius', 'corner'],
+  typography: ['font'],
+  typeface: ['font'],
+  terminal: ['console'],
+  animation: ['motion', 'transition'],
+  icon: ['favicon'],
+};
+
+/** The texts a query word finds: itself and its aliases. */
+function variants(word: string, aliases: Readonly<Record<string, readonly string[]>>): string[] {
+  const out = [word];
+  for (const [key, targets] of Object.entries(aliases)) {
+    if (key === word || (word.length >= 4 && key.startsWith(word))) out.push(...targets);
+  }
+  return out;
+}
+
+/**
+ * Settings holding every word of the query (or one of its `aliases`) anywhere in their text, best first: label
+ * starting with the query, every word in the label, every word in label and section, the rest. Ties keep the
+ * editor's order.
+ */
+export function searchSettings<T extends SearchDoc>(
+  docs: readonly T[],
+  query: string,
+  aliases: Readonly<Record<string, readonly string[]>> = SEARCH_ALIASES,
+): SearchHit<T>[] {
   const phrase = fold(query).trim().replace(/\s+/g, ' ');
-  const words = phrase.split(' ').filter(Boolean);
+  const words = phrase
+    .split(' ')
+    .filter(Boolean)
+    .map((word) => variants(word, aliases));
   if (words.length === 0) return [];
+  const has = (text: string, word: string[]) => word.some((variant) => text.includes(variant));
 
   const scored: { hit: SearchHit<T>; score: number }[] = [];
   for (const doc of docs) {
     const label = fold(doc.label);
     const head = `${label} ${fold(doc.section)}`;
     const also = doc.also.map(fold);
-    if (!words.every((word) => head.includes(word) || also.some((text) => text.includes(word)))) continue;
+    if (!words.every((word) => has(head, word) || also.some((text) => has(text, word)))) continue;
 
-    const inLabel = words.every((word) => label.includes(word));
-    const inHead = words.every((word) => head.includes(word));
+    const inLabel = words.every((word) => has(label, word));
+    const inHead = words.every((word) => has(head, word));
     const score = label.startsWith(phrase) ? 0 : inLabel ? 1 : inHead ? 2 : 3;
-    const missing = words.find((word) => !head.includes(word));
-    const hintIndex = missing === undefined ? -1 : also.findIndex((text) => text.includes(missing));
+    const missing = words.find((word) => !has(head, word));
+    const hintIndex = missing === undefined ? -1 : also.findIndex((text) => has(text, missing));
     scored.push({ hit: { doc, hint: hintIndex < 0 ? null : doc.also[hintIndex] }, score });
   }
 
   return scored.sort((a, b) => a.score - b.score).map(({ hit }) => hit);
+}
+
+/**
+ * The editor sections whose fields differ between two drafts, in the editor's order (`SETTINGS`' `fields`): the
+ * sections a preset changed, named in its toast.
+ */
+export function changedSections(before: NebulaTheme, after: NebulaTheme): Section[] {
+  const out: Section[] = [];
+  for (const { section, fields } of SETTINGS) {
+    if (out.includes(section) || !fields) continue;
+    if (fields.some((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]))) out.push(section);
+  }
+  return out;
 }

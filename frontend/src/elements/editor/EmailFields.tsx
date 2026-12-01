@@ -207,6 +207,9 @@ export default function EmailFields({ theme, valid, set }: Props) {
               <ColorInput
                 key={key}
                 label={t(`editor.email.colors.${key}`, {})}
+                eyeDropperButtonProps={{
+                  'aria-label': t('editor.pickColor', { name: t(`editor.email.colors.${key}`, {}) }),
+                }}
                 description={!theme[key] ? t('editor.derived', {}) : undefined}
                 value={theme[key] || customDefaults[fallbackKey]}
                 error={theme[key] && !HEX.test(theme[key]) ? t('editor.colorInvalid', {}) : undefined}
@@ -220,7 +223,7 @@ export default function EmailFields({ theme, valid, set }: Props) {
                     <ActionIcon
                       variant='subtle'
                       color='gray'
-                      aria-label={t('editor.clearColor', {})}
+                      aria-label={t('editor.clearColor', { name: t(`editor.email.colors.${key}`, {}) })}
                       onClick={() => set({ [key]: '' })}
                     >
                       <FontAwesomeIcon icon={faRotateLeft} />

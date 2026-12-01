@@ -2,13 +2,33 @@ import { faArrowsUpDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Tooltip } from '@mantine/core';
 import { Fragment, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { useNebulaTheme } from '../../lib/apply.ts';
 import { ActionIcon, Button, Modal, ModalFooter, Stack, Text } from '../../lib/core.ts';
 import { isEmptyNavOrder, mergeNavOrder, type NavMenu, type NavOrder, navLinkId } from '../../lib/navOrder.ts';
 import { useExtTranslations } from '../../translations.ts';
-import { arrangeMenu, groupNav, saveOwnNavOrder, swapLink, useNavOrders } from './nav.ts';
+import { arrangeMenu, findLink, flatten, groupNav, saveOwnNavOrder, swapLink, useNavOrders } from './nav.ts';
 import NavArranger, { type ArrangeItem, arrangedOrder, toArrangeItems } from './NavArranger.tsx';
 
 const NAV_ID = 'data-nebula-nav-id';
+// the links BottomNav shows before Menu
+const BAR_LINKS = 4;
+
+/**
+ * The last of `items`' links the bottom bar shows once they are the saved order, or null when every link fits. As in
+ * BottomNav's `primaryLinks`, the header's links come first and a server's pages take only that server's own links.
+ */
+function barEndOf(menu: NavMenu, header: ReactNode, items: ArrangeItem[]): string | null {
+  const own = (id: string) => (menu === 'server' ? id === '/server' || id.startsWith('/server/') : id.startsWith('/'));
+  const lead = flatten(header).filter((node) => {
+    const link = findLink(node);
+    return !!link && own(navLinkId(link.to));
+  }).length;
+  const ids = items
+    .flatMap((item) => (item.kind === 'link' ? [item.id] : item.links.map((link) => link.id)))
+    .filter(own);
+  const slots = BAR_LINKS - lead;
+  return slots > 0 && ids.length > slots ? ids[slots - 1] : null;
+}
 
 /**
  * The modal's content, mounted only while it is open. Core keeps links the user may not open in the menu inside a
@@ -18,21 +38,28 @@ const NAV_ID = 'data-nebula-nav-id';
 function ArrangeBody({
   menu,
   nodes,
+  header,
   site,
   own,
   onClose,
 }: {
   menu: NavMenu;
   nodes: ReactNode[];
+  header: ReactNode;
   site: NavOrder;
   own: NavOrder;
   onClose: () => void;
 }) {
   const { t } = useExtTranslations();
+  const { mobileNav } = useNebulaTheme();
   const probe = useRef<HTMLDivElement>(null);
   const [items, setItems] = useState<ArrangeItem[] | null>(null);
   const [changed, setChanged] = useState(false);
-
+  // the bar follows the list only once an order is saved; until then it shows its own preferred pages
+  const barEnd =
+    items && mobileNav !== 'drawer' && (changed || !isEmptyNavOrder(own) || !isEmptyNavOrder(site))
+      ? barEndOf(menu, header, items)
+      : null;
   // once per open: the sidebar re-renders while the modal is up (a server's state), which must not undo a drag
   useLayoutEffect(() => {
     const markers = probe.current?.querySelectorAll(`[${NAV_ID}]`) ?? [];
@@ -67,6 +94,7 @@ function ArrangeBody({
       {items && (
         <NavArranger
           items={items}
+          barEnd={barEnd}
           onChange={(next) => {
             setItems(next);
             setChanged(true);
@@ -96,10 +124,12 @@ function ArrangeBody({
  */
 export default function ArrangeMenu({
   nodes,
+  header,
   compact = false,
   rail = false,
 }: {
   nodes: ReactNode[];
+  header: ReactNode;
   compact?: boolean;
   rail?: boolean;
 }) {
@@ -144,7 +174,7 @@ export default function ArrangeMenu({
         </div>
       </Tooltip>
       <Modal opened={opened} onClose={() => setOpened(false)} title={t('arrangeMenu.title', {})}>
-        <ArrangeBody menu={menu} nodes={nodes} site={site} own={own} onClose={() => setOpened(false)} />
+        <ArrangeBody menu={menu} nodes={nodes} header={header} site={site} own={own} onClose={() => setOpened(false)} />
       </Modal>
     </>
   );

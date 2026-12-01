@@ -71,7 +71,11 @@
         "retry": "Erneut versuchen",
         "reorder": "Ziehen, um {name} zu verschieben",
         "selectGroup": "Alle Server in {name} auswählen",
-        "limitReached": "Du bist auf {max} Servergruppen begrenzt."
+        "limitReached": "Du bist auf {max} Servergruppen begrenzt.",
+        "deleteConfirm": "Bist du sicher, dass du die Gruppe **{group}** von deinem Account löschen möchtest?",
+        "removeConfirm": "Bist du sicher, dass du **{server}** aus **{group}** entfernen möchtest?",
+        "full": "Eine Gruppe kann nicht mehr als {max} Server enthalten.",
+        "servers": "Server"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Banner ändern",
       "removeBanner": "Banner entfernen",
       "changeAvatar": "Avatar ändern",
+      "avatarTitle": "Avatar",
       "bannerFile": "Bild",
       "bannerHint": "PNG, JPEG, WebP oder GIF. Ziehe das Bild, um den sichtbaren Ausschnitt zu wählen. Nur du siehst es.",
       "admin": "Administrator",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Suchen...",
+      "searchServers": "Server suchen…",
+      "searchServersUsers": "Server und Nutzer suchen…",
       "servers": "Server",
       "allServers": "Alle Server",
       "users": "Benutzer",
@@ -144,7 +151,8 @@
       "switchServer": "Server wechseln"
     },
     "topBar": {
-      "navigation": "Hauptmenü"
+      "navigation": "Hauptmenü",
+      "more": "Mehr"
     },
     "bottomNav": {
       "label": "Smartphone-Navigation",
@@ -160,6 +168,7 @@
       },
       "move": "{name} verschieben",
       "moveSection": "Abschnitt {name} verschieben",
+      "barEnd": "Über dieser Linie: in der unteren Leiste",
       "reset": "Zurücksetzen",
       "cancel": "Abbrechen",
       "save": "Speichern"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Schnellbefehle",
       "connect": "Verbinden",
-      "history": "Ressourcenverlauf"
+      "history": "Ressourcenverlauf",
+      "networkIn": "Netzwerk (Eingehend)",
+      "networkOut": "Netzwerk (Ausgehend)",
+      "offline": "Server ist offline"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "Links",
           "dimmed": "gedimmter Text",
-          "accentFills": "Badges, Checkboxen und Schalter"
+          "accentFills": "Badges, Menübeschriftungen, Checkboxen und Schalter",
+          "placeholder": "Platzhalter",
+          "inputBorder": "Eingaberahmen",
+          "focus": "Fokusring",
+          "buttonLabel": "Button-Beschriftungen",
+          "badges": "Badge-Text"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Einstellungen durchsuchen",
         "clear": "Suche leeren",
-        "empty": "Keine Einstellung passt zu „{query}“."
+        "empty": "Keine Einstellung passt zu „{query}“.",
+        "title": "Suchergebnisse",
+        "resultsFor": "Einstellungen passend zu „{query}“"
       },
       "device": {
         "desktop": "Desktop",
@@ -312,11 +331,11 @@
         "emails": "E-Mails",
         "emailsDescription": "Optionale gebrandete E-Mail-Vorlagen, synchronisiert mit deinen Designfarben, inklusive Live-Vorschau.",
         "interface": "Verhalten",
-        "interfaceDescription": "Toasts, Seitentitel und der Dateieditor auf dem Handy.",
+        "interfaceDescription": "Seitentitel, der Dateieditor auf dem Handy und Pure Black.",
         "motion": "Animationen",
         "motionDescription": "Seitenübergänge, einblendende Karten, Hover- und Klickeffekte, wie sich Dialoge und Menüs öffnen, und das Tempo von allem.",
         "components": "Komponenten",
-        "componentsDescription": "Boxen, Statistikkarten und Tabellen im gesamten Panel."
+        "componentsDescription": "Boxen, Statistikkarten, Tabellen und Toasts im ganzen Panel."
       },
       "accent": "Akzent",
       "accentDescription": "Buttons, Links und der aktive Menüpunkt",
@@ -329,7 +348,8 @@
       "text": "Text",
       "textDescription": "Gedimmter Text und Rahmen werden daraus gemischt",
       "derived": "Aus den Farben oben abgeleitet",
-      "clearColor": "Zurück zur abgeleiteten Farbe",
+      "clearColor": "{name} auf die abgeleitete Farbe zurücksetzen",
+      "pickColor": "{name} vom Bildschirm aufnehmen",
       "group": {
         "accents": "Akzente",
         "surfaces": "Oberflächen",
@@ -388,6 +408,8 @@
         "opacityDescription": "Unter 100 % scheint der Seitenhintergrund oder sein Bild durch Karten und die Seitenleiste hindurch.",
         "glass": "Glaseffekt",
         "glassHint": "Für einen gläsernen Look stelle die Block-Deckkraft auf etwa 80 % und aktiviere Glaseffekt und Block-Rahmen.",
+        "glassOpaque": "Gläsern zeigt nichts, solange Blöcke vollständig deckend sind: Senke die Block-Deckkraft, um hindurchzusehen.",
+        "glassUseOpacity": "{percent} % verwenden",
         "glassOff": "Standard",
         "glassOn": "Gläsern",
         "border": "Block-Rahmen",
@@ -431,6 +453,8 @@
       "eggBanner": "Bannerbild-URL",
       "eggIcon": "Symbolbild-URL",
       "layoutDescription": "Ziehen zum Neuanordnen, eine Karte in die andere Spalte verschieben oder ausblenden.",
+      "homePhoneOrder": "Live-Karten zuerst auf Handys",
+      "homePhoneOrderDescription": "Wo die zwei Spalten untereinander stehen (Handys und schmale Fenster), erscheinen Konsole und Auslastung direkt nach dem Banner, dann Informationen, Netzwerk, Installiert und die Links. Ausgeschaltet behalten die Karten die obige Reihenfolge, linke Spalte zuerst.",
       "columnEmpty": "Hier sind noch keine Karten.",
       "moveColumn": "In die andere Spalte verschieben",
       "reorderCard": "{name} neu anordnen",
@@ -633,7 +657,7 @@
           "glass": "Glas"
         },
         "height": "Terminalhöhe",
-        "heightDescription": "„Fenster füllen“ zieht das Terminal auf breiten Bildschirmen bis zum unteren Fensterrand; schmale Bildschirme behalten die normale Höhe.",
+        "heightDescription": "Füllen zieht das Terminal bis zum unteren Fensterrand, auf Handys über der Handy-Leiste.",
         "heights": {
           "auto": "Normal",
           "fill": "Fenster füllen",
@@ -652,7 +676,7 @@
         "lineHeight": "Zeilenhöhe",
         "bannerTitle": "Banner",
         "banner": "Banner-Stil",
-        "bannerDescription": "Die Banner-Komponente: das Startseiten-Banner mit Live-Statistiken, eine Zeile oder eine schmale Statuszeile.",
+        "bannerDescription": "Die Banner-Komponente: das Home-Banner mit Live-Statistiken, eine Zeile oder eine schmale Statuszeile. Auf Handys verzichtet das volle Banner auf Statistiken und Bildhöhe, damit das Terminal sichtbar bleibt.",
         "banners": {
           "full": "Vollständig",
           "compact": "Kompakt",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Hover-Effekt",
+        "linkStyle": "Stil der Menülinks",
         "hoverDescription": "Wie Menülinks unter dem Mauszeiger und bei geöffneter Seite aussehen. Fahre mit der Maus über eine Kachel, um beides zu sehen.",
         "hovers": {
           "default": "Standard",
@@ -788,6 +812,14 @@
         "reset": "Zurück zur Reihenfolge des Panels"
       },
       "previewZoom": "Skaliert auf {percent}% ({width}px)",
+      "live": {
+        "chip": "Live-Panel",
+        "chipDescription": "Die Vorschau ist dein echtes Panel, angemeldet als du. Power-Buttons und Befehle darin fragen zuerst nach und werden dann wirklich ausgeführt.",
+        "confirmTitle": "Auf dem Live-Panel ausführen?",
+        "confirmPower": "Die Vorschau ist dein echtes Panel: {action} geht wirklich an den Server.",
+        "confirmCommand": "Die Vorschau ist dein echtes Panel: Der Befehl „{command}“ geht wirklich an den Server.",
+        "confirm": "Ausführen"
+      },
       "collapseNav": "Abschnittsmenü ausblenden",
       "expandNav": "Abschnittsmenü einblenden",
       "expandPreview": "Vorschau vergrößern",
@@ -861,7 +893,10 @@
       "delete": "Löschen",
       "deleteTitle": "Vorlage löschen",
       "deleteConfirm": "{name} löschen? Benutzer, die sie gewählt haben, erhalten wieder den Panel-Standard.",
-      "users": "Benutzer können diese wählen",
+      "actionsFor": "Aktionen für {name}",
+      "offer": "Nutzern anbieten",
+      "stopOffering": "Nicht mehr anbieten",
+      "offered": "Für Nutzer angeboten",
       "apply": "{name} anwenden",
       "overwrite": "Entwurf in diese Vorlage speichern",
       "overwriteTitle": "Entwurf in Vorlage speichern",
@@ -892,7 +927,11 @@
       "kindColours": "Farben",
       "kindFull": "Vollständiger Stil",
       "offeredCount": "{count} für Nutzer freigegeben",
-      "saveBehaviorHint": "Ein Klick auf eine Vorlage aktualisiert den Entwurf; Nutzerfreigaben werden sofort gespeichert."
+      "saveBehaviorHint": "Ein Klick auf eine Vorlage aktualisiert den Entwurf. Sie in ihrem Menü Nutzern anzubieten, speichert sofort.",
+      "includeLayout": "Navigationslayout einbeziehen",
+      "includeLayoutDescription": "Aus behält das Seitenleistenlayout des Entwurfs, Dock, Handy-Navigation, Suche, Stil der Menülinks und Menüabschnitte.",
+      "applied": "{name} angewendet. Geändert: {sections}.",
+      "appliedNothing": "{name} angewendet. Nichts geändert."
     },
     "share": {
       "copyCode": "Teilen-Code kopieren",

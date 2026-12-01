@@ -26,6 +26,8 @@ export default function PageTransition() {
     last.current = pathname;
     const theme = currentTheme();
     if (theme.reduceMotion || (theme.pageTransition === 'none' && theme.cardEntrance === 'none')) return;
+    // core's animations switch (panel 1.3.0+) is off: buildCss plays nothing then
+    if (document.documentElement.dataset.animations === 'off') return;
 
     let root: Element | null = null;
     for (let el = marker.current?.nextElementSibling; el && !root; el = el.nextElementSibling) {

@@ -127,6 +127,10 @@ export const PRESETS: { name: string; theme: Partial<NebulaTheme> & { terminalCo
       textMuted: '#d0d0d0',
       textFaint: '#a8a8a8',
       line: '#6b6b6b',
+      // pure white and black in light mode too, not the derived cream
+      lightBackground: '#ffffff',
+      lightSurface: '#ffffff',
+      lightText: '#000000',
       // prettier-ignore
       terminalColors: [
         '#2a2a2a', '#ff5555', '#50fa7b', '#ffe14d', '#5cb3ff', '#ff79c6', '#4ff0ff', '#e6e6e6',
@@ -224,7 +228,8 @@ export const PRESETS: { name: string; theme: Partial<NebulaTheme> & { terminalCo
       statStyle: 'minimal',
       serverCardStyle: 'linear',
       tableStyle: 'table',
-      navHover: 'iconPill',
+      // the whole current row in a neutral fill, not just a grey icon tile (grey links are underlined, see colors.ts)
+      navHover: 'filledSecondary',
       sidebarLayout: 'default',
     },
   },

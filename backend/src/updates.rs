@@ -13,6 +13,10 @@ const ASSET: &str = "dev_caloptreyx_mint.c7s.zip";
 /// Short enough that an admin's recheck soon after a release finds it. GitHub allows 60
 /// unauthenticated requests an hour per IP, and an unchanged list answers 304, which it does not count.
 const CACHE_TTL: Duration = Duration::from_secs(10 * 60);
+/// After a failed check (GitHub down or rate limiting) the next ones wait this long instead of asking again.
+const FAILURE_TTL: Duration = Duration::from_secs(2 * 60);
+/// So a slow GitHub can't hold the admin's Updates page.
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(5);
 const MAX_CHANGES: usize = 60;
 const MAX_CHANGE_CHARS: usize = 300;
 
@@ -48,39 +52,96 @@ struct Cached {
     releases: Arc<Vec<Published>>,
 }
 
-static CACHE: Mutex<Option<Cached>> = Mutex::new(None);
+struct Cache {
+    list: Option<Cached>,
+    /// When the last check failed; cleared by the next one that succeeds.
+    failed: Option<Instant>,
+}
+
+impl Cache {
+    /// Whether a check answers from memory: the list is fresh, or a check failed a moment ago.
+    fn serves(&self, now: Instant) -> bool {
+        let fresh = self
+            .list
+            .as_ref()
+            .is_some_and(|cached| now.saturating_duration_since(cached.fetched) < CACHE_TTL);
+        let backing_off = self
+            .failed
+            .is_some_and(|at| now.saturating_duration_since(at) < FAILURE_TTL);
+        fresh || backing_off
+    }
+}
+
+static CACHE: Mutex<Cache> = Mutex::new(Cache {
+    list: None,
+    failed: None,
+});
+
+fn cache() -> std::sync::MutexGuard<'static, Cache> {
+    CACHE.lock().unwrap_or_else(PoisonError::into_inner)
+}
 
 pub async fn check(
     state: &State,
     current: &semver::Version,
 ) -> Result<Option<ExtensionUpdateInfo>, anyhow::Error> {
     let etag = {
-        let cache = CACHE.lock().unwrap_or_else(PoisonError::into_inner);
-        match cache.as_ref() {
-            Some(cached) if cached.fetched.elapsed() < CACHE_TTL => {
-                return Ok(update_info(&cached.releases, current));
-            }
-            Some(cached) => cached.etag.clone(),
-            None => None,
+        let cache = cache();
+        if cache.serves(Instant::now()) {
+            // while backing off, a stale list still beats an error
+            return match &cache.list {
+                Some(cached) => Ok(update_info(&cached.releases, current)),
+                None => anyhow::bail!(
+                    "the last update check failed less than {} seconds ago",
+                    FAILURE_TTL.as_secs()
+                ),
+            };
         }
+        cache.list.as_ref().and_then(|cached| cached.etag.clone())
     };
 
+    let result = fetch(state, etag).await;
+    let mut guard = cache();
+    let cache = &mut *guard;
+    match result {
+        Ok(Some(fresh)) => {
+            cache.failed = None;
+            let info = update_info(&fresh.releases, current);
+            cache.list = Some(fresh);
+            Ok(info)
+        }
+        Ok(None) => match cache.list.as_mut() {
+            Some(cached) => {
+                cache.failed = None;
+                cached.fetched = Instant::now();
+                Ok(update_info(&cached.releases, current))
+            }
+            None => {
+                cache.failed = Some(Instant::now());
+                anyhow::bail!("GitHub answered 304 without a cached release list")
+            }
+        },
+        Err(err) => {
+            cache.failed = Some(Instant::now());
+            Err(err)
+        }
+    }
+}
+
+/// The release list from GitHub, or None when it answered that the cached one (`etag`) is current.
+async fn fetch(state: &State, etag: Option<String>) -> Result<Option<Cached>, anyhow::Error> {
     let mut request = state
         .client
         .get(RELEASES_URL)
-        .header("Accept", "application/vnd.github+json");
+        .header("Accept", "application/vnd.github+json")
+        .timeout(REQUEST_TIMEOUT);
     if let Some(etag) = &etag {
         request = request.header("If-None-Match", etag.as_str());
     }
     let response = request.send().await?;
 
     if response.status().as_u16() == 304 {
-        let mut cache = CACHE.lock().unwrap_or_else(PoisonError::into_inner);
-        if let Some(cached) = cache.as_mut() {
-            cached.fetched = Instant::now();
-            return Ok(update_info(&cached.releases, current));
-        }
-        anyhow::bail!("GitHub answered 304 without a cached release list");
+        return Ok(None);
     }
 
     let response = response.error_for_status()?;
@@ -91,13 +152,11 @@ pub async fn check(
         .map(str::to_owned);
     let releases = Arc::new(published(&response.json::<Vec<Release>>().await?));
 
-    *CACHE.lock().unwrap_or_else(PoisonError::into_inner) = Some(Cached {
+    Ok(Some(Cached {
         fetched: Instant::now(),
         etag,
-        releases: releases.clone(),
-    });
-
-    Ok(update_info(&releases, current))
+        releases,
+    }))
 }
 
 /// The releases that can be offered (published, zip attached, a plain version tag), newest first.
@@ -232,5 +291,48 @@ mod tests {
         let info = update_info(&published(&[empty]), &v("1.2.0")).unwrap();
         assert_eq!(info.version, v("1.3.0"));
         assert!(info.changes.is_empty());
+    }
+
+    fn cached_at(fetched: Instant) -> Cached {
+        Cached {
+            fetched,
+            etag: None,
+            releases: Arc::new(Vec::new()),
+        }
+    }
+
+    #[test]
+    fn a_fresh_list_answers_from_memory_a_stale_one_asks_again() {
+        let start = Instant::now();
+        let cache = Cache {
+            list: Some(cached_at(start)),
+            failed: None,
+        };
+        assert!(cache.serves(start + CACHE_TTL - Duration::from_secs(1)));
+        assert!(!cache.serves(start + CACHE_TTL));
+        let empty = Cache {
+            list: None,
+            failed: None,
+        };
+        assert!(!empty.serves(start));
+    }
+
+    #[test]
+    fn a_failed_check_is_not_retried_for_a_while() {
+        let start = Instant::now();
+        let failed = Cache {
+            list: None,
+            failed: Some(start),
+        };
+        assert!(failed.serves(start + FAILURE_TTL - Duration::from_secs(1)));
+        assert!(!failed.serves(start + FAILURE_TTL));
+
+        // a stale list behind a recent failure is still served, not fetched again
+        let stale = Cache {
+            list: Some(cached_at(start)),
+            failed: Some(start + CACHE_TTL),
+        };
+        assert!(stale.serves(start + CACHE_TTL + Duration::from_secs(30)));
+        assert!(!stale.serves(start + CACHE_TTL + FAILURE_TTL));
     }
 }

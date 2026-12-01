@@ -22,10 +22,11 @@ import {
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Loader, useComputedColorScheme } from '@mantine/core';
+import { Loader, Title, useComputedColorScheme } from '@mantine/core';
 import { isAxiosError } from 'axios';
-import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
-import { useBeforeUnload, useNavigate } from 'react-router';
+import { useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
+import { useBeforeUnload, useLocation, useNavigate } from 'react-router';
 import updateTheme from '../api/updateTheme.ts';
 import { LOGIN_PREVIEW_PATH } from '../elements/auth/AuthScope.tsx';
 import EditorNav, { SECTION_ICONS } from '../elements/editor/EditorNav.tsx';
@@ -69,7 +70,6 @@ import {
   Select,
   Stack,
   Text,
-  Title,
   Tooltip,
   useAdminCan,
   useBlocker,
@@ -78,10 +78,17 @@ import {
   useToast,
 } from '../lib/core.ts';
 import { invalidUrls, isThemeFile } from '../lib/editorDraft.ts';
+import { editorReturnPath } from '../lib/editorReturn.ts';
 import { EMAIL_PREVIEW_PAGE, EMAIL_TEMPLATES, type EmailTemplateId, renderEmailPreviewHtml } from '../lib/email.ts';
 import { normalizeTheme } from '../lib/normalize.ts';
 import { useCanSaveTheme } from '../lib/permissions.ts';
-import { type PreviewDevice, previewViewport } from '../lib/previewViewport.ts';
+import {
+  type PreviewDevice,
+  previewDeviceFor,
+  previewViewport,
+  storedPreviewDevices,
+  storePreviewDevices,
+} from '../lib/previewViewport.ts';
 import { SHARE_HASH } from '../lib/shareCode.ts';
 import { DEFAULT_THEME, type NebulaTheme } from '../lib/theme.ts';
 import { useExtTranslations } from '../translations.ts';
@@ -99,6 +106,47 @@ const subscribeWide = (onChange: () => void) => {
 };
 const isWide = () => wideQuery?.matches ?? true;
 const HISTORY = 50;
+
+/** Core's toast stack, a direct child of `#root` (ToastProvider): left out of `inert` so toasts and their actions work. */
+const TOAST_STACK = '.fixed.z-999';
+
+/**
+ * While the editor is open, everything core renders in `#root` but the toast stack is `inert` (no focus, no clicks,
+ * hidden from screen readers); the editor itself is portaled to body, as are Mantine's modals, menus and tooltips, so
+ * those stay usable. Nodes core adds meanwhile are made inert too. On close the panel comes back and the link that
+ * opened the editor at `path` (the admin menu's, the extension card's Configure) gets the focus once it renders.
+ */
+function useInertPanel(path: string) {
+  useEffect(() => {
+    const root = document.getElementById('root');
+    if (!root) return;
+    const touched: HTMLElement[] = [];
+    const hide = (node: Node) => {
+      if (!(node instanceof HTMLElement) || node.inert || node.matches(TOAST_STACK)) return;
+      node.inert = true;
+      touched.push(node);
+    };
+    root.childNodes.forEach(hide);
+    const observer = new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach(hide)));
+    observer.observe(root, { childList: true });
+
+    return () => {
+      observer.disconnect();
+      for (const node of touched) node.inert = false;
+      // the page the editor closes to may still be loading, so look for the opener for a moment
+      const started = performance.now();
+      const focusOpener = () => {
+        if (document.activeElement && document.activeElement !== document.body) return;
+        const link = Array.from(root.querySelectorAll<HTMLElement>(`a[href="${path}"]`)).find(
+          (el) => el.getClientRects().length > 0,
+        );
+        if (link) (link.querySelector<HTMLElement>('button') ?? link).focus();
+        else if (performance.now() - started < 1500) requestAnimationFrame(focusOpener);
+      };
+      requestAnimationFrame(focusOpener);
+    };
+  }, []);
+}
 
 /** Debounced undo/redo over whole drafts. */
 function useHistory(draft: NebulaTheme, setDraft: (theme: NebulaTheme) => void) {
@@ -169,7 +217,8 @@ export default function ThemeEditor() {
   const [query, setQuery] = useState('');
   // the label a search result jumps to, revealed once its section has rendered
   const [reveal, setReveal] = useState<string | null>(null);
-  const [device, setDevice] = useState<PreviewDevice>('desktop');
+  // the preview device per layout, kept per browser: Desktop on wide screens and Mobile below until one is picked
+  const [devices, setDevices] = useState(storedPreviewDevices);
   // the preview starts in the admin's own scheme; the toggle only ever touches the frame
   const adminScheme = useComputedColorScheme('dark', { getInitialValueInEffect: false });
   const [scheme, setScheme] = useState<PreviewScheme>(adminScheme);
@@ -187,6 +236,7 @@ export default function ThemeEditor() {
   // the draft can hold half-typed values; the preview, derived colours and contrast use the last valid one
   const [valid, setValid] = useState(draft);
   const wide = useSyncExternalStore(subscribeWide, isWide);
+  const device = previewDeviceFor(devices, wide);
   // phones: the preview pane, else the section list (`listing`) or the open section's settings
   const [previewPane, setPreviewPane] = useState(false);
   const [listing, setListing] = useState(true);
@@ -194,6 +244,16 @@ export default function ThemeEditor() {
   const [navCollapsed, setNavCollapsed] = useState(false);
   const [previewExpanded, setPreviewExpanded] = useState(false);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const sectionTitleRef = useRef<HTMLHeadingElement>(null);
+  // a section opened from the menu focuses its title, the phone's back button the menu's tab stop (a new object each
+  // time, so opening the same section again still moves the focus)
+  const [focusTarget, setFocusTarget] = useState<{ to: 'title' | 'nav' } | null>(null);
+  const titleId = useId();
+  // the path the editor is open at (`/admin/mint` or core's extension configure page), fixed for its lifetime
+  const { pathname } = useLocation();
+  const [editorPath] = useState(pathname);
   const frame = useRef<HTMLIFrameElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -214,6 +274,7 @@ export default function ThemeEditor() {
   const local = useLocalTheme();
   // a role with only the Mint permission reaches the admin area, not necessarily its extensions page
   const closeTo = useAdminCan('extensions.*') ? '/admin/extensions' : '/admin';
+  useInertPanel(editorPath);
 
   const blocker = useBlocker(dirty);
   useBeforeUnload((e) => {
@@ -224,6 +285,18 @@ export default function ThemeEditor() {
 
   // the editor edits the site theme, so it shows that, never the admin's own pick
   useEffect(() => holdSiteTheme(), []);
+
+  // the panel behind is inert and its focused element gone, so focus starts on the dialog
+  useEffect(() => dialogRef.current?.focus({ preventScroll: true }), []);
+
+  // the editor covers the window, so app.css drops core's reserved scrollbar strip while it is open
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.nebulaEditor = '';
+    return () => {
+      delete root.dataset.nebulaEditor;
+    };
+  }, []);
 
   // a share link (`/admin/mint#mint-share=<code>`) opens the paste modal with its code; the hash goes at once so a
   // reload or a copied address doesn't bring it back
@@ -256,7 +329,9 @@ export default function ThemeEditor() {
 
   useEffect(() => {
     fetchTheme(false);
-    getServers(1, undefined, true)
+    // the admin's own servers first; an admin with none of their own previews another user's
+    getServers(1)
+      .then((res) => (res.data.length > 0 ? res : getServers(1, undefined, true)))
       .then((res) => {
         const id = res.data[0]?.uuidShort;
         if (!id) return;
@@ -298,6 +373,11 @@ export default function ThemeEditor() {
     if (!reveal || !contentRef.current) return;
     return revealLabel(contentRef.current, reveal, () => setReveal(null));
   }, [reveal]);
+
+  useEffect(() => {
+    if (focusTarget?.to === 'title') sectionTitleRef.current?.focus({ preventScroll: true });
+    if (focusTarget?.to === 'nav') navRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+  }, [focusTarget]);
 
   const home = valid.serverHome;
   const consolePage = home ? `/server/${serverId}/console` : `/server/${serverId}`;
@@ -428,6 +508,12 @@ export default function ThemeEditor() {
       .catch(() => addToast(t('editor.importFailed', {}), 'error'));
 
   const { stagePadding, logicalWidth, logicalHeight, scale } = previewViewport(device, stage, wide);
+  const pickDevice = (picked: PreviewDevice) => {
+    const next = { ...devices, [wide ? 'wide' : 'narrow']: picked };
+    setDevices(next);
+    storePreviewDevices(next);
+  };
+  const close = () => navigate(editorReturnPath(editorPath) ?? closeTo);
 
   const searching = query.trim() !== '';
   const navShown = wide ? !navCollapsed && !previewExpanded : !previewPane && listing && !searching;
@@ -453,19 +539,27 @@ export default function ThemeEditor() {
           ? t('editor.fixUrls', {})
           : null;
 
-  return (
-    <div className='fixed inset-0 z-[120] flex flex-col bg-(--mantine-color-body)'>
+  // portaled to body beside Mantine's modals and menus, with the panel behind inert (useInertPanel)
+  return createPortal(
+    <div
+      ref={dialogRef}
+      role='dialog'
+      aria-modal='true'
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      className='fixed inset-0 z-[120] flex flex-col bg-(--mantine-color-body) outline-none'
+    >
       <header
         className={`flex h-14 shrink-0 items-center bg-(--nebula-card) border-b border-(--mantine-color-default-border) ${wide ? 'gap-2 px-3' : 'gap-1 px-1.5'}`}
       >
-        {iconButton(t('editor.close', {}), faArrowLeft, () => navigate(closeTo))}
+        {iconButton(t('editor.close', {}), faArrowLeft, close)}
         {wide &&
           !previewExpanded &&
           iconButton(t(navCollapsed ? 'editor.expandNav' : 'editor.collapseNav', {}), faBars, () =>
             setNavCollapsed((v) => !v),
           )}
         <div className='min-w-0 mr-auto'>
-          <Text size='sm' fw={600} truncate>
+          <Text id={titleId} size='sm' fw={600} truncate>
             {t('nav.editor', {})}
           </Text>
           <Text size='xs' c={dirty ? 'yellow' : 'dimmed'} role='status' truncate>
@@ -631,43 +725,59 @@ export default function ThemeEditor() {
 
       <div className='flex flex-1 min-h-0'>
         <EditorNav
-          section={section}
+          navRef={navRef}
+          section={searching ? null : section}
           fill={!wide}
           hidden={!navShown}
           onSection={(id) => {
             setQuery('');
             openSection(id);
+            setFocusTarget({ to: 'title' });
           }}
           search={wide ? searchInput : null}
         />
 
         <aside
           hidden={!panelShown}
-          className={`flex flex-col bg-(--nebula-card) ${wide ? 'shrink-0 min-w-80 max-w-[calc(100vw-36rem)] border-r border-(--mantine-color-default-border)' : 'flex-1 min-w-0'}`}
+          className={`flex flex-col bg-(--nebula-card) ${wide ? 'shrink-0 min-w-80 max-w-[calc(100vw-36rem)] border-e border-(--mantine-color-default-border)' : 'flex-1 min-w-0'}`}
           style={wide ? { width: panelWidth } : undefined}
         >
           <div
-            hidden={!wide && searching}
             className={`flex items-start gap-2 border-b border-(--mantine-color-default-border) ${wide ? 'px-5 pt-4 pb-3' : 'px-3 pt-3 pb-3'}`}
           >
-            {!wide && (
+            {!wide && !searching && (
               <ActionIcon
                 variant='subtle'
                 color='gray'
                 size='lg'
                 className='shrink-0'
                 aria-label={t('editor.allSections', {})}
-                onClick={() => setListing(true)}
+                onClick={() => {
+                  setListing(true);
+                  setFocusTarget({ to: 'nav' });
+                }}
               >
                 <FontAwesomeIcon icon={faArrowLeft} />
               </ActionIcon>
             )}
-            <div className='min-w-0'>
-              <Title order={4}>{t(`editor.section.${section}`, {})}</Title>
-              <Text size='xs' c='dimmed'>
-                {t(`editor.section.${section}Description`, {})}
-              </Text>
-            </div>
+            {searching ? (
+              <div className='min-w-0'>
+                <Title order={4}>{t('editor.search.title', {})}</Title>
+                <Text size='xs' c='dimmed'>
+                  {t('editor.search.resultsFor', { query: query.trim() })}
+                </Text>
+              </div>
+            ) : (
+              <div className='min-w-0'>
+                {/* focused when the section opens from the menu, so keyboard and screen reader users land on it */}
+                <Title order={4} ref={sectionTitleRef} tabIndex={-1} className='outline-none'>
+                  {t(`editor.section.${section}`, {})}
+                </Title>
+                <Text size='xs' c='dimmed'>
+                  {t(`editor.section.${section}Description`, {})}
+                </Text>
+              </div>
+            )}
           </div>
 
           {load === 'pending' && (
@@ -726,7 +836,7 @@ export default function ThemeEditor() {
                 label: t(`editor.device.${d}`, {}),
               }))}
               value={device}
-              onChange={(value) => setDevice(value as PreviewDevice)}
+              onChange={(value) => pickDevice(value as PreviewDevice)}
             />
             {isEmailPreview ? (
               <Select
@@ -766,6 +876,14 @@ export default function ThemeEditor() {
               w={wide ? 200 : undefined}
               className={wide ? undefined : 'flex-1 min-w-36'}
             />
+            {!isEmailPreview && (
+              // the frame is the real panel signed in as the admin; its power buttons and commands ask first (LiveGuard)
+              <Tooltip label={t('editor.live.chipDescription', {})} multiline w={280}>
+                <Badge variant='dot' color='red' size='sm' className='shrink-0'>
+                  {t('editor.live.chip', {})}
+                </Badge>
+              </Tooltip>
+            )}
             {scale < 0.995 && (
               <Tooltip
                 label={t('editor.previewZoom', {
@@ -871,6 +989,7 @@ export default function ThemeEditor() {
           </Button>
         </ModalFooter>
       </Modal>
-    </div>
+    </div>,
+    document.body,
   );
 }

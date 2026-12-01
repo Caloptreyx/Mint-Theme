@@ -1,15 +1,20 @@
-# Builds this extension inside a real Calagopus panel checkout on every push.
-# The steps live in Caloptreyx/.github (.github/workflows/extension-check.yml).
+# Builds this extension inside real Calagopus panel checkouts: on every push against the newest release and the
+# 1.2.1 floor (Metadata.toml's `>=1.2.1`), and weekly (or by hand) also against panel `main`, so core changes that
+# break Mint show up before the next panel release. The steps live in Caloptreyx/.github
+# (.github/workflows/extension-check.yml).
 name: Check
 
 on:
   push:
     branches: ["**"]
   pull_request:
+  schedule:
+    # Mondays 06:17 UTC
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 concurrency:
-  group: check-${{ github.ref }}
+  group: check-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 permissions:
@@ -17,6 +22,32 @@ permissions:
 
 jobs:
   check:
+    name: Panel ${{ matrix.panel-ref }}
     # A branch in this repo is already checked by its push; pull requests only add forks.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - panel-ref: latest
+            lint: true
+            build-warnings: deny
+          # the floor: its Biome disagrees with the oxfmt style Mint follows, and today's Rust warns in its crates
+          - panel-ref: release-1.2.1
+            lint: false
+            build-warnings: warn
     uses: Caloptreyx/.github/.github/workflows/extension-check.yml@main
+    with:
+      panel-ref: ${{ matrix.panel-ref }}
+      lint: ${{ matrix.lint }}
+      build-warnings: ${{ matrix.build-warnings }}
+
+  # Panel `main` canary. A job calling a reusable workflow cannot set `continue-on-error`, so instead of failing every
+  # push while main moves, it runs weekly and by hand only (Actions > Check > Run workflow); nothing requires it.
+  canary:
+    name: Panel main (canary)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    uses: Caloptreyx/.github/.github/workflows/extension-check.yml@main
+    with:
+      panel-ref: main
+      build-warnings: warn

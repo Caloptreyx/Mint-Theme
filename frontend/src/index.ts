@@ -1,8 +1,8 @@
 import type { MantineThemeOverride } from '@mantine/core';
 import { faHandPointer, faHouse, faPalette } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { createElement, lazy } from 'react';
-import { Extension, type ExtensionContext, type HookableComponent } from 'shared';
+import { createElement, lazy, Suspense } from 'react';
+import { Extension, type ExtensionContext } from 'shared';
 import ProfileCard from './elements/account/ProfileCard.tsx';
 import { withAnnouncementCta, withServerAnnouncements } from './elements/announcements/AnnouncementCta.tsx';
 import AnnouncementCtaTab from './elements/announcements/AnnouncementCtaTab.tsx';
@@ -11,8 +11,10 @@ import { AuthLogo, AuthScope, LOGIN_PREVIEW_PATH } from './elements/auth/AuthSco
 import ConsoleRedirect, { withConsoleFallback } from './elements/console/ConsoleFallback.tsx';
 import ConsoleRouteOrder from './elements/console/ConsoleRouteOrder.tsx';
 import { noteResourceHistory, RESOURCE_HISTORY_PATH } from './elements/console/ConsoleWidgets.tsx';
+import RouteTrail from './elements/editor/RouteTrail.tsx';
 import EditorKeys from './elements/files/EditorKeys.tsx';
 import ThemeChoiceCard from './elements/library/ThemeChoiceCard.tsx';
+import LiveGuard from './elements/page/LiveGuard.tsx';
 import LocalThemeNotice from './elements/page/LocalThemeNotice.tsx';
 import { hidePageTitle } from './elements/page/PageTitles.tsx';
 import PageTransition from './elements/page/PageTransition.tsx';
@@ -22,24 +24,17 @@ import { withNavSearch } from './elements/sidebar/NavSearch.tsx';
 import { RailLogo, RailTip, withRailServer } from './elements/sidebar/Rail.tsx';
 import SidebarShell from './elements/sidebar/SidebarShell.tsx';
 import { bootTheme, currentTheme, listenForPreview, savedTheme, startTheme, watchUserTheme } from './lib/apply.ts';
-import {
-  Alert,
-  AppIcon,
-  AuthWrapper,
-  Notification,
-  ServerContentContainer,
-  type ServerContentContainerProps,
-  Sidebar,
-} from './lib/core.ts';
+import { Alert, AppIcon, AuthWrapper, Notification, ServerContentContainer, Sidebar, Spinner } from './lib/core.ts';
 import { mountMobileEditor } from './lib/mobileEditor.ts';
+import { mountDiffMonacoTheme, mountMonacoTheme } from './lib/monacoTheme.ts';
 import { THEME_UPDATE_PERMISSION } from './lib/permissions.ts';
+import { watchPreviewCards } from './lib/previewCard.ts';
 import { attachTerminal, detachTerminal, initTerminal } from './lib/terminal.ts';
 import { syncPanelThemeVariants } from './lib/themeVariant.ts';
 import GroupedServerList from './pages/GroupedServerList.tsx';
 import ServerConsole from './pages/ServerConsole.tsx';
 import ServerHome from './pages/ServerHome.tsx';
 import ServerList from './pages/ServerList.tsx';
-import ThemeEditor from './pages/ThemeEditor.tsx';
 import { getExtTranslations } from './translations.ts';
 
 // core awaits its startup requests (settings, and icons from panel 1.2.7) before it initialises extensions and
@@ -48,6 +43,18 @@ bootTheme();
 
 // the preview route is the only place that loads it outside core's own lazy auth router
 const Login = lazy(() => import('@/pages/auth/Login.tsx'));
+
+// the admin-only editor (presets, search, share codes, contrast fixes, email preview) loads on its first open, not
+// with every page; buildCss, normalizeTheme and apply.ts stay in the entry chunk for the boot paint
+const LazyThemeEditor = lazy(() => import('./pages/ThemeEditor.tsx'));
+const ThemeEditor: React.FC = () =>
+  createElement(
+    Suspense,
+    {
+      fallback: createElement(Spinner.Centered, { className: 'fixed inset-0 z-[120] bg-(--mantine-color-body)' }),
+    },
+    createElement(LazyThemeEditor),
+  );
 
 class DevCaloptreyxMintExtension extends Extension {
   public cardIcon = createElement(FontAwesomeIcon, { icon: faPalette });
@@ -58,10 +65,11 @@ class DevCaloptreyxMintExtension extends Extension {
     // panel 1.2.11+ ships theme variants (Pure Black); disable them unless the admin opted in
     syncPanelThemeVariants(ctx.extensionRegistry, savedTheme().allowPureBlack);
 
-    // the server menu is split into collapsible groups; GroupedNav leaves other sidebars alone
+    // the server menu is split into collapsible groups; GroupedNav leaves other sidebars alone. It gets the header
+    // too: the 'Arrange menu' modal counts its links when it shows which ones reach the bottom bar
     Sidebar.addPropsInterceptor((props) => ({
       ...props,
-      children: createElement(GroupedNav, { children: props.children }),
+      children: createElement(GroupedNav, { header: props.header, children: props.children }),
     }));
     // `searchComponent` swaps core's Quick actions button (and moves its server switcher) in place, in every sidebar
     Sidebar.addPropsInterceptor(withNavSearch);
@@ -86,6 +94,8 @@ class DevCaloptreyxMintExtension extends Extension {
     // a user's own pick among the presets an admin offers replaces the site look for them (lib/apply.ts)
     watchUserTheme();
     listenForPreview();
+    // core's PreviewCard hover copy grows downward on its grid's first row, clear of the page heading (app.css)
+    watchPreviewCards();
 
     // the servers list route is hardcoded in the core router, so the page is replaced through its own container registry
     ctx.extensionRegistry.pages.dashboard.home.enterContainerAll((container) =>
@@ -139,28 +149,32 @@ class DevCaloptreyxMintExtension extends Extension {
     // keys phone keyboards lack, above the on-screen keyboard
     ctx.extensionRegistry.elements.monacoEditor.addOnMountHandler(mountMobileEditor);
     ctx.extensionRegistry.pages.server.files.editorContainer.appendContentComponent(EditorKeys);
+    // Monaco (file editor, logs, diffs) in the painted theme's surface, gutter and selection instead of VS Code's
+    ctx.extensionRegistry.elements.monacoEditor
+      .addOnMountHandler(mountMonacoTheme)
+      .addDiffOnMountHandler(mountDiffMonacoTheme);
 
     // route changes animate the content column; the theme's CSS picks the animation, 'none' has no rule
     ctx.extensionRegistry.global.prependComponent(PageTransition);
     // 'Apply in this browser' (the editor) is on: a corner card says only this browser shows that theme, with Stop
     ctx.extensionRegistry.global.appendComponent(LocalThemeNotice);
+    // power buttons and console commands inside the editor's preview frame ask first (elements/page/LiveGuard.tsx)
+    ctx.extensionRegistry.global.appendComponent(LiveGuard);
+    // the pages visited, so the editor's close button returns to the page it was opened from
+    ctx.extensionRegistry.global.prependComponent(RouteTrail);
 
     // the glassy toast style (lib/theme.ts) picks its icon from the toast's colour, exposed as `data-nebula-tone`
     Notification.addPropsInterceptor((props) =>
       props.color ? { ...props, mod: [{ 'nebula-tone': props.color }, props.mod ?? {}] } : props,
     );
 
-    // `pageTitles` off hides the title row of core's server pages; the export is typed as the bare component
-    (ServerContentContainer as unknown as HookableComponent<ServerContentContainerProps>).addPropsInterceptor(
-      hidePageTitle,
-    );
+    // `pageTitles` off hides the title row of core's server pages
+    ServerContentContainer.addPropsInterceptor(hidePageTitle);
 
     // announcements can carry a call to action button: core's Alert gets it appended when it renders one, and
     // ServerContentContainer hands the server scoped announcements (only in the server store) down to it
     Alert.addPropsInterceptor(withAnnouncementCta);
-    (ServerContentContainer as unknown as HookableComponent<ServerContentContainerProps>).addRenderInterceptor(
-      withServerAnnouncements,
-    );
+    ServerContentContainer.addRenderInterceptor(withServerAnnouncements);
     ctx.extensionRegistry.pages.admin.announcements.view.subNavigation.addItemInterceptor((items, { announcement }) => {
       items.push({
         name: () => getExtTranslations().t('announcementCta.tab', {}),
@@ -217,7 +231,7 @@ class DevCaloptreyxMintExtension extends Extension {
   }
 
   public initializeMantineTheme(): MantineThemeOverride {
-    return { headings: { fontWeight: '600' } };
+    return { headings: { fontWeight: '600' }, respectReducedMotion: true };
   }
 }
 

@@ -33,3 +33,47 @@ export function previewViewport(
   const logicalHeight = Math.max(320, stage.height - stagePadding * 2) / scale;
   return { stagePadding, logicalWidth, logicalHeight, scale };
 }
+
+const DEVICE_KEY = 'nebula:editor-device';
+
+/** The preview device picked in each editor layout (wide or one pane at a time), kept per browser. */
+export interface PreviewDevices {
+  wide?: PreviewDevice;
+  narrow?: PreviewDevice;
+}
+
+const isDevice = (value: unknown): value is PreviewDevice =>
+  typeof value === 'string' && Object.hasOwn(DEVICE_WIDTH, value);
+
+/** Reads the stored picks; anything that is not a known device is dropped. */
+export function parsePreviewDevices(raw: string | null): PreviewDevices {
+  try {
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    if (!parsed || typeof parsed !== 'object') return {};
+    const { wide, narrow } = parsed as Record<string, unknown>;
+    return { ...(isDevice(wide) ? { wide } : {}), ...(isDevice(narrow) ? { narrow } : {}) };
+  } catch {
+    return {};
+  }
+}
+
+/** The device the preview shows in this layout: the browser's pick, else Desktop on wide screens and Mobile below. */
+export function previewDeviceFor(devices: PreviewDevices, wide: boolean): PreviewDevice {
+  return (wide ? devices.wide : devices.narrow) ?? (wide ? 'desktop' : 'mobile');
+}
+
+export function storedPreviewDevices(): PreviewDevices {
+  try {
+    return parsePreviewDevices(localStorage.getItem(DEVICE_KEY));
+  } catch {
+    return {};
+  }
+}
+
+export function storePreviewDevices(devices: PreviewDevices) {
+  try {
+    localStorage.setItem(DEVICE_KEY, JSON.stringify(devices));
+  } catch {
+    // the pick just resets on the next load
+  }
+}

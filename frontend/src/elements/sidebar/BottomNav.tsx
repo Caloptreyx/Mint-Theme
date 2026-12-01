@@ -35,11 +35,12 @@ const ITEM_CLASS =
 const ICON_CLASS = 'nebula-bn-icon flex h-7 w-12 items-center justify-center rounded-full text-base';
 
 // 'bottomBar' spans the bottom edge and reaches under the system navigation bar (`.nebula-bn-edge`, app.css);
-// 'floatingBar' is a pill held clear of the edges and that bar. Both keep their links to a phone's width on tablets.
+// 'floatingBar' is a pill held clear of the edges and that bar, with its own shadow (`.nebula-bn-float`, app.css).
+// Both keep their links to a phone's width on tablets.
 const BAR_CLASS: Record<Exclude<MobileNav, 'drawer'>, string> = {
   bottomBar: 'nebula-bn-edge inset-x-0 rounded-none! border-x-0! border-b-0!',
   floatingBar:
-    'inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] mx-auto max-w-md rounded-full! px-1.5! shadow-lg',
+    'nebula-bn-float inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] mx-auto max-w-md rounded-full! px-1.5!',
 };
 // what the bar covers above its own height: the floating bar's gap to the system navigation bar
 const BAR_GAP: Record<Exclude<MobileNav, 'drawer'>, string> = { bottomBar: '0px', floatingBar: '0.75rem' };
@@ -129,7 +130,8 @@ function BarLink({ link, active }: { link: SidebarLinkProps; active: boolean }) 
  * padding that only reaches under the system navigation bar, plus its gap and `env(safe-area-inset-bottom)`, which is
  * left to CSS because Chrome on Android changes it while its bottom chin slides in and out. app.css turns it into room
  * below the content column, core's bottom action bar and bottom toasts. app.css hides the bar while a text field has
- * focus on a touch screen (the on-screen keyboard is up), which measures 0 and gives that room back. `lg:` is the
+ * focus on a touch screen (the on-screen keyboard is up) and while the phone file editor's key row (EditorKeys) shows,
+ * bringing core's menu button back then; hidden, it measures 0 and gives that room back. `lg:` is the
  * variant core hides its menu button with, so the bar shows exactly where the drawer does; every desktop layout stays
  * as it was.
  */
@@ -204,6 +206,7 @@ export default function BottomNav({ element, ...sidebar }: SidebarProps & { elem
           ))}
           <button
             type='button'
+            aria-haspopup='dialog'
             onClick={() => openDrawer(marker.current, bar.current)}
             className={`nebula-bn-menu ${ITEM_CLASS} text-[11px]! leading-none!`}
           >

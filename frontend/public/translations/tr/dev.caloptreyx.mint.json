@@ -71,7 +71,11 @@
         "retry": "Tekrar dene",
         "reorder": "{name} grubunu sıralamak için sürükleyin",
         "selectGroup": "{name} içindeki tüm sunucuları seç",
-        "limitReached": "En fazla {max} sunucu grubuna sahip olabilirsiniz."
+        "limitReached": "En fazla {max} sunucu grubuna sahip olabilirsiniz.",
+        "deleteConfirm": "**{group}** grubunu hesabınızdan silmek istediğinize emin misiniz?",
+        "removeConfirm": "**{server}** sunucusunu **{group}** grubundan kaldırmak istediğinizden emin misiniz?",
+        "full": "Bir grup en fazla {max} sunucu içerebilir.",
+        "servers": "Sunucular"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Banner'ı değiştir",
       "removeBanner": "Banner'ı kaldır",
       "changeAvatar": "Avatarı değiştir",
+      "avatarTitle": "Avatar",
       "bannerFile": "Görsel",
       "bannerHint": "PNG, JPEG, WebP veya GIF. Görünecek kısmı seçmek için sürükleyin. Yalnızca siz görürsünüz.",
       "admin": "Yönetici",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Ara...",
+      "searchServers": "Sunucularda ara…",
+      "searchServersUsers": "Sunucularda ve kullanıcılarda ara…",
       "servers": "Sunucular",
       "allServers": "Tüm sunucular",
       "users": "Kullanıcılar",
@@ -144,7 +151,8 @@
       "switchServer": "Sunucu değiştir"
     },
     "topBar": {
-      "navigation": "Ana menü"
+      "navigation": "Ana menü",
+      "more": "Daha fazla"
     },
     "bottomNav": {
       "label": "Telefon gezinmesi",
@@ -160,6 +168,7 @@
       },
       "move": "{name} öğesini taşı",
       "moveSection": "{name} bölümünü taşı",
+      "barEnd": "Bu çizginin üstü: alt çubukta",
       "reset": "Sıfırla",
       "cancel": "İptal",
       "save": "Kaydet"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Hızlı komutlar",
       "connect": "Bağlan",
-      "history": "Kaynak geçmişi"
+      "history": "Kaynak geçmişi",
+      "networkIn": "Ağ (Giriş)",
+      "networkOut": "Ağ (Çıkış)",
+      "offline": "Sunucu çevrimdışı"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "bağlantılar",
           "dimmed": "soluk metin",
-          "accentFills": "rozetler, onay kutuları ve anahtarlar"
+          "accentFills": "rozetler, menü etiketleri, onay kutuları ve anahtarlar",
+          "placeholder": "yer tutucular",
+          "inputBorder": "giriş kenarlıkları",
+          "focus": "odak halkası",
+          "buttonLabel": "düğme etiketleri",
+          "badges": "rozet metni"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Ayarlarda ara",
         "clear": "Aramayı temizle",
-        "empty": "\"{query}\" ile eşleşen ayar yok."
+        "empty": "\"{query}\" ile eşleşen ayar yok.",
+        "title": "Arama sonuçları",
+        "resultsFor": "\"{query}\" ile eşleşen ayarlar"
       },
       "device": {
         "desktop": "Masaüstü",
@@ -312,11 +331,11 @@
         "emails": "E-postalar",
         "emailsDescription": "Tema renklerinizle senkronize, canlı önizlemeli isteğe bağlı markalı e-posta şablonları.",
         "interface": "Davranış",
-        "interfaceDescription": "Bildirimler, sayfa başlıkları ve telefondaki dosya düzenleyici.",
+        "interfaceDescription": "Sayfa başlıkları, telefondaki dosya düzenleyici ve Pure Black.",
         "motion": "Animasyonlar",
         "motionDescription": "Sayfa geçişleri, kartların gelişi, üzerine gelme ve tıklama efektleri, diyalogların ve menülerin nasıl açıldığı ve tüm bunların hızı.",
         "components": "Bileşenler",
-        "componentsDescription": "Panel genelindeki kutular, istatistik kartları ve tablolar."
+        "componentsDescription": "Panel genelinde kutular, istatistik kartları, tablolar ve bildirimler."
       },
       "accent": "Vurgu",
       "accentDescription": "Butonlar, bağlantılar ve etkin menü öğesi",
@@ -329,7 +348,8 @@
       "text": "Metin",
       "textDescription": "Soluk metin ve kenarlıklar bundan türetilir",
       "derived": "Yukarıdaki renklerden türetilir",
-      "clearColor": "Türetilmiş renge dön",
+      "clearColor": "{name} rengini türetilmiş renge döndür",
+      "pickColor": "{name} rengini ekrandan seç",
       "group": {
         "accents": "Vurgular",
         "surfaces": "Yüzeyler",
@@ -388,6 +408,8 @@
         "opacityDescription": "%100'ün altında, sayfa arka planı veya görseli kartların ve kenar çubuğunun arkasından görünür.",
         "glass": "Cam efekti",
         "glassHint": "Cam görünümü için blok opaklığını yaklaşık %80'e ayarlayın, Cam efekti ve Blok kenarlığı seçeneklerini etkinleştirin.",
+        "glassOpaque": "Bloklar tamamen opakken Cam hiçbir şey göstermez: içlerini görmek için blok opaklığını düşürün.",
+        "glassUseOpacity": "%{percent} kullan",
         "glassOff": "Varsayılan",
         "glassOn": "Cam",
         "border": "Blok kenarlığı",
@@ -431,6 +453,8 @@
       "eggBanner": "Banner görseli URL'si",
       "eggIcon": "Simge görseli URL'si",
       "layoutDescription": "Yeniden sıralamak için sürükleyin, bir kartı diğer sütuna taşıyın veya gizleyin.",
+      "homePhoneOrder": "Telefonlarda önce canlı kartlar",
+      "homePhoneOrderDescription": "İki sütunun alt alta dizildiği yerlerde (telefonlar ve dar pencereler), konsol ve kullanım bannerın hemen ardından, sonra bilgi, ağ, kurulum ve bağlantılar gösterilir. Kapalıyken kartlar yukarıdaki sırayı korur, önce sol sütun.",
       "columnEmpty": "Burada henüz kart yok.",
       "moveColumn": "Diğer sütuna taşı",
       "reorderCard": "{name} öğesini yeniden sırala",
@@ -633,7 +657,7 @@
           "glass": "Cam"
         },
         "height": "Terminal yüksekliği",
-        "heightDescription": "Pencereyi doldur, geniş ekranlarda terminali pencerenin altına kadar uzatır; dar ekranlar normal yüksekliği korur.",
+        "heightDescription": "Doldur, terminali pencerenin altına kadar uzatır; telefonlarda telefon çubuğunun üstünde kalır.",
         "heights": {
           "auto": "Normal",
           "fill": "Pencereyi doldur",
@@ -652,7 +676,7 @@
         "lineHeight": "Satır yüksekliği",
         "bannerTitle": "Banner",
         "banner": "Banner stili",
-        "bannerDescription": "Banner bileşeni: canlı istatistikli Ana sayfa banner'ı, tek satır veya ince bir durum satırı.",
+        "bannerDescription": "Banner bileşeni: canlı istatistikli Home bannerı, tek satır veya ince bir durum satırı. Telefonlarda tam banner, terminal görünür kalsın diye istatistiklerini ve görsel yüksekliğini bırakır.",
         "banners": {
           "full": "Tam",
           "compact": "Kompakt",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Üzerine gelme efekti",
+        "linkStyle": "Menü bağlantı stili",
         "hoverDescription": "Menü bağlantılarının imleç altındayken ve sayfaları açıkken nasıl göründüğü. İkisini de görmek için bir kutucuğun üzerine gelin.",
         "hovers": {
           "default": "Varsayılan",
@@ -788,6 +812,14 @@
         "reset": "Panelin sırasına dön"
       },
       "previewZoom": "%{percent} ölçeklendi ({width}px)",
+      "live": {
+        "chip": "Canlı panel",
+        "chipDescription": "Önizleme, sizin adınıza oturum açılmış gerçek panelinizdir. İçindeki güç düğmeleri ve komutlar önce sorar, sonra gerçekten çalışır.",
+        "confirmTitle": "Bu canlı panelde çalıştırılsın mı?",
+        "confirmPower": "Önizleme gerçek panelinizdir: {action} gerçekten sunucuya gider.",
+        "confirmCommand": "Önizleme gerçek panelinizdir: \"{command}\" komutu gerçekten sunucuya gider.",
+        "confirm": "Çalıştır"
+      },
       "collapseNav": "Bölüm menüsünü gizle",
       "expandNav": "Bölüm menüsünü göster",
       "expandPreview": "Önizlemeyi genişlet",
@@ -861,7 +893,10 @@
       "delete": "Sil",
       "deleteTitle": "Hazır ayarı sil",
       "deleteConfirm": "{name} silinsin mi? Bunu seçen kullanıcılar panel varsayılanına döner.",
-      "users": "Kullanıcılar bunu seçebilir",
+      "actionsFor": "{name} için eylemler",
+      "offer": "Kullanıcılara sun",
+      "stopOffering": "Kullanıcılara sunmayı durdur",
+      "offered": "Kullanıcılara sunuldu",
       "apply": "{name} uygula",
       "overwrite": "Taslağı bu hazır ayara kaydet",
       "overwriteTitle": "Taslağı hazır ayara kaydet",
@@ -892,7 +927,11 @@
       "kindColours": "Renkler",
       "kindFull": "Tam stil",
       "offeredCount": "{count} kullanıcıya sunuluyor",
-      "saveBehaviorHint": "Bir ön ayara tıklamak taslağı günceller; kullanıcı seçim anahtarları anında kaydedilir."
+      "saveBehaviorHint": "Bir ön ayara tıklamak taslağı günceller. Menüsünden kullanıcılara sunmak anında kaydedilir.",
+      "includeLayout": "Gezinme düzenini dahil et",
+      "includeLayoutDescription": "Kapalıyken taslağın kenar çubuğu düzeni, dock, telefon gezinmesi, arama, menü bağlantı stili ve menü bölümleri korunur.",
+      "applied": "{name} uygulandı. Değişenler: {sections}.",
+      "appliedNothing": "{name} uygulandı. Hiçbir şey değişmedi."
     },
     "share": {
       "copyCode": "Paylaşım kodunu kopyala",

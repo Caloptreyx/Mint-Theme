@@ -37,6 +37,7 @@ import {
 } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import { useExtTranslations } from '../../translations.ts';
+import { guardLive } from '../page/LiveGuard.tsx';
 import StatusBadge from './StatusBadge.tsx';
 
 const SHADE = 'var(--nebula-card)';
@@ -145,7 +146,10 @@ export default function ServerCard({
     </div>
   );
 
-  const outline = selected ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)!' : '';
+  // the whole card is the link, so the focus ring goes round the card, not the name
+  const outline = selected
+    ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)!'
+    : 'has-[a:focus-visible]:outline-solid! has-[a:focus-visible]:outline-2! has-[a:focus-visible]:outline-offset-2! has-[a:focus-visible]:outline-(--nebula-focus)!';
   const to = `/server/${server.uuidShort}`;
 
   // outside the link and above its ::after, like the menu and the copy button, so using it never navigates
@@ -187,7 +191,11 @@ export default function ServerCard({
             <Menu.Item
               leftSection={<FontAwesomeIcon icon={faPlay} />}
               disabled={blocked || state !== 'offline'}
-              onClick={() => handleBulkPowerAction([server.uuid], 'start')}
+              onClick={() =>
+                guardLive({ power: t('common.enum.serverPowerAction.start', {}) }, () =>
+                  handleBulkPowerAction([server.uuid], 'start'),
+                )
+              }
             >
               {t('common.enum.serverPowerAction.start', {})}
             </Menu.Item>
@@ -196,7 +204,11 @@ export default function ServerCard({
             <Menu.Item
               leftSection={<FontAwesomeIcon icon={faRotateRight} />}
               disabled={blocked || !state}
-              onClick={() => handleBulkPowerAction([server.uuid], 'restart')}
+              onClick={() =>
+                guardLive({ power: t('common.enum.serverPowerAction.restart', {}) }, () =>
+                  handleBulkPowerAction([server.uuid], 'restart'),
+                )
+              }
             >
               {t('common.enum.serverPowerAction.restart', {})}
             </Menu.Item>
@@ -205,7 +217,11 @@ export default function ServerCard({
             <Menu.Item
               leftSection={<FontAwesomeIcon icon={faStop} />}
               disabled={blocked || !state || state === 'offline'}
-              onClick={() => handleBulkPowerAction([server.uuid], 'stop')}
+              onClick={() =>
+                guardLive({ power: t('common.enum.serverPowerAction.stop', {}) }, () =>
+                  handleBulkPowerAction([server.uuid], 'stop'),
+                )
+              }
             >
               {t('common.enum.serverPowerAction.stop', {})}
             </Menu.Item>
@@ -289,7 +305,11 @@ export default function ServerCard({
 
   // the link's ::after covers the whole card; the checkbox, the menu and the copy button sit above it
   const link = (className: string, children: React.ReactNode) => (
-    <NavLink to={to} onClick={handleLinkClick} className={`min-w-0 after:absolute after:inset-0 ${className}`}>
+    <NavLink
+      to={to}
+      onClick={handleLinkClick}
+      className={`min-w-0 outline-none after:absolute after:inset-0 ${className}`}
+    >
       {children}
     </NavLink>
   );

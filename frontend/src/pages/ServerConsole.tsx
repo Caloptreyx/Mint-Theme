@@ -40,10 +40,13 @@ const FRAME_CLASS: Record<TerminalFrame, string> = {
   glass: '[&>.mantine-Card-root]:bg-(--nebula-card)/55! [&>.mantine-Card-root]:backdrop-blur-md!',
 };
 
-/** The terminal box's height; 'fill' takes the measured `--nebula-terminal-fill` from lg up, phones keep 62vh. */
+/**
+ * The terminal box's height; 'fill' takes the measured `--nebula-terminal-fill` at every width (62vh until it is
+ * measured).
+ */
 const HEIGHT_CLASS: Record<TerminalHeight, string> = {
   auto: 'h-[62vh] min-h-72',
-  fill: 'h-[62vh] min-h-72 lg:h-(--nebula-terminal-fill)',
+  fill: 'h-[var(--nebula-terminal-fill,62vh)] min-h-72',
   tall: 'h-[72vh] lg:h-[85vh] min-h-96',
 };
 
@@ -55,7 +58,8 @@ const FILL_MIN = 288;
  * 'fill': the room from the terminal's top to the bottom of the window with the page scrolled to the top, so the
  * terminal ends at the window's edge whatever sits above it. The scroll is added back from the window and every
  * ancestor (core's inset layout scrolls its content column, the normal one the window). Remeasured whenever the
- * server page or the window changes size.
+ * server page or the window changes size. Below lg the phone bar (`mobileNav`) covers the bottom, so the CSS value
+ * takes its `--nebula-bottom-nav-h` off (unset without the bar).
  */
 function useFillHeight(box: RefObject<HTMLDivElement | null>, enabled: boolean): number | null {
   const [height, setHeight] = useState<number | null>(null);
@@ -147,7 +151,9 @@ export default function ServerConsole() {
   const both = slots.left.length > 0 && slots.right.length > 0;
 
   const boxStyle: CSSProperties & { '--nebula-terminal-fill'?: string } = {};
-  if (fillHeight !== null) boxStyle['--nebula-terminal-fill'] = `${fillHeight}px`;
+  if (fillHeight !== null) {
+    boxStyle['--nebula-terminal-fill'] = `calc(${fillHeight}px - var(--nebula-bottom-nav-h, 0px))`;
+  }
   if (keyboardInset > 0) boxStyle.height = `max(8rem, min(62vh, calc(100dvh - ${keyboardInset}px - 7rem)))`;
 
   return (
@@ -168,7 +174,7 @@ export default function ServerConsole() {
         <div className={`flex flex-col gap-4 ${both ? 'xl:flex-row' : 'lg:flex-row'} ${hasBottom ? 'mb-4' : ''}`}>
           <div
             ref={terminalBox}
-            className={`flex flex-col ${HEIGHT_CLASS[terminalHeight]} min-w-0 ${both ? 'xl:flex-1' : 'lg:flex-1'} ${
+            className={`nebula-console flex flex-col ${HEIGHT_CLASS[terminalHeight]} min-w-0 ${both ? 'xl:flex-1' : 'lg:flex-1'} ${
               FRAME_CLASS[terminalFrame]
             }`}
             style={Object.keys(boxStyle).length > 0 ? boxStyle : undefined}

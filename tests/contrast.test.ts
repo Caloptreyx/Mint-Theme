@@ -63,34 +63,42 @@ describe('fixContrast', () => {
     assertJustEnough(t, findIssue(t, { fg: 'accent', bg: 'surface', role: 'links' }), '#202040');
   });
 
-  test('links on the light surface move the accent', () => {
+  test('light links never fail on their own: they fall back to the ink, and the ink is what gets fixed', () => {
     const t = theme({ lightText: '#888888' });
-    assertJustEnough(t, findIssue(t, { fg: 'accent', bg: 'lightSurface', role: 'links' }), t.accent);
+    assert.equal(has(t, { fg: 'accent', bg: 'lightSurface', role: 'links', ratio: 0, min: 4.5 }), false);
+    assertJustEnough(t, findIssue(t, { fg: 'lightText', bg: 'lightSurface', role: undefined }), '#888888');
   });
 
-  test('white text on a bright accent at 3:1', () => {
-    const t = theme({ accent: '#ffe066' });
+  test('an empty text on accent derives an ink that reads, so only a set one is reported', () => {
+    assert.equal(has(theme({ accent: '#ffe066' }), { fg: 'textOnAccent', bg: 'accent', role: 'accentFills', ratio: 0, min: 4.5 }), false);
+    const t = theme({ accent: '#ffe066', textOnAccent: '#ffffff' });
+    assert.equal(findIssue(t, { fg: 'textOnAccent', role: 'accentFills' }).min, 4.5);
+  });
+
+  test("text on a fill takes the palette's own ink before a grey", () => {
+    // white on a bright accent: the theme's background reads there, so no mid grey step
+    const t = theme({ accent: '#ffe066', textOnAccent: '#ffffff' });
     const issue = findIssue(t, { fg: 'textOnAccent', role: 'accentFills' });
-    assert.equal(issue.min, 3);
-    assertJustEnough(t, issue, '#ffffff');
+    assert.deepEqual(fixContrast(t, issue), { textOnAccent: t.background });
+    assert.equal(has({ ...t, textOnAccent: t.background }, issue), false);
+    // a dark fill skips the dark candidates and takes the theme's text
+    const dark = theme({ accent: '#202860', textOnAccent: '#000000' });
+    assert.deepEqual(fixContrast(dark, findIssue(dark, { fg: 'textOnAccent', role: 'accentFills' })), { textOnAccent: dark.text });
   });
 
-  test("white text on a bright accent at 4.5:1 under the 'filled' menu", () => {
-    const t = theme({ accent: '#ffe066', navHover: 'filled' });
-    const issue = findIssue(t, { fg: 'textOnAccent', min: 4.5 });
-    assert.equal(issue.role, undefined);
-    const color = assertJustEnough(t, issue, '#ffffff');
-    // the 3:1 check on the same pair passes too, and the 3:1 fix alone would not clear this one
-    assert.deepEqual(contrastIssues({ ...t, textOnAccent: color }), []);
-    const weaker = fixContrast(t, findIssue(t, { fg: 'textOnAccent', role: 'accentFills' }));
-    assert.equal(has({ ...t, ...weaker }, issue), true);
+  test('filled button text starts from text on accent, then the palette', () => {
+    const t = theme({ buttonStyle: 'filled', buttonColor: '#ffe066', textOnAccent: '#eeeeee' });
+    const issue = findIssue(t, { fg: 'buttonText', bg: 'buttonColor' });
+    assert.deepEqual(fixContrast(t, issue), { buttonText: t.background });
+    // empty, the derived ink of the button colour already reads
+    assert.equal(has(theme({ buttonStyle: 'filled', buttonColor: '#ffe066' }), issue), false);
   });
 
-  test('filled button text starts from text on accent, then white', () => {
-    const t = theme({ buttonStyle: 'filled', buttonColor: '#ffe066' });
-    assertJustEnough(t, findIssue(t, { fg: 'buttonText', bg: 'buttonColor' }), '#ffffff');
-    const onAccent = theme({ buttonStyle: 'filled', buttonColor: '#ffe066', textOnAccent: '#eeeeee' });
-    assertJustEnough(onAccent, findIssue(onAccent, { fg: 'buttonText', bg: 'buttonColor' }), '#eeeeee');
+  test("a tinted button's derived label moves its button colour", () => {
+    const t = theme({ buttonColor: '#ffe066' });
+    const issue = findIssue(t, { fg: 'buttonColor', role: 'buttonLabel' });
+    assert.equal(issue.bg, 'lightSurface');
+    assertJustEnough(t, issue, '#ffe066');
   });
 
   test('light mode text', () => {
@@ -100,9 +108,10 @@ describe('fixContrast', () => {
   });
 
   test('null when no colour of the field clears it', () => {
-    // dimmed light text is 62% of the way to a mid grey surface: neither black nor white text reads at 4.5:1
+    // a tinted label is mixed from the button colour, as its fill is: on a mid grey light surface neither a dark
+    // nor a light button colour reads at 4.5:1
     const t = theme({ lightSurface: '#777777' });
-    assert.equal(fixContrast(t, findIssue(t, { fg: 'lightText', role: 'dimmed' })), null);
+    assert.equal(fixContrast(t, findIssue(t, { fg: 'buttonColor', role: 'buttonLabel' })), null);
   });
 });
 
@@ -112,7 +121,7 @@ describe('fixAllContrast', () => {
   });
 
   for (const [name, patch] of [
-    ['several fields', { text: '#555555', accent: '#ffe066', navHover: 'filled', lightText: '#bbbbbb' }],
+    ['several fields', { text: '#555555', accent: '#ffe066', textOnAccent: '#ffffff', lightText: '#bbbbbb' }],
     ['filled buttons', { buttonStyle: 'filled', buttonColor: '#ffe066', accent: '#202040' }],
     ['an unfixable pair', { lightSurface: '#777777', text: '#444444' }],
   ] as [string, Partial<NebulaTheme>][]) {
@@ -121,7 +130,7 @@ describe('fixAllContrast', () => {
       assert.ok(contrastIssues(t).length);
       const { patch: fix, unfixed } = fixAllContrast(t);
       // only foreground fields move, never a background or surface
-      const foregrounds = ['accent', 'text', 'textMuted', 'textOnAccent', 'buttonText', 'lightText'];
+      const foregrounds = ['accent', 'text', 'textMuted', 'textFaint', 'line', 'textOnAccent', 'buttonColor', 'buttonText', 'lightText', 'success', 'warning', 'danger'];
       for (const key of Object.keys(fix)) assert.ok(foregrounds.includes(key), key);
       const fixed = { ...t, ...fix };
       assert.deepEqual(unfixed, contrastIssues(fixed));
@@ -131,6 +140,6 @@ describe('fixAllContrast', () => {
 
   test('reports what it could not fix', () => {
     const { unfixed } = fixAllContrast(theme({ lightSurface: '#777777' }));
-    assert.ok(unfixed.some((i) => i.fg === 'lightText' && i.role === 'dimmed'));
+    assert.ok(unfixed.some((i) => i.fg === 'buttonColor' && i.role === 'buttonLabel'));
   });
 });

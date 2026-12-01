@@ -59,14 +59,16 @@ export default function PanelResizer({
       aria-valuemin={MIN_WIDTH}
       aria-valuemax={MAX_WIDTH}
       tabIndex={0}
-      className='relative z-10 -ml-1 w-2 shrink-0 cursor-col-resize touch-none outline-none after:absolute after:inset-y-0 after:left-[3px] after:w-0.5 after:transition-colors hover:after:bg-(--mantine-primary-color-filled) focus-visible:after:bg-(--mantine-primary-color-filled)'
+      className='relative z-10 -ms-1 w-2 shrink-0 cursor-col-resize touch-none outline-none after:absolute after:inset-y-0 after:start-[3px] after:w-0.5 after:transition-colors hover:after:bg-(--mantine-primary-color-filled) focus-visible:after:bg-(--mantine-primary-color-filled)'
       onDoubleClick={() => commit(DEFAULT_WIDTH)}
       onKeyDown={(e) => {
+        // the panel sits on the inline start side, so under dir=rtl the arrows and the drag run the other way
+        const step = getComputedStyle(e.currentTarget).direction === 'rtl' ? -KEY_STEP : KEY_STEP;
         const next =
           e.key === 'ArrowLeft'
-            ? width - KEY_STEP
+            ? width - step
             : e.key === 'ArrowRight'
-              ? width + KEY_STEP
+              ? width + step
               : e.key === 'Home'
                 ? MIN_WIDTH
                 : e.key === 'End'
@@ -80,18 +82,19 @@ export default function PanelResizer({
         if (e.button !== 0) return;
         e.preventDefault();
         const handle = e.currentTarget;
+        const sign = getComputedStyle(handle).direction === 'rtl' ? -1 : 1;
         const startX = e.clientX;
         const startWidth = width;
         handle.setPointerCapture(e.pointerId);
         onDragging(true);
 
-        const move = (event: PointerEvent) => onWidth(clampWidth(startWidth + event.clientX - startX));
+        const move = (event: PointerEvent) => onWidth(clampWidth(startWidth + sign * (event.clientX - startX)));
         const end = (event: PointerEvent) => {
           handle.removeEventListener('pointermove', move);
           handle.removeEventListener('pointerup', end);
           handle.removeEventListener('pointercancel', end);
           onDragging(false);
-          commit(startWidth + event.clientX - startX);
+          commit(startWidth + sign * (event.clientX - startX));
         };
         handle.addEventListener('pointermove', move);
         handle.addEventListener('pointerup', end);

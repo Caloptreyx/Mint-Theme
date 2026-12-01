@@ -85,6 +85,13 @@ export const MAX_SUPPORT_LINK_LABEL = 30;
 export const HOME_CARDS = ['information', 'installed', 'articles', 'console', 'usage', 'network'] as const;
 export type HomeCardId = (typeof HOME_CARDS)[number];
 export type HomeColumn = 'left' | 'right';
+/**
+ * The Home cards' order below xl, where the two columns stack: 'smart' puts the live cards first (console, usage,
+ * information, network, installed, articles; `PHONE_ORDER` in ServerHome), 'saved' keeps the layout's order, left
+ * column first.
+ */
+export const HOME_PHONE_ORDERS = ['smart', 'saved'] as const;
+export type HomePhoneOrder = (typeof HOME_PHONE_ORDERS)[number];
 
 export interface HomeCard {
   id: HomeCardId;
@@ -130,7 +137,7 @@ export const DEFAULT_CONSOLE_LAYOUT: ConsoleLayout = {
 /** Around core's terminal: 'card' is core's card, 'flush' drops its fill, border and padding, 'glass' blurs. */
 export const TERMINAL_FRAMES = ['card', 'flush', 'glass'] as const;
 export type TerminalFrame = (typeof TERMINAL_FRAMES)[number];
-/** 'auto' is the console's 62vh; 'fill' runs to the bottom of the window from lg up, 'tall' is a taller fixed height. */
+/** 'auto' is the console's 62vh; 'fill' runs to the bottom of the window, 'tall' is a taller fixed height. */
 export const TERMINAL_HEIGHTS = ['auto', 'fill', 'tall'] as const;
 export type TerminalHeight = (typeof TERMINAL_HEIGHTS)[number];
 /** Core hides the terminal's cursor ('none'); the others show it in that shape. */
@@ -218,6 +225,7 @@ export interface NebulaTheme {
    */
   serverHome: boolean;
   layout: HomeCard[];
+  homePhoneOrder: HomePhoneOrder;
   /** Auth pages only; '' keeps the normal background and the panel's own logo. */
   loginBackground: string;
   loginDim: number;
@@ -316,12 +324,16 @@ export interface NebulaTheme {
   emailFooter: string;
 }
 
+/**
+ * Every field's default. The look is the Mint preset's (`presets.ts`); its text on accent is left empty, which
+ * derives the same dark ink, so a theme saved before that field existed keeps a readable derived one too.
+ */
 export const DEFAULT_THEME: NebulaTheme = {
-  accent: '#1e88c7',
-  highlight: '#8fe3c8',
-  background: '#16122a',
-  surface: '#110b21',
-  text: '#e6e4f0',
+  accent: '#2fbf8f',
+  highlight: '#b4f2dc',
+  background: '#101a1b',
+  surface: '#0b1314',
+  text: '#e5f3ee',
   font: 'exo',
   buttonStyle: 'tinted',
   buttonColor: '',
@@ -349,6 +361,7 @@ export const DEFAULT_THEME: NebulaTheme = {
   eggs: {},
   serverHome: true,
   layout: DEFAULT_LAYOUT,
+  homePhoneOrder: 'smart',
   loginBackground: '',
   loginDim: 75,
   loginLogo: '',
@@ -478,4 +491,24 @@ export function pickUserTheme(preset: unknown): Partial<NebulaTheme> {
   const out: Record<string, unknown> = {};
   for (const key of USER_THEME_FIELDS) if (key in r) out[key] = r[key];
   return out as Partial<NebulaTheme>;
+}
+
+/**
+ * Navigation and layout: where the menu sits and how it behaves. Applying a preset in the editor keeps the
+ * draft's values for these unless the admin ticks 'Include navigation layout' (users' picks still take them).
+ */
+export const LAYOUT_FIELDS: readonly (keyof NebulaTheme)[] = [
+  'sidebarLayout',
+  'dockPosition',
+  'mobileNav',
+  'searchComponent',
+  'navHover',
+  'sidebarGroups',
+];
+
+/** The look applying `preset` lays over the editor's draft: `pickUserTheme`, without `LAYOUT_FIELDS` unless asked. */
+export function presetLook(preset: unknown, includeLayout: boolean): Partial<NebulaTheme> {
+  const look = pickUserTheme(preset);
+  if (!includeLayout) for (const key of LAYOUT_FIELDS) delete look[key];
+  return look;
 }

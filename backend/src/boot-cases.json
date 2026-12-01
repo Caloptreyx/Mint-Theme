@@ -1,0 +1,82 @@
+[
+  {
+    "name": "nothing stored: the default look",
+    "stored": "",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "unreadable JSON: the default look",
+    "stored": "{broken",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "not an object: the default look",
+    "stored": "[1,2]",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "uppercase hex is lowercased, other fields and text are carried as stored",
+    "stored": "{\"accent\":\"#2FBF8F\",\"background\":\"#101A1B\",\"surface\":\"#0b1314\",\"text\":\"#e5f3ee\",\"name\":\"Mïnt \\\"quoted\\\" \\\\ back ✓\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJhY2NlbnQiOiIjMkZCRjhGIiwiYmFja2dyb3VuZCI6IiMxMDFBMUIiLCJzdXJmYWNlIjoiIzBiMTMxNCIsInRleHQiOiIjZTVmM2VlIiwibmFtZSI6Ik3Dr250IFwicXVvdGVkXCIgXFwgYmFjayDinJMifQ==\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "a bright background: light text derived from the accent",
+    "stored": "{\"accent\":\"#c2410c\",\"background\":\"#64748b\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJhY2NlbnQiOiIjYzI0MTBjIiwiYmFja2dyb3VuZCI6IiM2NDc0OGIifQ==\";--mantine-color-body:#64748b;--mantine-color-blue-filled:#c2410c;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#f1e8e4;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#64748b;}\n"
+  },
+  {
+    "name": "light background and text set",
+    "stored": "{\"accent\":\"#7c3aed\",\"background\":\"#0f0f14\",\"lightBackground\":\"#FAFAF9\",\"lightText\":\"#111111\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJhY2NlbnQiOiIjN2MzYWVkIiwiYmFja2dyb3VuZCI6IiMwZjBmMTQiLCJsaWdodEJhY2tncm91bmQiOiIjRkFGQUY5IiwibGlnaHRUZXh0IjoiIzExMTExMSJ9\";--mantine-color-body:#0f0f14;--mantine-color-blue-filled:#7c3aed;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#fafaf9;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#0f0f14;}\n"
+  },
+  {
+    "name": "light text set, light background derived from it",
+    "stored": "{\"accent\":\"#e11d48\",\"background\":\"#1f2937\",\"lightText\":\"#0B1220\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJhY2NlbnQiOiIjZTExZDQ4IiwiYmFja2dyb3VuZCI6IiMxZjI5MzciLCJsaWdodFRleHQiOiIjMEIxMjIwIn0=\";--mantine-color-body:#1f2937;--mantine-color-blue-filled:#e11d48;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#f2e6ea;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#1f2937;}\n"
+  },
+  {
+    "name": "https image, fractional dim rounded, Pure Black allowed",
+    "stored": "{\"accent\":\"#38bdf8\",\"background\":\"#0b1120\",\"backgroundImage\":\"https://cdn.example/bg.webp?w=1920&q=80\",\"backgroundDim\":33.6,\"allowPureBlack\":true}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJhY2NlbnQiOiIjMzhiZGY4IiwiYmFja2dyb3VuZCI6IiMwYjExMjAiLCJiYWNrZ3JvdW5kSW1hZ2UiOiJodHRwczovL2Nkbi5leGFtcGxlL2JnLndlYnA/dz0xOTIwJnE9ODAiLCJiYWNrZ3JvdW5kRGltIjozMy42LCJhbGxvd1B1cmVCbGFjayI6dHJ1ZX0=\";--mantine-color-body:#0b1120;--mantine-color-blue-filled:#38bdf8;background-image:linear-gradient(color-mix(in srgb,var(--mantine-color-body) 34%,transparent),color-mix(in srgb,var(--mantine-color-body) 34%,transparent)),url(\"https://cdn.example/bg.webp?w=1920&q=80\");}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e8f0f4;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#000000;}\n"
+  },
+  {
+    "name": "root relative image, dim above 100 clamped",
+    "stored": "{\"backgroundImage\":\"/uploads/bg.png\",\"backgroundDim\":250}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJiYWNrZ3JvdW5kSW1hZ2UiOiIvdXBsb2Fkcy9iZy5wbmciLCJiYWNrZ3JvdW5kRGltIjoyNTB9\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;background-image:linear-gradient(color-mix(in srgb,var(--mantine-color-body) 100%,transparent),color-mix(in srgb,var(--mantine-color-body) 100%,transparent)),url(\"/uploads/bg.png\");}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "dim below 0 clamped, a non-boolean Pure Black is off",
+    "stored": "{\"backgroundImage\":\"/x.png\",\"backgroundDim\":-7,\"allowPureBlack\":\"yes\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJiYWNrZ3JvdW5kSW1hZ2UiOiIveC5wbmciLCJiYWNrZ3JvdW5kRGltIjotNywiYWxsb3dQdXJlQmxhY2siOiJ5ZXMifQ==\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;background-image:linear-gradient(color-mix(in srgb,var(--mantine-color-body) 0%,transparent),color-mix(in srgb,var(--mantine-color-body) 0%,transparent)),url(\"/x.png\");}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "dim given as a string keeps the default",
+    "stored": "{\"backgroundImage\":\"HTTP://example.com/a.png\",\"backgroundDim\":\"50\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJiYWNrZ3JvdW5kSW1hZ2UiOiJIVFRQOi8vZXhhbXBsZS5jb20vYS5wbmciLCJiYWNrZ3JvdW5kRGltIjoiNTAifQ==\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;background-image:linear-gradient(color-mix(in srgb,var(--mantine-color-body) 75%,transparent),color-mix(in srgb,var(--mantine-color-body) 75%,transparent)),url(\"HTTP://example.com/a.png\");}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "invalid colours and values fall back one by one",
+    "stored": "{\"accent\":\"red\",\"background\":\"#12345\",\"lightBackground\":\"#ggg000\",\"lightText\":12,\"backgroundImage\":\"//evil.example/x.png\",\"backgroundDim\":\"50\",\"allowPureBlack\":1}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJhY2NlbnQiOiJyZWQiLCJiYWNrZ3JvdW5kIjoiIzEyMzQ1IiwibGlnaHRCYWNrZ3JvdW5kIjoiI2dnZzAwMCIsImxpZ2h0VGV4dCI6MTIsImJhY2tncm91bmRJbWFnZSI6Ii8vZXZpbC5leGFtcGxlL3gucG5nIiwiYmFja2dyb3VuZERpbSI6IjUwIiwiYWxsb3dQdXJlQmxhY2siOjF9\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "values that would close the url or the rule are refused",
+    "stored": "{\"backgroundImage\":\"https://x.example/a.png\\\");}html{background:red}/*\",\"accent\":\"#00ff00;}\",\"background\":\"#000000 !important\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJiYWNrZ3JvdW5kSW1hZ2UiOiJodHRwczovL3guZXhhbXBsZS9hLnBuZ1wiKTt9aHRtbHtiYWNrZ3JvdW5kOnJlZH0vKiIsImFjY2VudCI6IiMwMGZmMDA7fSIsImJhY2tncm91bmQiOiIjMDAwMDAwICFpbXBvcnRhbnQifQ==\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "an image that is not http(s) or root relative is refused",
+    "stored": "{\"backgroundImage\":\"javascript:alert(1)\",\"backgroundDim\":10}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJiYWNrZ3JvdW5kSW1hZ2UiOiJqYXZhc2NyaXB0OmFsZXJ0KDEpIiwiYmFja2dyb3VuZERpbSI6MTB9\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "whitespace JavaScript matches inside a url is refused",
+    "stored": "{\"backgroundImage\":\"/a\\u00a0b.png\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJiYWNrZ3JvdW5kSW1hZ2UiOiIvYVx1MDBhMGIucG5nIn0=\";--mantine-color-body:#101a1b;--mantine-color-blue-filled:#2fbf8f;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e7f1ee;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#101a1b;}\n"
+  },
+  {
+    "name": "a dim without an image emits no image",
+    "stored": "{\"backgroundDim\":10,\"background\":\"#ffffff\",\"accent\":\"#000000\"}",
+    "css": "html:root:not([data-nebula-layout]){--nebula-boot-theme:\"eyJiYWNrZ3JvdW5kRGltIjoxMCwiYmFja2dyb3VuZCI6IiNmZmZmZmYiLCJhY2NlbnQiOiIjMDAwMDAwIn0=\";--mantine-color-body:#ffffff;--mantine-color-blue-filled:#000000;}\nhtml:root[data-mantine-color-scheme=\"light\"]:not([data-nebula-layout]){--mantine-color-body:#e3e3e3;}\nhtml:root[data-mantine-color-scheme=\"dark\"][data-theme-variant=\"pure-black\"]:not([data-nebula-layout]){--mantine-color-body:#ffffff;}\n"
+  }
+]

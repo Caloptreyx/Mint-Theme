@@ -27,10 +27,12 @@ export type Server = z.infer<typeof serverSchema>;
  * Shared by the header strip and every row so the columns line up. The panel's breakpoints are container
  * queries on the page content (beside the sidebar), not the window. Phones keep the checkbox, the game
  * icon, the name, the status and the group action; CPU and RAM come back at `md`, the ID, location and uptime at `lg`
- * (the full table, as it always was there). The tracks here and COLUMN_CLASS below must change together.
+ * (the full table, as it always was there). The meters put their bar under the value, so the value gets the whole
+ * track; RAM's is wider for values like "811.44 MiB / 1.5 GiB". The tracks here and COLUMN_CLASS below must change
+ * together.
  */
 export const ROW_GRID =
-  'grid grid-cols-[2rem_1.25rem_minmax(0,1fr)_6.5rem_2rem] md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_9rem_9rem_2rem] lg:grid-cols-[2rem_6rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_9rem_9rem_5rem_2rem] items-center gap-3 px-4';
+  'grid grid-cols-[2rem_1.25rem_minmax(0,1fr)_6.5rem_2rem] md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_8rem_10.5rem_2rem] lg:grid-cols-[2rem_6rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem] items-center gap-3 px-4';
 
 export const COLUMNS = ['id', 'game', 'name', 'status', 'location', 'cpu', 'ram', 'uptime'] as const;
 
@@ -81,11 +83,11 @@ export default function ServerRow({
   const percent = (used: number, limit: number) => (limit === 0 ? 0 : Math.min(100, (used / limit) * 100));
 
   const meter = (value: string, filled: number, className: string) => (
-    <div className={`flex items-center gap-2 min-w-0 ${className}`}>
-      <Progress value={filled} size='xs' hourglass={false} withLabel={false} className='w-14 shrink-0' />
+    <div className={`flex flex-col gap-1 min-w-0 ${className}`}>
       <Text size='sm' c='dimmed' truncate>
         {value}
       </Text>
+      <Progress value={filled} size='xs' hourglass={false} withLabel={false} className='w-full' />
     </div>
   );
 

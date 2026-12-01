@@ -127,29 +127,27 @@ describe('Mint email templates switch', () => {
 });
 
 describe('resolveEmailPalette', () => {
-  test('matches Rust GLOBAL_DEFAULTS for DEFAULT_THEME', () => {
-    const p = resolveEmailPalette(DEFAULT_THEME);
-    assert.deepEqual(p, {
-      colorScheme: 'dark',
-      bg: '#16122a',
-      surface: '#110b21',
-      surfaceRaised: '#1c162b',
-      border: '#332f46',
-      shadow: '0 12px 32px rgba(0, 0, 0, 0.35)',
-      text: '#e6e4f0',
-      body: '#c4c1cf',
-      muted: '#8f8c9d',
-      accent: '#1e88c7',
-      highlight: '#8fe3c8',
-      accentText: '#ffffff',
-      success: '#2fbf8f',
-      successBg: '#152430',
-      successText: '#2fbf8f',
-      radius: '10px',
-      buttonRadius: '6px',
-      logo: '',
-      footer: '',
-    });
+  test('matches mail.rs: its DEFAULT_* constants are DEFAULT_THEME, its GLOBAL_DEFAULTS the resolved default palette', () => {
+    const rs = fs.readFileSync(path.resolve(import.meta.dirname, '../backend/src/mail.rs'), 'utf8');
+    const consts: Record<string, string> = Object.fromEntries(
+      [...rs.matchAll(/^const (\w+): (?:&str|i64) = "?([^";]*)"?;$/gm)].map(([, name, value]) => [name, value]),
+    );
+    assert.equal(consts.DEFAULT_ACCENT, DEFAULT_THEME.accent);
+    assert.equal(consts.DEFAULT_HIGHLIGHT, DEFAULT_THEME.highlight);
+    assert.equal(consts.DEFAULT_BACKGROUND, DEFAULT_THEME.background);
+    assert.equal(consts.DEFAULT_SURFACE, DEFAULT_THEME.surface);
+    assert.equal(consts.DEFAULT_TEXT, DEFAULT_THEME.text);
+    assert.equal(Number(consts.DEFAULT_RADIUS), DEFAULT_THEME.radius);
+    assert.equal(Number(consts.DEFAULT_ELEMENT_RADIUS), DEFAULT_THEME.elementRadius);
+    const start = rs.indexOf('const GLOBAL_DEFAULTS');
+    const globals = Object.fromEntries(
+      [...rs.slice(start, rs.indexOf('];', start)).matchAll(/\("mint_email_(\w+)", (?:"([^"]*)"|(\w+))\)/g)].map(
+        ([, name, literal, constant]) => [name.replace(/_(\w)/g, (_, c: string) => c.toUpperCase()), literal ?? consts[constant]],
+      ),
+    );
+    assert.deepEqual(globals, { ...resolveEmailPalette(DEFAULT_THEME) });
+    // the default accent is too light for white: the email takes the dark ink, as the panel does
+    assert.equal(globals.accentText, '#0b1314');
   });
 
   test('light mode and custom mode resolve readable palettes', () => {

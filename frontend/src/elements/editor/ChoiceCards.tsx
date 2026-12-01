@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Text, UnstyledButton } from '../../lib/core.ts';
 
 export interface Choice<T extends string> {
@@ -26,6 +27,7 @@ export default function ChoiceCards<T extends string>({
   onChange,
   columns = 2,
 }: Props<T>) {
+  const descriptionId = useId();
   const current = choices.findIndex((choice) => choice.value === value);
 
   // WAI-ARIA radio group: one tab stop, arrows move the selection and the focus with it
@@ -53,12 +55,17 @@ export default function ChoiceCards<T extends string>({
   };
 
   return (
-    <div role='radiogroup' aria-label={label} onKeyDown={onKeyDown}>
+    <div
+      role='radiogroup'
+      aria-label={label}
+      aria-describedby={description ? descriptionId : undefined}
+      onKeyDown={onKeyDown}
+    >
       <Text size='sm' fw={500}>
         {label}
       </Text>
       {description && (
-        <Text size='xs' c='dimmed'>
+        <Text id={descriptionId} size='xs' c='dimmed'>
           {description}
         </Text>
       )}
@@ -74,7 +81,9 @@ export default function ChoiceCards<T extends string>({
               onClick={() => onChange(choice.value)}
               className='flex flex-col gap-1 text-left'
             >
+              {/* the mock's own text would otherwise join the tile's name */}
               <div
+                aria-hidden
                 className={`h-16 overflow-hidden rounded-md border p-2 flex items-center justify-center bg-(--mantine-color-body) transition-colors ${
                   selected
                     ? 'border-(--mantine-color-blue-filled) ring-1 ring-(--mantine-color-blue-filled)'

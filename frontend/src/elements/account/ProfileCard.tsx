@@ -159,7 +159,14 @@ export default function ProfileCard() {
       </div>
 
       {/* core's own avatar card (crop, upload, remove); app.css hides the copy in the grid */}
-      <Modal opened={avatarOpen} onClose={() => setAvatarOpen(false)} size='xl' padding={0} withCloseButton={false}>
+      <Modal
+        opened={avatarOpen}
+        onClose={() => setAvatarOpen(false)}
+        title={tExt('account.avatarTitle', {})}
+        size='xl'
+        padding={0}
+        styles={{ header: { padding: 'var(--mantine-spacing-md)' } }}
+      >
         <AvatarContainer />
       </Modal>
 

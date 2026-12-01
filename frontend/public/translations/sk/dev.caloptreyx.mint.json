@@ -71,7 +71,11 @@
         "retry": "Skúsiť znova",
         "reorder": "Potiahnutím zmeníte poradie {name}",
         "selectGroup": "Vybrať všetky servery v {name}",
-        "limitReached": "Môžete mať najviac {max} skupín serverov."
+        "limitReached": "Môžete mať najviac {max} skupín serverov.",
+        "deleteConfirm": "Naozaj chcete odstrániť **{group}** zo svojho účtu?",
+        "removeConfirm": "Naozaj chcete odstrániť **{server}** zo skupiny **{group}**?",
+        "full": "Skupina nemôže obsahovať viac ako {max} serverov.",
+        "servers": "Servery"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Zmeniť banner",
       "removeBanner": "Odstrániť banner",
       "changeAvatar": "Zmeniť avatar",
+      "avatarTitle": "Avatar",
       "bannerFile": "Obrázok",
       "bannerHint": "PNG, JPEG, WebP alebo GIF. Potiahnutím vyberte časť, ktorá sa zobrazí. Vidíte ho iba vy.",
       "admin": "Správca",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Hľadať...",
+      "searchServers": "Hľadať servery…",
+      "searchServersUsers": "Hľadať servery a používateľov…",
       "servers": "Servery",
       "allServers": "Všetky servery",
       "users": "Používatelia",
@@ -144,7 +151,8 @@
       "switchServer": "Prepnúť server"
     },
     "topBar": {
-      "navigation": "Hlavná ponuka"
+      "navigation": "Hlavná ponuka",
+      "more": "Viac"
     },
     "bottomNav": {
       "label": "Navigácia na telefóne",
@@ -160,6 +168,7 @@
       },
       "move": "Presunúť {name}",
       "moveSection": "Presunúť sekciu {name}",
+      "barEnd": "Nad touto čiarou: na spodnej lište",
       "reset": "Obnoviť",
       "cancel": "Zrušiť",
       "save": "Uložiť"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Rýchle príkazy",
       "connect": "Pripojenie",
-      "history": "História zdrojov"
+      "history": "História zdrojov",
+      "networkIn": "Sieť (príjem)",
+      "networkOut": "Sieť (odosielanie)",
+      "offline": "Server je offline"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "odkazy",
           "dimmed": "stlmený text",
-          "accentFills": "odznaky, začiarkavacie políčka a prepínače"
+          "accentFills": "odznaky, popisy v menu, začiarkavacie políčka a prepínače",
+          "placeholder": "zástupné texty",
+          "inputBorder": "okraje polí",
+          "focus": "zvýraznenie fokusu",
+          "buttonLabel": "popisy tlačidiel",
+          "badges": "text odznakov"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Hľadať nastavenia",
         "clear": "Vymazať hľadanie",
-        "empty": "Žiadne nastavenie nezodpovedá „{query}“."
+        "empty": "Žiadne nastavenie nezodpovedá „{query}“.",
+        "title": "Výsledky vyhľadávania",
+        "resultsFor": "Nastavenia zodpovedajúce „{query}“"
       },
       "device": {
         "desktop": "Počítač",
@@ -312,11 +331,11 @@
         "emails": "E-maily",
         "emailsDescription": "Voliteľné značkové e-mailové šablóny synchronizované s farbami vašej témy, so živým náhľadom.",
         "interface": "Správanie",
-        "interfaceDescription": "Upozornenia, názvy stránok a editor súborov v telefóne.",
+        "interfaceDescription": "Názvy stránok, editor súborov v telefóne a Pure Black.",
         "motion": "Animácie",
         "motionDescription": "Prechody stránok, nábeh kariet, efekty pri prejdení myšou a kliknutí, ako sa otvárajú dialógy a ponuky, a rýchlosť toho všetkého.",
         "components": "Komponenty",
-        "componentsDescription": "Boxy, štatistické karty a tabuľky v celom paneli."
+        "componentsDescription": "Boxy, štatistické karty, tabuľky a upozornenia v celom paneli."
       },
       "accent": "Akcent",
       "accentDescription": "Tlačidlá, odkazy a aktívna položka ponuky",
@@ -329,7 +348,8 @@
       "text": "Text",
       "textDescription": "Z tejto farby sa mieša stlmený text a okraje",
       "derived": "Odvodené z farieb vyššie",
-      "clearColor": "Späť na odvodenú farbu",
+      "clearColor": "Vrátiť {name} na odvodenú farbu",
+      "pickColor": "Vybrať {name} z obrazovky",
       "group": {
         "accents": "Akcenty",
         "surfaces": "Plochy",
@@ -388,6 +408,8 @@
         "opacityDescription": "Pod 100 % presvitá cez karty a bočný panel pozadie stránky alebo jeho obrázok.",
         "glass": "Sklený efekt",
         "glassHint": "Pre sklený vzhľad nastavte nepriehľadnosť blokov približne na 80 % a zapnite Sklený efekt a Okraj blokov.",
+        "glassOpaque": "Sklený nič neukáže, kým sú bloky úplne nepriehľadné: znížte nepriehľadnosť blokov, aby ste cez ne videli.",
+        "glassUseOpacity": "Použiť {percent} %",
         "glassOff": "Predvolený",
         "glassOn": "Sklený",
         "border": "Okraj blokov",
@@ -431,6 +453,8 @@
       "eggBanner": "URL obrázka banneru",
       "eggIcon": "URL obrázka ikony",
       "layoutDescription": "Potiahnutím zmeníte poradie, kartu môžete presunúť do druhého stĺpca alebo ju skryť.",
+      "homePhoneOrder": "Živé karty najprv na telefónoch",
+      "homePhoneOrderDescription": "Tam, kde sa dva stĺpce skladajú pod seba (telefóny a úzke okná), zobrazí konzolu a využitie hneď po banneri, potom informácie, sieť, inštalované a odkazy. Vypnuté: karty si ponechajú poradie vyššie, najprv ľavý stĺpec.",
       "columnEmpty": "Zatiaľ tu nie sú žiadne karty.",
       "moveColumn": "Presunúť do druhého stĺpca",
       "reorderCard": "Zmeniť poradie: {name}",
@@ -633,7 +657,7 @@
           "glass": "Sklo"
         },
         "height": "Výška terminálu",
-        "heightDescription": "Vyplnenie okna roztiahne terminál na širokých obrazovkách až po spodok okna; úzke obrazovky si ponechajú normálnu výšku.",
+        "heightDescription": "Vyplniť roztiahne terminál po spodok okna, na telefónoch nad lištu telefónu.",
         "heights": {
           "auto": "Normálna",
           "fill": "Vyplniť okno",
@@ -652,7 +676,7 @@
         "lineHeight": "Výška riadku",
         "bannerTitle": "Banner",
         "banner": "Štýl bannera",
-        "bannerDescription": "Komponent banner: banner z Domov so živými štatistikami, jeden riadok alebo úzky stavový riadok.",
+        "bannerDescription": "Komponent bannera: banner Home so živými štatistikami, jeden riadok alebo úzky stavový riadok. Na telefónoch plný banner vynechá štatistiky a výšku obrázka, aby terminál zostal na očiach.",
         "banners": {
           "full": "Plný",
           "compact": "Kompaktný",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Efekt pri prejdení myšou",
+        "linkStyle": "Štýl odkazov v menu",
         "hoverDescription": "Ako vyzerajú odkazy ponuky pod kurzorom a keď je ich stránka otvorená. Obe podoby uvidíte po prejdení myšou nad dlaždicou.",
         "hovers": {
           "default": "Predvolený",
@@ -788,6 +812,14 @@
         "reset": "Späť na poradie panela"
       },
       "previewZoom": "Zmenšené na {percent}% ({width}px)",
+      "live": {
+        "chip": "Živý panel",
+        "chipDescription": "Náhľad je váš skutočný panel, prihlásený za vás. Tlačidlá napájania a príkazy v ňom sa najprv opýtajú a potom sa naozaj vykonajú.",
+        "confirmTitle": "Spustiť to na živom paneli?",
+        "confirmPower": "Náhľad je váš skutočný panel: {action} naozaj ide na server.",
+        "confirmCommand": "Náhľad je váš skutočný panel: príkaz „{command}“ naozaj ide na server.",
+        "confirm": "Spustiť"
+      },
       "collapseNav": "Skryť ponuku sekcií",
       "expandNav": "Zobraziť ponuku sekcií",
       "expandPreview": "Rozšíriť náhľad",
@@ -861,7 +893,10 @@
       "delete": "Odstrániť",
       "deleteTitle": "Odstrániť predvoľbu",
       "deleteConfirm": "Odstrániť {name}? Používatelia, ktorí si ju vybrali, sa vrátia k predvolenej téme panela.",
-      "users": "Používatelia si ju môžu vybrať",
+      "actionsFor": "Akcie pre {name}",
+      "offer": "Ponúknuť používateľom",
+      "stopOffering": "Prestať ponúkať používateľom",
+      "offered": "Ponúknuté používateľom",
       "apply": "Použiť {name}",
       "overwrite": "Uložiť koncept do tejto predvoľby",
       "overwriteTitle": "Uložiť koncept do predvoľby",
@@ -892,7 +927,11 @@
       "kindColours": "Farby",
       "kindFull": "Plný štýl",
       "offeredCount": "{count} ponúkaných používateľom",
-      "saveBehaviorHint": "Kliknutím na predvoľbu sa aktualizuje koncept; prepínače výberu používateľov sa ukladajú okamžite."
+      "saveBehaviorHint": "Kliknutím na predvoľbu sa aktualizuje koncept. Ponúknutie používateľom v jej menu sa uloží okamžite.",
+      "includeLayout": "Zahrnúť rozloženie navigácie",
+      "includeLayoutDescription": "Vypnuté ponechá rozloženie bočného panela konceptu, dock, navigáciu v telefóne, vyhľadávanie, štýl odkazov v menu a sekcie menu.",
+      "applied": "{name} použité. Zmenené: {sections}.",
+      "appliedNothing": "{name} použité. Nič sa nezmenilo."
     },
     "share": {
       "copyCode": "Kopírovať kód na zdieľanie",

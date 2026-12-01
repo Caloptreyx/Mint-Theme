@@ -7,9 +7,9 @@
   </picture>
 </h1>
 
-A dark theme for [Calagopus Panel](https://calagopus.com) with a live, built-in theme editor.
+A theme for [Calagopus Panel](https://calagopus.com) with dark and light palettes and a live, built-in theme editor.
 
-[![Calagopus 1.2.0+](https://img.shields.io/badge/Calagopus-1.2.0%2B-3b6cde)](https://calagopus.com)
+[![Calagopus 1.2.1+](https://img.shields.io/badge/Calagopus-1.2.1%2B-3b6cde)](https://calagopus.com)
 [![Latest release](https://img.shields.io/github/v/release/Caloptreyx/Mint-Theme?label=release)](https://github.com/Caloptreyx/Mint-Theme/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/Caloptreyx/Mint-Theme)](LICENSE)
 [![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
@@ -23,11 +23,12 @@ A dark theme for [Calagopus Panel](https://calagopus.com) with a live, built-in 
 - **Server list:** table or grid views with search, status filters, sorting, grouping, responsive columns, game artwork, selectable servers, and bulk start/restart/stop actions. Several card and table styles are included.
 - **Server home:** configurable banner, power controls, server information, image switcher, console preview, usage, network and card order. It can be disabled to keep the console as the first page.
 - **Console:** configurable presets and layouts for the banner, stats, server info, usage rings, quick commands, connection details, charts and extension cards. The terminal supports glass or borderless styling, full-window mode, variable height, cursor styles, custom line height and its own 16-colour palette (one per preset, or your own). Charts support area/line styles, multiple heights and layouts.
-- **Navigation:** collapsible sections, menu ordering per user, admin menu ordering, desktop sidebar/header/top-bar layouts, link styles, quick actions, server/user search and phone bottom navigation.
+- **Navigation:** five menu layouts (default, floating, pill, slim and horizontal) with the logo and search docked in the sidebar, header or top bar, collapsible sections, menu ordering per user, admin menu ordering, link styles, quick actions, server/user search and phone bottom navigation.
 - **Mobile:** responsive server tables and a phone-friendly Monaco editor with wrapping, a larger font, hidden minimap/popups and an extra keyboard toolbar.
 - **Account and announcements:** user-uploaded profile banners and avatars, plus optional call-to-action buttons on announcements.
 - **Login pages:** multiple card, banner and split layouts, custom logo/background and support links.
-- **Appearance:** dark and light palettes, custom fonts, monospace code font, background images, artwork per game, browser icon, card/stat/table styles, glass effects, borders, radius and button styles.
+- **Appearance:** dark and light palettes, custom fonts, monospace code font, background images, artwork per game, browser icon, card/stat/table styles, glass effects, borders, radius and button styles. On panel 1.2.11 and newer, an admin switch lets users pick the panel's Pure Black dark variant.
+- **Email templates (opt-in):** the panel's emails in Mint's layout and your theme's colours, with their own palette, logo and footer and a live preview in the editor. Off until an admin turns on **Use Mint email templates**; turning it off restores the panel's stock templates.
 - **Animations:** configurable page, card, row, hover, click, dialog and menu animations with speed controls and a global motion switch. Reduced-motion devices are respected.
 - **Theme editor:** live preview of the real panel in either mode, searchable settings, presets, undo/redo, import/export, contrast warnings with one-click fixes, validation, resizable settings panel, home layout controls and unsaved-change protection.
 - **Themes and permissions:** nine built-in presets (including high-contrast, light-first and monochrome looks), save up to 20 personal presets, choose built-in or saved presets on the account page, restore the last 10 saved themes, or apply a draft only in the current browser. Saving requires Settings update or Mint theme → Update permission.
@@ -53,13 +54,13 @@ Try the demo at https://mintdemo.caloptreyx.com. It resets hourly and saving is 
 ## Installation
 
 > [!NOTE]
-> Requires Calagopus Panel **1.2.0** or newer.
+> Requires Calagopus Panel **1.2.1** or newer; tested up to **1.2.11**.
 
 1. Download `dev_caloptreyx_mint.c7s.zip` from the [latest release](https://github.com/Caloptreyx/Mint-Theme/releases/latest).
 2. In the panel, open **Admin → Extensions** and install the file.
 3. Restart the panel.
 
-The extension is **Mint Theme** (`dev.caloptreyx.mint`); new releases appear under **Admin → Updates**.
+The extension is **Mint Theme** (`dev.caloptreyx.mint`); new releases appear under **Admin → Updates**. What changed in each release is in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 > [!IMPORTANT]
 > Upgrading from 1.2.1 or older requires removing the old `dev.s4way.nebula` extension, installing the new zip and rebuilding once. Saved themes and announcement buttons carry over.

@@ -1,10 +1,13 @@
 import {
+  faArrowRotateLeft,
+  faEllipsisVertical,
   faFileArrowUp,
   faFloppyDisk,
   faPen,
   faShareNodes,
   faTrash,
-  type IconDefinition,
+  faUsers,
+  faUserSlash,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useState } from 'react';
@@ -15,20 +18,22 @@ import {
   Badge,
   Button,
   Card,
+  Checkbox,
   ConfirmationModal,
   Group,
   handleRawCopyToClipboard,
   httpErrorToHuman,
+  Menu,
   Modal,
   ModalFooter,
   Stack,
-  Switch,
   Text,
   TextInput,
   Tooltip,
   UnstyledButton,
   useToast,
 } from '../../lib/core.ts';
+import { changedSections } from '../../lib/editorSearch.ts';
 import {
   builtinId,
   type CustomPreset,
@@ -40,7 +45,7 @@ import {
 import { normalizeTheme } from '../../lib/normalize.ts';
 import { useCanSaveTheme } from '../../lib/permissions.ts';
 import { isFullStylePreset, PRESETS, presetMatchesTheme } from '../../lib/presets.ts';
-import { type NebulaTheme, pickUserTheme } from '../../lib/theme.ts';
+import { type NebulaTheme, presetLook } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { useShareCode } from './ShareCodeModal.tsx';
 import Swatches from './Swatches.tsx';
@@ -103,30 +108,10 @@ function NameModal({
   );
 }
 
-/** A preset card's icon action; `blocked` (why the user may not use it) disables it and becomes its tooltip. */
-function PresetAction({
-  label,
-  icon,
-  color = 'gray',
-  blocked,
-  onClick,
-}: {
-  label: string;
-  icon: IconDefinition;
-  color?: string;
-  blocked: string | null;
-  onClick: () => void;
-}) {
-  return (
-    // core's Tooltip wraps its child in a span, which keeps the tooltip on a disabled button
-    <Tooltip label={blocked ?? label}>
-      <ActionIcon variant='subtle' color={color} size='sm' aria-label={label} disabled={!!blocked} onClick={onClick}>
-        <FontAwesomeIcon icon={icon} />
-      </ActionIcon>
-    </Tooltip>
-  );
-}
-
+/**
+ * A preset: the card's main button lays its look over the draft; everything that saves at once (offering it to
+ * users, and for custom presets rename, overwrite and delete) sits in its menu, so a mis-tap only changes the draft.
+ */
 function PresetCard({
   name,
   theme,
@@ -153,6 +138,7 @@ function PresetCard({
   blocked: string | null;
   onApply: () => void;
   onUsers: (users: boolean) => void;
+  /** More menu items (custom presets: rename, overwrite, delete). */
   children?: React.ReactNode;
 }) {
   const { t } = useExtTranslations();
@@ -168,85 +154,90 @@ function PresetCard({
           : undefined
       }
     >
-      <UnstyledButton
-        aria-label={t('library.apply', { name })}
-        aria-pressed={active}
-        onClick={onApply}
-        className='group flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-1.5 py-1 -mx-1.5 -mt-1 text-left transition-colors hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled)'
-      >
-        <div className='min-w-0 flex-1'>
-          <Group gap={6} wrap='nowrap'>
-            <Text size='sm' fw={600} truncate>
-              {name}
-            </Text>
-            {active ? (
-              <Badge size='xs' variant='light' className='shrink-0'>
-                {t('library.active', {})}
-              </Badge>
-            ) : (
-              <Badge
+      <div className='flex items-start gap-1'>
+        <UnstyledButton
+          aria-label={t('library.apply', { name })}
+          aria-pressed={active}
+          onClick={onApply}
+          className='group flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm px-1.5 py-1 -ms-1.5 -my-1 text-start transition-colors hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled)'
+        >
+          <div className='min-w-0 flex-1'>
+            <Group gap={6} wrap='nowrap'>
+              <Text size='sm' fw={600} truncate>
+                {name}
+              </Text>
+              {active ? (
+                <Badge size='xs' variant='light' className='shrink-0'>
+                  {t('library.active', {})}
+                </Badge>
+              ) : (
+                <Badge
+                  size='xs'
+                  variant='default'
+                  className='shrink-0 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'
+                >
+                  {t('library.applyAction', {})}
+                </Badge>
+              )}
+            </Group>
+            {kind && (
+              <Text
                 size='xs'
-                variant='default'
-                className='shrink-0 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'
+                c={kind === 'full' ? undefined : 'dimmed'}
+                className={
+                  kind === 'full'
+                    ? 'text-(--mantine-primary-color-light-color) leading-tight mt-0.5'
+                    : 'leading-tight mt-0.5'
+                }
               >
-                {t('library.applyAction', {})}
-              </Badge>
+                {kind === 'full' ? t('library.kindFull', {}) : t('library.kindColours', {})}
+              </Text>
             )}
-          </Group>
-          {kind && (
-            <Text
-              size='xs'
-              c={kind === 'full' ? undefined : 'dimmed'}
-              className={
-                kind === 'full'
-                  ? 'text-(--mantine-primary-color-light-color) leading-tight mt-0.5'
-                  : 'leading-tight mt-0.5'
-              }
+            {users && (
+              <Text size='xs' c='dimmed' className='leading-tight mt-0.5'>
+                <FontAwesomeIcon icon={faUsers} className='me-1' />
+                {t('library.offered', {})}
+              </Text>
+            )}
+          </div>
+          <Swatches theme={theme} />
+        </UnstyledButton>
+        <Menu position='bottom-end'>
+          <Menu.Target>
+            <ActionIcon variant='subtle' color='gray' size='sm' aria-label={t('library.actionsFor', { name })}>
+              <FontAwesomeIcon icon={faEllipsisVertical} />
+            </ActionIcon>
+          </Menu.Target>
+          <Menu.Dropdown>
+            <Menu.Item
+              leftSection={<FontAwesomeIcon icon={users ? faUserSlash : faUsers} />}
+              disabled={disabled || !!blocked}
+              onClick={() => onUsers(!users)}
             >
-              {kind === 'full' ? t('library.kindFull', {}) : t('library.kindColours', {})}
-            </Text>
-          )}
-        </div>
-        <Swatches theme={theme} />
-      </UnstyledButton>
-      <Group
-        justify='space-between'
-        wrap='nowrap'
-        mt={6}
-        pt={6}
-        gap='xs'
-        className='border-t border-(--mantine-color-default-border)'
-      >
-        <Tooltip label={blocked} disabled={!blocked}>
-          <Switch
-            size='xs'
-            label={t('library.users', {})}
-            checked={users}
-            disabled={disabled || !!blocked}
-            onChange={(e) => onUsers(e.currentTarget.checked)}
-          />
-        </Tooltip>
-        {(shareable || children) && (
-          <Group gap={2} wrap='nowrap'>
+              {users ? t('library.stopOffering', {}) : t('library.offer', {})}
+            </Menu.Item>
             {shareable && (
-              <PresetAction
-                label={t('share.copyCode', {})}
-                icon={faShareNodes}
-                blocked={null}
+              <Menu.Item
+                leftSection={<FontAwesomeIcon icon={faShareNodes} />}
+                disabled={!shareCode}
                 onClick={() => shareCode && handleRawCopyToClipboard(shareCode, addToast)}
-              />
+              >
+                {t('share.copyCode', {})}
+              </Menu.Item>
             )}
             {children}
-          </Group>
-        )}
-      </Group>
+          </Menu.Dropdown>
+        </Menu>
+      </div>
     </Card>
   );
 }
 
 /**
  * The editor's Presets section: the admin's own presets (full themes kept server side, applied as a look
- * over the draft) above the built-in colour sets, each with the toggle that offers it to users.
+ * over the draft) above the built-in colour sets, each with a menu that offers it to users. Applying one keeps
+ * the draft's navigation layout (`LAYOUT_FIELDS`) unless 'Include navigation layout' is ticked, and names the
+ * sections it changed in a toast with Undo.
  */
 export default function PresetsSection({
   theme,
@@ -265,6 +256,7 @@ export default function PresetsSection({
   const [overwriting, setOverwriting] = useState<CustomPreset | null>(null);
   // without settings.update or mint-theme.update presets are browse and apply only
   const blocked = useCanSaveTheme() ? null : t('editor.noPermission', {});
+  const [includeLayout, setIncludeLayout] = useState(false);
 
   useEffect(() => {
     getPresets()
@@ -291,6 +283,23 @@ export default function PresetsSection({
   const full = (library?.custom.length ?? 0) >= MAX_CUSTOM_PRESETS;
   const offeredCount = (library?.builtin.length ?? 0) + (library?.custom.filter((preset) => preset.users).length ?? 0);
 
+  /** Lays a preset's look over the draft (one undo step) and says which sections changed, with Undo. */
+  const apply = (name: string, look: Partial<NebulaTheme>) => {
+    const sections = changedSections(theme, { ...theme, ...look });
+    set(look);
+    if (sections.length === 0) {
+      addToast(t('library.appliedNothing', { name }), 'success');
+      return;
+    }
+    // only the fields the preset set go back, so edits to other fields since then stay
+    const before = Object.fromEntries(Object.keys(look).map((key) => [key, theme[key as keyof NebulaTheme]]));
+    addToast(
+      t('library.applied', { name, sections: sections.map((id) => t(`editor.section.${id}`, {})).join(', ') }),
+      'success',
+      [{ name: t('editor.undo', {}), icon: faArrowRotateLeft, onClick: () => set(before) }],
+    );
+  };
+
   return (
     <Stack gap='sm'>
       {blocked && (
@@ -298,6 +307,13 @@ export default function PresetsSection({
           {blocked}
         </Text>
       )}
+      <Checkbox
+        size='xs'
+        label={t('library.includeLayout', {})}
+        description={t('library.includeLayoutDescription', {})}
+        checked={includeLayout}
+        onChange={(e) => setIncludeLayout(e.currentTarget.checked)}
+      />
 
       {library && (
         <Stack gap={6}>
@@ -347,7 +363,7 @@ export default function PresetsSection({
                 </Text>
               )}
               {library.custom.map((preset) => {
-                const look = pickUserTheme(preset.theme);
+                const look = presetLook(preset.theme, includeLayout);
                 return (
                   <PresetCard
                     key={preset.id}
@@ -358,32 +374,36 @@ export default function PresetsSection({
                     users={preset.users}
                     disabled={busy}
                     blocked={blocked}
-                    onApply={() => set(look)}
+                    onApply={() => apply(preset.name, look)}
                     onUsers={(users) =>
                       run(updatePreset(preset.id, { users })).catch(() => {
                         // run() already showed the error
                       })
                     }
                   >
-                    <PresetAction
-                      label={t('library.rename', {})}
-                      icon={faPen}
-                      blocked={blocked}
+                    <Menu.Divider />
+                    <Menu.Item
+                      leftSection={<FontAwesomeIcon icon={faPen} />}
+                      disabled={!!blocked}
                       onClick={() => setRenaming(preset)}
-                    />
-                    <PresetAction
-                      label={t('library.overwrite', {})}
-                      icon={faFileArrowUp}
-                      blocked={blocked}
+                    >
+                      {t('library.rename', {})}
+                    </Menu.Item>
+                    <Menu.Item
+                      leftSection={<FontAwesomeIcon icon={faFileArrowUp} />}
+                      disabled={!!blocked}
                       onClick={() => setOverwriting(preset)}
-                    />
-                    <PresetAction
-                      label={t('library.delete', {})}
-                      icon={faTrash}
+                    >
+                      {t('library.overwrite', {})}
+                    </Menu.Item>
+                    <Menu.Item
                       color='red'
-                      blocked={blocked}
+                      leftSection={<FontAwesomeIcon icon={faTrash} />}
+                      disabled={!!blocked}
                       onClick={() => setDeleting(preset)}
-                    />
+                    >
+                      {t('library.delete', {})}
+                    </Menu.Item>
                   </PresetCard>
                 );
               })}
@@ -408,17 +428,18 @@ export default function PresetsSection({
         </Text>
         {PRESETS.map((preset) => {
           const id = builtinId(preset.name);
+          const look = presetLook(preset.theme, includeLayout);
           return (
             <PresetCard
               key={id}
               name={preset.name}
               theme={preset.theme}
-              active={presetMatchesTheme(preset.theme, theme)}
+              active={presetMatchesTheme(look, theme)}
               kind={isFullStylePreset(preset.theme) ? 'full' : 'colours'}
               users={library?.builtin.includes(id) ?? false}
               disabled={!library || busy}
               blocked={blocked}
-              onApply={() => set(preset.theme)}
+              onApply={() => apply(preset.name, look)}
               onUsers={(users) =>
                 run(updatePreset(id, { users })).catch(() => {
                   // run() already showed the error

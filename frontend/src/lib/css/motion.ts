@@ -52,19 +52,38 @@ export interface Motion {
   factor: number;
   /** A duration scaled by `animationSpeed`. */
   ms: (base: number) => number;
-  /** Rules that move: under `prefers-reduced-motion: no-preference`, nothing at all with `reduceMotion`. */
+  /**
+   * Rules that move: under `prefers-reduced-motion: no-preference` while core's animations switch is not off,
+   * nothing at all with `reduceMotion`.
+   */
   moving: (rules: string) => string;
-  /** Rules for reduced motion: under `prefers-reduced-motion: reduce`, unconditional with `reduceMotion`. */
+  /**
+   * Rules for reduced motion: under `prefers-reduced-motion: reduce` or core's animations switch off,
+   * unconditional with `reduceMotion`.
+   */
   still: (rules: string) => string;
 }
+
+/**
+ * Core's own animations switch (panel 1.3.0+, the user setting `app::animations`) sets `data-animations` on html;
+ * 'off' counts as reduced motion. Never set on older panels, so these selectors change nothing there. Every rule
+ * passed to `moving()`/`still()` starts its selectors with `html:root`, which is where the condition goes.
+ */
+const ANIMATIONS_OFF = "[data-animations='off']";
 
 export function motionOf(t: NebulaTheme): Motion {
   const factor = t.reduceMotion ? 0 : ANIMATION_SPEED_FACTORS[t.animationSpeed];
   return {
     factor,
     ms: (base) => Math.round(base * factor),
-    moving: (rules) => (t.reduceMotion ? '' : `@media (prefers-reduced-motion:no-preference){${rules}}`),
-    still: (rules) => (t.reduceMotion ? rules : `@media (prefers-reduced-motion:reduce){${rules}}`),
+    moving: (rules) =>
+      t.reduceMotion
+        ? ''
+        : `@media (prefers-reduced-motion:no-preference){${rules.replaceAll('html:root', `html:root:not(${ANIMATIONS_OFF})`)}}`,
+    still: (rules) =>
+      t.reduceMotion
+        ? rules
+        : `@media (prefers-reduced-motion:reduce){${rules}}${rules.replaceAll('html:root', `html:root${ANIMATIONS_OFF}`)}`,
   };
 }
 
@@ -72,6 +91,12 @@ export function motionCss(t: NebulaTheme, motion: Motion): string[] {
   const css: string[] = [];
   // app.css's own transitions (the sidebar sections) multiply their durations by `--nebula-speed`
   if (motion.factor !== 1) css.push(`html:root{--nebula-speed:${motion.factor};}`);
+
+  // panel 1.3.0+ fades every page in itself (`.page-enter` on the content div of core's containers); while Mint's
+  // page or card motion is on, or `reduceMotion`, core's stays still so a page animates once. A no-op before 1.3.0
+  if (t.reduceMotion || t.pageTransition !== 'none' || t.cardEntrance !== 'none') {
+    css.push('html:root .page-enter{animation:none;}');
+  }
 
   // PageTransition (elements/page/PageTransition.tsx) marks the element holding the page after a route change
   // and drops the mark once the animation ends; no fill mode, so no transform outlives it (xterm, the editor)

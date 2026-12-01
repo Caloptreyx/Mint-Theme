@@ -73,6 +73,9 @@ export default function TerminalColorsField({ theme, set }: Props) {
                     key={name}
                     size='xs'
                     label={t(`editor.console.terminalColorNames.${name}`, {})}
+                    eyeDropperButtonProps={{
+                      'aria-label': t('editor.pickColor', { name: t(`editor.console.terminalColorNames.${name}`, {}) }),
+                    }}
                     value={value}
                     error={HEX.test(value) ? undefined : t('editor.colorInvalid', {})}
                     onChange={(next) => setColor(index, next)}

@@ -71,7 +71,11 @@
         "retry": "Riprova",
         "reorder": "Trascina per riordinare {name}",
         "selectGroup": "Seleziona tutti i server in {name}",
-        "limitReached": "Hai un limite di {max} gruppi di server."
+        "limitReached": "Hai un limite di {max} gruppi di server.",
+        "deleteConfirm": "Sei sicuro di voler eliminare **{group}** dal tuo account?",
+        "removeConfirm": "Vuoi davvero rimuovere **{server}** da **{group}**?",
+        "full": "Un gruppo non può contenere più di {max} server.",
+        "servers": "Server"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Cambia banner",
       "removeBanner": "Rimuovi banner",
       "changeAvatar": "Cambia avatar",
+      "avatarTitle": "Avatar",
       "bannerFile": "Immagine",
       "bannerHint": "PNG, JPEG, WebP o GIF. Trascinala per scegliere la parte visibile. Solo tu la vedi.",
       "admin": "Amministratore",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Cerca...",
+      "searchServers": "Cerca server…",
+      "searchServersUsers": "Cerca server e utenti…",
       "servers": "Server",
       "allServers": "Tutti i server",
       "users": "Utenti",
@@ -144,7 +151,8 @@
       "switchServer": "Cambia server"
     },
     "topBar": {
-      "navigation": "Menu principale"
+      "navigation": "Menu principale",
+      "more": "Altro"
     },
     "bottomNav": {
       "label": "Navigazione su telefono",
@@ -160,6 +168,7 @@
       },
       "move": "Sposta {name}",
       "moveSection": "Sposta la sezione {name}",
+      "barEnd": "Sopra questa linea: nella barra inferiore",
       "reset": "Ripristina",
       "cancel": "Annulla",
       "save": "Salva"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Comandi rapidi",
       "connect": "Connessione",
-      "history": "Cronologia risorse"
+      "history": "Cronologia risorse",
+      "networkIn": "Rete (In)",
+      "networkOut": "Rete (Out)",
+      "offline": "Il server è offline"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "link",
           "dimmed": "testo attenuato",
-          "accentFills": "badge, caselle di controllo e interruttori"
+          "accentFills": "badge, etichette del menu, caselle di controllo e interruttori",
+          "placeholder": "segnaposto",
+          "inputBorder": "bordi dei campi",
+          "focus": "anello di focus",
+          "buttonLabel": "etichette dei pulsanti",
+          "badges": "testo dei badge"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Cerca impostazioni",
         "clear": "Cancella ricerca",
-        "empty": "Nessuna impostazione corrisponde a \"{query}\"."
+        "empty": "Nessuna impostazione corrisponde a \"{query}\".",
+        "title": "Risultati della ricerca",
+        "resultsFor": "Impostazioni che corrispondono a \"{query}\""
       },
       "device": {
         "desktop": "Desktop",
@@ -312,11 +331,11 @@
         "emails": "Email",
         "emailsDescription": "Modelli email personalizzati opzionali sincronizzati con i colori del tema, con anteprima dal vivo.",
         "interface": "Comportamento",
-        "interfaceDescription": "Notifiche, titoli delle pagine e l'editor di file su telefono.",
+        "interfaceDescription": "Titoli delle pagine, l'editor di file su telefono e Pure Black.",
         "motion": "Animazioni",
         "motionDescription": "Transizioni di pagina, ingresso delle schede, effetti al passaggio del mouse e al clic, apertura di dialoghi e menu, e la velocità di tutto.",
         "components": "Componenti",
-        "componentsDescription": "Riquadri, schede statistiche e tabelle in tutto il pannello."
+        "componentsDescription": "Riquadri, schede statistiche, tabelle e notifiche in tutto il pannello."
       },
       "accent": "Accento",
       "accentDescription": "Pulsanti, link e voce di menu attiva",
@@ -329,7 +348,8 @@
       "text": "Testo",
       "textDescription": "Testo attenuato e bordi derivano da questo",
       "derived": "Derivato dai colori sopra",
-      "clearColor": "Torna al colore derivato",
+      "clearColor": "Riporta {name} al colore derivato",
+      "pickColor": "Preleva {name} dallo schermo",
       "group": {
         "accents": "Accenti",
         "surfaces": "Superfici",
@@ -388,6 +408,8 @@
         "opacityDescription": "Sotto il 100% lo sfondo della pagina, o la sua immagine, traspare attraverso schede e barra laterale.",
         "glass": "Effetto vetro",
         "glassHint": "Per un aspetto a vetro imposta l'opacità dei blocchi a circa 80% e attiva Effetto vetro e Bordo dei blocchi.",
+        "glassOpaque": "Vetro non mostra nulla finché i blocchi sono del tutto opachi: abbassa l'opacità dei blocchi per vederci attraverso.",
+        "glassUseOpacity": "Usa {percent}%",
         "glassOff": "Predefinito",
         "glassOn": "Vetro",
         "border": "Bordo dei blocchi",
@@ -431,6 +453,8 @@
       "eggBanner": "URL immagine banner",
       "eggIcon": "URL immagine icona",
       "layoutDescription": "Trascina per riordinare, sposta una scheda nell'altra colonna o nascondila.",
+      "homePhoneOrder": "Schede live prima sui telefoni",
+      "homePhoneOrderDescription": "Dove le due colonne si impilano (telefoni e finestre strette), mostra la console e l'utilizzo subito dopo il banner, poi informazioni, rete, installato e i link. Disattivato, le schede mantengono l'ordine sopra, prima la colonna sinistra.",
       "columnEmpty": "Ancora nessuna scheda qui.",
       "moveColumn": "Sposta nell'altra colonna",
       "reorderCard": "Riordina {name}",
@@ -633,7 +657,7 @@
           "glass": "Vetro"
         },
         "height": "Altezza del terminale",
-        "heightDescription": "«Riempi la finestra» estende il terminale fino al fondo della finestra sugli schermi larghi; gli schermi stretti mantengono l'altezza normale.",
+        "heightDescription": "Riempi estende il terminale fino al fondo della finestra, sopra la barra del telefono sui telefoni.",
         "heights": {
           "auto": "Normale",
           "fill": "Riempi la finestra",
@@ -652,7 +676,7 @@
         "lineHeight": "Altezza riga",
         "bannerTitle": "Banner",
         "banner": "Stile del banner",
-        "bannerDescription": "Il componente banner: il banner della Home con statistiche live, una sola riga o una sottile riga di stato.",
+        "bannerDescription": "Il componente banner: il banner Home con statistiche live, una riga o una sottile riga di stato. Sui telefoni il banner completo rinuncia alle statistiche e all'altezza dell'immagine, così il terminale resta visibile.",
         "banners": {
           "full": "Completo",
           "compact": "Compatto",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Effetto hover",
+        "linkStyle": "Stile dei link del menu",
         "hoverDescription": "Come appaiono i link del menu sotto il puntatore e quando la loro pagina è aperta. Passa sopra un riquadro per vederli entrambi.",
         "hovers": {
           "default": "Predefinito",
@@ -788,6 +812,14 @@
         "reset": "Torna all'ordine del pannello"
       },
       "previewZoom": "Ridimensionato al {percent}% ({width}px)",
+      "live": {
+        "chip": "Pannello live",
+        "chipDescription": "L'anteprima è il tuo vero pannello, con il tuo accesso. I pulsanti di alimentazione e i comandi chiedono conferma, poi vengono eseguiti davvero.",
+        "confirmTitle": "Eseguire sul pannello live?",
+        "confirmPower": "L'anteprima è il tuo vero pannello: {action} arriva davvero al server.",
+        "confirmCommand": "L'anteprima è il tuo vero pannello: il comando \"{command}\" arriva davvero al server.",
+        "confirm": "Esegui"
+      },
       "collapseNav": "Nascondi menu sezioni",
       "expandNav": "Mostra menu sezioni",
       "expandPreview": "Espandi anteprima",
@@ -861,7 +893,10 @@
       "delete": "Elimina",
       "deleteTitle": "Elimina preset",
       "deleteConfirm": "Eliminare {name}? Gli utenti che l'hanno scelto torneranno al predefinito del pannello.",
-      "users": "Gli utenti possono sceglierlo",
+      "actionsFor": "Azioni per {name}",
+      "offer": "Offri agli utenti",
+      "stopOffering": "Smetti di offrire agli utenti",
+      "offered": "Offerto agli utenti",
       "apply": "Applica {name}",
       "overwrite": "Salva la bozza in questo preset",
       "overwriteTitle": "Salva bozza nel preset",
@@ -892,7 +927,11 @@
       "kindColours": "Colori",
       "kindFull": "Stile completo",
       "offeredCount": "{count} offerti agli utenti",
-      "saveBehaviorHint": "Cliccare un preset aggiorna la bozza; le opzioni per gli utenti vengono salvate subito."
+      "saveBehaviorHint": "Cliccare un preset aggiorna la bozza. Offrirlo agli utenti, dal suo menu, salva subito.",
+      "includeLayout": "Includi il layout di navigazione",
+      "includeLayoutDescription": "Disattivato mantiene il layout della barra laterale della bozza, il dock, la navigazione su telefono, la ricerca, lo stile dei link del menu e le sezioni del menu.",
+      "applied": "{name} applicato. Modificato: {sections}.",
+      "appliedNothing": "{name} applicato. Nessuna modifica."
     },
     "share": {
       "copyCode": "Copia codice di condivisione",

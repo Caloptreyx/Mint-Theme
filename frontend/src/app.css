@@ -1,3 +1,10 @@
+/* The stored theme's first frame (backend/src/boot.rs): the page, the spinner's accent, the background image and the
+   Pure Black page, until Mint's script paints (lib/apply.ts). An imported stylesheet holds the first paint and core's
+   script until it has loaded, so a reload shows the site's own colours from its first frame. The query keeps vite
+   from resolving it at build time (it leaves the import as is, hoisted to the top of the extension's CSS file); the
+   panel serves it. Core disables the whole stylesheet, this import included, for a disabled Mint. */
+@import url('/mint/boot.css?first-frame');
+
 @font-face {
   font-family: 'Exo 2';
   font-style: normal;
@@ -152,10 +159,11 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* the background image is painted on html (see lib/theme.ts), body lets it through; before core's script runs no
-   theme is known yet, and the default theme's background stands in for the white canvas */
+/* the background image is painted on html (see lib/theme.ts), body lets it through; before Mint's script runs the
+   boot stylesheet above defines the page colour, and should it fail, the default theme's stands in for the white
+   canvas */
 html {
-  background-color: var(--mantine-color-body, #16122a);
+  background-color: var(--mantine-color-body, #101a1b);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -179,15 +187,16 @@ html:not([data-mantine-color-scheme]) body {
   background-color: transparent;
 }
 
-/* a first visit waits for the theme (lib/apply.ts), 1.5s at most, instead of flashing the default look */
+/* a first visit with neither the boot stylesheet's theme nor a cached one waits for the theme (lib/apply.ts), 1.5s at
+   most, instead of flashing the default look */
 html[data-nebula-pending] body {
   visibility: hidden;
 }
 
-/* core's boot spinner (index.html's, until the app mounts) spins before Mantine defines its primary colour; the
-   default theme's accent before core's script runs */
+/* core's boot spinner (index.html's, until the app mounts) spins before Mantine defines its primary colour; the boot
+   stylesheet's accent before Mint's script runs, the default theme's should it fail */
 #root > div > .spinner:not([data-testid]) {
-  --loader-color: var(--mantine-color-blue-filled, #1e88c7);
+  --loader-color: var(--mantine-color-blue-filled, #2fbf8f);
 }
 
 #sidebar-desktop {
@@ -195,7 +204,8 @@ html[data-nebula-pending] body {
   top: 0;
   height: 100vh;
   border-radius: 0;
-  border-width: 0 1px 0 0;
+  border-width: 0;
+  border-inline-end-width: 1px;
 }
 
 #sidebar-content .mantine-Button-root.active {
@@ -205,8 +215,8 @@ html[data-nebula-pending] body {
 
 /* overlay scrollbars paint over the content, so the scroller reaches into the card's padding and the bar sits there */
 #sidebar-content > .overflow-y-auto {
-  margin-right: calc(var(--mantine-spacing-sm) * -1);
-  padding-right: var(--mantine-spacing-sm);
+  margin-inline-end: calc(var(--mantine-spacing-sm) * -1);
+  padding-inline-end: var(--mantine-spacing-sm);
 }
 
 #sidebar-content .mantine-Divider-label {
@@ -252,6 +262,13 @@ html[data-nebula-pending] body {
   border: calc(0.0625rem * var(--mantine-scale)) solid transparent;
 }
 
+/* on the grid's first row growing upward would cover the page heading, so there (lib/previewCard.ts marks the card)
+   the copy is pinned to the card's top edge and grows downward */
+.relative[data-nebula-preview-down] > .mantine-Card-root + .absolute.z-20[class~='top-1/2'] {
+  top: 0;
+  bottom: auto;
+}
+
 /* collapsible sidebar sections (GroupedNav): a toggle row, then the links hanging off a left rail */
 .nebula-sb-section {
   margin-top: 0.125rem;
@@ -288,9 +305,10 @@ html[data-nebula-pending] body {
 }
 
 .nebula-sb-items {
-  margin: 0 0 0.25rem 1rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--mantine-color-default-border);
+  margin: 0 0 0.25rem;
+  margin-inline-start: 1rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--mantine-color-default-border);
 }
 
 /* the marker sits on the link wrapper because Mantine clips overflow on the button itself */
@@ -302,7 +320,7 @@ html[data-nebula-pending] body {
 .nebula-sb-items a::before {
   content: '';
   position: absolute;
-  left: calc(-0.75rem - 1px);
+  inset-inline-start: calc(-0.75rem - 1px);
   top: 0.3125rem;
   bottom: 0.3125rem;
   width: 2px;
@@ -468,6 +486,22 @@ html[data-nebula-layout='slim'] #sidebar-desktop .nebula-nav-search-icon {
   margin: 0;
 }
 
+/* Home and the console banners render their own power buttons (`data-nebula-page-power`, PowerButtons), so core's
+   server block (in the sidebar header, the drawer, the dock and the rail) drops its row of them meanwhile */
+html[data-nebula-page-power]
+  :is(#sidebar-content > .shrink-0:first-child, .nebula-dock)
+  .mantine-Card-root
+  > .flex.gap-2.mt-2:nth-child(3) {
+  display: none;
+}
+
+/* iOS zooms the page into any focused text field under 16px; core's console input is 14px (Home and the console) */
+@media (pointer: coarse) {
+  .nebula-console .mantine-Input-input {
+    font-size: 16px;
+  }
+}
+
 .nebula-bar-end {
   display: flex;
   flex: none;
@@ -485,22 +519,43 @@ html[data-nebula-layout='slim'] #sidebar-desktop .nebula-nav-search-icon {
   background-color: transparent;
 }
 
-/* the horizontal layout's menu row and its section dropdowns (elements/sidebar/TopNav.tsx) */
+/* the horizontal layout's menu row and its section dropdowns (elements/sidebar/TopNav.tsx). Entries that run out of
+   room move into 'More': they stay laid out after it and `end` (Arrange menu), hidden and clipped, so TopNav can still
+   measure them; an entry that renders nothing (a link the user may not open) takes no room. The unused 'More' is out
+   of the flow and invisible, kept for its width */
 .nebula-topnav {
   display: flex;
   align-items: center;
   gap: 0.25rem;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  overflow: clip;
+  overflow-clip-margin: 0.25rem;
 }
 
 .nebula-topnav > * {
+  display: flex;
   flex: none;
+  align-items: center;
 }
 
-.nebula-topnav > div:empty {
+.nebula-topnav-item:not(:has(> :not(div:empty))),
+.nebula-topnav-end:empty {
   display: none;
+}
+
+.nebula-topnav-more,
+.nebula-topnav-end {
+  order: 1;
+}
+
+.nebula-topnav-over {
+  order: 2;
+  visibility: hidden;
+}
+
+.nebula-topnav-spare {
+  position: absolute;
+  visibility: hidden;
 }
 
 .nebula-topnav a,
@@ -525,20 +580,37 @@ html[data-nebula-layout='slim'] #sidebar-desktop .nebula-nav-search-icon {
 /* BottomNav (`mobileNav` 'bottomBar' or 'floatingBar'): core's floating menu button, the element after the bar's
    marker, gives way to the bar, whose Menu button still clicks it. While the bar shows, html carries the room it
    covers (its height, its gap and the system navigation bar's inset), which the content column, core's bottom action
-   bar (bulk file actions) and bottom placed toasts and uploads clear */
-[data-nebula-bottom-nav-marker] + .mantine-Card-root {
+   bar (bulk file actions) and bottom placed toasts and uploads clear. The phone file editor's key row (EditorKeys)
+   takes the bar's place: two bars would cover a sixth of the screen and Save sits at the top anyway, so the bar steps
+   aside (measuring 0, which hands its room back) and core's menu button and page title come back meanwhile */
+html:not(:has([data-nebula-editor-keys])) [data-nebula-bottom-nav-marker] + .mantine-Card-root {
+  display: none !important;
+}
+
+html:has([data-nebula-editor-keys]) [data-nebula-bottom-nav-bar] {
   display: none !important;
 }
 
 /* core's mobile page title (panel 1.2.4+) sits beside that button with a negative top margin; with the button gone it
    would slide off the top, and core hides the in-page title below lg meanwhile. Pages that put nothing in it (the
    file editor) would keep an empty 48px band and its margins, so an empty one goes */
-[data-nebula-bottom-nav-marker] + .mantine-Card-root + div:not([id]) {
+html:not(:has([data-nebula-editor-keys])) [data-nebula-bottom-nav-marker] + .mantine-Card-root + div:not([id]) {
   margin: 1.25rem 1rem 1rem;
 }
 
-[data-nebula-bottom-nav-marker] + .mantine-Card-root + div:not([id]):empty {
+html:not(:has([data-nebula-editor-keys])) [data-nebula-bottom-nav-marker] + .mantine-Card-root + div:not([id]):empty {
   display: none;
+}
+
+/* the floating pill's own lift: Mantine's card shadow (unlayered) beats the `shadow-lg` utility */
+[data-nebula-bottom-nav-bar].nebula-bn-float {
+  box-shadow:
+    0 0.375rem 1.25rem rgb(0 0 0 / 0.12),
+    0 0.0625rem 0.1875rem rgb(0 0 0 / 0.08) !important;
+}
+
+[data-mantine-color-scheme='dark'] [data-nebula-bottom-nav-bar].nebula-bn-float {
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45) !important;
 }
 
 /* the edge bar's background reaches under the system navigation bar. Chrome on Android (135+) slides a "chin" over
@@ -566,7 +638,12 @@ html[data-nebula-bottom-nav] :is(.fixed.z-999, .z-998).bottom-4 {
    --file-manager-workspace-height, inline on [data-file-manager-workspace], which sits out of the page's flow, so the
    room the page keeps for the bar never reaches it and the tree's last rows end up behind the bar. The grid passes the
    measured value down under another name (a property can't reference itself) and its panes, the tree and the editor
-   split, take the bar off it */
+   split, take the bar off it. Where the panes keep core's minimum height (60% of the window) and the page scrolls
+   instead, the page's end lines up with the workspace's, so the workspace keeps the bar's room below the panes */
+html[data-nebula-bottom-nav] [data-file-manager-workspace] {
+  padding-bottom: var(--nebula-bottom-nav-h);
+}
+
 html[data-nebula-bottom-nav] [data-file-manager-workspace-grid] {
   --nebula-file-workspace-h: var(--file-manager-workspace-height);
 }
@@ -576,15 +653,10 @@ html[data-nebula-bottom-nav] [data-file-manager-workspace-grid] > * {
 }
 
 /* the phone file editor's key row (EditorKeys) with the on-screen keyboard closed: on the bottom edge clear of the
-   home indicator, or on Mint's bottom bar; an open keyboard sets its offset inline */
+   home indicator (Mint's bottom bar steps aside for it, above); an open keyboard sets its offset inline */
 html [data-nebula-editor-keys] {
   bottom: 0;
   padding-bottom: env(safe-area-inset-bottom);
-}
-
-html[data-nebula-bottom-nav] [data-nebula-editor-keys] {
-  bottom: var(--nebula-bottom-nav-h);
-  padding-bottom: 0;
 }
 
 /* the 'Apply in this browser' notice (LocalThemeNotice) sits in the bottom right corner, above the bar */
@@ -667,6 +739,134 @@ html[data-nebula-bottom-nav] [data-nebula-local-notice] {
     )
     [data-nebula-bottom-nav-bar] {
     display: none !important;
+  }
+}
+
+/* touch screens: 44px targets, the platforms' own size. Mantine's sizes most controls use go up (inputs, small
+   buttons, action icons up to lg, checkboxes), core's menu button grows into its card, Mint's own small controls get
+   the room as a minimum size (`.nebula-touch-target`) or as an invisible hit area that keeps their look
+   (`.nebula-touch-slop`), the editor keys grow, and in 'Arrange menu' the whole row is the grip (a section's title
+   row, whose Group is the grip's containing block). Touch layouts get taller */
+@media (pointer: coarse) {
+  html .mantine-Input-wrapper {
+    --input-height-sm: calc(2.75rem * var(--mantine-scale));
+  }
+
+  html .mantine-Button-root {
+    --button-height-sm: calc(2.75rem * var(--mantine-scale));
+  }
+
+  html .mantine-ActionIcon-root {
+    --ai-size-sm: calc(2.75rem * var(--mantine-scale));
+    --ai-size-md: calc(2.75rem * var(--mantine-scale));
+    --ai-size-lg: calc(2.75rem * var(--mantine-scale));
+    --ai-size-input-sm: calc(2.75rem * var(--mantine-scale));
+  }
+
+  html :is(.mantine-Checkbox-root, .mantine-CheckboxIndicator-indicator) {
+    --checkbox-size-xs: calc(1.5rem * var(--mantine-scale));
+    --checkbox-size-sm: calc(1.5rem * var(--mantine-scale));
+  }
+
+  /* core's floating menu button (the drawer's): its card keeps its 48px, the button takes all but 2px of it */
+  html .mantine-Card-root.lg\:hidden\!.sticky\!:has(> .mantine-ActionIcon-root:only-child) {
+    --card-padding: 0.125rem !important;
+  }
+
+  [data-nebula-editor-keys] .mantine-ActionIcon-root {
+    --ai-size: calc(2.75rem * var(--mantine-scale)) !important;
+  }
+
+  .nebula-touch-target {
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .nebula-touch-slop {
+    position: relative;
+  }
+
+  .nebula-touch-slop::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc(50% - 1.375rem));
+  }
+
+  .nebula-arrange-grip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* core reserves the page scrollbar's strip (`scrollbar-gutter: stable` on html); full window surfaces that never
+   scroll the page drop it: the auth pages (AuthScope; the banner layouts would end 15px short of the edge) and the
+   theme editor's overlay while it is open */
+html.nebula-auth,
+html[data-nebula-editor] {
+  scrollbar-gutter: auto;
+}
+
+/* scroll cues: a scroller that has more to show fades out at that edge (`mask-image`, so it works over any fill).
+   Scroll driven animations move the fade widths with the scroll position and do nothing while there is nothing to
+   scroll; the long side menu fades at both ends, core's tables (which scroll sideways on phones) at the inline end */
+@property --nebula-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --nebula-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes nebula-fade-start {
+  to {
+    --nebula-fade-start: 1.5rem;
+  }
+}
+
+@keyframes nebula-fade-end {
+  from {
+    --nebula-fade-end: 1.5rem;
+  }
+  to {
+    --nebula-fade-end: 0px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  #sidebar-content > .overflow-y-auto,
+  .mantine-TableScrollContainer-scrollContainer {
+    --nebula-fade-to: bottom;
+    animation:
+      nebula-fade-start linear both,
+      nebula-fade-end linear both;
+    animation-timeline: scroll(self block), scroll(self block);
+    animation-range:
+      0 1.5rem,
+      calc(100% - 1.5rem) 100%;
+    mask-image: linear-gradient(
+      to var(--nebula-fade-to),
+      transparent,
+      #000 var(--nebula-fade-start),
+      #000 calc(100% - var(--nebula-fade-end)),
+      transparent
+    );
+  }
+
+  .mantine-TableScrollContainer-scrollContainer {
+    --nebula-fade-to: right;
+    animation-name: nebula-fade-end;
+    animation-timeline: scroll(self inline);
+    animation-range: calc(100% - 1.5rem) 100%;
+  }
+
+  [dir='rtl'] .mantine-TableScrollContainer-scrollContainer {
+    --nebula-fade-to: left;
   }
 }
 

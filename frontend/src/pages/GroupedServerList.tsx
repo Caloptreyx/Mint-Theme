@@ -2,13 +2,15 @@ import type { z } from 'zod';
 import { faLayerGroup, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { startTransition, useEffect, useState } from 'react';
+import BulkPowerBar from '../elements/dashboard/BulkPowerBar.tsx';
 import ServerCard from '../elements/dashboard/ServerCard.tsx';
 import ServerGroupCard, { type ServerGroupData } from '../elements/dashboard/ServerGroupCard.tsx';
+import { ServerGroupNameModal } from '../elements/dashboard/ServerGroupModals.tsx';
 import ServersHeader from '../elements/dashboard/ServersHeader.tsx';
 import { useSelectKeyHeld } from '../elements/dashboard/useSelectKeyHeld.ts';
+import { guardLive } from '../elements/page/LiveGuard.tsx';
 import { useNebulaTheme } from '../lib/apply.ts';
 import {
-  BulkActionBar,
   Button,
   Card,
   ConditionalTooltip,
@@ -17,7 +19,6 @@ import {
   getServerGroups,
   httpErrorToHuman,
   SERVER_GROUPS_CONTAINER_ID,
-  ServerGroupCreateModal,
   SortableItem,
   Spinner,
   type serverPowerAction,
@@ -97,10 +98,11 @@ export default function GroupedServerList() {
       checked ? [...new Set([...current, ...uuids])] : current.filter((uuid) => !uuids.includes(uuid)),
     );
 
-  const onBulkAction = async (action: z.infer<typeof serverPowerAction>) => {
-    await handleBulkPowerAction(selected, action);
-    setSelected([]);
-  };
+  const onBulkAction = (action: z.infer<typeof serverPowerAction>) =>
+    guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, async () => {
+      await handleBulkPowerAction(selected, action);
+      setSelected([]);
+    });
 
   const atGroupLimit = serverGroups.length >= maxServerGroupCount;
 
@@ -117,7 +119,7 @@ export default function GroupedServerList() {
 
   return (
     <>
-      <ServerGroupCreateModal opened={creating} onClose={() => setCreating(false)} />
+      <ServerGroupNameModal opened={creating} onClose={() => setCreating(false)} />
       <ServersHeader>{serverGroups.length > 0 && createButton}</ServersHeader>
 
       {loading ? (
@@ -200,7 +202,7 @@ export default function GroupedServerList() {
         </DndBoard>
       )}
 
-      <BulkActionBar
+      <BulkPowerBar
         selectedCount={selected.length}
         onClear={() => setSelected([])}
         onAction={onBulkAction}

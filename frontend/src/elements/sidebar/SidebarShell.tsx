@@ -117,7 +117,7 @@ export default function SidebarShell({ element, ...sidebar }: SidebarProps & { e
           <TopNav
             items={[...nav, ...arrangeMenu(menu, [site, own])]}
             groups={sidebarGroups}
-            end={<ArrangeMenu nodes={menu} compact />}
+            end={<ArrangeMenu nodes={menu} header={sidebar.header} compact />}
           />
         </ContentBar>
       </>

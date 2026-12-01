@@ -71,7 +71,11 @@
         "retry": "Thử lại",
         "reorder": "Kéo để sắp xếp lại {name}",
         "selectGroup": "Chọn mọi máy chủ trong {name}",
-        "limitReached": "Bạn bị giới hạn tối đa {max} nhóm máy chủ."
+        "limitReached": "Bạn bị giới hạn tối đa {max} nhóm máy chủ.",
+        "deleteConfirm": "Bạn có chắc muốn xóa **{group}** không?(chỉ áp dụng với tài khoản này)",
+        "removeConfirm": "Bạn có chắc muốn xóa **{server}** khỏi **{group}** không?",
+        "full": "Một nhóm không thể sở hữu quá {max} máy chủ.",
+        "servers": "Máy chủ"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Đổi biểu ngữ",
       "removeBanner": "Xóa biểu ngữ",
       "changeAvatar": "Đổi ảnh đại diện",
+      "avatarTitle": "Ảnh đại diện",
       "bannerFile": "Hình ảnh",
       "bannerHint": "PNG, JPEG, WebP hoặc GIF. Kéo để chọn phần được hiển thị. Chỉ bạn nhìn thấy.",
       "admin": "Quản trị viên",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Tìm kiếm...",
+      "searchServers": "Tìm máy chủ…",
+      "searchServersUsers": "Tìm máy chủ và người dùng…",
       "servers": "Máy chủ",
       "allServers": "Tất cả máy chủ",
       "users": "Người dùng",
@@ -144,7 +151,8 @@
       "switchServer": "Chuyển máy chủ"
     },
     "topBar": {
-      "navigation": "Menu chính"
+      "navigation": "Menu chính",
+      "more": "Thêm"
     },
     "bottomNav": {
       "label": "Điều hướng trên điện thoại",
@@ -160,6 +168,7 @@
       },
       "move": "Di chuyển {name}",
       "moveSection": "Di chuyển mục {name}",
+      "barEnd": "Phía trên dòng này: trên thanh dưới cùng",
       "reset": "Đặt lại",
       "cancel": "Hủy",
       "save": "Lưu"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Lệnh nhanh",
       "connect": "Kết nối",
-      "history": "Lịch sử tài nguyên"
+      "history": "Lịch sử tài nguyên",
+      "networkIn": "Mạng (Vào)",
+      "networkOut": "Mạng (Ra)",
+      "offline": "Máy chủ đang ngoại tuyến."
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "liên kết",
           "dimmed": "văn bản mờ",
-          "accentFills": "huy hiệu, ô đánh dấu và công tắc"
+          "accentFills": "huy hiệu, nhãn menu, ô đánh dấu và công tắc",
+          "placeholder": "chữ gợi ý",
+          "inputBorder": "viền ô nhập",
+          "focus": "vòng tiêu điểm",
+          "buttonLabel": "nhãn nút",
+          "badges": "chữ huy hiệu"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Tìm cài đặt",
         "clear": "Xóa tìm kiếm",
-        "empty": "Không có cài đặt nào khớp với \"{query}\"."
+        "empty": "Không có cài đặt nào khớp với \"{query}\".",
+        "title": "Kết quả tìm kiếm",
+        "resultsFor": "Cài đặt khớp với \"{query}\""
       },
       "device": {
         "desktop": "Máy tính",
@@ -312,11 +331,11 @@
         "emails": "Email",
         "emailsDescription": "Mẫu email mang thương hiệu tùy chọn, đồng bộ với màu giao diện của bạn, có xem trước trực tiếp.",
         "interface": "Hành vi",
-        "interfaceDescription": "Thông báo, tiêu đề trang và trình sửa tệp trên điện thoại.",
+        "interfaceDescription": "Tiêu đề trang, trình sửa tệp trên điện thoại và Pure Black.",
         "motion": "Hoạt ảnh",
         "motionDescription": "Chuyển trang, thẻ xuất hiện, hiệu ứng di chuột và nhấp, cách hộp thoại và menu mở ra, và tốc độ của tất cả.",
         "components": "Thành phần",
-        "componentsDescription": "Hộp, thẻ thống kê và bảng trên toàn bảng điều khiển."
+        "componentsDescription": "Hộp, thẻ thống kê, bảng và thông báo trên toàn bảng điều khiển."
       },
       "accent": "Màu nhấn",
       "accentDescription": "Nút, liên kết và mục menu đang chọn",
@@ -329,7 +348,8 @@
       "text": "Văn bản",
       "textDescription": "Văn bản mờ và viền được pha từ màu này",
       "derived": "Được suy ra từ các màu ở trên",
-      "clearColor": "Trở về màu suy ra",
+      "clearColor": "Đưa {name} về màu suy ra",
+      "pickColor": "Chọn {name} từ màn hình",
       "group": {
         "accents": "Màu nhấn",
         "surfaces": "Bề mặt",
@@ -388,6 +408,8 @@
         "opacityDescription": "Dưới 100%, nền trang hoặc hình ảnh nền sẽ hiện xuyên qua thẻ và thanh bên.",
         "glass": "Hiệu ứng kính",
         "glassHint": "Để có vẻ ngoài như kính, đặt độ mờ đục của khối khoảng 80%, bật Hiệu ứng kính và Viền khối.",
+        "glassOpaque": "Kính không hiển thị gì khi khối hoàn toàn mờ đục: hãy giảm độ mờ đục của khối để nhìn xuyên qua.",
+        "glassUseOpacity": "Dùng {percent}%",
         "glassOff": "Mặc định",
         "glassOn": "Kính",
         "border": "Viền khối",
@@ -431,6 +453,8 @@
       "eggBanner": "URL ảnh biểu ngữ",
       "eggIcon": "URL ảnh biểu tượng",
       "layoutDescription": "Kéo để sắp xếp lại, chuyển thẻ sang cột kia hoặc ẩn thẻ.",
+      "homePhoneOrder": "Thẻ trực tiếp lên đầu trên điện thoại",
+      "homePhoneOrderDescription": "Ở nơi hai cột xếp chồng (điện thoại và cửa sổ hẹp), hiển thị bảng điều khiển console và mức sử dụng ngay sau banner, rồi đến thông tin, mạng, đã cài đặt và các liên kết. Khi tắt, các thẻ giữ thứ tự ở trên, cột trái trước.",
       "columnEmpty": "Chưa có thẻ nào ở đây.",
       "moveColumn": "Chuyển sang cột kia",
       "reorderCard": "Sắp xếp lại {name}",
@@ -633,7 +657,7 @@
           "glass": "Kính"
         },
         "height": "Chiều cao terminal",
-        "heightDescription": "Lấp đầy cửa sổ kéo terminal xuống đáy cửa sổ trên màn hình rộng; màn hình hẹp giữ chiều cao bình thường.",
+        "heightDescription": "Lấp đầy kéo terminal xuống tận đáy cửa sổ, phía trên thanh điện thoại trên điện thoại.",
         "heights": {
           "auto": "Bình thường",
           "fill": "Lấp đầy cửa sổ",
@@ -652,7 +676,7 @@
         "lineHeight": "Chiều cao dòng",
         "bannerTitle": "Biểu ngữ",
         "banner": "Kiểu biểu ngữ",
-        "bannerDescription": "Thành phần biểu ngữ: biểu ngữ Trang chủ với số liệu trực tiếp, một hàng hoặc một dòng trạng thái mảnh.",
+        "bannerDescription": "Thành phần banner: banner Home với số liệu trực tiếp, một hàng hoặc một dòng trạng thái mỏng. Trên điện thoại, banner đầy đủ bỏ số liệu và chiều cao ảnh để terminal luôn trong tầm nhìn.",
         "banners": {
           "full": "Đầy đủ",
           "compact": "Gọn",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Hiệu ứng di chuột",
+        "linkStyle": "Kiểu liên kết menu",
         "hoverDescription": "Giao diện liên kết menu khi con trỏ đặt lên và khi trang của chúng đang mở. Di chuột lên một ô để xem cả hai.",
         "hovers": {
           "default": "Mặc định",
@@ -788,6 +812,14 @@
         "reset": "Quay lại thứ tự của panel"
       },
       "previewZoom": "Thu phóng {percent}% ({width}px)",
+      "live": {
+        "chip": "Bảng điều khiển thật",
+        "chipDescription": "Bản xem trước là bảng điều khiển thật của bạn, đã đăng nhập bằng tài khoản của bạn. Nút nguồn và lệnh trong đó sẽ hỏi trước, rồi chạy thật.",
+        "confirmTitle": "Chạy việc này trên bảng điều khiển thật?",
+        "confirmPower": "Bản xem trước là bảng điều khiển thật của bạn: {action} thật sự được gửi tới máy chủ.",
+        "confirmCommand": "Bản xem trước là bảng điều khiển thật của bạn: lệnh \"{command}\" thật sự được gửi tới máy chủ.",
+        "confirm": "Chạy"
+      },
       "collapseNav": "Ẩn menu mục",
       "expandNav": "Hiện menu mục",
       "expandPreview": "Mở rộng xem trước",
@@ -861,7 +893,10 @@
       "delete": "Xóa",
       "deleteTitle": "Xóa mẫu",
       "deleteConfirm": "Xóa {name}? Người dùng đã chọn mẫu này sẽ quay về mặc định của bảng điều khiển.",
-      "users": "Người dùng có thể chọn mẫu này",
+      "actionsFor": "Thao tác cho {name}",
+      "offer": "Cung cấp cho người dùng",
+      "stopOffering": "Ngừng cung cấp cho người dùng",
+      "offered": "Đã cung cấp cho người dùng",
       "apply": "Áp dụng {name}",
       "overwrite": "Lưu bản nháp vào mẫu này",
       "overwriteTitle": "Lưu bản nháp vào mẫu",
@@ -892,7 +927,11 @@
       "kindColours": "Màu sắc",
       "kindFull": "Kiểu đầy đủ",
       "offeredCount": "{count} hiển thị cho người dùng",
-      "saveBehaviorHint": "Nhấp vào mẫu sẵn sẽ cập nhật bản nháp; công tắc cho người dùng chọn được lưu ngay."
+      "saveBehaviorHint": "Nhấp vào mẫu sẵn sẽ cập nhật bản nháp. Cung cấp nó cho người dùng, trong menu của nó, sẽ lưu ngay.",
+      "includeLayout": "Bao gồm bố cục điều hướng",
+      "includeLayoutDescription": "Khi tắt sẽ giữ bố cục thanh bên của bản nháp, dock, điều hướng trên điện thoại, tìm kiếm, kiểu liên kết menu và các mục menu.",
+      "applied": "Đã áp dụng {name}. Đã thay đổi: {sections}.",
+      "appliedNothing": "Đã áp dụng {name}. Không có gì thay đổi."
     },
     "share": {
       "copyCode": "Sao chép mã chia sẻ",

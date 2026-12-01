@@ -94,9 +94,10 @@ function Section({
 
 /**
  * The menu in the site's and the user's order (see `arrangeMenu`), turned into collapsible sections at the panel's
- * labelled dividers (see `groupNav`), with 'Arrange menu' last. The setup wizard's sidebar is left alone.
+ * labelled dividers (see `groupNav`), with 'Arrange menu' last. The setup wizard's sidebar is left alone. `header`
+ * is the Sidebar's, for the bottom bar's share of the 'Arrange menu' list.
  */
-export default function GroupedNav({ children }: { children: ReactNode }) {
+export default function GroupedNav({ header, children }: { header: ReactNode; children: ReactNode }) {
   const { sidebarGroups, sidebarLayout } = useNebulaTheme();
   const { pathname } = useLocation();
   const { menu, site, own } = useNavOrders();
@@ -121,7 +122,7 @@ export default function GroupedNav({ children }: { children: ReactNode }) {
 
   if (!menu) return <>{children}</>;
 
-  const arrange = <ArrangeMenu nodes={raw} rail={sidebarLayout === 'slim'} />;
+  const arrange = <ArrangeMenu nodes={raw} header={header} rail={sidebarLayout === 'slim'} />;
   if (!sidebarGroups) {
     return (
       <>

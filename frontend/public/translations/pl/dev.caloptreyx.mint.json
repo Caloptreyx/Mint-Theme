@@ -71,7 +71,11 @@
         "retry": "Spróbuj ponownie",
         "reorder": "Przeciągnij, aby zmienić kolejność {name}",
         "selectGroup": "Zaznacz wszystkie serwery w {name}",
-        "limitReached": "Limit grup serwerów wynosi {max}."
+        "limitReached": "Limit grup serwerów wynosi {max}.",
+        "deleteConfirm": "Czy na pewno chcesz usunąć **{group}** ze swojego konta?",
+        "removeConfirm": "Czy na pewno chcesz usunąć **{server}** z **{group}**?",
+        "full": "Grupa nie może zawierać więcej niż {max} serwerów.",
+        "servers": "Serwery"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Zmień baner",
       "removeBanner": "Usuń baner",
       "changeAvatar": "Zmień awatar",
+      "avatarTitle": "Awatar",
       "bannerFile": "Obraz",
       "bannerHint": "PNG, JPEG, WebP lub GIF. Przeciągnij, aby wybrać widoczny fragment. Widzisz go tylko Ty.",
       "admin": "Administrator",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Wyszukaj...",
+      "searchServers": "Szukaj serwerów…",
+      "searchServersUsers": "Szukaj serwerów i użytkowników…",
       "servers": "Serwery",
       "allServers": "Wszystkie serwery",
       "users": "Użytkownicy",
@@ -144,7 +151,8 @@
       "switchServer": "Przełącz serwer"
     },
     "topBar": {
-      "navigation": "Menu główne"
+      "navigation": "Menu główne",
+      "more": "Więcej"
     },
     "bottomNav": {
       "label": "Nawigacja na telefonie",
@@ -160,6 +168,7 @@
       },
       "move": "Przenieś {name}",
       "moveSection": "Przenieś sekcję {name}",
+      "barEnd": "Powyżej tej linii: na dolnym pasku",
       "reset": "Resetuj",
       "cancel": "Anuluj",
       "save": "Zapisz"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Szybkie polecenia",
       "connect": "Połącz",
-      "history": "Historia zasobów"
+      "history": "Historia zasobów",
+      "networkIn": "Sieć (przych.)",
+      "networkOut": "Sieć (wych.)",
+      "offline": "Serwer jest wyłączony"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "linki",
           "dimmed": "przygaszony tekst",
-          "accentFills": "plakietki, pola wyboru i przełączniki"
+          "accentFills": "plakietki, etykiety menu, pola wyboru i przełączniki",
+          "placeholder": "teksty zastępcze",
+          "inputBorder": "obramowania pól",
+          "focus": "obwódka fokusu",
+          "buttonLabel": "etykiety przycisków",
+          "badges": "tekst plakietek"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Szukaj ustawień",
         "clear": "Wyczyść wyszukiwanie",
-        "empty": "Żadne ustawienie nie pasuje do „{query}”."
+        "empty": "Żadne ustawienie nie pasuje do „{query}”.",
+        "title": "Wyniki wyszukiwania",
+        "resultsFor": "Ustawienia pasujące do „{query}”"
       },
       "device": {
         "desktop": "Komputer",
@@ -312,11 +331,11 @@
         "emails": "E-maile",
         "emailsDescription": "Opcjonalne firmowe szablony e-maili zsynchronizowane z kolorami motywu, z podglądem na żywo.",
         "interface": "Zachowanie",
-        "interfaceDescription": "Powiadomienia, tytuły stron i edytor plików na telefonie.",
+        "interfaceDescription": "Tytuły stron, edytor plików na telefonie i Pure Black.",
         "motion": "Animacje",
         "motionDescription": "Przejścia stron, pojawianie się kart, efekty najechania i kliknięcia, sposób otwierania okien dialogowych i menu oraz tempo tego wszystkiego.",
         "components": "Komponenty",
-        "componentsDescription": "Pola, karty statystyk i tabele w całym panelu."
+        "componentsDescription": "Pola, karty statystyk, tabele i powiadomienia w całym panelu."
       },
       "accent": "Akcent",
       "accentDescription": "Przyciski, linki i aktywna pozycja menu",
@@ -329,7 +348,8 @@
       "text": "Tekst",
       "textDescription": "Z niego powstają przygaszony tekst i obramowania",
       "derived": "Wyliczony z powyższych kolorów",
-      "clearColor": "Wróć do wyliczonego koloru",
+      "clearColor": "Przywróć {name} do wyliczonego koloru",
+      "pickColor": "Pobierz {name} z ekranu",
       "group": {
         "accents": "Akcenty",
         "surfaces": "Powierzchnie",
@@ -388,6 +408,8 @@
         "opacityDescription": "Poniżej 100% tło strony lub jego obraz prześwituje przez karty i panel boczny.",
         "glass": "Efekt szkła",
         "glassHint": "Aby uzyskać wygląd szkła, ustaw krycie bloków na około 80% i włącz Efekt szkła oraz Obramowanie bloków.",
+        "glassOpaque": "Szklany nic nie pokazuje, gdy bloki są w pełni kryjące: zmniejsz krycie bloków, aby widzieć przez nie.",
+        "glassUseOpacity": "Użyj {percent}%",
         "glassOff": "Domyślny",
         "glassOn": "Szklany",
         "border": "Obramowanie bloków",
@@ -431,6 +453,8 @@
       "eggBanner": "URL obrazu banera",
       "eggIcon": "URL obrazu ikony",
       "layoutDescription": "Przeciągnij, aby zmienić kolejność, przenieś kartę do drugiej kolumny lub ją ukryj.",
+      "homePhoneOrder": "Karty na żywo najpierw na telefonach",
+      "homePhoneOrderDescription": "Tam, gdzie dwie kolumny układają się jedna pod drugą (telefony i wąskie okna), konsola i użycie są pokazywane zaraz po banerze, potem informacje, sieć, instalacja i linki. Po wyłączeniu karty zachowują kolejność powyżej, najpierw lewa kolumna.",
       "columnEmpty": "Brak kart.",
       "moveColumn": "Przenieś do drugiej kolumny",
       "reorderCard": "Zmień kolejność: {name}",
@@ -633,7 +657,7 @@
           "glass": "Szkło"
         },
         "height": "Wysokość terminala",
-        "heightDescription": "Wypełnienie okna rozciąga terminal do dołu okna na szerokich ekranach; wąskie ekrany zachowują normalną wysokość.",
+        "heightDescription": "Wypełnij rozciąga terminal do dołu okna, nad paskiem telefonu na telefonach.",
         "heights": {
           "auto": "Normalna",
           "fill": "Wypełnij okno",
@@ -652,7 +676,7 @@
         "lineHeight": "Wysokość linii",
         "bannerTitle": "Baner",
         "banner": "Styl banera",
-        "bannerDescription": "Komponent banera: baner strony głównej ze statystykami na żywo, jeden wiersz lub wąski pasek stanu.",
+        "bannerDescription": "Komponent banera: baner Home ze statystykami na żywo, jeden wiersz lub wąski pasek stanu. Na telefonach pełny baner pomija statystyki i wysokość obrazu, aby terminal pozostał widoczny.",
         "banners": {
           "full": "Pełny",
           "compact": "Kompaktowy",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Efekt najechania",
+        "linkStyle": "Styl linków menu",
         "hoverDescription": "Jak wyglądają linki menu pod kursorem i gdy ich strona jest otwarta. Najedź na kafelek, aby zobaczyć oba stany.",
         "hovers": {
           "default": "Domyślny",
@@ -788,6 +812,14 @@
         "reset": "Wróć do kolejności panelu"
       },
       "previewZoom": "Skalowanie do {percent}% ({width}px)",
+      "live": {
+        "chip": "Panel na żywo",
+        "chipDescription": "Podgląd to twój prawdziwy panel, zalogowany jako ty. Przyciski zasilania i polecenia najpierw pytają, a potem naprawdę się wykonują.",
+        "confirmTitle": "Wykonać to na panelu na żywo?",
+        "confirmPower": "Podgląd to twój prawdziwy panel: {action} naprawdę trafia do serwera.",
+        "confirmCommand": "Podgląd to twój prawdziwy panel: polecenie „{command}” naprawdę trafia do serwera.",
+        "confirm": "Wykonaj"
+      },
       "collapseNav": "Ukryj menu sekcji",
       "expandNav": "Pokaż menu sekcji",
       "expandPreview": "Rozwiń podgląd",
@@ -861,7 +893,10 @@
       "delete": "Usuń",
       "deleteTitle": "Usuń preset",
       "deleteConfirm": "Usunąć {name}? Użytkownicy, którzy go wybrali, wrócą do domyślnego wyglądu panelu.",
-      "users": "Użytkownicy mogą go wybrać",
+      "actionsFor": "Akcje dla {name}",
+      "offer": "Udostępnij użytkownikom",
+      "stopOffering": "Przestań udostępniać użytkownikom",
+      "offered": "Udostępniony użytkownikom",
       "apply": "Zastosuj {name}",
       "overwrite": "Zapisz szkic w tym presecie",
       "overwriteTitle": "Zapisz szkic w presecie",
@@ -892,7 +927,11 @@
       "kindColours": "Kolory",
       "kindFull": "Pełny styl",
       "offeredCount": "{count} udostępnionych użytkownikom",
-      "saveBehaviorHint": "Kliknięcie motywu aktualizuje szkic; przełączniki wyboru dla użytkowników zapisują się od razu."
+      "saveBehaviorHint": "Kliknięcie motywu aktualizuje szkic. Udostępnienie go użytkownikom, w jego menu, zapisuje się od razu.",
+      "includeLayout": "Uwzględnij układ nawigacji",
+      "includeLayoutDescription": "Wyłączone zachowuje układ paska bocznego wersji roboczej, dock, nawigację na telefonie, wyszukiwanie, styl linków menu i sekcje menu.",
+      "applied": "Zastosowano {name}. Zmieniono: {sections}.",
+      "appliedNothing": "Zastosowano {name}. Nic się nie zmieniło."
     },
     "share": {
       "copyCode": "Kopiuj kod udostępniania",

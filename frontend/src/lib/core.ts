@@ -1,18 +1,26 @@
 /**
  * Single entry point for every core (`@/`) import Mint uses, so a core module move is a one-file edit here.
  * Re-exports only; never wrap: hookable components (Sidebar, Alert, AppIcon, AuthWrapper, Notification,
- * ServerContentContainer, ...) must stay the exact objects core renders.
+ * ServerContentContainer, ...) must stay the exact objects core renders. The typed aliases at the end only
+ * retype core's object.
  *
- * Deprecated flat-path shims (core 1.2.3): every flat path Mint used that 1.2.3 marks `@deprecated`
- * (`@/elements/Card.tsx`, `@/lib/server.ts`, ...) has its nested path in both release-1.2.0 and 1.2.3,
- * so all imports below use the nested path and no deprecated shim is still used.
+ * Every path below exists on the 1.2.1 floor, 1.2.11 and panel main. Page level modules core may move are
+ * avoided: the bulk power bar and the server group modals are Mint's own (`elements/dashboard/`), since main
+ * deleted or moved core's. Deprecated flat-path shims (core 1.2.3) are not used.
  */
+import type { ComponentProps, FC, ReactNode } from 'react';
+import type { HookableComponent } from 'shared';
+import CoreChartBlock from '@/elements/charts/ChartBlock.tsx';
+import CoreServerContentContainer, {
+  type Props as ServerContentContainerProps,
+} from '@/elements/containers/ServerContentContainer.tsx';
 
 // API clients
 export { default as getAllEggs } from '@/api/admin/nests/getAllEggs.ts';
 export { default as getAdminServers } from '@/api/admin/servers/getServers.ts';
 export { default as getAdminUsers } from '@/api/admin/users/getUsers.ts';
 export { axiosInstance, getEmptyPaginationSet, httpErrorToHuman } from '@/api/axios.ts';
+export { default as createServerGroup } from '@/api/me/servers/groups/createServerGroup.ts';
 export { default as deleteServerGroup } from '@/api/me/servers/groups/deleteServerGroup.ts';
 export { default as getServerGroupServers } from '@/api/me/servers/groups/getServerGroupServers.ts';
 export { default as getServerGroups } from '@/api/me/servers/groups/getServerGroups.ts';
@@ -23,18 +31,17 @@ export { default as renameServer } from '@/api/server/settings/renameServer.ts';
 export { default as updateDockerImage } from '@/api/server/startup/updateDockerImage.ts';
 
 // Elements (UI components; hookable ones must keep core identity)
+export { default as ActionBar } from '@/elements/ActionBar.tsx';
 export { default as AppIcon } from '@/elements/AppIcon.tsx';
 export { default as ActionIcon } from '@/elements/buttons/ActionIcon.tsx';
 export { default as Button } from '@/elements/buttons/Button.tsx';
 export { default as UnstyledButton } from '@/elements/buttons/UnstyledButton.tsx';
 export { AdminCan, ServerCan } from '@/elements/Can.tsx';
 export { default as CopyOnClick } from '@/elements/CopyOnClick.tsx';
-export { default as ChartBlock } from '@/elements/charts/ChartBlock.tsx';
 export { default as ChartLegend } from '@/elements/charts/ChartLegend.tsx';
 export { default as StreamChart } from '@/elements/charts/StreamChart.tsx';
 export { default as AdminContentContainer } from '@/elements/containers/AdminContentContainer.tsx';
-export type { Props as ServerContentContainerProps } from '@/elements/containers/ServerContentContainer.tsx';
-export { default as ServerContentContainer } from '@/elements/containers/ServerContentContainer.tsx';
+export type { ServerContentContainerProps };
 export { default as Avatar } from '@/elements/data-display/Avatar.tsx';
 export { default as Badge } from '@/elements/data-display/Badge.tsx';
 export { default as Card } from '@/elements/data-display/Card.tsx';
@@ -50,6 +57,7 @@ export { default as Progress } from '@/elements/feedback/Progress.tsx';
 export { default as Spinner } from '@/elements/feedback/Spinner.tsx';
 export { default as Checkbox } from '@/elements/input/Checkbox.tsx';
 export { default as FileInput } from '@/elements/input/FileInput.tsx';
+export { default as ServerMultiSelect } from '@/elements/input/ServerMultiSelect.tsx';
 export { default as Select } from '@/elements/input/Select.tsx';
 export { default as Switch } from '@/elements/input/Switch.tsx';
 export { default as TextArea } from '@/elements/input/TextArea.tsx';
@@ -59,7 +67,9 @@ export { default as Group } from '@/elements/layout/Group.tsx';
 export { default as SegmentedControl } from '@/elements/layout/SegmentedControl.tsx';
 export { default as Stack } from '@/elements/layout/Stack.tsx';
 export { default as ConfirmationModal } from '@/elements/modals/ConfirmationModal.tsx';
+export { default as FormModal } from '@/elements/modals/FormModal.tsx';
 export { Modal, ModalFooter } from '@/elements/modals/Modal.tsx';
+export { default as ResourceSelectModal } from '@/elements/modals/ResourceSelectModal.tsx';
 export { default as ServerSwitcher } from '@/elements/navigation/ServerSwitcher.tsx';
 export { default as Sidebar } from '@/elements/navigation/Sidebar.tsx';
 export { default as ConditionalTooltip } from '@/elements/overlays/ConditionalTooltip.tsx';
@@ -107,11 +117,6 @@ export type { Props as AuthWrapperProps } from '@/pages/auth/AuthWrapper.tsx';
 // Page-level components
 export { default as AuthWrapper } from '@/pages/auth/AuthWrapper.tsx';
 export { default as AvatarContainer } from '@/pages/dashboard/account/AvatarContainer.tsx';
-export { default as BulkActionBar } from '@/pages/dashboard/home/BulkActionBar.tsx';
-export { default as GroupAddServerModal } from '@/pages/dashboard/home/modals/GroupAddServerModal.tsx';
-export { default as ServerAddGroupModal } from '@/pages/dashboard/home/modals/ServerAddGroupModal.tsx';
-export { default as ServerGroupCreateModal } from '@/pages/dashboard/home/modals/ServerGroupCreateModal.tsx';
-export { default as ServerGroupEditModal } from '@/pages/dashboard/home/modals/ServerGroupEditModal.tsx';
 export { default as Console } from '@/pages/server/console/terminal/Console.tsx';
 
 // Hooks
@@ -148,3 +153,10 @@ export type { ServerStore } from '@/stores/server.ts';
 export { useServerStore, useServerStoreApi } from '@/stores/server.ts';
 export { useUserStore } from '@/stores/user.ts';
 export { useUserSettingsStore } from '@/stores/userSettings.ts';
+
+// Typed aliases (retyped, same object)
+/** Core types its export as the bare component although it is `makeComponentHookable`'d. */
+export const ServerContentContainer =
+  CoreServerContentContainer as unknown as HookableComponent<ServerContentContainerProps>;
+/** `action` (the resource history link) exists from 1.2.9; older panels ignore the prop. */
+export const ChartBlock: FC<ComponentProps<typeof CoreChartBlock> & { action?: ReactNode }> = CoreChartBlock;

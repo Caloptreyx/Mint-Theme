@@ -28,6 +28,8 @@ export function terminalCursorCss(t: NebulaTheme): string[] {
       `@keyframes nebula-cursor-blink{50%{${off}}}`,
       `${CURSOR}.xterm-cursor-blink{${on.map((rule) => `${rule};`).join('')}animation:nebula-cursor-blink 1s step-end infinite;}`,
       `@media (prefers-reduced-motion:reduce){${CURSOR}.xterm-cursor-blink{animation:none;}}`,
+      // core's animations switch (panel 1.3.0+) off counts as reduced motion
+      `${CURSOR.replace('html:root', "html:root[data-animations='off']")}.xterm-cursor-blink{animation:none;}`,
     );
   }
   return css;

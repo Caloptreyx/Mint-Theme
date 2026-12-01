@@ -35,6 +35,27 @@ import { useExtTranslations } from '../translations.ts';
 
 const NONE = '--';
 
+/**
+ * `homePhoneOrder: 'smart'`: below xl, where the columns stack, the columns become `contents` and the cards take
+ * these orders in the one column grid, so the live cards come first whatever the saved layout.
+ */
+const PHONE_ORDER: Record<HomeCardId, string> = {
+  console: 'max-xl:order-1',
+  usage: 'max-xl:order-2',
+  information: 'max-xl:order-3',
+  network: 'max-xl:order-4',
+  installed: 'max-xl:order-5',
+  articles: 'max-xl:order-6',
+};
+
+/**
+ * Below sm the Home terminal drops the title card's padding and core's card around it (frame, fill, most of its
+ * padding), so xterm gets the phone's width instead of two nested cards' inside. Core pins the card's padding with
+ * `p-2!`, hence the layered `!`.
+ */
+const PHONE_TERMINAL =
+  'max-sm:[&>.mantine-Card-root]:border-0! max-sm:[&>.mantine-Card-root]:rounded-none! max-sm:[&>.mantine-Card-root]:bg-transparent! max-sm:[&>.mantine-Card-root]:shadow-none! max-sm:[&>.mantine-Card-root]:p-1!';
+
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className='flex items-center justify-between gap-4 py-2.5 border-b border-(--mantine-color-default-border) last:border-0'>
@@ -116,9 +137,12 @@ export default function ServerHome() {
     ? `linear-gradient(0deg, color-mix(in srgb, var(--nebula-card) 85%, transparent), transparent), url("${banner}")`
     : 'linear-gradient(120deg, color-mix(in srgb, var(--mantine-color-blue-filled) 24%, var(--nebula-card)), var(--nebula-card))';
 
+  const smart = theme.homePhoneOrder === 'smart';
+  const place = (id: HomeCardId) => (smart ? `min-w-0 ${PHONE_ORDER[id]}` : undefined);
+
   const cards: Record<HomeCardId, React.ReactNode> = {
     information: (
-      <TitleCard title={t('home.information', {})}>
+      <TitleCard title={t('home.information', {})} className={place('information')}>
         <Row label={t('home.serverName', {})}>
           <Group gap={6} wrap='nowrap' justify='flex-end'>
             <span className='truncate'>{server.name}</span>
@@ -156,9 +180,10 @@ export default function ServerHome() {
     ),
 
     installed: (
-      <TitleCard title={t('home.installed', {})}>
+      <TitleCard title={t('home.installed', {})} className={place('installed')}>
+        {/* the egg's art gets room to show; without one the tile is only the name on the accent gradient */}
         <div
-          className='flex items-end min-h-32 rounded-md p-4 bg-cover bg-center'
+          className={`flex items-end rounded-md p-4 bg-cover bg-center ${banner ? 'min-h-32' : ''}`}
           style={{ backgroundImage: tileBackground }}
         >
           <Group gap='xs'>
@@ -184,7 +209,7 @@ export default function ServerHome() {
 
     articles:
       articles.length > 0 ? (
-        <TitleCard title={t('home.gettingStarted', {})}>
+        <TitleCard title={t('home.gettingStarted', {})} className={place('articles')}>
           <div className='flex flex-col'>
             {articles.map((a) => (
               <a
@@ -221,6 +246,8 @@ export default function ServerHome() {
     console: (
       <TitleCard
         title={t('home.console', {})}
+        className={place('console')}
+        wrapperClassName='max-sm:p-0'
         rightSection={
           !busy && (
             <Anchor component={Link} to={`/server/${id}/console`} size='sm'>
@@ -229,14 +256,14 @@ export default function ServerHome() {
           )
         }
       >
-        <div className='flex flex-col h-80'>
+        <div className={`nebula-console flex flex-col h-80 ${PHONE_TERMINAL}`}>
           <Console />
         </div>
       </TitleCard>
     ),
 
     usage: (
-      <TitleCard title={t('home.usage', {})}>
+      <TitleCard title={t('home.usage', {})} className={place('usage')}>
         <UsageRow
           label={t('home.cpu', {})}
           value={offline ? NONE : `${(stats?.cpuAbsolute ?? 0).toFixed(2)}%`}
@@ -256,7 +283,7 @@ export default function ServerHome() {
     ),
 
     network: (
-      <TitleCard title={t('home.network', {})}>
+      <TitleCard title={t('home.network', {})} className={place('network')}>
         <Row label={t('home.address', {})}>
           <CopyOnClick content={address} enabled={!!server.allocation}>
             <span>{shownAllocation}</span>
@@ -284,9 +311,14 @@ export default function ServerHome() {
       <div className='flex flex-col gap-4'>
         <HeroCard banner={banner} icon={eggImages?.icon} />
 
-        <div className='grid xl:grid-cols-5 gap-4 items-start'>
-          <div className='xl:col-span-2 flex flex-col gap-4 min-w-0'>{column('left')}</div>
-          <div className='xl:col-span-3 flex flex-col gap-4 min-w-0'>{column('right')}</div>
+        {/* 'smart': below xl the columns are `contents`, so their cards share this grid and its order */}
+        <div className='grid grid-cols-1 xl:grid-cols-5 gap-4 items-start'>
+          <div className={`${smart ? 'contents xl:flex' : 'flex'} xl:col-span-2 flex-col gap-4 min-w-0`}>
+            {column('left')}
+          </div>
+          <div className={`${smart ? 'contents xl:flex' : 'flex'} xl:col-span-3 flex-col gap-4 min-w-0`}>
+            {column('right')}
+          </div>
         </div>
       </div>
 

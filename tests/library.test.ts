@@ -15,7 +15,14 @@ import {
 } from '../frontend/src/lib/library.ts';
 import { normalizeTheme, withUserTheme } from '../frontend/src/lib/normalize.ts';
 import { PRESETS } from '../frontend/src/lib/presets.ts';
-import { DEFAULT_THEME, type NebulaTheme, pickUserTheme, USER_THEME_FIELDS } from '../frontend/src/lib/theme.ts';
+import {
+  DEFAULT_THEME,
+  LAYOUT_FIELDS,
+  type NebulaTheme,
+  pickUserTheme,
+  presetLook,
+  USER_THEME_FIELDS,
+} from '../frontend/src/lib/theme.ts';
 
 const ID_A = '00000000-0000-4000-8000-00000000000a';
 const ID_B = '00000000-0000-4000-8000-00000000000b';
@@ -36,7 +43,7 @@ describe('user theme fields', () => {
   test('content, layouts and auth pages stay site wide', () => {
     const siteWide = Object.keys(DEFAULT_THEME).filter(
       (key) =>
-        ['homeBanner', 'articles', 'eggs', 'serverHome', 'layout', 'consoleLayout', 'supportLinks', 'favicon'].includes(key) ||
+        ['homeBanner', 'articles', 'eggs', 'serverHome', 'layout', 'homePhoneOrder', 'consoleLayout', 'supportLinks', 'favicon'].includes(key) ||
         key.startsWith('login') ||
         key.startsWith('auth') ||
         key.startsWith('supportLinks') ||
@@ -227,5 +234,26 @@ describe('history', () => {
   test('anything else is an empty history', () => {
     assert.deepEqual(normalizeHistory(null), { current: null, entries: [] });
     assert.deepEqual(normalizeHistory({ current: { at: 'x', user: 1 }, entries: {} }), { current: null, entries: [] });
+  });
+});
+
+describe('presetLook (applying a preset in the editor)', () => {
+  const daylight = PRESETS.find((preset) => preset.name === 'Daylight');
+
+  test("keeps the draft's navigation layout unless asked to include it", () => {
+    assert.ok(daylight && daylight.theme.sidebarLayout && daylight.theme.sidebarLayout !== DEFAULT_THEME.sidebarLayout);
+    const kept = { ...DEFAULT_THEME, ...presetLook(daylight.theme, false) };
+    assert.equal(kept.sidebarLayout, DEFAULT_THEME.sidebarLayout);
+    assert.equal(kept.navHover, DEFAULT_THEME.navHover);
+    assert.equal(kept.accent, daylight.theme.accent);
+    const included = { ...DEFAULT_THEME, ...presetLook(daylight.theme, true) };
+    assert.equal(included.sidebarLayout, daylight.theme.sidebarLayout);
+    assert.equal(included.navHover, daylight.theme.navHover);
+  });
+
+  test('takes only user fields, and LAYOUT_FIELDS are real theme fields', () => {
+    const look = presetLook({ ...DEFAULT_THEME, articles: [{ title: 'x' }] }, true);
+    assert.equal('articles' in look, false);
+    for (const key of LAYOUT_FIELDS) assert.ok(key in DEFAULT_THEME, key);
   });
 });

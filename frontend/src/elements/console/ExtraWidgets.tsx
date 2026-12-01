@@ -20,7 +20,8 @@ import {
 } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import { useExtTranslations } from '../../translations.ts';
-import { Row, type WidgetProps } from './ConsoleWidgets.tsx';
+import { guardLive } from '../page/LiveGuard.tsx';
+import { Row, useResourceSeed, type WidgetProps } from './ConsoleWidgets.tsx';
 
 const NONE = '--';
 
@@ -52,35 +53,43 @@ function Gauge(props: { label: string; value: string; used: number | null; limit
   );
 }
 
-/** Ring meters for CPU, memory and disk against the server's limits, from core's live stats. */
+/**
+ * Ring meters for CPU, memory and disk against the server's limits, from core's live stats; until the first stats
+ * arrive (the store says offline meanwhile), from the last second of resource history when the page has one.
+ */
 export function GaugesWidget({ className }: WidgetProps) {
   const { t } = useTranslations();
   const { server, stats, state } = useServerStore(
     useShallow((s) => ({ server: s.server, stats: s.stats, state: s.state })),
   );
-  const offline = state === 'offline' && server.status !== 'installing';
+  const seed = useResourceSeed();
+  const early = !stats && seed !== null;
+  const offline = state === 'offline' && server.status !== 'installing' && !early;
+  const cpu = early ? (seed.cpu ?? 0) : stats?.cpuAbsolute || 0;
+  const memory = early ? (seed.memory ?? 0) : stats?.memoryBytes || 0;
+  const disk = early ? (seed.disk ?? 0) : stats?.diskBytes || 0;
 
   return (
     <Card className={className}>
       <div className='grid grid-cols-3 gap-2'>
         <Gauge
           label={t('common.stat.cpuLoad', {})}
-          value={offline ? NONE : `${(stats?.cpuAbsolute || 0).toFixed(1)}%`}
-          used={offline ? null : stats?.cpuAbsolute || 0}
+          value={offline ? NONE : `${cpu.toFixed(1)}%`}
+          used={offline ? null : cpu}
           limit={server.limits.cpu}
           limitLabel={`${server.limits.cpu}%`}
         />
         <Gauge
           label={t('common.stat.memoryLoad', {})}
-          value={offline ? NONE : bytesToString(stats?.memoryBytes || 0)}
-          used={offline ? null : stats?.memoryBytes || 0}
+          value={offline ? NONE : bytesToString(memory)}
+          used={offline ? null : memory}
           limit={mbToBytes(server.limits.memory)}
           limitLabel={bytesToString(mbToBytes(server.limits.memory))}
         />
         <Gauge
           label={t('common.stat.diskUsage', {})}
-          value={bytesToString(stats?.diskBytes || 0)}
-          used={stats?.diskBytes || 0}
+          value={bytesToString(disk)}
+          used={disk}
           limit={mbToBytes(server.limits.disk)}
           limitLabel={bytesToString(mbToBytes(server.limits.disk))}
         />
@@ -117,7 +126,7 @@ export function CommandsWidget({ placement, className }: WidgetProps) {
                 size='xs'
                 disabled={disabled}
                 leftSection={<FontAwesomeIcon icon={faTerminal} />}
-                onClick={() => socketInstance?.send(SocketRequest.SEND_COMMAND, command)}
+                onClick={() => guardLive({ command }, () => socketInstance?.send(SocketRequest.SEND_COMMAND, command))}
               >
                 {label}
               </Button>

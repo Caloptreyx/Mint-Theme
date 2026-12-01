@@ -28,6 +28,9 @@ const APP_CSS = readFileSync(new URL('../frontend/src/app.css', import.meta.url)
 const braces = (css: string) => css.split('{').length === css.split('}').length;
 const css = (theme: Partial<Record<keyof NebulaTheme, unknown>>) => buildCss(normalizeTheme(theme));
 const TOAST = 'html:root .fixed.z-999 .mantine-Notification-root';
+// core's animations switch (panel 1.3.0+): moving rules need it not off, still rules also apply with it off
+const ON = "html:root:not([data-animations='off'])";
+const OFF = "html:root[data-animations='off']";
 
 describe('motion defaults', () => {
   test('the defaults change nothing', () => {
@@ -62,7 +65,7 @@ describe('motion defaults', () => {
     const output = css({ pageTransition: 'fadeUp', clickEffect: 'shrink', toastStyle: 'glassy', navHover: 'iconPill' });
     assert.ok(
       output.includes(
-        '@media (prefers-reduced-motion:no-preference){html:root [data-nebula-page-enter] > *{animation:nebula-page-fade-up 240ms cubic-bezier(0.2, 0.8, 0.3, 1);}}',
+        "@media (prefers-reduced-motion:no-preference){html:root:not([data-animations='off']) [data-nebula-page-enter] > *{animation:nebula-page-fade-up 240ms cubic-bezier(0.2, 0.8, 0.3, 1);}}",
       ),
     );
     assert.ok(
@@ -163,7 +166,7 @@ describe('motion css', () => {
       const output = css({ pageTransition: transition });
       assert.ok(
         output.includes(
-          `@media (prefers-reduced-motion:no-preference){html:root [data-nebula-page-enter] > *{animation:${keyframes} ${ms}ms ${easing};}}`,
+          `@media (prefers-reduced-motion:no-preference){${ON} [data-nebula-page-enter] > *{animation:${keyframes} ${ms}ms ${easing};}}`,
         ),
         transition,
       );
@@ -218,10 +221,10 @@ describe('motion css', () => {
       // Mantine's inline transition is off only while the overlay is open (not `opacity: 0`)
       assert.ok(
         output.includes(
-          'html:root :is(.mantine-Modal-content,.mantine-Drawer-content):not([style*="opacity: 0;"]),html:root :is(.mantine-Popover-dropdown,.mantine-Menu-dropdown,.mantine-Combobox-dropdown):not([style*="opacity: 0;"]){transition:none!important;}',
+          `${ON} :is(.mantine-Modal-content,.mantine-Drawer-content):not([style*="opacity: 0;"]),${ON} :is(.mantine-Popover-dropdown,.mantine-Menu-dropdown,.mantine-Combobox-dropdown):not([style*="opacity: 0;"]){transition:none!important;}`,
         ),
       );
-      assert.ok(output.includes(`html:root :is(.mantine-Modal-content,.mantine-Drawer-content){animation:${keyframes} ${ms}ms ${easing};}`));
+      assert.ok(output.includes(`${ON} :is(.mantine-Modal-content,.mantine-Drawer-content){animation:${keyframes} ${ms}ms ${easing};}`));
       assert.ok(output.includes(`animation:${keyframes} ${Math.round(ms * 0.75)}ms ${easing};`));
       assert.equal(/forwards|both/.test(output), false);
       assert.ok(braces(output));
@@ -288,9 +291,40 @@ describe('motion css', () => {
     assert.ok(output.includes(',html:root .mantine-Tooltip-tooltip{transition:none!important;}'));
     assert.ok(output.includes('.mantine-Modal-content'));
     assert.ok(braces(output));
-    // a lone reduceMotion only adds the speed and the overlay rule
+    // a lone reduceMotion only adds the speed, the overlay rule and stops core's page animation (panel 1.3.0+)
     const bare = css({ reduceMotion: true });
     assert.ok(bare.includes('--nebula-speed:0'));
-    assert.equal(bare.includes('animation'), false);
+    assert.equal(bare.replace('html:root .page-enter{animation:none;}', '').includes('animation'), false);
+  });
+
+  test("core's animations switch off counts as reduced motion", () => {
+    const output = css({
+      pageTransition: 'fade',
+      cardEntrance: 'rise',
+      hoverEffect: 'lift',
+      overlayMotion: 'pop',
+      clickEffect: 'shrink',
+      toastStyle: 'glassy',
+      terminalCursor: 'block',
+      terminalCursorBlink: true,
+    });
+    // every moving rule needs the switch not off, every still rule also applies with it off
+    for (const [, rules] of output.matchAll(/@media \(prefers-reduced-motion:no-preference\)\{(.*?)\}\}/g)) {
+      assert.equal(rules.replaceAll(ON, '').includes('html:root'), false, rules);
+    }
+    assert.ok(output.includes(`${OFF} .mantine-active{transition:none;}${OFF} .mantine-active:active:not(fieldset:disabled *){transform:none;}`));
+    assert.ok(output.includes(`${OFF} .fixed.z-999 .mantine-Notification-root::after{display:none;}`));
+    assert.match(output, /html:root\[data-animations='off'\] [^{]*\{transition-duration:0s;\}/);
+    assert.match(output, /html:root\[data-animations='off'\] \.xterm\.nebula-terminal [^{]*\.xterm-cursor-blink\{animation:none;\}/);
+    assert.ok(braces(output));
+  });
+
+  test("core's page animation (panel 1.3.0+) stops only while Mint's page or card motion is on", () => {
+    const STOP = 'html:root .page-enter{animation:none;}';
+    assert.equal(css({}).includes(STOP), false);
+    assert.equal(css({ hoverEffect: 'lift', overlayMotion: 'pop' }).includes(STOP), false);
+    assert.ok(css({ pageTransition: 'fade' }).includes(STOP));
+    assert.ok(css({ cardEntrance: 'fade' }).includes(STOP));
+    assert.ok(css({ reduceMotion: true }).includes(STOP));
   });
 });

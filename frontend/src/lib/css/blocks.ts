@@ -37,10 +37,12 @@ export function blockCss(t: NebulaTheme): string[] {
 export function cardStyleCss(t: NebulaTheme): string[] {
   const css: string[] = [];
   // most server page titles go through `hidePageTitle` (elements/page/PageTitles.tsx); core's Files page draws
-  // its own beside its settings and view buttons, so only that heading is hidden here and the buttons stay
+  // its own beside its settings and view buttons, so only that heading is hidden here and the buttons stay. While
+  // browsing a backup (panel 1.3.0+) core's `BackupBrowseHeader` puts its title one div deeper, beside its badges
   if (!t.pageTitles) {
+    const ROW = 'html:root [data-file-manager-page] > .mantine-Group-root';
     css.push(
-      'html:root [data-file-manager-page] > .mantine-Group-root > .mantine-Group-root > .mantine-Title-root{display:none;}',
+      `${ROW} > .mantine-Group-root > .mantine-Title-root,${ROW} > div > .mantine-Group-root > .mantine-Title-root{display:none;}`,
     );
   }
 

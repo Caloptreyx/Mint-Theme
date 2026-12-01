@@ -1,8 +1,20 @@
 import type { ButtonStyle, Font, MonoFont, NebulaTheme } from '../theme.ts';
 // The colour variables of both schemes, light mode's repaints, the button styles and the background images.
-import { accentShades, alpha, lightBase, mix, readable, surfaceShades } from '../color.ts';
+import {
+  accentShades,
+  alpha,
+  BUTTON_MIX,
+  isGreyscale,
+  mix,
+  paintedColors,
+  readable,
+  STATUS_DEFAULTS,
+  surfaceShades,
+  textOn,
+} from '../color.ts';
 
-const FONT_STACKS: Partial<Record<Font, string>> = {
+/** Also read by the editor's font tiles. */
+export const FONT_STACKS: Partial<Record<Font, string>> = {
   exo: "'Exo 2', Helvetica, Arial, sans-serif",
   montserrat: "'Montserrat', Helvetica, Arial, sans-serif",
   outfit: "'Outfit', Helvetica, Arial, sans-serif",
@@ -13,14 +25,17 @@ const FONT_STACKS: Partial<Record<Font, string>> = {
 /** `--button-bg` is the per-colour value Mantine sets inline, so each colour keeps its own shade. */
 const BUTTON = 'html:root .mantine-Button-root[data-variant="filled"]:not([data-disabled]):not(:disabled)';
 const INK = 'var(--nebula-button-ink)';
+const pct = (share: number) => `${Math.round(share * 100)}%`;
+const { tinted, outline, glass } = BUTTON_MIX;
 
 const BUTTON_CSS: Record<ButtonStyle, string> = {
   filled: '',
-  tinted: `${BUTTON}{background-color:color-mix(in srgb,var(--button-bg) 22%,transparent)!important;border:1px solid color-mix(in srgb,var(--button-bg) 62%,transparent)!important;color:color-mix(in srgb,var(--button-bg) 55%,${INK})!important;}
-${BUTTON}:hover{background-color:color-mix(in srgb,var(--button-bg) 34%,transparent)!important;}`,
-  outline: `${BUTTON}{background-color:transparent!important;border:1px solid color-mix(in srgb,var(--button-bg) 70%,transparent)!important;color:color-mix(in srgb,var(--button-bg) 55%,${INK})!important;}
+  // stronger than Mantine's `light` variant (20% tint, no border) so a primary button stands apart from a secondary
+  tinted: `${BUTTON}{background-color:color-mix(in srgb,var(--button-bg) ${pct(tinted.fill)},transparent)!important;border:1px solid var(--button-bg)!important;color:color-mix(in srgb,var(--button-bg) ${pct(tinted.label)},${INK})!important;}
+${BUTTON}:hover{background-color:color-mix(in srgb,var(--button-bg) 44%,transparent)!important;}`,
+  outline: `${BUTTON}{background-color:transparent!important;border:1px solid color-mix(in srgb,var(--button-bg) 70%,transparent)!important;color:color-mix(in srgb,var(--button-bg) ${pct(outline.label)},${INK})!important;}
 ${BUTTON}:hover{background-color:color-mix(in srgb,var(--button-bg) 18%,transparent)!important;}`,
-  glass: `${BUTTON}{background-color:color-mix(in srgb,var(--button-bg) 28%,transparent)!important;border:1px solid color-mix(in srgb,${INK} 22%,transparent)!important;color:color-mix(in srgb,var(--button-bg) 70%,${INK})!important;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 color-mix(in srgb,${INK} 12%,transparent);}
+  glass: `${BUTTON}{background-color:color-mix(in srgb,var(--button-bg) ${pct(glass.fill)},transparent)!important;border:1px solid color-mix(in srgb,${INK} 22%,transparent)!important;color:color-mix(in srgb,var(--button-bg) ${pct(glass.label)},${INK})!important;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 color-mix(in srgb,${INK} 12%,transparent);}
 ${BUTTON}:hover{background-color:color-mix(in srgb,var(--button-bg) 40%,transparent)!important;}`,
 };
 
@@ -42,6 +57,7 @@ export function dimmedImage(image: string, dim: number): string {
 export function colorCss(t: NebulaTheme): string[] {
   const blue = accentShades(t.accent);
   const dark = surfaceShades(t);
+  const painted = paintedColors(t);
   const vars = (entries: [string, string][]) => entries.map(([k, v]) => `${k}:${v};`).join('');
   const scale = (name: string, shades: string[]) =>
     shades.map((v, i) => [`--mantine-color-${name}-${i}`, v] as [string, string]);
@@ -73,7 +89,7 @@ export function colorCss(t: NebulaTheme): string[] {
     ['--mantine-color-body', dark[7]],
     ['--mantine-color-text', dark[0]],
     ['--mantine-color-dimmed', t.textMuted || dark[2]],
-    ['--mantine-color-placeholder', t.textFaint || dark[3]],
+    ['--mantine-color-placeholder', painted.dark.placeholder],
     ['--mantine-color-default', t.surfaceRaised || mix(t.text, t.background, 0.05)],
     ['--mantine-color-default-hover', t.surfaceOverlay || mix(t.text, t.background, 0.1)],
     ['--mantine-color-default-border', t.line || dark[4]],
@@ -87,15 +103,17 @@ export function colorCss(t: NebulaTheme): string[] {
     ['--mantine-color-blue-outline-hover', alpha(blue[4], 0.08)],
     ['--mantine-color-blue-text', blue[4]],
     ['--chart-series-1', t.chartOne || blue[4]],
+    // Mantine's focus ring and input borders (rules below), each readable on the card and the page
+    ['--nebula-focus', painted.dark.focus],
+    ['--nebula-input-border', painted.dark.inputBorder],
   ];
   // app.css falls back to `--mantine-color-dark-4`, so an unset colour emits nothing
   if (t.scrollbar) darkScheme.push(['--nebula-scrollbar', t.scrollbar]);
 
   // light mode gets its own neutrals; the dark-only overrides above are picked against a dark page
-  const light = lightBase(t);
-  // Mantine's light styles draw hovers, fills, borders and tooltips from `gray`, as dark mode does from `dark`
-  const gray = [0.03, 0.06, 0.09, 0.13, 0.19, 0.33, 0.5, 0.7, 0.8, 0.88].map((w) => mix(light.text, light.surface, w));
-  const accentInk = readable(t.accent, light.text, light.surface);
+  const light = painted.light;
+  const { gray } = light;
+  const accentInk = light.link;
   const lightScheme: [string, string][] = [
     ...scale('gray', gray),
     ['--nebula-card', t.blockOpacity < 100 ? alpha(light.surface, blockAlpha) : light.surface],
@@ -107,8 +125,8 @@ export function colorCss(t: NebulaTheme): string[] {
     ['--mantine-color-bright', light.text],
     ['--mantine-color-body', light.background],
     ['--mantine-color-text', light.text],
-    ['--mantine-color-dimmed', mix(light.text, light.surface, 0.62)],
-    ['--mantine-color-placeholder', gray[5]],
+    ['--mantine-color-dimmed', light.dimmed],
+    ['--mantine-color-placeholder', light.placeholder],
     ['--mantine-color-default', light.surface],
     ['--mantine-color-default-hover', gray[0]],
     ['--mantine-color-default-color', light.text],
@@ -125,12 +143,15 @@ export function colorCss(t: NebulaTheme): string[] {
     ['--chart-series-1', t.chartOne || blue[6]],
     // core's chart axis labels are a fixed grey there
     ['--chart-tick-color', 'var(--mantine-color-dimmed)'],
+    ['--nebula-focus', light.focus],
+    ['--nebula-input-border', light.inputBorder],
   ];
-  // core and Mantine pin `--mantine-primary-color-contrast` per scheme (`:root[data-mantine-color-scheme]`), so a
-  // set colour goes in both scheme blocks; empty keeps theirs, `--mantine-color-white`
-  if (t.textOnAccent) {
-    darkScheme.push(['--mantine-primary-color-contrast', t.textOnAccent]);
-    lightScheme.push(['--mantine-primary-color-contrast', t.textOnAccent]);
+  // core and Mantine pin `--mantine-primary-color-contrast` per scheme (`:root[data-mantine-color-scheme]`), so it
+  // goes in both scheme blocks. Empty derives it (textOn): core's white, `--mantine-color-white`, stays wherever
+  // white reads, so nothing is emitted then
+  if (t.textOnAccent || painted.textOnAccent !== '#ffffff') {
+    darkScheme.push(['--mantine-primary-color-contrast', painted.textOnAccent]);
+    lightScheme.push(['--mantine-primary-color-contrast', painted.textOnAccent]);
   }
 
   // status colours repaint the whole Mantine palette they belong to, plus the server state dots. The 0-9 scales
@@ -146,27 +167,35 @@ export function colorCss(t: NebulaTheme): string[] {
     [`--mantine-color-${name}-outline-hover`, alpha(shades[4], 0.08)],
     [`--mantine-color-${name}-text`, shades[4]],
   ];
-  // light mode's tint text is pulled toward the ink until it reads on the surface
-  const lightVariants = (name: string, value: string, shades: string[], tint: [number, number]): [string, string][] => {
-    const ink = readable(value, light.text, light.surface);
+  // light mode's text is pulled toward the ink until it reads on the card and the page, its badge text until it
+  // reads on its own tint of them
+  const lightInks = (name: string, value: string, tint: number): [string, string][] => {
+    const ink = light.lightStatus(value, tint);
     return [
-      [`--mantine-color-${name}-filled`, shades[6]],
-      [`--mantine-color-${name}-filled-hover`, shades[7]],
-      [`--mantine-color-${name}-light`, alpha(value, tint[0])],
-      [`--mantine-color-${name}-light-hover`, alpha(value, tint[1])],
-      [`--mantine-color-${name}-light-color`, ink],
-      [`--mantine-color-${name}-outline`, shades[6]],
-      [`--mantine-color-${name}-outline-hover`, alpha(value, 0.05)],
-      [`--mantine-color-${name}-text`, ink],
+      [`--mantine-color-${name}-light-color`, ink.tinted],
+      [`--mantine-color-${name}-text`, ink.text],
     ];
   };
-  const status: [string, string, string][] = [
-    [t.success, 'green', 'running'],
-    [t.warning, 'yellow', 'starting'],
-    [t.danger, 'red', 'offline'],
+  const lightVariants = (name: string, value: string, shades: string[], tint: [number, number]): [string, string][] => [
+    [`--mantine-color-${name}-filled`, shades[6]],
+    [`--mantine-color-${name}-filled-hover`, shades[7]],
+    [`--mantine-color-${name}-light`, alpha(value, tint[0])],
+    [`--mantine-color-${name}-light-hover`, alpha(value, tint[1])],
+    [`--mantine-color-${name}-outline`, shades[6]],
+    [`--mantine-color-${name}-outline-hover`, alpha(value, 0.05)],
+    ...lightInks(name, value, tint[0]),
   ];
-  for (const [value, name] of status) {
-    if (!value) continue;
+  const status: [string, string, string][] = [
+    [t.success, 'green', STATUS_DEFAULTS.success],
+    [t.warning, 'yellow', STATUS_DEFAULTS.warning],
+    [t.danger, 'red', STATUS_DEFAULTS.danger],
+  ];
+  for (const [value, name, fallback] of status) {
+    // unset keeps Mantine's colours, but light mode's text inks still have to read on Mint's light surfaces
+    if (!value) {
+      lightScheme.push(...lightInks(name, fallback, 0.1));
+      continue;
+    }
     const shades = accentShades(value);
     shared.push(...scale(name, shades));
     darkScheme.push(...darkVariants(name, value, shades));
@@ -223,6 +252,8 @@ export function colorCss(t: NebulaTheme): string[] {
   // Tailwind greys on auth subtitles, links and hints are `!` utilities, which live in a layer and so beat any
   // unlayered `!important`, hence the variable they read is redefined on the element instead
   const LIGHT = 'html:root[data-mantine-color-scheme="light"]';
+  // core <1.2.7 only: core 1.2.7 dropped these grey utilities (none on 1.2.11 or main). Kept for the 1.2.1 floor;
+  // delete them (and refresh the snapshot) once the floor is 1.2.7 or newer
   const GREYS = ['neutral-400', 'gray-400', 'gray-500', 'gray-600'];
   const greyClasses = GREYS.flatMap((g) => [`text-${g}`, `text-${g}!`, `light:text-${g}!`]).map(
     (c) => `[class~="${c}"]`,
@@ -231,7 +262,21 @@ export function colorCss(t: NebulaTheme): string[] {
     `${LIGHT} .xterm .xterm-scrollable-element{background-color:transparent!important;}`,
     `${LIGHT} .xterm .xterm-rows{color:var(--mantine-color-text);}`,
     `${LIGHT} :is(${greyClasses.join(',')}){${GREYS.map((g) => `--color-${g}:var(--mantine-color-dimmed);`).join('')}}`,
+    // an off switch's track is a grey step barely off the page; give it a visible fill and edge
+    `${LIGHT} .mantine-Switch-input:not(:checked,:disabled) + .mantine-Switch-track{--switch-bg:${light.switchTrack};box-shadow:inset 0 0 0 1px var(--nebula-input-border);}`,
+    // Mantine draws its focus ring in the accent, which can vanish on the card; `--nebula-focus` is readable on it
+    'html:root :is(.mantine-focus-auto:focus-visible,.mantine-focus-always:focus,.mantine-Switch-input:focus-visible + .mantine-Switch-track,.mantine-Chip-input:focus-visible + .mantine-Chip-label){outline-color:var(--nebula-focus);}',
   );
+  // inputs get a 3:1 boundary of their own; `--mantine-color-default-border` keeps card hairlines soft
+  if (t.inputBorder) {
+    css.push(
+      'html:root .mantine-Input-wrapper[data-variant="default"]:not([data-error],[data-success]){--input-bd:var(--nebula-input-border);}',
+    );
+  }
+  // a link in a grey accent's shade reads like body text, so it is underlined
+  if (isGreyscale(t.accent)) {
+    css.push('html:root .mantine-Anchor-root:not([data-underline="never"]){text-decoration:underline;}');
+  }
 
   if (BUTTON_CSS[t.buttonStyle]) css.push(BUTTON_CSS[t.buttonStyle]);
 
@@ -244,14 +289,19 @@ export function colorCss(t: NebulaTheme): string[] {
   // Mantine gives accent filled buttons, action icons and badges `--mantine-color-white` text through an inline
   // variable next to the inline fill, so the text is swapped where that fill is the accent; a badge with no colour
   // or variant has no inline style and is the accent by default. On buttons the other styles and `buttonText`
-  // set `color` itself and still win.
-  if (t.textOnAccent) {
-    const on = `${t.textOnAccent}!important`;
-    const accent = (fill: string) => `[style*="${fill}: var(--mantine-color-blue-filled);"]`;
+  // set `color` itself and still win. Empty derives the ink from the fill (`buttonColor` on buttons and action
+  // icons, which it repaints), and white emits nothing: core's own.
+  const accent = (fill: string) => `[style*="${fill}: var(--mantine-color-blue-filled);"]`;
+  const buttonInk = t.textOnAccent || textOn(t.buttonColor || t.accent, t);
+  if (t.textOnAccent || buttonInk !== '#ffffff') {
     css.push(
-      `html:root .mantine-Button-root${accent('--button-bg')}{--button-color:${on};}`,
-      `html:root .mantine-ActionIcon-root${accent('--ai-bg')}{--ai-color:${on};}`,
-      `html:root .mantine-Badge-root:is(${accent('--badge-bg')},:not([style*="--badge-bg"])){--badge-color:${on};}`,
+      `html:root .mantine-Button-root${accent('--button-bg')}{--button-color:${buttonInk}!important;}`,
+      `html:root .mantine-ActionIcon-root${accent('--ai-bg')}{--ai-color:${buttonInk}!important;}`,
+    );
+  }
+  if (t.textOnAccent || painted.textOnAccent !== '#ffffff') {
+    css.push(
+      `html:root .mantine-Badge-root:is(${accent('--badge-bg')},:not([style*="--badge-bg"])){--badge-color:${painted.textOnAccent}!important;}`,
     );
   }
 

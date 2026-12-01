@@ -19,7 +19,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Collapse } from '@mantine/core';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Section } from './Sections.tsx';
 import { useExtTranslations } from '../../translations.ts';
 
@@ -71,7 +71,8 @@ export const SECTION_ICONS = Object.fromEntries(
 /**
  * The editor's section menu: each group's sections under a heading that folds them away. A folded group holding
  * the open section keeps its heading in the accent colour, so the open section is never lost. `fill` is the
- * phone layout, where the menu is a pane of its own.
+ * phone layout, where the menu is a pane of its own. `section` is null while search results show. The list is one
+ * tab stop (roving tab index): the arrow keys, Home and End move between the headings and the shown sections.
  */
 export default function EditorNav({
   section,
@@ -79,24 +80,67 @@ export default function EditorNav({
   search,
   fill = false,
   hidden = false,
+  navRef,
 }: {
-  section: Section;
+  section: Section | null;
   onSection: (id: Section) => void;
   search: React.ReactNode;
   fill?: boolean;
   hidden?: boolean;
+  navRef?: React.Ref<HTMLElement>;
 }) {
   const { t } = useExtTranslations();
   const [folded, setFolded] = useState<SectionGroup[]>([]);
+  // the entry that last had focus; the tab stop stays there while it is shown
+  const [focused, setFocused] = useState<string | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // every entry the list shows, in order: a group's heading, then its sections unless folded
+  const shown = SECTION_GROUPS.flatMap(({ id, sections }) => [
+    `group:${id}`,
+    ...(folded.includes(id) ? [] : sections.map((entry) => entry.id)),
+  ]);
+  const sectionGroup = SECTION_GROUPS.find(({ sections }) => sections.some((entry) => entry.id === section));
+  const tabStop =
+    focused && shown.includes(focused)
+      ? focused
+      : section && shown.includes(section)
+        ? section
+        : sectionGroup
+          ? `group:${sectionGroup.id}`
+          : shown[0];
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const index = shown.indexOf(tabStop);
+    const next =
+      e.key === 'ArrowDown'
+        ? shown[Math.min(shown.length - 1, index + 1)]
+        : e.key === 'ArrowUp'
+          ? shown[Math.max(0, index - 1)]
+          : e.key === 'Home'
+            ? shown[0]
+            : e.key === 'End'
+              ? shown[shown.length - 1]
+              : null;
+    if (!next) return;
+    e.preventDefault();
+    listRef.current?.querySelector<HTMLElement>(`[data-nav-key="${next}"]`)?.focus();
+  };
 
   return (
     <nav
+      ref={navRef}
       aria-label={t('editor.sections', {})}
       hidden={hidden}
-      className={`flex flex-col bg-(--nebula-card) ${fill ? 'flex-1 min-w-0' : 'w-60 shrink-0 border-r border-(--mantine-color-default-border)'}`}
+      className={`flex flex-col bg-(--nebula-card) ${fill ? 'flex-1 min-w-0' : 'w-60 shrink-0 border-e border-(--mantine-color-default-border)'}`}
     >
       {search && <div className='p-3'>{search}</div>}
-      <div className={`flex-1 min-h-0 overflow-y-auto px-2 pb-3 ${search ? '' : 'pt-3'}`}>
+      <div
+        ref={listRef}
+        onKeyDown={onKeyDown}
+        onFocus={(e) => setFocused(e.target.getAttribute('data-nav-key'))}
+        className={`flex-1 min-h-0 overflow-y-auto px-2 pb-3 ${search ? '' : 'pt-3'}`}
+      >
         {SECTION_GROUPS.map(({ id, sections }) => {
           const open = !folded.includes(id);
           const holdsSection = sections.some((entry) => entry.id === section);
@@ -105,18 +149,20 @@ export default function EditorNav({
             <div key={id} className='mb-2'>
               <button
                 type='button'
+                data-nav-key={`group:${id}`}
+                tabIndex={tabStop === `group:${id}` ? 0 : -1}
                 aria-expanded={open}
                 onClick={() =>
                   setFolded((current) => (open ? [...current, id] : current.filter((entry) => entry !== id)))
                 }
-                className={`flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold uppercase tracking-wider outline-none hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled) ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-xs! font-semibold! uppercase! tracking-wider outline-none hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled) ${
                   !open && holdsSection ? 'text-(--mantine-primary-color-light-color)' : 'text-(--mantine-color-dimmed)'
                 }`}
               >
                 {t(`editor.groups.${id}`, {})}
                 <FontAwesomeIcon
                   icon={faChevronDown}
-                  className={`text-[10px] transition-transform ${open ? '' : '-rotate-90'}`}
+                  className={`text-[10px] transition-transform motion-reduce:transition-none ${open ? '' : '-rotate-90'}`}
                 />
               </button>
               <Collapse expanded={open}>
@@ -128,11 +174,13 @@ export default function EditorNav({
                       <button
                         type='button'
                         key={entry.id}
+                        data-nav-key={entry.id}
+                        tabIndex={tabStop === entry.id ? 0 : -1}
                         aria-current={active ? 'page' : undefined}
                         onClick={() => onSection(entry.id)}
-                        className={`flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled) ${fill ? 'py-2.5' : 'py-1.5'} ${
+                        className={`flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 text-left text-sm! outline-none focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled) ${fill ? 'py-2.5' : 'py-1.5'} ${
                           active
-                            ? 'bg-(--mantine-primary-color-light) font-medium text-(--mantine-primary-color-light-color)'
+                            ? 'bg-(--mantine-primary-color-light) font-medium! text-(--mantine-primary-color-light-color)'
                             : 'hover:bg-(--mantine-color-default-hover)'
                         }`}
                       >

@@ -29,7 +29,6 @@ import {
   ConfirmationModal,
   DndSortableList,
   deleteServerGroup,
-  GroupAddServerModal,
   getEmptyPaginationSet,
   getServerGroupServers,
   httpErrorToHuman,
@@ -38,7 +37,6 @@ import {
   queryKeys,
   ScrollingText,
   type ServerGroupDropBlockReason,
-  ServerGroupEditModal,
   SortableItem,
   Spinner,
   serverDndId,
@@ -57,7 +55,9 @@ import {
   useUserStore,
 } from '../../lib/core.ts';
 import { useExtTranslations } from '../../translations.ts';
+import { guardLive } from '../page/LiveGuard.tsx';
 import ServerCard, { GRID_CLASS } from './ServerCard.tsx';
+import { GroupAddServersModal, ServerGroupNameModal } from './ServerGroupModals.tsx';
 
 export type ServerGroupData = z.infer<typeof userServerGroupSchema>;
 
@@ -157,9 +157,11 @@ export default function ServerGroupCard({
         )
         .map((server) => server.uuid),
     );
-    return handleBulkPowerAction(
-      serverGroup.serverOrder.filter((uuid) => !blocked.has(uuid)),
-      action,
+    guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, () =>
+      handleBulkPowerAction(
+        serverGroup.serverOrder.filter((uuid) => !blocked.has(uuid)),
+        action,
+      ),
     );
   };
 
@@ -212,13 +214,13 @@ export default function ServerGroupCard({
 
   return (
     <>
-      <GroupAddServerModal
+      <GroupAddServersModal
         serverGroup={serverGroup}
         opened={modal === 'add'}
         onClose={() => setModal(null)}
         onServerAdded={refetch}
       />
-      <ServerGroupEditModal serverGroup={serverGroup} opened={modal === 'edit'} onClose={() => setModal(null)} />
+      <ServerGroupNameModal serverGroup={serverGroup} opened={modal === 'edit'} onClose={() => setModal(null)} />
       <ConfirmationModal
         opened={modal === 'delete'}
         onClose={() => setModal(null)}
@@ -226,9 +228,7 @@ export default function ServerGroupCard({
         confirm={t('common.button.delete', {})}
         onConfirmed={doDelete}
       >
-        {t('pages.account.home.tabs.groupedServers.page.modal.deleteServerGroup.content', {
-          group: serverGroup.name,
-        }).md()}
+        {tExt('servers.groups.deleteConfirm', { group: serverGroup.name }).md()}
       </ConfirmationModal>
       <ConfirmationModal
         opened={modal === 'remove'}
@@ -237,10 +237,7 @@ export default function ServerGroupCard({
         confirm={t('common.button.remove', {})}
         onConfirmed={doRemove}
       >
-        {t('pages.account.home.tabs.groupedServers.page.modal.removeServerFromGroup.content', {
-          server: removing?.name ?? '',
-          group: serverGroup.name,
-        }).md()}
+        {tExt('servers.groups.removeConfirm', { server: removing?.name ?? '', group: serverGroup.name }).md()}
       </ConfirmationModal>
 
       <Card
@@ -259,9 +256,7 @@ export default function ServerGroupCard({
           visible={isDropTarget && dropBlockedReason === 'groupFull'}
           icon={faCircleExclamation}
           title={t('pages.account.home.tabs.groupedServers.page.drag.blocked.groupFull.title', {})}
-          description={t('pages.account.home.tabs.groupedServers.page.drag.blocked.groupFull.description', {
-            max: MAX_SERVERS_PER_GROUP,
-          })}
+          description={tExt('servers.groups.full', { max: MAX_SERVERS_PER_GROUP })}
         />
 
         <div
@@ -290,7 +285,7 @@ export default function ServerGroupCard({
               type='button'
               aria-expanded={expanded}
               onClick={() => setExpanded(!expanded)}
-              className='flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-(--mantine-color-blue-filled)'
+              className='flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-sm text-left! focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
             >
               <FontAwesomeIcon
                 icon={faChevronRight}

@@ -1,0 +1,94 @@
+# Changelog
+
+What changed in each Mint Theme release, newest first. Upgrading is always: replace the extension archive and
+restart the panel. Older releases: [GitHub releases](https://github.com/Caloptreyx/Mint-Theme/releases).
+
+## 2.4.10 (2026-11-25)
+
+- Mint's email templates are opt-in (off by default). 2.4.9 switched every panel email to Mint's layout on install;
+  now Mint writes its templates only when **Use Mint email templates** is on under **Theme Editor → Pages → Emails**,
+  and turning it off puts the panel's stock templates back. Switching it needs the **Email templates: update**
+  permission. The email preview, palette, logo and footer settings work while it is off.
+- On the first start of 2.4.10 the setting is off: every email template whose HTML is exactly a layout Mint shipped
+  goes back to the panel's stock template. Templates edited by hand are never touched. Subjects, enabled toggles and
+  wording variables are kept.
+- While the setting is on, templates with your own HTML keep it; only **Use Mint layout** (which asks first and turns
+  the setting on) replaces them.
+- The `mint_email_*` colour variables sync from the theme only while Mint's templates are on.
+- Translations for the new strings in all 17 languages.
+
+If you liked 2.4.9's emails, turn on **Use Mint email templates** after upgrading. Turn it off before you disable or
+remove Mint, or the panel keeps sending Mint's layout without Mint's colours.
+
+## 2.4.9 (2026-11-25)
+
+- Email templates: Mint styles the panel's emails in the admin's theme colours.
+- Requires panel 1.2.1 or newer.
+
+## 2.4.8 (2026-11-25)
+
+- **Allow Pure Black** (off by default) under **Theme Editor → Pages → Behaviour**: lets users pick panel 1.2.11's
+  Pure Black dark variant in the sidebar theme menu. When on, Pure Black uses Mint's own cards, borders and
+  translucency; when off, a chosen Pure Black is cleared. No effect before panel 1.2.11.
+- Translations for the new switch in all 17 languages.
+
+## 2.4.7 (2026-11-25)
+
+- One **Servers list layout** picker under **Pages → Servers list** with seven options (Table, Default, Banner, Flat,
+  Linear, Minimal, Compact); the editor's preview shows what users see by default, and users' own toggles are kept.
+- The editor's first server fetch no longer takes over section navigation, and Mint's server list no longer fights
+  the panel's hidden list over the URL's query parameters.
+- Panel 1.2.11: its Pure Black variant can no longer override Mint's dark palette, and sidebar icons match 1.2.11's
+  icon markup.
+- Server list parity with the panel: the server group limit, **Add to group** on rows and cards, a badge on servers
+  you don't own, and `S`+click selection.
+- Translations complete in all 17 languages.
+
+## 2.4.6 (2026-11-24)
+
+- The editor's desktop preview renders at a real desktop width scaled to fit, with a zoom indicator and toggles to
+  hide the sections menu or widen the preview.
+- Presets panel: the matching preset shows as Active, Apply buttons on hover and focus, built-ins labelled Colours or
+  Full style, mini preview chips, Emerald and Mint told apart, and clearer counts of presets offered to users.
+- "Apply in this browser" is now "Preview in browser", in the overflow menu while nothing is unsaved.
+- Server home and phone polish: a readable Restart button, clearly dimmed disabled power buttons, a softer hero card
+  tint, and room above the bottom bar on phone pages.
+
+## 2.4.5 (2026-11-23)
+
+- Works with panel 1.2.11 (the frontend no longer built on it).
+- A menu link whose icon isn't a FontAwesome icon shows the default link icon in the bottom bar and the menu arranger.
+
+## 2.4.4 (2026-11-22)
+
+- No stock colour flash on refresh: Mint paints its colours and light or dark scheme as soon as it loads, so the
+  loading screen no longer shows the panel's default grey, blue spinner or a white strip. A stale cached palette
+  corrects itself before the page mounts.
+
+## 2.4.3 (2026-11-22)
+
+- Extension and egg library cards no longer jump on hover: the panel's hover preview grows upward at the card's
+  width, so the buttons stay under the pointer. It stays solid with translucent blocks.
+
+## 2.4.2 (2026-11-22)
+
+- Slim layout: the sidebar's server block is readable again (initials tile with a status dot, power buttons that fit
+  the rail, the server name in a tooltip), and the account avatar lines up with the rail icons.
+- Frozen accounts can't change their profile banner; its buttons are disabled.
+
+## 2.4.1 (2026-11-20)
+
+- Console charts show the resource history button again on panel 1.2.9 and newer.
+
+## 2.4.0 (2026-11-20)
+
+- Terminal colours: the console's 16 colours can be themed. Every preset brings a palette, or edit them under
+  **Console → Terminal colours**; light mode keeps them readable.
+- Three new presets: Contrast, Daylight (for light mode) and Mono. They also set fonts, button and menu styles,
+  card styles and animations.
+- Applying a colour preset also resets muted text, faint text, line and light mode colours.
+- Contrast warnings get a one-click fix each and a Fix all button, changing the colour just enough to meet WCAG.
+- Share codes: copy the draft or any preset as a code or link, paste one under **More actions → Paste share code**;
+  a share link opens the editor.
+- A [theme gallery](https://cala-extensions.caloptreyx.com/mint-themes/) with ready-made share codes.
+- Translations for the new options in all 17 languages.

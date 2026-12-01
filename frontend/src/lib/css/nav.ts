@@ -102,7 +102,7 @@ function railCss(): string[] {
     // core pads the card with an inline style (Mantine's `p`), as it does the server block and account cards below
     `${SIDEBAR}{max-width:4rem;padding:0.5rem!important;}`,
     // app.css lets the scroller reach into the padding for its bar; the rail is too narrow for one
-    `${SIDEBAR} #sidebar-content > .overflow-y-auto{margin-right:-0.5rem;padding-right:0.5rem;scrollbar-width:none;}`,
+    `${SIDEBAR} #sidebar-content > .overflow-y-auto{margin-inline-end:-0.5rem;padding-inline-end:0.5rem;scrollbar-width:none;}`,
     // the names shrink to nothing rather than going, so screen readers still read them
     `${LINK}{padding-inline:0;}`,
     `${LINK} .mantine-Button-label{justify-content:center;font-size:0;}`,
@@ -123,6 +123,7 @@ function railCss(): string[] {
     `${SERVER} > :first-child > *{display:none;}`,
     `${SERVER} > :first-child::before{content:var(--nebula-rail-initials);font-size:0.8125rem;font-weight:600;line-height:1;}`,
     `${SERVER} > :nth-child(2){grid-area:1/1;align-self:end;justify-content:flex-end;width:2.25rem;height:auto;transform:translate(0.25rem,0.25rem);}`,
+    `${SERVER} > :nth-child(2):dir(rtl){transform:translate(-0.25rem,0.25rem);}`,
     `${SERVER} > :nth-child(2) > :not(:first-child){display:none;}`,
     `${SERVER} > :nth-child(2) > :first-child{box-sizing:content-box;padding:1px;border-radius:9999px;background-color:var(--mantine-color-body);}`,
     `${SERVER} > :nth-child(3){grid-area:2/1;flex-direction:column;justify-self:stretch;gap:0.25rem;margin:0;}`,
@@ -155,13 +156,13 @@ function layoutCss(t: NebulaTheme): string[] {
   // core's own inset card, which app.css flattens
   if (t.sidebarLayout === 'floating') {
     css.push(
-      `${SIDEBAR}{margin:0.5rem 0 0.5rem 0.5rem;top:0.5rem;height:calc(100vh - 1rem);border-radius:var(--paper-radius);border-width:1px;}`,
+      `${SIDEBAR}{margin:0.5rem 0;margin-inline-start:0.5rem;top:0.5rem;height:calc(100vh - 1rem);border-radius:var(--paper-radius);border-width:1px;}`,
     );
   }
   // the account moves to the slim bar SidebarShell draws across the content
   if (t.sidebarLayout === 'pill') {
     css.push(
-      `${SIDEBAR}{margin:0.75rem 0 0.75rem 0.75rem;top:0.75rem;height:calc(100vh - 1.5rem);border-radius:1.75rem;border-width:1px;padding:1rem 0.75rem;}`,
+      `${SIDEBAR}{margin:0.75rem 0;margin-inline-start:0.75rem;top:0.75rem;height:calc(100vh - 1.5rem);border-radius:1.75rem;border-width:1px;padding:1rem 0.75rem;}`,
       `${SIDEBAR} #sidebar-account-card{display:none;}`,
     );
   }

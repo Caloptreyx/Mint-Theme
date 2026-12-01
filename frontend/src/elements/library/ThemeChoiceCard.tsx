@@ -31,20 +31,23 @@ export default function ThemeChoiceCard({ requireTwoFactorActivation }: { requir
       // after core's cards, which order themselves up to 60; blurred like them until 2FA is set up
       className={`h-full order-70${requireTwoFactorActivation ? ' blur-xs pointer-events-none select-none' : ''}`}
     >
-      <ChoiceCards
-        label={t('library.choice.label', {})}
-        description={t('library.choice.description', {})}
-        value={value}
-        onChange={setPicked}
-        choices={[
-          { value: '', label: t('library.choice.default', {}), preview: <Swatches theme={site} /> },
-          ...choices.map((choice) => ({
-            value: choice.id,
-            label: choice.name,
-            preview: <Swatches theme={{ ...site, ...choice.theme }} />,
-          })),
-        ]}
-      />
+      {/* TitleCard takes no inert; the radios are what must stop working while locked */}
+      <div inert={requireTwoFactorActivation}>
+        <ChoiceCards
+          label={t('library.choice.label', {})}
+          description={t('library.choice.description', {})}
+          value={value}
+          onChange={setPicked}
+          choices={[
+            { value: '', label: t('library.choice.default', {}), preview: <Swatches theme={site} /> },
+            ...choices.map((choice) => ({
+              value: choice.id,
+              label: choice.name,
+              preview: <Swatches theme={{ ...site, ...choice.theme }} />,
+            })),
+          ]}
+        />
+      </div>
     </TitleCard>
   );
 }

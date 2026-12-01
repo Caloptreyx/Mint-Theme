@@ -8,6 +8,7 @@ use shared::{
 use std::sync::Arc;
 
 mod banner;
+mod boot;
 mod cta;
 mod history;
 mod mail;

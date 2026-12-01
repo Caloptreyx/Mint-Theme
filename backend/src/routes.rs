@@ -94,28 +94,36 @@ struct ThemeResponse {
     version: String,
 }
 
-/// The public route's answer for one stored theme string, built once per saved version.
+/// The public routes' answers for one stored theme string, built once per saved version.
 struct Built {
     stored: compact_str::CompactString,
     etag: String,
     body: axum::body::Bytes,
+    /// `/mint/boot.css` (boot.rs). Its ETag hashes the stylesheet itself, which carries the stored theme, so it
+    /// changes with the theme's version and also when a Mint update changes the stylesheet for the same theme.
+    boot_etag: String,
+    boot: axum::body::Bytes,
 }
 
 static BUILT: RwLock<Option<Arc<Built>>> = RwLock::new(None);
 
 fn build(stored: &str) -> Built {
+    use sha2::Digest;
+
     let version = version(stored);
     let etag = format!("\"{version}\"");
-    let body = serde_json::to_vec(&ThemeResponse {
-        theme: parse(stored),
-        version,
-    })
-    .unwrap_or_else(|_| b"{}".to_vec());
+    let theme = parse(stored);
+    let boot = crate::boot::css(stored, theme.as_ref());
+    let boot_etag = format!("\"{}\"", hex::encode(sha2::Sha256::digest(boot.as_bytes())));
+    let body =
+        serde_json::to_vec(&ThemeResponse { theme, version }).unwrap_or_else(|_| b"{}".to_vec());
 
     Built {
         stored: stored.into(),
         etag,
         body: body.into(),
+        boot_etag,
+        boot: boot.into(),
     }
 }
 
@@ -140,47 +148,74 @@ fn etag_matches(if_none_match: &str, etag: &str) -> bool {
         .any(|tag| tag == "*" || tag.strip_prefix("W/").unwrap_or(tag) == etag)
 }
 
-mod get {
+/// The prebuilt answer for the stored theme: `boot` picks the stylesheet, else the JSON. 304 for a matching
+/// `If-None-Match`; every load revalidates (`no-cache`), so a saved theme shows on the next one.
+async fn answer(
+    state: &shared::GetState,
+    headers: &axum::http::HeaderMap,
+    boot: bool,
+) -> shared::response::ApiResponseResult {
     use axum::{
         body::Body,
-        http::{HeaderMap, StatusCode, header::IF_NONE_MATCH},
+        http::{StatusCode, header::IF_NONE_MATCH},
     };
-    use shared::{
-        GetState,
-        response::{ApiResponse, ApiResponseResult},
+    use shared::response::ApiResponse;
+
+    let settings = state.settings.get().await?;
+    let built = built(
+        settings
+            .find_extension_settings::<crate::settings::ExtensionSettingsData>()
+            .map(|s| s.theme.as_str())
+            .unwrap_or_default(),
+    );
+    drop(settings);
+
+    let (etag, body, content_type) = if boot {
+        (&built.boot_etag, &built.boot, "text/css; charset=utf-8")
+    } else {
+        (&built.etag, &built.body, "application/json")
     };
+    let unchanged = headers
+        .get(IF_NONE_MATCH)
+        .and_then(|value| value.to_str().ok())
+        .is_some_and(|value| etag_matches(value, etag));
+
+    let response = if unchanged {
+        ApiResponse::new(Body::empty()).with_status(StatusCode::NOT_MODIFIED)
+    } else {
+        ApiResponse::new(Body::from(body.clone())).with_header("content-type", content_type)
+    };
+
+    response
+        .with_header("etag", etag)
+        .with_header("cache-control", "no-cache")
+        .ok()
+}
+
+mod get {
+    use axum::http::HeaderMap;
+    use shared::{GetState, response::ApiResponseResult};
 
     #[utoipa::path(get, path = "/", responses(
         (status = OK, body = inline(super::ThemeResponse)),
         (status = NOT_MODIFIED, description = "The If-None-Match version is still current"),
     ))]
     pub async fn route(state: GetState, headers: HeaderMap) -> ApiResponseResult {
-        let settings = state.settings.get().await?;
-        let built = super::built(
-            settings
-                .find_extension_settings::<crate::settings::ExtensionSettingsData>()
-                .map(|s| s.theme.as_str())
-                .unwrap_or_default(),
-        );
-        drop(settings);
+        super::answer(&state, &headers, false).await
+    }
+}
 
-        let unchanged = headers
-            .get(IF_NONE_MATCH)
-            .and_then(|value| value.to_str().ok())
-            .is_some_and(|value| super::etag_matches(value, &built.etag));
+/// The stored theme's first frame (boot.rs), which app.css imports.
+mod boot_css {
+    use axum::http::HeaderMap;
+    use shared::{GetState, response::ApiResponseResult};
 
-        let response = if unchanged {
-            ApiResponse::new(Body::empty()).with_status(StatusCode::NOT_MODIFIED)
-        } else {
-            ApiResponse::new(Body::from(built.body.clone()))
-                .with_header("content-type", "application/json")
-        };
-
-        // every load revalidates, so a saved theme shows on the next one
-        response
-            .with_header("etag", &built.etag)
-            .with_header("cache-control", "no-cache")
-            .ok()
+    #[utoipa::path(get, path = "/", responses(
+        (status = OK, body = String, content_type = "text/css"),
+        (status = NOT_MODIFIED, description = "The If-None-Match stylesheet is still current"),
+    ))]
+    pub async fn route(state: GetState, headers: HeaderMap) -> ApiResponseResult {
+        super::answer(&state, &headers, true).await
     }
 }
 
@@ -298,6 +333,10 @@ mod put {
 pub fn public(state: &State) -> OpenApiRouter<State> {
     OpenApiRouter::new()
         .nest("/theme", OpenApiRouter::new().routes(routes!(get::route)))
+        .nest(
+            "/boot.css",
+            OpenApiRouter::new().routes(routes!(boot_css::route)),
+        )
         .with_state(state.clone())
 }
 
@@ -449,6 +488,25 @@ mod tests {
 
         let empty: serde_json::Value = serde_json::from_slice(&build("").body).unwrap();
         assert_eq!(empty, json!({ "theme": null, "version": "" }));
+    }
+
+    #[test]
+    fn built_boot_stylesheet_follows_the_stored_theme() {
+        let stored = r##"{"background":"#223344"}"##;
+        let built = build(stored);
+        assert_eq!(
+            built.boot,
+            crate::boot::css(stored, parse(stored).as_ref()).into_bytes()
+        );
+        assert!(
+            built
+                .boot
+                .starts_with(b"html:root:not([data-nebula-layout]){")
+        );
+        assert_eq!(built.boot_etag.len(), 66, "a quoted sha256");
+        assert_ne!(built.boot_etag, built.etag);
+        assert_ne!(built.boot_etag, build("").boot_etag);
+        assert_eq!(built.boot_etag, build(stored).boot_etag);
     }
 
     #[test]

@@ -71,7 +71,11 @@
         "retry": "Reintentar",
         "reorder": "Arrastra para reordenar {name}",
         "selectGroup": "Seleccionar todos los servidores de {name}",
-        "limitReached": "Tienes un límite de {max} grupos de servidores."
+        "limitReached": "Tienes un límite de {max} grupos de servidores.",
+        "deleteConfirm": "¿Seguro que quieres eliminar **{group}** de tu cuenta?",
+        "removeConfirm": "¿Quieres eliminar **{server}** de **{group}**?",
+        "full": "Un grupo no puede contener más de {max} servidores.",
+        "servers": "Servidores"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Cambiar banner",
       "removeBanner": "Quitar banner",
       "changeAvatar": "Cambiar avatar",
+      "avatarTitle": "Avatar",
       "bannerFile": "Imagen",
       "bannerHint": "PNG, JPEG, WebP o GIF. Arrástrala para elegir la parte que se muestra. Solo tú la ves.",
       "admin": "Administrador",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Buscar...",
+      "searchServers": "Buscar servidores…",
+      "searchServersUsers": "Buscar servidores y usuarios…",
       "servers": "Servidores",
       "allServers": "Todos los servidores",
       "users": "Usuarios",
@@ -144,7 +151,8 @@
       "switchServer": "Cambiar de servidor"
     },
     "topBar": {
-      "navigation": "Menú principal"
+      "navigation": "Menú principal",
+      "more": "Más"
     },
     "bottomNav": {
       "label": "Navegación móvil",
@@ -160,6 +168,7 @@
       },
       "move": "Mover {name}",
       "moveSection": "Mover la sección {name}",
+      "barEnd": "Encima de esta línea: en la barra inferior",
       "reset": "Restablecer",
       "cancel": "Cancelar",
       "save": "Guardar"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Comandos rápidos",
       "connect": "Conectar",
-      "history": "Historial de recursos"
+      "history": "Historial de recursos",
+      "networkIn": "Red (entrada)",
+      "networkOut": "Red (salida)",
+      "offline": "El servidor está apagado"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "enlaces",
           "dimmed": "texto atenuado",
-          "accentFills": "insignias, casillas e interruptores"
+          "accentFills": "insignias, etiquetas del menú, casillas e interruptores",
+          "placeholder": "marcadores de posición",
+          "inputBorder": "bordes de campos",
+          "focus": "anillo de foco",
+          "buttonLabel": "etiquetas de botones",
+          "badges": "texto de insignias"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Buscar ajustes",
         "clear": "Borrar búsqueda",
-        "empty": "Ningún ajuste coincide con \"{query}\"."
+        "empty": "Ningún ajuste coincide con \"{query}\".",
+        "title": "Resultados de búsqueda",
+        "resultsFor": "Ajustes que coinciden con \"{query}\""
       },
       "device": {
         "desktop": "Escritorio",
@@ -312,11 +331,11 @@
         "emails": "Correos",
         "emailsDescription": "Plantillas de correo de marca opcionales sincronizadas con los colores de tu tema, con vista previa en vivo.",
         "interface": "Comportamiento",
-        "interfaceDescription": "Notificaciones, títulos de página y el editor de archivos en el móvil.",
+        "interfaceDescription": "Títulos de página, el editor de archivos en el móvil y Pure Black.",
         "motion": "Animaciones",
         "motionDescription": "Transiciones de página, entrada de tarjetas, efectos al pasar el cursor y al hacer clic, cómo se abren los diálogos y menús, y la velocidad de todo ello.",
         "components": "Componentes",
-        "componentsDescription": "Cajas, tarjetas de estadísticas y tablas en todo el panel."
+        "componentsDescription": "Cajas, tarjetas de estadísticas, tablas y notificaciones en todo el panel."
       },
       "accent": "Acento",
       "accentDescription": "Botones, enlaces y el elemento de menú activo",
@@ -329,7 +348,8 @@
       "text": "Texto",
       "textDescription": "El texto atenuado y los bordes se mezclan a partir de este",
       "derived": "Derivado de los colores de arriba",
-      "clearColor": "Volver al color derivado",
+      "clearColor": "Devolver {name} al color derivado",
+      "pickColor": "Tomar {name} de la pantalla",
       "group": {
         "accents": "Acentos",
         "surfaces": "Superficies",
@@ -388,6 +408,8 @@
         "opacityDescription": "Por debajo del 100 %, el fondo de la página, o su imagen, se ve a través de las tarjetas y la barra lateral.",
         "glass": "Efecto cristal",
         "glassHint": "Para un aspecto de cristal, pon la opacidad de bloques en torno al 80 % y activa Efecto cristal y Borde de bloques.",
+        "glassOpaque": "Cristal no muestra nada mientras los bloques sean totalmente opacos: baja la opacidad de bloques para ver a través de ellos.",
+        "glassUseOpacity": "Usar {percent}%",
         "glassOff": "Predeterminado",
         "glassOn": "Cristal",
         "border": "Borde de bloques",
@@ -431,6 +453,8 @@
       "eggBanner": "URL de la imagen de banner",
       "eggIcon": "URL de la imagen del icono",
       "layoutDescription": "Arrastra para reordenar, mueve una tarjeta a la otra columna u ocúltala.",
+      "homePhoneOrder": "Tarjetas en vivo primero en móviles",
+      "homePhoneOrderDescription": "Donde las dos columnas se apilan (móviles y ventanas estrechas), muestra la consola y el uso justo después del banner, luego información, red, instalado y los enlaces. Desactivado, las tarjetas mantienen el orden de arriba, primero la columna izquierda.",
       "columnEmpty": "Aún no hay tarjetas aquí.",
       "moveColumn": "Mover a la otra columna",
       "reorderCard": "Reordenar {name}",
@@ -633,7 +657,7 @@
           "glass": "Cristal"
         },
         "height": "Altura de la terminal",
-        "heightDescription": "«Llenar la ventana» extiende la terminal hasta el fondo de la ventana en pantallas anchas; las pantallas estrechas mantienen la altura normal.",
+        "heightDescription": "Rellenar extiende la terminal hasta el fondo de la ventana, por encima de la barra del móvil en teléfonos.",
         "heights": {
           "auto": "Normal",
           "fill": "Llenar la ventana",
@@ -652,7 +676,7 @@
         "lineHeight": "Altura de línea",
         "bannerTitle": "Banner",
         "banner": "Estilo del banner",
-        "bannerDescription": "El componente banner: el banner de Inicio con estadísticas en vivo, una sola fila o una línea de estado delgada.",
+        "bannerDescription": "El componente de banner: el banner de Home con estadísticas en vivo, una fila o una línea de estado delgada. En móviles el banner completo omite sus estadísticas y la altura de la imagen para que la terminal siga a la vista.",
         "banners": {
           "full": "Completo",
           "compact": "Compacto",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Efecto al pasar el cursor",
+        "linkStyle": "Estilo de los enlaces del menú",
         "hoverDescription": "Cómo se ven los enlaces del menú bajo el cursor y mientras su página está abierta. Pasa el cursor por un recuadro para ver ambos.",
         "hovers": {
           "default": "Predeterminado",
@@ -788,6 +812,14 @@
         "reset": "Volver al orden del panel"
       },
       "previewZoom": "Escalado al {percent}% ({width}px)",
+      "live": {
+        "chip": "Panel en vivo",
+        "chipDescription": "La vista previa es tu panel real, con tu sesión iniciada. Los botones de encendido y los comandos piden confirmación y luego se ejecutan de verdad.",
+        "confirmTitle": "¿Ejecutar esto en el panel en vivo?",
+        "confirmPower": "La vista previa es tu panel real: {action} llega de verdad al servidor.",
+        "confirmCommand": "La vista previa es tu panel real: el comando \"{command}\" llega de verdad al servidor.",
+        "confirm": "Ejecutar"
+      },
       "collapseNav": "Ocultar menú de secciones",
       "expandNav": "Mostrar menú de secciones",
       "expandPreview": "Ampliar vista previa",
@@ -861,7 +893,10 @@
       "delete": "Eliminar",
       "deleteTitle": "Eliminar preajuste",
       "deleteConfirm": "¿Eliminar {name}? Los usuarios que lo eligieron volverán al predeterminado del panel.",
-      "users": "Los usuarios pueden elegirlo",
+      "actionsFor": "Acciones para {name}",
+      "offer": "Ofrecer a los usuarios",
+      "stopOffering": "Dejar de ofrecer a los usuarios",
+      "offered": "Ofrecido a los usuarios",
       "apply": "Aplicar {name}",
       "overwrite": "Guardar borrador en este preajuste",
       "overwriteTitle": "Guardar borrador en preajuste",
@@ -892,7 +927,11 @@
       "kindColours": "Colores",
       "kindFull": "Estilo completo",
       "offeredCount": "{count} ofrecidos a usuarios",
-      "saveBehaviorHint": "Al hacer clic en un ajuste preestablecido se actualiza el borrador; las opciones de usuario se guardan al instante."
+      "saveBehaviorHint": "Al hacer clic en un ajuste preestablecido se actualiza el borrador. Ofrecerlo a los usuarios, desde su menú, se guarda al instante.",
+      "includeLayout": "Incluir el diseño de navegación",
+      "includeLayoutDescription": "Desactivado conserva el diseño de la barra lateral del borrador, el dock, la navegación móvil, la búsqueda, el estilo de los enlaces del menú y las secciones del menú.",
+      "applied": "{name} aplicado. Cambiado: {sections}.",
+      "appliedNothing": "{name} aplicado. No ha cambiado nada."
     },
     "share": {
       "copyCode": "Copiar código para compartir",

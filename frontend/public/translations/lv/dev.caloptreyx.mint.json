@@ -71,7 +71,11 @@
         "retry": "Mēģināt vēlreiz",
         "reorder": "Velc, lai pārkārtotu {name}",
         "selectGroup": "Atlasīt visus serverus grupā {name}",
-        "limitReached": "Jūs varat izveidot ne vairāk kā {max} serveru grupas."
+        "limitReached": "Jūs varat izveidot ne vairāk kā {max} serveru grupas.",
+        "deleteConfirm": "Vai tiešām vēlies dzēst **{group}** no sava konta?",
+        "removeConfirm": "Vai tiešām vēlies noņemt **{server}** no **{group}**?",
+        "full": "Grupā nevar būt vairāk par {max} serveriem.",
+        "servers": "Serveri"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Mainīt reklāmkarogu",
       "removeBanner": "Noņemt reklāmkarogu",
       "changeAvatar": "Mainīt avataru",
+      "avatarTitle": "Avatārs",
       "bannerFile": "Attēls",
       "bannerHint": "PNG, JPEG, WebP vai GIF. Velciet to, lai izvēlētos redzamo daļu. To redzat tikai jūs.",
       "admin": "Administrators",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Meklēt...",
+      "searchServers": "Meklēt serverus…",
+      "searchServersUsers": "Meklēt serverus un lietotājus…",
       "servers": "Serveri",
       "allServers": "Visi serveri",
       "users": "Lietotāji",
@@ -144,7 +151,8 @@
       "switchServer": "Pārslēgt serveri"
     },
     "topBar": {
-      "navigation": "Galvenā izvēlne"
+      "navigation": "Galvenā izvēlne",
+      "more": "Vairāk"
     },
     "bottomNav": {
       "label": "Tālruņa navigācija",
@@ -160,6 +168,7 @@
       },
       "move": "Pārvietot {name}",
       "moveSection": "Pārvietot sadaļu {name}",
+      "barEnd": "Virs šīs līnijas: apakšējā joslā",
       "reset": "Atiestatīt",
       "cancel": "Atcelt",
       "save": "Saglabāt"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Ātrās komandas",
       "connect": "Savienot",
-      "history": "Resursu vēsture"
+      "history": "Resursu vēsture",
+      "networkIn": "Tīkls (ienākošais)",
+      "networkOut": "Tīkls (izejošais)",
+      "offline": "Serveris ir bezsaistē"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "saites",
           "dimmed": "blāvs teksts",
-          "accentFills": "žetoni, izvēles rūtiņas un slēdži"
+          "accentFills": "žetoni, izvēlnes etiķetes, izvēles rūtiņas un slēdži",
+          "placeholder": "vietturi",
+          "inputBorder": "ievades lauku apmales",
+          "focus": "fokusa gredzens",
+          "buttonLabel": "pogu teksti",
+          "badges": "žetonu teksts"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Meklēt iestatījumos",
         "clear": "Notīrīt meklēšanu",
-        "empty": "Neviens iestatījums neatbilst “{query}”."
+        "empty": "Neviens iestatījums neatbilst “{query}”.",
+        "title": "Meklēšanas rezultāti",
+        "resultsFor": "Iestatījumi, kas atbilst “{query}”"
       },
       "device": {
         "desktop": "Dators",
@@ -312,11 +331,11 @@
         "emails": "E-pasti",
         "emailsDescription": "Neobligātas zīmola e-pasta veidnes, sinhronizētas ar jūsu tēmas krāsām, ar tiešo priekšskatījumu.",
         "interface": "Uzvedība",
-        "interfaceDescription": "Paziņojumi, lapu virsraksti un failu redaktors tālrunī.",
+        "interfaceDescription": "Lapu virsraksti, failu redaktors tālrunī un Pure Black.",
         "motion": "Animācijas",
         "motionDescription": "Lapu pārejas, kartīšu parādīšanās, uzvirzīšanas un klikšķa efekti, kā atveras dialogi un izvēlnes, un tā visa ātrums.",
         "components": "Komponenti",
-        "componentsDescription": "Bloki, statistikas kartītes un tabulas visā panelī."
+        "componentsDescription": "Kastes, statistikas kartītes, tabulas un paziņojumi visā panelī."
       },
       "accent": "Akcents",
       "accentDescription": "Pogas, saites un aktīvais izvēlnes vienums",
@@ -329,7 +348,8 @@
       "text": "Teksts",
       "textDescription": "No šī tiek jaukts blāvais teksts un apmales",
       "derived": "Atvasināts no augstāk norādītajām krāsām",
-      "clearColor": "Atpakaļ uz atvasināto krāsu",
+      "clearColor": "Atiestatīt {name} uz atvasināto krāsu",
+      "pickColor": "Paņemt {name} no ekrāna",
       "group": {
         "accents": "Akcenti",
         "surfaces": "Virsmas",
@@ -388,6 +408,8 @@
         "opacityDescription": "Zem 100% lapas fons vai tā attēls spīd cauri kartītēm un sānjoslai.",
         "glass": "Stikla efekts",
         "glassHint": "Stikla izskatam iestatiet bloku necaurredzamību aptuveni 80% un ieslēdziet Stikla efekts un Bloka apmale.",
+        "glassOpaque": "Stikla efekts neko nerāda, kamēr bloki ir pilnīgi necaurredzami: samazini bloku necaurredzamību, lai redzētu tiem cauri.",
+        "glassUseOpacity": "Izmantot {percent}%",
         "glassOff": "Noklusējums",
         "glassOn": "Stikla",
         "border": "Bloka apmale",
@@ -431,6 +453,8 @@
       "eggBanner": "Reklāmkaroga attēla URL",
       "eggIcon": "Ikonas attēla URL",
       "layoutDescription": "Velciet, lai mainītu secību, pārvietotu kartīti uz otru kolonnu vai paslēptu to.",
+      "homePhoneOrder": "Tiešsaistes kartītes vispirms tālrunī",
+      "homePhoneOrderDescription": "Kur abas kolonnas sakrājas viena zem otras (tālruņi un šauri logi), rāda konsoli un lietojumu uzreiz pēc baneru, tad informāciju, tīklu, instalēto un saites. Izslēgts — kartītes saglabā augstāk norādīto secību, kreisā kolonna vispirms.",
       "columnEmpty": "Šeit vēl nav kartīšu.",
       "moveColumn": "Pārvietot uz otru kolonnu",
       "reorderCard": "Pārkārtot {name}",
@@ -633,7 +657,7 @@
           "glass": "Stikls"
         },
         "height": "Termināļa augstums",
-        "heightDescription": "Loga aizpildīšana izstiepj termināli līdz loga apakšai platos ekrānos; šauri ekrāni saglabā parasto augstumu.",
+        "heightDescription": "Aizpildīt izstiepj termināli līdz loga apakšai, tālruņos virs tālruņa joslas.",
         "heights": {
           "auto": "Normāls",
           "fill": "Aizpildīt logu",
@@ -652,7 +676,7 @@
         "lineHeight": "Rindas augstums",
         "bannerTitle": "Reklāmkarogs",
         "banner": "Reklāmkaroga stils",
-        "bannerDescription": "Reklāmkaroga komponents: sākumlapas reklāmkarogs ar tiešraides statistiku, viena rinda vai šaura statusa josla.",
+        "bannerDescription": "Banera komponents: Home baneris ar tiešsaistes statistiku, viena rinda vai šaura statusa līnija. Tālruņos pilnais baneris atmet statistiku un attēla augstumu, lai terminālis paliktu redzams.",
         "banners": {
           "full": "Pilns",
           "compact": "Kompakts",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Kursora efekts",
+        "linkStyle": "Izvēlnes saišu stils",
         "hoverDescription": "Kā izvēlnes saites izskatās zem kursora un kamēr to lapa ir atvērta. Novietojiet kursoru virs flīzes, lai redzētu abus.",
         "hovers": {
           "default": "Noklusējums",
@@ -788,6 +812,14 @@
         "reset": "Atpakaļ uz paneļa secību"
       },
       "previewZoom": "Mērogots uz {percent}% ({width}px)",
+      "live": {
+        "chip": "Tiešsaistes panelis",
+        "chipDescription": "Priekšskatījums ir tavs īstais panelis, kurā esi pierakstījies. Barošanas pogas un komandas tajā vispirms jautā, pēc tam tiešām izpildās.",
+        "confirmTitle": "Izpildīt to tiešsaistes panelī?",
+        "confirmPower": "Priekšskatījums ir tavs īstais panelis: {action} tiešām nonāk serverī.",
+        "confirmCommand": "Priekšskatījums ir tavs īstais panelis: komanda “{command}” tiešām nonāk serverī.",
+        "confirm": "Izpildīt"
+      },
       "collapseNav": "Paslēpt sadaļu izvēlni",
       "expandNav": "Rādīt sadaļu izvēlni",
       "expandPreview": "Paplašināt priekšskatījumu",
@@ -861,7 +893,10 @@
       "delete": "Dzēst",
       "deleteTitle": "Dzēst sagatavi",
       "deleteConfirm": "Dzēst {name}? Lietotāji, kas to izvēlējās, atgriezīsies pie paneļa noklusējuma.",
-      "users": "Lietotāji var šo izvēlēties",
+      "actionsFor": "Darbības: {name}",
+      "offer": "Piedāvāt lietotājiem",
+      "stopOffering": "Pārtraukt piedāvāt lietotājiem",
+      "offered": "Piedāvāts lietotājiem",
       "apply": "Lietot {name}",
       "overwrite": "Saglabāt melnrakstu šajā sagatavē",
       "overwriteTitle": "Saglabāt melnrakstu sagatavē",
@@ -892,7 +927,11 @@
       "kindColours": "Krāsas",
       "kindFull": "Pilns stils",
       "offeredCount": "{count} pieejami lietotājiem",
-      "saveBehaviorHint": "Noklikšķinot uz sagataves, tiek atjaunināts melnraksts; lietotāju izvēles slēdži tiek saglabāti uzreiz."
+      "saveBehaviorHint": "Noklikšķinot uz sagataves, tiek atjaunināts melnraksts. Tās piedāvāšana lietotājiem tās izvēlnē tiek saglabāta uzreiz.",
+      "includeLayout": "Iekļaut navigācijas izkārtojumu",
+      "includeLayoutDescription": "Izslēgts saglabā melnraksta sānjoslas izkārtojumu, doku, tālruņa navigāciju, meklēšanu, izvēlnes saišu stilu un izvēlnes sadaļas.",
+      "applied": "{name} lietots. Mainīts: {sections}.",
+      "appliedNothing": "{name} lietots. Nekas nemainījās."
     },
     "share": {
       "copyCode": "Kopēt kopīgošanas kodu",

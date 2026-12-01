@@ -1,6 +1,7 @@
 // normalizeTheme() is the security boundary between operator supplied JSON and a stylesheet served to
 // every visitor. Run with `node --test "tests/*.test.ts"` (Node 24 strips the types; theme.ts has no imports).
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { contrastRatio, derivedColors, surfaceShades } from '../frontend/src/lib/color.ts';
 import { contrastIssues, MIN_TEXT_CONTRAST, MIN_UI_CONTRAST } from '../frontend/src/lib/contrast.ts';
@@ -21,6 +22,7 @@ import {
   DOCK_POSITIONS,
   FONTS,
   HOME_CARDS,
+  HOME_PHONE_ORDERS,
   MAX_ARTICLES,
   MAX_SUPPORT_LINKS,
   MONO_FONTS,
@@ -400,6 +402,22 @@ describe('layout', () => {
   });
 });
 
+describe('home phone order', () => {
+  test('defaults to the smart order, so older saved themes get it', () => {
+    assert.equal(DEFAULT_THEME.homePhoneOrder, 'smart');
+    assert.equal(normalizeTheme({}).homePhoneOrder, 'smart');
+  });
+
+  test('keeps every known order and falls back for anything else', () => {
+    for (const order of HOME_PHONE_ORDERS) assert.equal(normalizeTheme({ homePhoneOrder: order }).homePhoneOrder, order);
+    const saved = normalizeTheme({ homePhoneOrder: 'saved' });
+    for (const bad of ['', 'Smart', 'toString', 1, null, {}]) {
+      assert.equal(normalizeTheme({ homePhoneOrder: bad }).homePhoneOrder, 'smart');
+      assert.equal(normalizeTheme({ homePhoneOrder: bad }, saved).homePhoneOrder, 'saved');
+    }
+  });
+});
+
 describe('console layout', () => {
   const empty = { top: [], left: [], right: [], bottom: [] };
 
@@ -639,9 +657,35 @@ describe('blocks and elements', () => {
     // Mantine already nudges pressed buttons 1px down
     assert.equal(DEFAULT_THEME.clickEffect, 'drop');
     const css = buildCss(DEFAULT_THEME);
-    for (const marker of ['mantine-Card-root', 'mantine-Paper-root', 'backdrop-filter', 'mantine-Input-wrapper', 'mantine-active']) {
+    for (const marker of ['mantine-Card-root', 'mantine-Paper-root', 'backdrop-filter', 'mantine-active']) {
       assert.equal(css.includes(marker), false, marker);
     }
+  });
+
+  test('inputs get their own 3:1 border unless input borders are off; card hairlines stay soft', () => {
+    const INPUT_BD = '.mantine-Input-wrapper[data-variant="default"]:not([data-error],[data-success]){--input-bd:var(--nebula-input-border);}';
+    assert.ok(buildCss(DEFAULT_THEME).includes(INPUT_BD));
+    assert.equal(buildCss({ ...DEFAULT_THEME, inputBorder: false }).includes(INPUT_BD), false);
+    for (const t of [DEFAULT_THEME, ...PRESETS.map((p) => normalizeTheme({ ...DEFAULT_THEME, ...p.theme }))]) {
+      const css = buildCss(t);
+      const value = (scheme: string, key: string) =>
+        css.match(new RegExp(`html:root\\[data-mantine-color-scheme="${scheme}"\\]\\{[^}]*${key}:(#[0-9a-f]{6});`))?.[1] as string;
+      const light = derivedColors(t);
+      for (const [scheme, card, page] of [
+        ['dark', t.surface, t.background],
+        ['light', light.lightSurface, light.lightBackground],
+      ]) {
+        const border = value(scheme, '--nebula-input-border');
+        assert.ok(contrastRatio(border, card) >= MIN_UI_CONTRAST && contrastRatio(border, page) >= MIN_UI_CONTRAST, `${scheme} ${border}`);
+        // placeholders are text
+        assert.ok(contrastRatio(value(scheme, '--mantine-color-placeholder'), card) >= MIN_TEXT_CONTRAST, scheme);
+      }
+      // the hairline is the soft dark-4, or the set `line`
+      assert.equal(value('dark', '--mantine-color-default-border'), t.line || surfaceShades(t)[4]);
+    }
+    // a custom faint text and hairline win over the derived placeholder and input border
+    const custom = buildCss(normalizeTheme({ textFaint: '#123456', line: '#654321' }));
+    assert.match(custom, /scheme="dark"\]\{[^}]*--mantine-color-placeholder:#123456;[^}]*--nebula-input-border:#654321;/);
   });
 
   for (const field of ['glass', 'blockBorder', 'inputBorder'] as const) {
@@ -768,23 +812,36 @@ describe('toasts, page transitions and page titles', () => {
     assert.match(css, new RegExp(`${TOAST}\\{[^}]*backdrop-filter:blur`));
     // every Notification rule sits under the toast stack, so server page notices keep core's look
     assert.equal(css.split('.mantine-Notification-root').length - 1, css.split('.fixed.z-999 .mantine-Notification-root').length - 1);
-    for (const tone of ['green', 'red', 'yellow']) {
-      assert.match(css, new RegExp(`${TOAST}\\[data-nebula-tone="${tone}"\\]::before\\{background-image:url\\("data:image/svg\\+xml,`));
+    for (const tone of ['green', 'red', 'yellow', 'teal']) {
+      for (const scheme of ['dark', 'light']) {
+        assert.match(
+          css,
+          new RegExp(`html:root\\[data-mantine-color-scheme="${scheme}"\\] \\.fixed\\.z-999 \\.mantine-Notification-root\\[data-nebula-tone="${tone}"\\]::before\\{background-image:url\\("data:image/svg\\+xml,`),
+        );
+      }
     }
-    // white on the default green and red, dark on the default yellow
-    assert.match(css, /tone="green"\]::before\{[^}]*stroke='%23ffffff'/);
-    assert.match(css, /tone="red"\]::before\{[^}]*stroke='%23ffffff'/);
-    assert.match(css, /tone="yellow"\]::before\{[^}]*stroke='%23111111'/);
+    // the glyph is whichever of white and near black reads better on the tile that scheme paints: core's green-8
+    // and Mantine's light green-6 both take the dark one (white was 2.36:1 on the light tile), red-8 white
+    const glyph = (scheme: string, tone: string) =>
+      css.match(new RegExp(`scheme="${scheme}"\\] [^{]*tone="${tone}"\\]::before\\{[^}]*stroke='%23(\\w+)'`))?.[1];
+    assert.equal(glyph('light', 'green'), '111111');
+    assert.equal(glyph('dark', 'green'), '111111');
+    assert.equal(glyph('dark', 'red'), 'ffffff');
+    assert.equal(glyph('light', 'yellow'), '111111');
+    // an untoned toast is the accent, so its glyph is the text on accent (derived dark on Mint's)
+    assert.match(css, /Notification-root::before\{[^}]*stroke='%230b1314'/);
     // progress toasts never time out, so only the others count down, and never under reduced motion
     assert.match(css, new RegExp(`${TOAST}:not\\(:has\\(\\.mantine-Progress-root\\)\\)::after\\{[^}]*animation:nebula-toast-countdown 7500ms linear forwards;`));
     assert.match(css, new RegExp(`@media \\(prefers-reduced-motion:reduce\\)\\{${TOAST}::after\\{display:none;\\}\\}`));
     assert.ok(braces(css));
   });
 
-  test('the glyph follows a custom status colour it sits on', () => {
+  test('the glyph follows a custom status colour it sits on, in both schemes', () => {
     const css = buildCss(normalizeTheme({ toastStyle: 'glassy', success: '#b4f2dc', warning: '#7a4a00' }));
-    assert.match(css, /tone="green"\]::before\{[^}]*stroke='%23111111'/);
-    assert.match(css, /tone="yellow"\]::before\{[^}]*stroke='%23ffffff'/);
+    for (const scheme of ['dark', 'light']) {
+      assert.match(css, new RegExp(`scheme="${scheme}"\\] [^{]*tone="green"\\]::before\\{[^}]*stroke='%23111111'`));
+      assert.match(css, new RegExp(`scheme="${scheme}"\\] [^{]*tone="yellow"\\]::before\\{[^}]*stroke='%23ffffff'`));
+    }
   });
 
   test('each page transition animates the entering page briefly, only without reduced motion', () => {
@@ -797,7 +854,7 @@ describe('toasts, page transitions and page titles', () => {
       const { keyframes, ms, easing } = PAGE_ANIMATIONS[transition];
       assert.ok(ms >= 150 && ms <= 250, `${transition} runs ${ms}ms`);
       // the page's own elements move, not the column: a transform there would pin fixed pages to it
-      const rule = `@media (prefers-reduced-motion:no-preference){html:root [data-nebula-page-enter] > *{animation:${keyframes} ${ms}ms ${easing};}}`;
+      const rule = `@media (prefers-reduced-motion:no-preference){html:root:not([data-animations='off']) [data-nebula-page-enter] > *{animation:${keyframes} ${ms}ms ${easing};}}`;
       assert.ok(css.includes(rule), transition);
       // nothing may be held after the animation ends: xterm measures the page and the editor is fixed
       assert.equal(/forwards|both/.test(rule), false);
@@ -807,9 +864,10 @@ describe('toasts, page transitions and page titles', () => {
 
   test('without page titles only the Files heading is hidden, not the buttons in its row', () => {
     const css = buildCss(normalizeTheme({ pageTitles: false }));
+    // the backup browsing header (panel 1.3.0+) nests its title in a div
     assert.ok(
       css.includes(
-        'html:root [data-file-manager-page] > .mantine-Group-root > .mantine-Group-root > .mantine-Title-root{display:none;}',
+        'html:root [data-file-manager-page] > .mantine-Group-root > .mantine-Group-root > .mantine-Title-root,html:root [data-file-manager-page] > .mantine-Group-root > div > .mantine-Group-root > .mantine-Title-root{display:none;}',
       ),
     );
     assert.equal(css.split('display:none').length - 1, 1);
@@ -1343,7 +1401,7 @@ describe('dashboard layout and dock position', () => {
     const floating = laid('floating');
     assert.ok(
       floating.includes(
-        `${SIDEBAR}{margin:0.5rem 0 0.5rem 0.5rem;top:0.5rem;height:calc(100vh - 1rem);border-radius:var(--paper-radius);border-width:1px;}`,
+        `${SIDEBAR}{margin:0.5rem 0;margin-inline-start:0.5rem;top:0.5rem;height:calc(100vh - 1rem);border-radius:var(--paper-radius);border-width:1px;}`,
       ),
     );
     assert.equal(floating.includes('#sidebar-account-card'), false);
@@ -1451,20 +1509,34 @@ describe('contrast warnings', () => {
     // #3355aa itself is 2.76:1 on the default surface, its link shade 4.82:1
     assert.ok(!pairs({ accent: '#3355aa' }).includes('accent/surface/links/4.5'));
     assert.ok(pairs({ accent: '#2a4a8a' }).includes('accent/surface/links/4.5'));
-    // light mode pulls the link shade toward the ink until it reads, so it only fails when the ink does
-    assert.ok(!pairs({ accent: '#ffff00' }).includes('accent/lightSurface/links/4.5'));
-    assert.ok(pairs({ accent: '#ffff00', lightText: '#eeeeee' }).includes('accent/lightSurface/links/4.5'));
+    // light mode pulls the link shade toward the ink until it reads on the card and the page, so it only fails
+    // when the ink does, which the ink's own pair reports
+    assert.ok(!pairs({ accent: '#ffff00' }).some((p) => p.startsWith('accent/light')));
+    const faintInk = pairs({ accent: '#ffff00', lightText: '#eeeeee' });
+    assert.ok(faintInk.includes('lightText/lightSurface//4.5') && !faintInk.some((p) => p.startsWith('accent/light')));
   });
 
-  test('light mode checks its own text, surface, background, dimmed text and links', () => {
+  test('light mode checks its own text, surface, background, and what it derives from its text', () => {
+    // a derived colour that falls back to the ink is reported once, as the ink's own pair
     assert.deepEqual(pairs({ lightText: '#aaaaaa', lightSurface: '#ffffff', lightBackground: '#ffffff' }), [
       'lightText/lightBackground//4.5',
       'lightText/lightSurface//4.5',
-      'lightText/lightSurface/dimmed/4.5',
-      'accent/lightSurface/links/4.5',
+      'buttonColor/lightSurface/buttonLabel/4.5',
     ]);
-    // dimmed text is a mix toward the surface, so it fails before the text does
-    assert.deepEqual(pairs({ lightText: '#595959', lightSurface: '#ffffff' }), ['lightText/lightSurface/dimmed/4.5']);
+    // dimmed text, placeholders, links, focus and status inks are pulled toward the ink until they read on both
+    // the card and the page, so a readable ink leaves none of them failing
+    assert.deepEqual(pairs({ lightText: '#595959', lightSurface: '#ffffff' }), ['buttonColor/lightSurface/buttonLabel/4.5']);
+    assert.deepEqual(pairs({ lightText: '#000000', lightSurface: '#ffffff', lightBackground: '#ffffff' }), []);
+  });
+
+  test('placeholders, input borders, focus and status colours are checked as painted', () => {
+    assert.deepEqual(pairs({ textFaint: '#333333' }), ['textFaint/surface//4.5']);
+    assert.deepEqual(pairs({ line: '#1a2a2a' }), ['line/surface/inputBorder/3', 'line/background/inputBorder/3']);
+    assert.deepEqual(pairs({ surfaceRaised: '#808080' }), ['textMuted/surfaceRaised//4.5']);
+    // a set status colour is checked in its dark text shade
+    assert.deepEqual(pairs({ danger: '#3a0000' }), ['danger/surface//4.5']);
+    // a grey accent on a grey card: the focus ring is pulled toward the text until it shows
+    assert.deepEqual(pairs({ accent: '#3a3a3a', surface: '#333333', background: '#333333', text: '#ffffff' }).filter((p) => p.includes('focus')), []);
   });
 
   test('button text is checked on solid buttons against the button colour, on the others against their fill', () => {
@@ -1472,39 +1544,30 @@ describe('contrast warnings', () => {
       'buttonText/buttonColor//4.5',
     ]);
     assert.deepEqual(pairs({ buttonStyle: 'filled', buttonText: '#000000', buttonColor: '#ffff00' }), []);
-    // derived: the text on accent, white while empty
-    assert.deepEqual(pairs({ buttonStyle: 'filled', accent: '#1e88c7' }), ['buttonText/buttonColor//4.5']);
-    // `buttonText` overrides the tinted label too: dark grey on a 22% tint of the accent over a dark card
+    // derived: the text on accent, which picks an ink that reads while empty
+    assert.deepEqual(pairs({ buttonStyle: 'filled', accent: '#1e88c7' }), []);
+    // `buttonText` overrides the tinted label too: dark grey on a 34% tint of the accent over a dark card
     assert.deepEqual(pairs({ buttonText: '#2a2a2a' }), ['buttonText/surface//4.5']);
-    // white on a 22% tint of yellow reads on the dark card, not on light mode's near white one
+    // white on a 34% tint of yellow reads on the dark card, not on light mode's near white one
     assert.deepEqual(pairs({ buttonText: '#ffffff', buttonColor: '#ffff00' }), ['buttonText/lightSurface//4.5']);
     // outline buttons have no fill: the card itself
     assert.deepEqual(pairs({ buttonStyle: 'outline', buttonText: '#000000' }), ['buttonText/surface//4.5']);
     assert.deepEqual(pairs({ buttonStyle: 'glass', buttonText: '#2a2a2a' }), ['buttonText/surface//4.5']);
-    // without `buttonText` the other styles tint the label toward the page's ink
-    assert.deepEqual(pairs({ buttonStyle: 'outline', buttonColor: '#ffff00' }), []);
+    // without `buttonText` the other styles mix the label from the button colour and the scheme's ink, which a
+    // bright colour leaves faint on light mode's card
+    assert.deepEqual(pairs({ buttonStyle: 'outline', buttonColor: '#ffff00' }), ['buttonColor/lightSurface/buttonLabel/4.5']);
+    assert.deepEqual(pairs({ buttonStyle: 'glass' }), ['buttonColor/lightSurface/buttonLabel/4.5']);
+    assert.deepEqual(pairs({ buttonStyle: 'glass', accent: '#3b6cde' }), []);
   });
 
-  test('text on accent is always checked at 3:1 for the accent fills, at 4.5:1 too under a solid menu style', () => {
-    // #2fbf8f derives white text on accent, 2.34:1
-    assert.deepEqual(pairs({ accent: '#2fbf8f' }), [`textOnAccent/accent/accentFills/${MIN_UI_CONTRAST}`]);
-    assert.deepEqual(pairs({ accent: '#2fbf8f', navHover: 'filledSecondary' }), [
-      `textOnAccent/accent/accentFills/${MIN_UI_CONTRAST}`,
-    ]);
-    for (const navHover of ['filled', 'pill'] as const) {
-      assert.deepEqual(pairs({ accent: '#2fbf8f', navHover }), [
-        `textOnAccent/accent/accentFills/${MIN_UI_CONTRAST}`,
-        `textOnAccent/accent//${MIN_TEXT_CONTRAST}`,
-      ]);
+  test('text on accent is checked at 4.5:1 (badges are small text), and only when set: empty derives a readable ink', () => {
+    // white on #2fbf8f is 2.34:1, the derived ink is the theme's dark surface
+    assert.deepEqual(pairs({ accent: '#2fbf8f', textOnAccent: '#ffffff' }), [`textOnAccent/accent/accentFills/${MIN_TEXT_CONTRAST}`]);
+    for (const navHover of ['default', 'filled', 'pill', 'iconPill'] as const) {
+      assert.deepEqual(pairs({ accent: '#2fbf8f', navHover }), [], navHover);
     }
-    // 'iconPill' paints only an icon on it, which the 3:1 check covers
-    assert.deepEqual(pairs({ accent: '#2fbf8f', navHover: 'iconPill' }), [
-      `textOnAccent/accent/accentFills/${MIN_UI_CONTRAST}`,
-    ]);
-    // 3.89:1 is enough for badges and icons but not for a menu label
-    assert.deepEqual(pairs({}), []);
-    assert.deepEqual(pairs({ navHover: 'pill' }), [`textOnAccent/accent//${MIN_TEXT_CONTRAST}`]);
-    assert.deepEqual(pairs({ navHover: 'iconPill' }), []);
+    // 3.89:1 used to pass as a mark; badges need 4.5
+    assert.deepEqual(pairs({ accent: '#1e88c7', textOnAccent: '#ffffff' }), [`textOnAccent/accent/accentFills/${MIN_TEXT_CONTRAST}`]);
     assert.deepEqual(pairs({ accent: '#2fbf8f', textOnAccent: '#000000', navHover: 'pill' }), []);
   });
 
@@ -1593,10 +1656,18 @@ describe('status and chart colours', () => {
     }
   });
 
-  test('unset colours emit nothing, leaving core and Mantine theirs', () => {
+  test('unset colours emit nothing in dark mode; light mode only makes their text inks read', () => {
     const plain = buildCss(DEFAULT_THEME);
-    assert.equal(/--mantine-color-(green|yellow|red)-|--chart-series-2|--color-server-status-/.test(plain), false);
+    assert.equal(/--chart-series-2|--color-server-status-/.test(plain), false);
     assert.equal(/--mantine-color-gray-(filled|light|outline|text)/.test(plain), false);
+    assert.equal([...block(plain).keys(), ...block(plain, 'dark').keys()].some((k) => /-(green|yellow|red)-/.test(k)), false);
+    const light = [...block(plain, 'light').keys()].filter((k) => /-(green|yellow|red)-/.test(k));
+    assert.deepEqual(light.sort(), ['green', 'red', 'yellow'].flatMap((c) => [`--mantine-color-${c}-light-color`, `--mantine-color-${c}-text`]).sort());
+    // Mantine's light yellow text was 1.8:1 on Mint's surface
+    const surface = derivedColors(DEFAULT_THEME).lightSurface;
+    for (const key of light) {
+      assert.ok(contrastRatio(block(plain, 'light').get(key) as string, surface) >= MIN_TEXT_CONTRAST, key);
+    }
   });
 });
 
@@ -1772,17 +1843,32 @@ describe('light mode leftovers and text on accent', () => {
   const schemeBlock = (css: string, scheme: 'dark' | 'light') =>
     rules(css, `html:root[data-mantine-color-scheme="${scheme}"]`).find((r) => r.startsWith(`html:root[data-mantine-color-scheme="${scheme}"]{`)) ?? '';
 
-  test("empty text on accent keeps core's white on every accent fill, and the editor shows white", () => {
+  test("empty text on accent keeps core's white where it reads at 4.5:1, else paints the theme's dark ink", () => {
+    const markers = ['--mantine-primary-color-contrast', '--button-color', '--badge-color', '--ai-color'];
+    // white reads on a deep blue: nothing emitted, core's white stays
+    const deep = normalizeTheme({ accent: '#1a5fa0' });
+    for (const marker of markers) assert.equal(buildCss(deep).includes(marker), false, marker);
+    assert.equal(derivedColors(deep).textOnAccent, '#ffffff');
+    // Mint's green: white is 2.34:1, so its darkest base colour goes on every accent fill in both schemes
     const css = buildCss(DEFAULT_THEME);
-    for (const marker of ['--mantine-primary-color-contrast', '--button-color', '--badge-color', '--ai-color']) {
-      assert.equal(css.includes(marker), false, marker);
+    for (const scheme of ['dark', 'light'] as const) {
+      assert.match(schemeBlock(css, scheme), /--mantine-primary-color-contrast:#0b1314;/, scheme);
     }
-    // a bright accent used to claim dark text that core never painted
-    for (const accent of ['#1e88c7', '#ffff00', '#8fe3c8']) {
-      const t = normalizeTheme({ accent });
-      assert.equal(derivedColors(t).textOnAccent, '#ffffff', accent);
-      assert.equal(derivedColors(t).buttonText, '#ffffff', accent);
+    for (const marker of ['--button-color:#0b1314!important', '--badge-color:#0b1314!important', '--ai-color:#0b1314!important']) {
+      assert.ok(css.includes(marker), marker);
     }
+    assert.equal(derivedColors(DEFAULT_THEME).textOnAccent, '#0b1314');
+    // the old default blue (3.89:1 with white) takes the dark ink too, which reads at 4.5:1
+    const blue = normalizeTheme({ accent: '#1e88c7', background: '#16122a', surface: '#110b21' });
+    assert.equal(derivedColors(blue).textOnAccent, '#110b21');
+    assert.ok(contrastRatio('#110b21', '#1e88c7') >= MIN_TEXT_CONTRAST);
+    // a light background has no dark ink of its own: black
+    assert.equal(derivedColors(normalizeTheme({ accent: '#ffff00', background: '#eeeeee', surface: '#dddddd' })).textOnAccent, '#000000');
+    // buttons and action icons take the ink of the button colour, which repaints them
+    const button = buildCss(normalizeTheme({ accent: '#1a5fa0', buttonColor: '#ffe066' }));
+    assert.ok(button.includes('--button-color:#0b1314!important'));
+    assert.equal(button.includes('--badge-color'), false);
+    assert.equal(derivedColors(normalizeTheme({ buttonColor: '#1a5fa0' })).buttonText, '#ffffff');
   });
 
   test('a set text on accent outranks the per scheme pins of core and Mantine in both schemes', () => {
@@ -1834,6 +1920,35 @@ describe('light mode leftovers and text on accent', () => {
     }
     assert.match(schemeBlock(css, 'light'), /--chart-tick-color:var\(--mantine-color-dimmed\);/);
     assert.doesNotMatch(schemeBlock(css, 'dark'), /--chart-tick-color/);
+  });
+});
+
+describe('the default look', () => {
+  test("is the Mint preset's colours; saved themes keep their own", () => {
+    const mint = PRESETS.find((preset) => preset.name === 'Mint');
+    assert.ok(mint);
+    for (const key of ['accent', 'highlight', 'background', 'surface', 'text'] as const) {
+      assert.equal(DEFAULT_THEME[key], mint.theme[key], key);
+    }
+    // empty text on accent derives the preset's own ink, so the default paints what the preset does
+    assert.equal(derivedColors(DEFAULT_THEME).textOnAccent, mint.theme.textOnAccent);
+    // normalizeTheme only fills what a saved theme lacks
+    const saved = normalizeTheme({ accent: '#1e88c7', highlight: '#8fe3c8', background: '#16122a', surface: '#110b21', text: '#e6e4f0' });
+    assert.deepEqual(
+      [saved.accent, saved.highlight, saved.background, saved.surface, saved.text],
+      ['#1e88c7', '#8fe3c8', '#16122a', '#110b21', '#e6e4f0'],
+    );
+  });
+
+  test("app.css's first-frame fallbacks are the default theme's page and accent", () => {
+    const appCss = readFileSync(new URL('../frontend/src/app.css', import.meta.url), 'utf8');
+    const dark = buildCss(DEFAULT_THEME).match(/html:root\[data-mantine-color-scheme="dark"\]\{([^}]*)\}/)?.[1] ?? '';
+    for (const name of ['--mantine-color-body', '--mantine-color-blue-filled']) {
+      const painted = new RegExp(`${name}:(#[0-9a-f]{6});`).exec(dark)?.[1];
+      const fallback = new RegExp(`var\\(${name}, (#[0-9a-f]{6})\\)`).exec(appCss)?.[1];
+      assert.ok(painted && fallback, name);
+      assert.equal(fallback, painted, name);
+    }
   });
 });
 

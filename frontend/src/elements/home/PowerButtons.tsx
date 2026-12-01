@@ -12,10 +12,30 @@ import {
   useServerStore,
   useTranslations,
 } from '../../lib/core.ts';
+import { guardLive } from '../page/LiveGuard.tsx';
+
+/** Mounted power button rows; while there is one, html carries `data-nebula-page-power`. */
+let pagePower = 0;
+
+/**
+ * The page shows its own power buttons (Home, a console banner), so app.css hides the power row of core's server
+ * block in the sidebar, the dock and the rail meanwhile: one set of start, restart and stop per screen.
+ */
+function usePagePower() {
+  useEffect(() => {
+    pagePower++;
+    document.documentElement.setAttribute('data-nebula-page-power', '');
+    return () => {
+      pagePower--;
+      if (pagePower === 0) document.documentElement.removeAttribute('data-nebula-page-power');
+    };
+  }, []);
+}
 
 /** `size` shrinks the buttons for the console's slim banners; Home and the full banner use Mantine's default. */
 export default function PowerButtons({ size }: { size?: 'xs' | 'compact-sm' }) {
   const { t } = useTranslations();
+  usePagePower();
   const [confirmKill, setConfirmKill] = useState(false);
   const { server, state, socketInstance, socketConnected } = useServerStore(
     useShallow((s) => ({
@@ -27,7 +47,12 @@ export default function PowerButtons({ size }: { size?: 'xs' | 'compact-sm' }) {
   );
 
   const blocked = !socketConnected || !!server.status || server.isSuspended || server.isTransferring;
-  const send = (action: 'start' | 'stop' | 'restart' | 'kill') => socketInstance?.send(SocketRequest.SET_STATE, action);
+  // in the editor's preview frame start, restart and stop ask first; kill has its own confirmation
+  const send = (action: 'start' | 'stop' | 'restart' | 'kill') => {
+    const go = () => socketInstance?.send(SocketRequest.SET_STATE, action);
+    if (action === 'kill') go();
+    else guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, go);
+  };
   const stopping = state === 'stopping';
 
   // as core's ServerPowerControls: a server that stopped on its own needs no kill

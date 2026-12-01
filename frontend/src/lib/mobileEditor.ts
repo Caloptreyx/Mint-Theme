@@ -95,6 +95,12 @@ export const coarsePointer = () => {
   return coarse;
 };
 
+/** For `useSyncExternalStore` with `coarsePointer().matches`. */
+export const subscribeCoarse = (listener: () => void) => {
+  coarsePointer().addEventListener('change', listener);
+  return () => coarsePointer().removeEventListener('change', listener);
+};
+
 /** Only the keys `phone` sets, copied, so restoring leaves the rest of a nested option alone. */
 function pick(raw: EditorOptions, key: OptionKey, phone: unknown): unknown {
   const value = raw[key] as unknown;

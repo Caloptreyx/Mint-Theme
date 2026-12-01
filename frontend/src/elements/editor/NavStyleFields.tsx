@@ -82,7 +82,7 @@ export default function NavStyleFields({ theme, set }: Props) {
   return (
     <Stack gap='lg'>
       <ChoiceCards
-        label={t('editor.navStyle.hover', {})}
+        label={t('editor.navStyle.linkStyle', {})}
         description={t('editor.navStyle.hoverDescription', {})}
         value={theme.navHover}
         choices={NAV_HOVERS.map((hover) => ({

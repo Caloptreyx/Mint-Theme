@@ -71,7 +71,11 @@
         "retry": "再試行",
         "reorder": "ドラッグして {name} を並べ替え",
         "selectGroup": "{name} のすべてのサーバーを選択",
-        "limitReached": "サーバーグループは最大 {max} 個までです。"
+        "limitReached": "サーバーグループは最大 {max} 個までです。",
+        "deleteConfirm": "アカウントから **{group}** を削除してもよろしいですか？",
+        "removeConfirm": "**{group}** から **{server}** を削除してもよろしいですか？",
+        "full": "グループには最大 {max} 台のサーバーしか登録できません。",
+        "servers": "サーバー"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "バナーを変更",
       "removeBanner": "バナーを削除",
       "changeAvatar": "アバターを変更",
+      "avatarTitle": "アバター",
       "bannerFile": "画像",
       "bannerHint": "PNG、JPEG、WebP、GIF に対応。ドラッグして表示する部分を選べます。あなたにだけ表示されます。",
       "admin": "管理者",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "検索…",
+      "searchServers": "サーバーを検索…",
+      "searchServersUsers": "サーバーとユーザーを検索…",
       "servers": "サーバー",
       "allServers": "すべてのサーバー",
       "users": "ユーザー",
@@ -144,7 +151,8 @@
       "switchServer": "サーバーを切り替え"
     },
     "topBar": {
-      "navigation": "メインメニュー"
+      "navigation": "メインメニュー",
+      "more": "その他"
     },
     "bottomNav": {
       "label": "スマートフォン用ナビゲーション",
@@ -160,6 +168,7 @@
       },
       "move": "{name} を移動",
       "moveSection": "セクション {name} を移動",
+      "barEnd": "この線より上：下部バーに表示",
       "reset": "リセット",
       "cancel": "キャンセル",
       "save": "保存"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "クイックコマンド",
       "connect": "接続",
-      "history": "リソース履歴"
+      "history": "リソース履歴",
+      "networkIn": "ネットワーク (受信)",
+      "networkOut": "ネットワーク (送信)",
+      "offline": "サーバーはオフラインです"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "リンク",
           "dimmed": "薄いテキスト",
-          "accentFills": "バッジ、チェックボックス、スイッチ"
+          "accentFills": "バッジ、メニューラベル、チェックボックス、スイッチ",
+          "placeholder": "プレースホルダー",
+          "inputBorder": "入力欄の枠線",
+          "focus": "フォーカスリング",
+          "buttonLabel": "ボタンのラベル",
+          "badges": "バッジの文字"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "設定を検索",
         "clear": "検索をクリア",
-        "empty": "「{query}」に一致する設定はありません。"
+        "empty": "「{query}」に一致する設定はありません。",
+        "title": "検索結果",
+        "resultsFor": "「{query}」に一致する設定"
       },
       "device": {
         "desktop": "デスクトップ",
@@ -312,11 +331,11 @@
         "emails": "メール",
         "emailsDescription": "テーマカラーと同期する任意のブランドメールテンプレートとライブプレビュー。",
         "interface": "動作",
-        "interfaceDescription": "トースト、ページタイトル、スマートフォンのファイルエディター。",
+        "interfaceDescription": "ページタイトル、スマホのファイルエディター、Pure Black。",
         "motion": "アニメーション",
         "motionDescription": "ページ遷移、カードの登場、ホバーとクリックのエフェクト、ダイアログやメニューの開き方、そしてそれらすべての速度。",
         "components": "コンポーネント",
-        "componentsDescription": "パネル全体のボックス、統計カード、テーブル。"
+        "componentsDescription": "パネル全体のボックス、統計カード、テーブル、トースト。"
       },
       "accent": "アクセント",
       "accentDescription": "ボタン、リンク、選択中のメニュー項目",
@@ -329,7 +348,8 @@
       "text": "テキスト",
       "textDescription": "薄いテキストと枠線はこの色から作られます",
       "derived": "上の色から自動生成",
-      "clearColor": "自動生成の色に戻す",
+      "clearColor": "{name} を自動生成の色に戻す",
+      "pickColor": "画面から {name} を取得",
       "group": {
         "accents": "アクセント",
         "surfaces": "サーフェス",
@@ -388,6 +408,8 @@
         "opacityDescription": "100% 未満にすると、ページの背景（または背景画像）がカードやサイドバー越しに透けて見えます。",
         "glass": "ガラス効果",
         "glassHint": "ガラス風の見た目にするには、ブロックの不透明度を約 80% にし、「ガラス効果」と「ブロックの枠線」を有効にします。",
+        "glassOpaque": "ブロックが完全に不透明な間、ガラスは何も表示しません。透けて見えるようにブロックの不透明度を下げてください。",
+        "glassUseOpacity": "{percent}% を使用",
         "glassOff": "デフォルト",
         "glassOn": "ガラス",
         "border": "ブロックの枠線",
@@ -431,6 +453,8 @@
       "eggBanner": "バナー画像 URL",
       "eggIcon": "アイコン画像 URL",
       "layoutDescription": "ドラッグで並べ替えたり、カードをもう一方の列に移動したり、非表示にしたりできます。",
+      "homePhoneOrder": "スマホではライブカードを先に",
+      "homePhoneOrderDescription": "2 列が縦に並ぶ場合（スマホや狭いウィンドウ）、バナーの直後にコンソールと使用状況を表示し、その後に情報、ネットワーク、インストール、リンクを表示します。オフにすると、カードは上の順序（左列が先）のままです。",
       "columnEmpty": "まだカードがありません。",
       "moveColumn": "もう一方の列に移動",
       "reorderCard": "{name} を並べ替え",
@@ -633,7 +657,7 @@
           "glass": "ガラス"
         },
         "height": "ターミナルの高さ",
-        "heightDescription": "「ウィンドウいっぱい」は、ワイド画面でターミナルをウィンドウの下端まで伸ばします。狭い画面では通常の高さのままです。",
+        "heightDescription": "「埋める」はターミナルをウィンドウ下端まで広げます。スマホではスマホバーの上までです。",
         "heights": {
           "auto": "標準",
           "fill": "ウィンドウいっぱい",
@@ -652,7 +676,7 @@
         "lineHeight": "行の高さ",
         "bannerTitle": "バナー",
         "banner": "バナーのスタイル",
-        "bannerDescription": "バナーコンポーネント：ライブ統計付きのホームのバナー、1 行、または細いステータスライン。",
+        "bannerDescription": "バナーコンポーネント：ライブ統計付きの Home バナー、1 行、または細いステータスライン。スマホではターミナルが見えるように、フルバナーは統計と画像の高さを省きます。",
         "banners": {
           "full": "フル",
           "compact": "コンパクト",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "ホバー効果",
+        "linkStyle": "メニューリンクのスタイル",
         "hoverDescription": "カーソルを合わせたときと、そのページを開いているときのメニューリンクの見た目。タイルにカーソルを合わせると両方を確認できます。",
         "hovers": {
           "default": "デフォルト",
@@ -788,6 +812,14 @@
         "reset": "パネルの順序に戻す"
       },
       "previewZoom": "{percent}% に縮小表示 ({width}px)",
+      "live": {
+        "chip": "ライブパネル",
+        "chipDescription": "プレビューはあなたとしてログインした実際のパネルです。中の電源ボタンやコマンドは確認のあと、実際に実行されます。",
+        "confirmTitle": "ライブパネルで実行しますか？",
+        "confirmPower": "プレビューは実際のパネルです：{action} は本当にサーバーへ送られます。",
+        "confirmCommand": "プレビューは実際のパネルです：コマンド「{command}」は本当にサーバーへ送られます。",
+        "confirm": "実行する"
+      },
       "collapseNav": "セクションメニューを隠す",
       "expandNav": "セクションメニューを表示",
       "expandPreview": "プレビューを拡大",
@@ -861,7 +893,10 @@
       "delete": "削除",
       "deleteTitle": "プリセットを削除",
       "deleteConfirm": "{name} を削除しますか？ これを選んでいたユーザーはパネルのデフォルトに戻ります。",
-      "users": "ユーザーが選択可能",
+      "actionsFor": "{name} の操作",
+      "offer": "ユーザーに提供",
+      "stopOffering": "ユーザーへの提供を停止",
+      "offered": "ユーザーに提供中",
       "apply": "{name} を適用",
       "overwrite": "下書きをこのプリセットに保存",
       "overwriteTitle": "下書きをプリセットに保存",
@@ -892,7 +927,11 @@
       "kindColours": "カラー",
       "kindFull": "フルスタイル",
       "offeredCount": "{count} 件をユーザーに提供中",
-      "saveBehaviorHint": "プリセットをクリックすると下書きが更新されます。ユーザー向け公開設定は即座に保存されます。"
+      "saveBehaviorHint": "プリセットをクリックすると下書きが更新されます。メニューからユーザーに提供すると即座に保存されます。",
+      "includeLayout": "ナビゲーションレイアウトを含める",
+      "includeLayoutDescription": "オフにすると、下書きのサイドバーレイアウト、ドック、スマホのナビゲーション、検索、メニューリンクのスタイル、メニューのセクションを保持します。",
+      "applied": "{name} を適用しました。変更：{sections}。",
+      "appliedNothing": "{name} を適用しました。変更はありません。"
     },
     "share": {
       "copyCode": "共有コードをコピー",

@@ -31,7 +31,7 @@ jobs:
     if: github.event_name == 'push'
     uses: Caloptreyx/.github/.github/workflows/extension-check.yml@main
     with:
-      panel-ref: release-1.2.10
+      panel-ref: release-1.2.11
 
   publish:
     needs: check

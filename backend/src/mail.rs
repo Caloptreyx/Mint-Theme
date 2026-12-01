@@ -15,11 +15,12 @@ use shared::{
 };
 use utoipa_axum::{router::OpenApiRouter, routes};
 
-const DEFAULT_ACCENT: &str = "#1e88c7";
-const DEFAULT_HIGHLIGHT: &str = "#8fe3c8";
-const DEFAULT_BACKGROUND: &str = "#16122a";
-const DEFAULT_SURFACE: &str = "#110b21";
-const DEFAULT_TEXT: &str = "#e6e4f0";
+// The Mint preset's look, as `DEFAULT_THEME` in `frontend/src/lib/theme.ts` (tests/email.test.ts compares them)
+const DEFAULT_ACCENT: &str = "#2fbf8f";
+const DEFAULT_HIGHLIGHT: &str = "#b4f2dc";
+const DEFAULT_BACKGROUND: &str = "#101a1b";
+const DEFAULT_SURFACE: &str = "#0b1314";
+const DEFAULT_TEXT: &str = "#e5f3ee";
 const DEFAULT_SUCCESS: &str = "#2fbf8f";
 const DEFAULT_RADIUS: i64 = 10;
 const DEFAULT_ELEMENT_RADIUS: i64 = 6;
@@ -97,22 +98,23 @@ const RELEASED_TEMPLATE_SHA256: &[(&str, &str)] = &[
     ),
 ];
 
-/// Default global variables registered on boot (the resolved dark palette of `DEFAULT_THEME`).
+/// Default global variables registered on boot (the resolved dark palette of `DEFAULT_THEME`): the base colours
+/// are the `DEFAULT_*` constants, the derived ones are pinned by `defaults_match_resolved_default_theme`.
 const GLOBAL_DEFAULTS: &[(&str, &str)] = &[
     ("mint_email_color_scheme", "dark"),
-    ("mint_email_bg", "#16122a"),
-    ("mint_email_surface", "#110b21"),
-    ("mint_email_surface_raised", "#1c162b"),
-    ("mint_email_border", "#332f46"),
+    ("mint_email_bg", DEFAULT_BACKGROUND),
+    ("mint_email_surface", DEFAULT_SURFACE),
+    ("mint_email_surface_raised", "#161e1f"),
+    ("mint_email_border", "#2e3839"),
     ("mint_email_shadow", DARK_SHADOW),
-    ("mint_email_text", "#e6e4f0"),
-    ("mint_email_body", "#c4c1cf"),
-    ("mint_email_muted", "#8f8c9d"),
-    ("mint_email_accent", "#1e88c7"),
-    ("mint_email_highlight", "#8fe3c8"),
-    ("mint_email_accent_text", "#ffffff"),
-    ("mint_email_success", "#2fbf8f"),
-    ("mint_email_success_bg", "#152430"),
+    ("mint_email_text", DEFAULT_TEXT),
+    ("mint_email_body", "#c2cfcb"),
+    ("mint_email_muted", "#8c9895"),
+    ("mint_email_accent", DEFAULT_ACCENT),
+    ("mint_email_highlight", DEFAULT_HIGHLIGHT),
+    ("mint_email_accent_text", "#0b1314"),
+    ("mint_email_success", DEFAULT_SUCCESS),
+    ("mint_email_success_bg", "#102b25"),
     ("mint_email_success_text", "#2fbf8f"),
     ("mint_email_radius", "10px"),
     ("mint_email_button_radius", "6px"),

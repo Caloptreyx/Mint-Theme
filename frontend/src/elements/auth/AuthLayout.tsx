@@ -48,7 +48,7 @@ function SupportLinks({ links, variant }: { links: SupportLink[]; variant: 'head
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
             title={link.label}
-            className={`inline-flex items-center gap-1.5 font-medium text-(--mantine-color-dimmed) transition-colors motion-reduce:transition-none ${LINK_STYLES[variant]}`}
+            className={`nebula-touch-target inline-flex items-center gap-1.5 font-medium text-(--mantine-color-dimmed) transition-colors motion-reduce:transition-none ${LINK_STYLES[variant]}`}
           >
             {link.icon && <FontAwesomeIcon icon={SUPPORT_ICONS[link.icon]} />}
             {/* phones get just the icon in the top bar; the label stays for screen readers and in the tooltip */}
@@ -101,7 +101,7 @@ function AuthBanner({ className }: { className: string }) {
   return (
     <div
       aria-hidden
-      className={`bg-cover bg-center ${image ? '' : 'bg-linear-to-br from-(--mantine-color-blue-filled) to-(--nebula-highlight)'} ${className}`}
+      className={`bg-cover bg-center ${image ? '' : 'bg-linear-to-br from-(--mantine-color-blue-filled) to-(--nebula-highlight) light:to-[color:color-mix(in_srgb,var(--nebula-highlight)_45%,white)]'} ${className}`}
       style={image ? { backgroundImage: image } : undefined}
     />
   );
@@ -120,8 +120,11 @@ export function AuthLayout({ children }: { children: ReactElement }) {
 
   if (layout === 'default' && !header) return children;
 
+  // core's scroller pads the form 8px; phones get the panel's 16px edges once the form card is flattened
   const form = (
-    <div className={`min-h-0 flex-1 [&>div]:h-full! ${layout === 'default' ? '' : FLAT_FORM}`}>{children}</div>
+    <div className={`min-h-0 flex-1 [&>div]:h-full! ${layout === 'default' ? '' : `max-sm:px-2 ${FLAT_FORM}`}`}>
+      {children}
+    </div>
   );
 
   switch (layout) {

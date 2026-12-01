@@ -4,7 +4,6 @@ import {
   clearStaleThemeVariant,
   clearStoredThemeVariant,
   DEFAULT_THEME_VARIANT,
-  disablePanelThemeVariants,
   syncPanelThemeVariants,
   THEME_VARIANT_ATTR,
   THEME_VARIANT_STORAGE_KEY,
@@ -72,31 +71,6 @@ describe('syncPanelThemeVariants', () => {
       assert.equal(syncPanelThemeVariants({}, allow), false);
       assert.equal(syncPanelThemeVariants({ themes: {} }, allow), false);
     }
-  });
-});
-
-describe('disablePanelThemeVariants', () => {
-  test('calls themes.disableVariants with the themes registry bound when present (panel 1.2.11+)', () => {
-    let called = false;
-    const registry = {
-      themes: {
-        variantsDisabled: false,
-        disableVariants() {
-          called = true;
-          this.variantsDisabled = true;
-        },
-      },
-    };
-    assert.equal(disablePanelThemeVariants(registry), true);
-    assert.equal(called, true);
-    assert.equal(registry.themes.variantsDisabled, true);
-  });
-
-  test('is a safe no-op when themes or disableVariants is absent (panel 1.2.0-1.2.10)', () => {
-    assert.equal(disablePanelThemeVariants(null), false);
-    assert.equal(disablePanelThemeVariants(undefined), false);
-    assert.equal(disablePanelThemeVariants({}), false);
-    assert.equal(disablePanelThemeVariants({ themes: {} }), false);
   });
 });
 

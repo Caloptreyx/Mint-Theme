@@ -71,7 +71,11 @@
         "retry": "Försök igen",
         "reorder": "Dra för att flytta {name}",
         "selectGroup": "Markera alla servrar i {name}",
-        "limitReached": "Du är begränsad till {max} servergrupper."
+        "limitReached": "Du är begränsad till {max} servergrupper.",
+        "deleteConfirm": "Är du säker på att du vill ta bort **{group}** från ditt konto?",
+        "removeConfirm": "Är du säker på att du vill ta bort **{server}** från **{group}**?",
+        "full": "En grupp kan inte innehålla mer än {max} servrar.",
+        "servers": "Servrar"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Byt banner",
       "removeBanner": "Ta bort banner",
       "changeAvatar": "Byt avatar",
+      "avatarTitle": "Avatar",
       "bannerFile": "Bild",
       "bannerHint": "PNG, JPEG, WebP eller GIF. Dra för att välja vilken del som visas. Bara du ser den.",
       "admin": "Administratör",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Sök...",
+      "searchServers": "Sök servrar…",
+      "searchServersUsers": "Sök servrar och användare…",
       "servers": "Servrar",
       "allServers": "Alla servrar",
       "users": "Användare",
@@ -144,7 +151,8 @@
       "switchServer": "Byt server"
     },
     "topBar": {
-      "navigation": "Huvudmeny"
+      "navigation": "Huvudmeny",
+      "more": "Mer"
     },
     "bottomNav": {
       "label": "Mobilnavigering",
@@ -160,6 +168,7 @@
       },
       "move": "Flytta {name}",
       "moveSection": "Flytta avsnittet {name}",
+      "barEnd": "Ovanför den här linjen: i bottenfältet",
       "reset": "Återställ",
       "cancel": "Avbryt",
       "save": "Spara"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Snabbkommandon",
       "connect": "Anslut",
-      "history": "Resurshistorik"
+      "history": "Resurshistorik",
+      "networkIn": "Nätverk (in)",
+      "networkOut": "Nätverk (ut)",
+      "offline": "Servern är offline"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "länkar",
           "dimmed": "nedtonad text",
-          "accentFills": "märken, kryssrutor och reglage"
+          "accentFills": "märken, menyetiketter, kryssrutor och reglage",
+          "placeholder": "platshållare",
+          "inputBorder": "fältramar",
+          "focus": "fokusring",
+          "buttonLabel": "knappetiketter",
+          "badges": "märkestext"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Sök inställningar",
         "clear": "Rensa sökning",
-        "empty": "Ingen inställning matchar ”{query}”."
+        "empty": "Ingen inställning matchar ”{query}”.",
+        "title": "Sökresultat",
+        "resultsFor": "Inställningar som matchar \"{query}\""
       },
       "device": {
         "desktop": "Dator",
@@ -312,11 +331,11 @@
         "emails": "E-post",
         "emailsDescription": "Valfria varumärkta e-postmallar synkade med dina temafärger, med liveförhandsvisning.",
         "interface": "Beteende",
-        "interfaceDescription": "Notiser, sidrubriker och filredigeraren i mobilen.",
+        "interfaceDescription": "Sidrubriker, filredigeraren i mobilen och Pure Black.",
         "motion": "Animationer",
         "motionDescription": "Sidövergångar, kort som tonar in, hover- och klickeffekter, hur dialoger och menyer öppnas, och hastigheten på allt.",
         "components": "Komponenter",
-        "componentsDescription": "Rutor, statistikkort och tabeller i hela panelen."
+        "componentsDescription": "Rutor, statistikkort, tabeller och notiser i hela panelen."
       },
       "accent": "Accent",
       "accentDescription": "Knappar, länkar och det aktiva menyalternativet",
@@ -329,7 +348,8 @@
       "text": "Text",
       "textDescription": "Nedtonad text och kanter blandas fram från denna",
       "derived": "Härledd från färgerna ovan",
-      "clearColor": "Tillbaka till den härledda färgen",
+      "clearColor": "Återställ {name} till den härledda färgen",
+      "pickColor": "Hämta {name} från skärmen",
       "group": {
         "accents": "Accenter",
         "surfaces": "Ytor",
@@ -388,6 +408,8 @@
         "opacityDescription": "Under 100 % syns sidans bakgrund, eller dess bild, genom kort och sidopanelen.",
         "glass": "Glaseffekt",
         "glassHint": "För ett glasigt utseende, sätt blockopaciteten till cirka 80 % och aktivera Glaseffekt och Blockkant.",
+        "glassOpaque": "Glasig visar ingenting när blocken är helt ogenomskinliga: sänk blockopaciteten för att se igenom dem.",
+        "glassUseOpacity": "Använd {percent} %",
         "glassOff": "Standard",
         "glassOn": "Glasig",
         "border": "Blockkant",
@@ -431,6 +453,8 @@
       "eggBanner": "URL till bannerbild",
       "eggIcon": "URL till ikonbild",
       "layoutDescription": "Dra för att ändra ordning, flytta ett kort till den andra kolumnen eller dölj det.",
+      "homePhoneOrder": "Livekort först i mobilen",
+      "homePhoneOrderDescription": "Där de två kolumnerna staplas (mobiler och smala fönster) visas konsol och användning direkt efter bannern, sedan information, nätverk, installerat och länkarna. Avstängt behåller korten ordningen ovan, vänster kolumn först.",
       "columnEmpty": "Inga kort här än.",
       "moveColumn": "Flytta till den andra kolumnen",
       "reorderCard": "Ändra ordning på {name}",
@@ -633,7 +657,7 @@
           "glass": "Glas"
         },
         "height": "Terminalhöjd",
-        "heightDescription": "Fyll fönstret drar terminalen till fönstrets nederkant på breda skärmar; smala skärmar behåller normal höjd.",
+        "heightDescription": "Fyll låter terminalen gå till fönstrets botten, ovanför mobilfältet i mobiler.",
         "heights": {
           "auto": "Normal",
           "fill": "Fyll fönstret",
@@ -652,7 +676,7 @@
         "lineHeight": "Radhöjd",
         "bannerTitle": "Banner",
         "banner": "Bannerstil",
-        "bannerDescription": "Bannerkomponenten: hemsidans banner med statistik i realtid, en rad eller en smal statusrad.",
+        "bannerDescription": "Bannerkomponenten: Home-bannern med livestatistik, en rad eller en smal statusrad. I mobiler släpper den fulla bannern statistiken och bildhöjden så att terminalen syns.",
         "banners": {
           "full": "Full",
           "compact": "Kompakt",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Hovringseffekt",
+        "linkStyle": "Stil för menylänkar",
         "hoverDescription": "Hur menylänkar ser ut under pekaren och medan deras sida är öppen. Hovra över en ruta för att se båda.",
         "hovers": {
           "default": "Standard",
@@ -788,6 +812,14 @@
         "reset": "Tillbaka till panelens ordning"
       },
       "previewZoom": "Skalad till {percent}% ({width}px)",
+      "live": {
+        "chip": "Livepanel",
+        "chipDescription": "Förhandsvisningen är din riktiga panel, inloggad som du. Strömknappar och kommandon i den frågar först och körs sedan på riktigt.",
+        "confirmTitle": "Köra detta på livepanelen?",
+        "confirmPower": "Förhandsvisningen är din riktiga panel: {action} går på riktigt till servern.",
+        "confirmCommand": "Förhandsvisningen är din riktiga panel: kommandot \"{command}\" går på riktigt till servern.",
+        "confirm": "Kör"
+      },
       "collapseNav": "Dölj sektionsmeny",
       "expandNav": "Visa sektionsmeny",
       "expandPreview": "Expandera förhandsgranskning",
@@ -861,7 +893,10 @@
       "delete": "Ta bort",
       "deleteTitle": "Ta bort förinställning",
       "deleteConfirm": "Ta bort {name}? Användare som valt den återgår till panelens standard.",
-      "users": "Användare kan välja denna",
+      "actionsFor": "Åtgärder för {name}",
+      "offer": "Erbjud användare",
+      "stopOffering": "Sluta erbjuda användare",
+      "offered": "Erbjuds användare",
       "apply": "Använd {name}",
       "overwrite": "Spara utkastet i den här förinställningen",
       "overwriteTitle": "Spara utkast i förinställning",
@@ -892,7 +927,11 @@
       "kindColours": "Färger",
       "kindFull": "Full stil",
       "offeredCount": "{count} erbjudna till användare",
-      "saveBehaviorHint": "Klick på en förinställning uppdaterar utkastet; användarval sparas direkt."
+      "saveBehaviorHint": "Klick på en förinställning uppdaterar utkastet. Att erbjuda den till användare, i dess meny, sparas direkt.",
+      "includeLayout": "Inkludera navigeringslayout",
+      "includeLayoutDescription": "Av behåller utkastets sidofältslayout, docka, mobilnavigering, sökning, stil för menylänkar och menyavsnitt.",
+      "applied": "{name} tillämpad. Ändrat: {sections}.",
+      "appliedNothing": "{name} tillämpad. Inget ändrades."
     },
     "share": {
       "copyCode": "Kopiera delningskod",

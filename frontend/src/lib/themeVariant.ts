@@ -34,11 +34,6 @@ export function syncPanelThemeVariants(registry: unknown, allowPureBlack: boolea
   return true;
 }
 
-/** Disables Calagopus Panel 1.2.11+'s theme variants. Safe no-op on panel 1.2.0-1.2.10. */
-export function disablePanelThemeVariants(registry: unknown): boolean {
-  return syncPanelThemeVariants(registry, false);
-}
-
 /**
  * Removes any non-standard panel 1.2.11+ `data-theme-variant` attribute (for example `pure-black`, seeded by
  * `themeBoot.js` from an earlier localStorage selection) so Mint paints cleanly before `registerThemeVariant()` runs.

@@ -1,12 +1,14 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faGripVertical, faLink } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { type ComponentProps, type ReactNode, useSyncExternalStore } from 'react';
+import { Divider } from '@mantine/core';
+import { type ComponentProps, Fragment, type ReactNode, useSyncExternalStore } from 'react';
 import type { NavOrder } from '../../lib/navOrder.ts';
+import type { NavEntry } from './navTree.ts';
 import { Card, DndContainer, Group, restrictToVerticalAxis, SortableItem, Stack, Text } from '../../lib/core.ts';
 import { customIconOf, iconDefinitionOf, useCustomIcon } from '../../lib/customIcon.ts';
 import { useExtTranslations } from '../../translations.ts';
-import { findLink, isNavDivider, type NavEntry, navNodeId } from './nav.ts';
+import { findLink, isNavDivider, navNodeId } from './nav.ts';
 
 type ArrangeLink = { id: string; name: string; icon?: IconDefinition; customIcon: string | null };
 /** What the arranger lists: the menu's links and sections, without rules or links the user cannot open. */
@@ -96,7 +98,7 @@ function LinkRow({ link, handle }: { link: ArrangeLink; handle: ComponentProps<'
         <div
           {...handle}
           aria-label={t('arrangeMenu.move', { name: link.name })}
-          className='text-(--mantine-color-dimmed)'
+          className='nebula-arrange-grip text-(--mantine-color-dimmed)'
         >
           <FontAwesomeIcon icon={faGripVertical} />
         </div>
@@ -109,14 +111,22 @@ function LinkRow({ link, handle }: { link: ArrangeLink; handle: ComponentProps<'
   );
 }
 
+/** Where the bottom bar's links end: a labelled rule after the last one. */
+function BarEnd() {
+  const { t } = useExtTranslations();
+  return <Divider label={t('arrangeMenu.barEnd', {})} labelPosition='center' my={2} />;
+}
+
 /** One section: its title row moves the whole section, its links move inside it. */
 function SectionCard({
   section,
   handle,
+  barEnd,
   onLinks,
 }: {
   section: Extract<ArrangeItem, { kind: 'section' }>;
   handle: ComponentProps<'div'>;
+  barEnd: string | null;
   onLinks: (links: ArrangeLink[]) => void;
 }) {
   const { t } = useExtTranslations();
@@ -124,11 +134,12 @@ function SectionCard({
   return (
     <Card p='xs'>
       <Stack gap={6}>
-        <Group gap='xs' wrap='nowrap'>
+        {/* relative: on touch the grip's hit area covers this title row only (app.css) */}
+        <Group gap='xs' wrap='nowrap' className='relative'>
           <div
             {...handle}
             aria-label={t('arrangeMenu.moveSection', { name: section.label })}
-            className='text-(--mantine-color-dimmed)'
+            className='nebula-arrange-grip text-(--mantine-color-dimmed)'
           >
             <FontAwesomeIcon icon={faGripVertical} />
           </div>
@@ -144,13 +155,15 @@ function SectionCard({
           callbacks={{ onDragEnd: onLinks }}
         >
           {(links) => (
-            <Stack gap={4} className='pl-4'>
+            <Stack gap={4} className='ps-4'>
               {links.map((link) => (
-                <SortableItem
-                  key={link.id}
-                  id={link.id}
-                  renderItem={({ dragHandleProps }) => <LinkRow link={link} handle={dragHandleProps} />}
-                />
+                <Fragment key={link.id}>
+                  <SortableItem
+                    id={link.id}
+                    renderItem={({ dragHandleProps }) => <LinkRow link={link} handle={dragHandleProps} />}
+                  />
+                  {link.id === barEnd && <BarEnd />}
+                </Fragment>
               ))}
             </Stack>
           )}
@@ -163,12 +176,15 @@ function SectionCard({
 /**
  * The menu as draggable rows, with core's drag and drop kit (keyboard included): links and whole sections move at
  * the top level, a section's links move inside it. Controlled; `onChange` gets the rows in their new order.
+ * `barEnd` is the last link the bottom bar shows, followed by a labelled rule. On touch the whole row is the grip.
  */
 export default function NavArranger({
   items,
+  barEnd = null,
   onChange,
 }: {
   items: ArrangeItem[];
+  barEnd?: string | null;
   onChange: (items: ArrangeItem[]) => void;
 }) {
   return (
@@ -182,23 +198,26 @@ export default function NavArranger({
       {(rows) => (
         <Stack gap={6}>
           {rows.map((item) => (
-            <SortableItem
-              key={item.id}
-              id={item.id}
-              renderItem={({ dragHandleProps }) =>
-                item.kind === 'link' ? (
-                  <LinkRow link={item} handle={dragHandleProps} />
-                ) : (
-                  <SectionCard
-                    section={item}
-                    handle={dragHandleProps}
-                    onLinks={(links) =>
-                      onChange(items.map((entry) => (entry.id === item.id ? { ...item, links } : entry)))
-                    }
-                  />
-                )
-              }
-            />
+            <Fragment key={item.id}>
+              <SortableItem
+                id={item.id}
+                renderItem={({ dragHandleProps }) =>
+                  item.kind === 'link' ? (
+                    <LinkRow link={item} handle={dragHandleProps} />
+                  ) : (
+                    <SectionCard
+                      section={item}
+                      handle={dragHandleProps}
+                      barEnd={barEnd}
+                      onLinks={(links) =>
+                        onChange(items.map((entry) => (entry.id === item.id ? { ...item, links } : entry)))
+                      }
+                    />
+                  )
+                }
+              />
+              {item.id === barEnd && <BarEnd />}
+            </Fragment>
           ))}
         </Stack>
       )}

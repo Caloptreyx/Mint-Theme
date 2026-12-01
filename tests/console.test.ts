@@ -5,6 +5,7 @@ import { describe, test } from 'node:test';
 import { contrastRatio, lightBase } from '../frontend/src/lib/color.ts';
 import { buildCss } from '../frontend/src/lib/css/index.ts';
 import { normalizeTheme } from '../frontend/src/lib/normalize.ts';
+import { parseSeed, SEED_SECONDS, seedChart, seedRequest } from '../frontend/src/lib/resourceSeed.ts';
 import {
   CHART_ARRANGEMENTS,
   CHART_HEIGHTS,
@@ -342,5 +343,86 @@ describe('terminalColors', () => {
     const yellow = painted(css, `${LIGHT} .xterm-fg-3`);
     assert.ok(yellow && contrastRatio(yellow, '#fff8e7') >= 4.5);
     assert.notEqual(yellow, painted(build({ terminalColors: PALETTE }), `${LIGHT} .xterm-fg-3`));
+  });
+});
+
+describe('chart seed from the resource history', () => {
+  const at = (iso: string) => Date.parse(iso);
+  const point = (start: string, values: Record<string, number | null>) => ({
+    start,
+    states: null,
+    sampled_seconds: 1,
+    cpu_average: null,
+    cpu_max: null,
+    memory_average_bytes: null,
+    memory_max_bytes: null,
+    disk_bytes: null,
+    network_rx_bytes: null,
+    network_tx_bytes: null,
+    ...values,
+  });
+
+  test('asks for one point per second up to the next whole second', () => {
+    const { start, end, points } = seedRequest(at('2026-01-01T00:00:10.400Z'));
+    assert.equal(end.toISOString(), '2026-01-01T00:00:11.000Z');
+    assert.equal(points, SEED_SECONDS);
+    assert.equal(end.getTime() - start.getTime(), SEED_SECONDS * 1000);
+  });
+
+  test('reads the API answer: each second at its end, rates per second, empty seconds and bad points dropped', () => {
+    const seed = parseSeed({
+      history: {
+        resolution: 1,
+        limits: [],
+        points: [
+          point('2026-01-01T00:00:02Z', { cpu_average: 12.5, memory_average_bytes: 2048, network_rx_bytes: 300 }),
+          point('2026-01-01T00:00:01Z', { cpu_average: 10, network_tx_bytes: 100, disk_bytes: 4096 }),
+          point('2026-01-01T00:00:03Z', {}),
+          point('not a date', { cpu_average: 1 }),
+          { ...point('2026-01-01T00:00:04Z', { cpu_average: -1, memory_average_bytes: Number.NaN }) },
+          null,
+        ],
+      },
+    });
+    assert.deepEqual(seed, [
+      { t: at('2026-01-01T00:00:02Z'), cpu: 10, memory: null, disk: 4096, rx: null, tx: 100 },
+      { t: at('2026-01-01T00:00:03Z'), cpu: 12.5, memory: 2048, disk: null, rx: 300, tx: null },
+    ]);
+    for (const bad of [null, {}, { history: null }, { history: { points: 'x' } }, 'x']) assert.deepEqual(parseSeed(bad), []);
+  });
+
+  const chart = (data: Record<string, number | null>[], hidden = false) => ({
+    data,
+    domain: [10_000, 30_000] as [number, number],
+    ticks: [0, 5, 10],
+    yMax: 10,
+    series: [{ key: 'v0', hidden }],
+  });
+  const seedPoint = (t: number, cpu: number) => ({ t, cpu, memory: null, disk: null, rx: null, tx: null });
+
+  test('draws the history in the window and only before the first live sample', () => {
+    const seed = [5_000, 9_000, 12_000, 20_000, 26_000].map((t) => seedPoint(t, 4));
+    const out = seedChart(chart([{ t: 25_000, v0: 2 }]), seed, (p) => [p.cpu], 'decimal');
+    assert.deepEqual(
+      out.data.map((row) => row.t),
+      [9_000, 12_000, 20_000, 25_000],
+    );
+    assert.equal(out.yMax, 10);
+    assert.deepEqual(out.ticks, [0, 5, 10]);
+  });
+
+  test('raises the axis when the history peaks above it, unless that series is hidden', () => {
+    const seed = [seedPoint(15_000, 30)];
+    const raised = seedChart(chart([]), seed, (p) => [p.cpu], 'decimal');
+    assert.equal(raised.yMax, 40);
+    assert.deepEqual(raised.ticks, [0, 20, 40]);
+    assert.equal(seedChart(chart([]), seed, (p) => [p.cpu], 'binary').yMax, 64);
+    assert.equal(seedChart(chart([], true), seed, (p) => [p.cpu], 'decimal').yMax, 10);
+  });
+
+  test('leaves the chart as it is without history to show', () => {
+    const live = chart([{ t: 12_000, v0: 1 }]);
+    assert.equal(seedChart(live, [], (p) => [p.cpu], 'decimal'), live);
+    assert.equal(seedChart(live, [seedPoint(20_000, 3)], (p) => [p.cpu], 'decimal'), live);
   });
 });

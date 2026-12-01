@@ -35,23 +35,31 @@ function ToastMock({ glassy }: { glassy: boolean }) {
   );
 }
 
-/** Toasts, page titles and the phone file editor. */
+/** Toast style, shown in the Components section with the other component looks. */
+export function ToastStyleField({ theme, set }: Props) {
+  const { t } = useExtTranslations();
+
+  return (
+    <ChoiceCards
+      label={t('editor.interface.toastStyle', {})}
+      description={t('editor.interface.toastStyleDescription', {})}
+      value={theme.toastStyle}
+      choices={TOAST_STYLES.map((style) => ({
+        value: style,
+        label: t(`editor.interface.toasts.${style}`, {}),
+        preview: <ToastMock glassy={style === 'glassy'} />,
+      }))}
+      onChange={(toastStyle) => set({ toastStyle })}
+    />
+  );
+}
+
+/** Page titles, the phone file editor and Pure Black. */
 export default function InterfaceField({ theme, set }: Props) {
   const { t } = useExtTranslations();
 
   return (
     <Stack gap='lg'>
-      <ChoiceCards
-        label={t('editor.interface.toastStyle', {})}
-        description={t('editor.interface.toastStyleDescription', {})}
-        value={theme.toastStyle}
-        choices={TOAST_STYLES.map((style) => ({
-          value: style,
-          label: t(`editor.interface.toasts.${style}`, {}),
-          preview: <ToastMock glassy={style === 'glassy'} />,
-        }))}
-        onChange={(toastStyle) => set({ toastStyle })}
-      />
       <Switch
         label={t('editor.interface.pageTitles', {})}
         description={t('editor.interface.pageTitlesDescription', {})}

@@ -71,7 +71,11 @@
         "retry": "重試",
         "reorder": "拖曳以重新排序 {name}",
         "selectGroup": "選取 {name} 中的所有伺服器",
-        "limitReached": "最多只能创建 {max} 个服务器分组。"
+        "limitReached": "最多只能创建 {max} 个服务器分组。",
+        "deleteConfirm": "你確定要從你的帳戶刪除 **{group}** 嗎？",
+        "removeConfirm": "你確定要從 **{group}** 移除 **{server}** 嗎？",
+        "full": "一個群組最多只能容納 {max} 台伺服器。",
+        "servers": "伺服器"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "變更橫幅",
       "removeBanner": "移除橫幅",
       "changeAvatar": "變更頭像",
+      "avatarTitle": "頭像",
       "bannerFile": "圖片",
       "bannerHint": "PNG、JPEG、WebP 或 GIF。拖曳以選擇要顯示的部分。僅你自己看得到。",
       "admin": "管理員",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "搜尋...",
+      "searchServers": "搜索服务器…",
+      "searchServersUsers": "搜索服务器和用户…",
       "servers": "伺服器",
       "allServers": "所有伺服器",
       "users": "使用者",
@@ -144,7 +151,8 @@
       "switchServer": "切換伺服器"
     },
     "topBar": {
-      "navigation": "主選單"
+      "navigation": "主選單",
+      "more": "更多"
     },
     "bottomNav": {
       "label": "手機導覽",
@@ -160,6 +168,7 @@
       },
       "move": "移动 {name}",
       "moveSection": "移动分组 {name}",
+      "barEnd": "此线以上：显示在底部栏",
       "reset": "重置",
       "cancel": "取消",
       "save": "保存"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "快速指令",
       "connect": "連線",
-      "history": "資源歷史"
+      "history": "資源歷史",
+      "networkIn": "網路（傳入）",
+      "networkOut": "網路（傳出）",
+      "offline": "伺服器離線"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "連結",
           "dimmed": "淡化文字",
-          "accentFills": "徽章、核取方塊和開關"
+          "accentFills": "徽章、選單標籤、核取方塊和開關",
+          "placeholder": "占位文字",
+          "inputBorder": "輸入框邊框",
+          "focus": "焦點環",
+          "buttonLabel": "按鈕標籤",
+          "badges": "徽章文字"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "搜尋設定",
         "clear": "清除搜尋",
-        "empty": "沒有符合「{query}」的設定。"
+        "empty": "沒有符合「{query}」的設定。",
+        "title": "搜尋結果",
+        "resultsFor": "符合「{query}」的設定"
       },
       "device": {
         "desktop": "桌面",
@@ -312,11 +331,11 @@
         "emails": "邮件",
         "emailsDescription": "可选的品牌邮件模板，与主题颜色同步，并提供实时预览。",
         "interface": "行為",
-        "interfaceDescription": "通知、頁面標題與手機上的檔案編輯器。",
+        "interfaceDescription": "頁面標題、手機上的檔案編輯器與 Pure Black。",
         "motion": "動畫",
         "motionDescription": "頁面轉場、卡片進場、懸停與點擊效果、對話框與選單的開啟方式，以及這一切的速度。",
         "components": "元件",
-        "componentsDescription": "整個面板中的方塊、統計卡片與表格。"
+        "componentsDescription": "整個面板中的方塊、統計卡片、表格與通知。"
       },
       "accent": "強調色",
       "accentDescription": "按鈕、連結與目前選取的選單項目",
@@ -329,7 +348,8 @@
       "text": "文字",
       "textDescription": "淡化文字與邊框由此調配而成",
       "derived": "由上方顏色衍生",
-      "clearColor": "恢復為衍生顏色",
+      "clearColor": "將 {name} 恢復為衍生顏色",
+      "pickColor": "從螢幕擷取 {name}",
       "group": {
         "accents": "強調色",
         "surfaces": "表面",
@@ -388,6 +408,8 @@
         "opacityDescription": "低於 100% 時，頁面背景或其圖片會透過卡片與側邊欄顯示出來。",
         "glass": "玻璃效果",
         "glassHint": "若要呈現玻璃質感，請將區塊不透明度設為約 80%，並啟用「玻璃效果」與「區塊邊框」。",
+        "glassOpaque": "區塊完全不透明時，玻璃效果不會顯示任何內容：降低區塊不透明度即可透視。",
+        "glassUseOpacity": "使用 {percent}%",
         "glassOff": "預設",
         "glassOn": "玻璃",
         "border": "區塊邊框",
@@ -431,6 +453,8 @@
       "eggBanner": "橫幅圖片 URL",
       "eggIcon": "圖示圖片 URL",
       "layoutDescription": "拖曳以重新排序、將卡片移到另一欄，或將其隱藏。",
+      "homePhoneOrder": "手機上即時卡片優先",
+      "homePhoneOrderDescription": "當兩欄堆疊時（手機與窄視窗），在橫幅之後立即顯示主控台與用量，接著是資訊、網路、已安裝與連結。關閉時，卡片保持上方順序，左欄優先。",
       "columnEmpty": "這裡還沒有卡片。",
       "moveColumn": "移到另一欄",
       "reorderCard": "重新排序 {name}",
@@ -633,7 +657,7 @@
           "glass": "玻璃"
         },
         "height": "終端機高度",
-        "heightDescription": "「填滿視窗」會在寬螢幕上將終端機延伸至視窗底部；窄螢幕維持一般高度。",
+        "heightDescription": "填滿會讓終端機延伸至視窗底部，手機上則位於手機列上方。",
         "heights": {
           "auto": "一般",
           "fill": "填滿視窗",
@@ -652,7 +676,7 @@
         "lineHeight": "行高",
         "bannerTitle": "橫幅",
         "banner": "橫幅樣式",
-        "bannerDescription": "橫幅元件：帶有即時統計的首頁橫幅、單列，或細長的狀態列。",
+        "bannerDescription": "橫幅元件：附即時統計的首頁橫幅、單列，或細長狀態列。手機上完整橫幅會省略統計與圖片高度，讓終端機保持可見。",
         "banners": {
           "full": "完整",
           "compact": "精簡",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "懸停效果",
+        "linkStyle": "選單連結樣式",
         "hoverDescription": "選單連結在滑鼠指標下以及其頁面開啟時的外觀。將滑鼠移到方塊上即可預覽兩者。",
         "hovers": {
           "default": "預設",
@@ -788,6 +812,14 @@
         "reset": "恢复面板的顺序"
       },
       "previewZoom": "缩放至 {percent}% ({width}px)",
+      "live": {
+        "chip": "即時面板",
+        "chipDescription": "預覽是你真實的面板，並以你的身分登入。其中的電源按鈕與指令會先詢問，然後真正執行。",
+        "confirmTitle": "要在即時面板上執行嗎？",
+        "confirmPower": "預覽是你真實的面板：{action} 會真正傳送到伺服器。",
+        "confirmCommand": "預覽是你真實的面板：指令「{command}」會真正傳送到伺服器。",
+        "confirm": "執行"
+      },
       "collapseNav": "隐藏分类菜单",
       "expandNav": "显示分类菜单",
       "expandPreview": "展开预览",
@@ -861,7 +893,10 @@
       "delete": "刪除",
       "deleteTitle": "刪除預設集",
       "deleteConfirm": "要刪除 {name} 嗎？已選擇它的使用者將恢復為面板預設。",
-      "users": "使用者可選擇此項",
+      "actionsFor": "{name} 的操作",
+      "offer": "提供給使用者",
+      "stopOffering": "停止提供給使用者",
+      "offered": "已提供給使用者",
       "apply": "套用 {name}",
       "overwrite": "將草稿儲存到此預設集",
       "overwriteTitle": "將草稿儲存到預設集",
@@ -892,7 +927,11 @@
       "kindColours": "配色",
       "kindFull": "完整样式",
       "offeredCount": "{count} 个对用户开放",
-      "saveBehaviorHint": "点击预设会更新草稿；用户可选开关会立即保存。"
+      "saveBehaviorHint": "點擊預設集會更新草稿。在其選單中提供給使用者會立即儲存。",
+      "includeLayout": "包含導覽版面",
+      "includeLayoutDescription": "關閉時保留草稿的側邊欄版面、Dock、手機導覽、搜尋、選單連結樣式與選單分區。",
+      "applied": "已套用 {name}。已變更：{sections}。",
+      "appliedNothing": "已套用 {name}。沒有任何變更。"
     },
     "share": {
       "copyCode": "複製分享代碼",

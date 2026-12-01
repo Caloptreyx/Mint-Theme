@@ -1,6 +1,6 @@
 [package]
 name = "dev_caloptreyx_mint"
-description = "A dark theme for Calagopus Panel with a live, built-in theme editor."
+description = "A theme for Calagopus Panel with dark and light palettes, opt-in email templates and a live, built-in theme editor."
 authors = ["Caloptreyx"]
 version = "2.4.10"
 edition = { workspace = true }

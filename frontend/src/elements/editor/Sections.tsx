@@ -3,15 +3,17 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ColorInput, Slider } from '@mantine/core';
 import { derivedColors } from '../../lib/color.ts';
 import { contrastIssues, fixAllContrast, fixContrast } from '../../lib/contrast.ts';
-import { ActionIcon, Button, Card, Group, Select, Stack, Switch, Text, TextInput } from '../../lib/core.ts';
+import { ActionIcon, Button, Card, Group, Stack, Switch, Text, TextInput } from '../../lib/core.ts';
+import { FONT_STACKS, MONO_FONT_STACKS } from '../../lib/css/colors.ts';
 import { toHexColor } from '../../lib/editorDraft.ts';
 import { COLOR_GROUPS } from '../../lib/editorSearch.ts';
 import {
   type Article,
   BUTTON_STYLES,
-  type ButtonStyle,
+  FONTS,
   type Font,
   MAX_ARTICLES,
+  MONO_FONTS,
   type MonoFont,
   type NebulaTheme,
 } from '../../lib/theme.ts';
@@ -25,17 +27,32 @@ import { ContrastSummary, ContrastWarnings } from './ContrastWarnings.tsx';
 import EggImagesField from './EggImagesField.tsx';
 import EmailFields from './EmailFields.tsx';
 import FaviconField from './FaviconField.tsx';
-import InterfaceField from './InterfaceField.tsx';
+import InterfaceField, { ToastStyleField } from './InterfaceField.tsx';
 import LayoutField from './LayoutField.tsx';
 import MotionFields from './MotionFields.tsx';
 import NavOrderField from './NavOrderField.tsx';
 import NavStyleFields from './NavStyleFields.tsx';
 import ServerCardFields, { TableStyleField } from './ServerCardFields.tsx';
 import SidebarLayoutFields from './SidebarLayoutFields.tsx';
-import { BlockMock, GlassMock, InputMock } from './StyleMocks.tsx';
+import { ButtonStyleMock, BlockMock, FontMock, GlassMock, InputMock } from './StyleMocks.tsx';
 import UrlInput from './UrlInput.tsx';
 
 const HEX = /^#[0-9a-f]{6}$/i;
+/** The block opacity the Glassy hint offers: enough see-through for the blur to show, cards still readable. */
+const GLASS_OPACITY = 85;
+const FONT_LABELS = {
+  exo: 'editor.fontExo',
+  montserrat: 'editor.fontMontserrat',
+  outfit: 'editor.fontOutfit',
+  jakarta: 'editor.fontJakarta',
+  space: 'editor.fontSpace',
+  panel: 'editor.fontPanel',
+} as const satisfies Record<Font, string>;
+const MONO_FONT_LABELS = {
+  panel: 'editor.fontPanel',
+  jetbrains: 'editor.monoFontJetbrains',
+  fira: 'editor.monoFontFira',
+} as const satisfies Record<MonoFont, string>;
 
 export type Section =
   | 'presets'
@@ -113,6 +130,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
                 <div key={key}>
                   <ColorInput
                     label={t(`editor.${key}`, {})}
+                    eyeDropperButtonProps={{ 'aria-label': t('editor.pickColor', { name: t(`editor.${key}`, {}) }) }}
                     description={
                       optional
                         ? !theme[key]
@@ -136,7 +154,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
                         <ActionIcon
                           variant='subtle'
                           color='gray'
-                          aria-label={t('editor.clearColor', {})}
+                          aria-label={t('editor.clearColor', { name: t(`editor.${key}`, {}) })}
                           onClick={() => set({ [key]: '' })}
                         >
                           <FontAwesomeIcon icon={faRotateLeft} />
@@ -155,35 +173,38 @@ export default function Sections({ section, theme, valid, set }: Props) {
     case 'style':
       return (
         <Stack gap='lg'>
-          <Select
+          <ChoiceCards
             label={t('editor.font', {})}
-            data={[
-              { value: 'exo', label: t('editor.fontExo', {}) },
-              { value: 'montserrat', label: t('editor.fontMontserrat', {}) },
-              { value: 'outfit', label: t('editor.fontOutfit', {}) },
-              { value: 'jakarta', label: t('editor.fontJakarta', {}) },
-              { value: 'space', label: t('editor.fontSpace', {}) },
-              { value: 'panel', label: t('editor.fontPanel', {}) },
-            ]}
+            columns={3}
             value={theme.font}
-            onChange={(value) => value && set({ font: value as Font })}
+            choices={FONTS.map((font) => ({
+              value: font,
+              label: t(FONT_LABELS[font], {}),
+              preview: <FontMock family={FONT_STACKS[font]} />,
+            }))}
+            onChange={(font) => set({ font })}
           />
-          <Select
+          <ChoiceCards
             label={t('editor.monoFont', {})}
             description={t('editor.monoFontDescription', {})}
-            data={[
-              { value: 'jetbrains', label: t('editor.monoFontJetbrains', {}) },
-              { value: 'fira', label: t('editor.monoFontFira', {}) },
-              { value: 'panel', label: t('editor.fontPanel', {}) },
-            ]}
+            columns={3}
             value={theme.monoFont}
-            onChange={(value) => value && set({ monoFont: value as MonoFont })}
+            choices={MONO_FONTS.map((monoFont) => ({
+              value: monoFont,
+              label: t(MONO_FONT_LABELS[monoFont], {}),
+              preview: <FontMock family={MONO_FONT_STACKS[monoFont]} mono />,
+            }))}
+            onChange={(monoFont) => set({ monoFont })}
           />
-          <Select
+          <ChoiceCards
             label={t('editor.buttonStyle', {})}
-            data={BUTTON_STYLES.map((value) => ({ value, label: t(`editor.buttons.${value}`, {}) }))}
             value={theme.buttonStyle}
-            onChange={(value) => value && set({ buttonStyle: value as ButtonStyle })}
+            choices={BUTTON_STYLES.map((buttonStyle) => ({
+              value: buttonStyle,
+              label: t(`editor.buttons.${buttonStyle}`, {}),
+              preview: <ButtonStyleMock style={buttonStyle} label={t('editor.boxes.mockButton', {})} />,
+            }))}
+            onChange={(buttonStyle) => set({ buttonStyle })}
           />
           <Stack gap='md'>
             <Heading>{t('editor.blocks.title', {})}</Heading>
@@ -220,6 +241,22 @@ export default function Sections({ section, theme, valid, set }: Props) {
               ]}
               onChange={(value) => set({ glass: value === 'on' })}
             />
+            {/* glass blurs what shows through the blocks, and nothing does while they are opaque */}
+            {theme.glass && theme.blockOpacity >= 100 && (
+              <Group gap='xs' wrap='nowrap' align='center' className='-mt-2'>
+                <Text size='xs' c='dimmed' className='flex-1'>
+                  {t('editor.blocks.glassOpaque', {})}
+                </Text>
+                <Button
+                  size='xs'
+                  variant='light'
+                  className='shrink-0'
+                  onClick={() => set({ blockOpacity: GLASS_OPACITY })}
+                >
+                  {t('editor.blocks.glassUseOpacity', { percent: GLASS_OPACITY })}
+                </Button>
+              </Group>
+            )}
             <ChoiceCards
               label={t('editor.blocks.border', {})}
               value={theme.blockBorder ? 'on' : 'off'}
@@ -328,6 +365,12 @@ export default function Sections({ section, theme, valid, set }: Props) {
             <Stack gap='md'>
               <Heading>{t('editor.homeCards', {})}</Heading>
               <LayoutField theme={theme} set={set} />
+              <Switch
+                label={t('editor.homePhoneOrder', {})}
+                description={t('editor.homePhoneOrderDescription', {})}
+                checked={theme.homePhoneOrder === 'smart'}
+                onChange={(e) => set({ homePhoneOrder: e.currentTarget.checked ? 'smart' : 'saved' })}
+              />
             </Stack>
             <Stack gap='md'>
               <Heading>{t('editor.homeImages', {})}</Heading>
@@ -409,6 +452,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
         <Stack gap='xl'>
           <BoxFields theme={theme} set={set} />
           <TableStyleField theme={theme} set={set} />
+          <ToastStyleField theme={theme} set={set} />
         </Stack>
       );
     case 'console':

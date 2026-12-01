@@ -71,7 +71,11 @@
         "retry": "Prøv igen",
         "reorder": "Træk for at flytte {name}",
         "selectGroup": "Vælg alle servere i {name}",
-        "limitReached": "Du er begrænset til {max} servergrupper."
+        "limitReached": "Du er begrænset til {max} servergrupper.",
+        "deleteConfirm": "Er du sikker på, at du vil slette **{group}** fra din konto?",
+        "removeConfirm": "Er du sikker på, at du vil fjerne **{server}** fra **{group}**?",
+        "full": "En gruppe kan ikke indeholde mere end {max} servere.",
+        "servers": "Servere"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Skift banner",
       "removeBanner": "Fjern banner",
       "changeAvatar": "Skift avatar",
+      "avatarTitle": "Avatar",
       "bannerFile": "Billede",
       "bannerHint": "PNG, JPEG, WebP eller GIF. Træk for at vælge den del, der vises. Kun du kan se det.",
       "admin": "Administrator",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Søg...",
+      "searchServers": "Søg i servere…",
+      "searchServersUsers": "Søg i servere og brugere…",
       "servers": "Servere",
       "allServers": "Alle servere",
       "users": "Brugere",
@@ -144,7 +151,8 @@
       "switchServer": "Skift server"
     },
     "topBar": {
-      "navigation": "Hovedmenu"
+      "navigation": "Hovedmenu",
+      "more": "Mere"
     },
     "bottomNav": {
       "label": "Mobilnavigation",
@@ -160,6 +168,7 @@
       },
       "move": "Flyt {name}",
       "moveSection": "Flyt sektionen {name}",
+      "barEnd": "Over denne linje: på den nederste bjælke",
       "reset": "Nulstil",
       "cancel": "Annuller",
       "save": "Gem"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Hurtigkommandoer",
       "connect": "Forbind",
-      "history": "Ressourcehistorik"
+      "history": "Ressourcehistorik",
+      "networkIn": "Netværk (ind)",
+      "networkOut": "Netværk (ud)",
+      "offline": "Serveren er offline"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "links",
           "dimmed": "nedtonet tekst",
-          "accentFills": "badges, afkrydsningsfelter og kontakter"
+          "accentFills": "badges, menuetiketter, afkrydsningsfelter og kontakter",
+          "placeholder": "pladsholdere",
+          "inputBorder": "inputrammer",
+          "focus": "fokusring",
+          "buttonLabel": "knaptekster",
+          "badges": "badgetekst"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Søg i indstillinger",
         "clear": "Ryd søgning",
-        "empty": "Ingen indstilling matcher \"{query}\"."
+        "empty": "Ingen indstilling matcher \"{query}\".",
+        "title": "Søgeresultater",
+        "resultsFor": "Indstillinger der matcher \"{query}\""
       },
       "device": {
         "desktop": "Computer",
@@ -312,11 +331,11 @@
         "emails": "E-mails",
         "emailsDescription": "Valgfrie brandede e-mailskabeloner synkroniseret med dine temafarver, med live-forhåndsvisning.",
         "interface": "Adfærd",
-        "interfaceDescription": "Notifikationer, sidetitler og fileditoren på telefonen.",
+        "interfaceDescription": "Sidetitler, fileditoren på telefonen og Pure Black.",
         "motion": "Animationer",
         "motionDescription": "Sideovergange, kort der glider ind, hover- og klikeffekter, hvordan dialoger og menuer åbner, og hastigheden på det hele.",
         "components": "Komponenter",
-        "componentsDescription": "Bokse, statistikkort og tabeller i hele panelet."
+        "componentsDescription": "Bokse, statistikkort, tabeller og notifikationer i hele panelet."
       },
       "accent": "Accent",
       "accentDescription": "Knapper, links og det aktive menupunkt",
@@ -329,7 +348,8 @@
       "text": "Tekst",
       "textDescription": "Nedtonet tekst og kanter blandes ud fra denne",
       "derived": "Afledt af farverne ovenfor",
-      "clearColor": "Tilbage til den afledte farve",
+      "clearColor": "Sæt {name} tilbage til den afledte farve",
+      "pickColor": "Vælg {name} fra skærmen",
       "group": {
         "accents": "Accenter",
         "surfaces": "Overflader",
@@ -388,6 +408,8 @@
         "opacityDescription": "Under 100 % skinner sidens baggrund eller baggrundsbillede igennem kort og sidebjælke.",
         "glass": "Glaseffekt",
         "glassHint": "For et glasagtigt look skal du sætte blokkenes opacitet til ca. 80 % og aktivere Glaseffekt og Blokkant.",
+        "glassOpaque": "Glasagtig viser intet, mens blokkene er helt uigennemsigtige: sænk blokkenes opacitet for at se igennem dem.",
+        "glassUseOpacity": "Brug {percent}%",
         "glassOff": "Standard",
         "glassOn": "Glasagtig",
         "border": "Blokkant",
@@ -431,6 +453,8 @@
       "eggBanner": "URL til bannerbillede",
       "eggIcon": "URL til ikonbillede",
       "layoutDescription": "Træk for at ændre rækkefølgen, flyt et kort til den anden kolonne, eller skjul det.",
+      "homePhoneOrder": "Live-kort først på telefoner",
+      "homePhoneOrderDescription": "Hvor de to kolonner stables (telefoner og smalle vinduer), vises konsol og forbrug lige efter banneret, derefter information, netværk, installeret og links. Slået fra beholder kortene rækkefølgen ovenfor, venstre kolonne først.",
       "columnEmpty": "Ingen kort her endnu.",
       "moveColumn": "Flyt til den anden kolonne",
       "reorderCard": "Omarranger {name}",
@@ -633,7 +657,7 @@
           "glass": "Glas"
         },
         "height": "Terminalhøjde",
-        "heightDescription": "Udfyld vinduet strækker terminalen til bunden af vinduet på brede skærme; smalle skærme beholder den normale højde.",
+        "heightDescription": "Udfyld lader terminalen gå til bunden af vinduet, over telefonbjælken på telefoner.",
         "heights": {
           "auto": "Normal",
           "fill": "Udfyld vinduet",
@@ -652,7 +676,7 @@
         "lineHeight": "Linjehøjde",
         "bannerTitle": "Banner",
         "banner": "Bannerstil",
-        "bannerDescription": "Bannerkomponenten: Hjem-banneret med live-statistik, én række eller en smal statuslinje.",
+        "bannerDescription": "Bannerkomponenten: Home-banneret med live-statistik, én række eller en smal statuslinje. På telefoner dropper det fulde banner statistik og billedhøjde, så terminalen forbliver synlig.",
         "banners": {
           "full": "Fuld",
           "compact": "Kompakt",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Hover-effekt",
+        "linkStyle": "Stil for menulinks",
         "hoverDescription": "Hvordan menulinks ser ud under markøren, og mens deres side er åben. Hold musen over et felt for at se begge.",
         "hovers": {
           "default": "Standard",
@@ -788,6 +812,14 @@
         "reset": "Tilbage til panelets rækkefølge"
       },
       "previewZoom": "Skaleret til {percent}% ({width}px)",
+      "live": {
+        "chip": "Live-panel",
+        "chipDescription": "Forhåndsvisningen er dit rigtige panel, logget ind som dig. Strømknapper og kommandoer i den spørger først og køres derefter for alvor.",
+        "confirmTitle": "Kør dette på live-panelet?",
+        "confirmPower": "Forhåndsvisningen er dit rigtige panel: {action} sendes for alvor til serveren.",
+        "confirmCommand": "Forhåndsvisningen er dit rigtige panel: kommandoen \"{command}\" sendes for alvor til serveren.",
+        "confirm": "Kør den"
+      },
       "collapseNav": "Skjul sektionsmenu",
       "expandNav": "Vis sektionsmenu",
       "expandPreview": "Udvid forhåndsvisning",
@@ -861,7 +893,10 @@
       "delete": "Slet",
       "deleteTitle": "Slet forudindstilling",
       "deleteConfirm": "Slet {name}? Brugere, der har valgt den, går tilbage til panelets standard.",
-      "users": "Brugere kan vælge denne",
+      "actionsFor": "Handlinger for {name}",
+      "offer": "Tilbyd til brugere",
+      "stopOffering": "Stop med at tilbyde til brugere",
+      "offered": "Tilbudt til brugere",
       "apply": "Anvend {name}",
       "overwrite": "Gem kladden i denne forudindstilling",
       "overwriteTitle": "Gem kladde i forudindstilling",
@@ -892,7 +927,11 @@
       "kindColours": "Farver",
       "kindFull": "Fuld stil",
       "offeredCount": "{count} tilbudt til brugere",
-      "saveBehaviorHint": "Klik på en forudindstilling opdaterer kladden; brugervalg gemmes med det samme."
+      "saveBehaviorHint": "Klik på en forudindstilling opdaterer kladden. At tilbyde en til brugere i dens menu gemmes med det samme.",
+      "includeLayout": "Medtag navigationslayout",
+      "includeLayoutDescription": "Fra beholder kladdens sidebjælkelayout, dock, telefonnavigation, søgning, stil for menulinks og menusektioner.",
+      "applied": "{name} anvendt. Ændret: {sections}.",
+      "appliedNothing": "{name} anvendt. Intet ændret."
     },
     "share": {
       "copyCode": "Kopiér delingskode",

@@ -71,7 +71,11 @@
         "retry": "Încearcă din nou",
         "reorder": "Trage pentru a reordona {name}",
         "selectGroup": "Selectează toate serverele din {name}",
-        "limitReached": "Ești limitat la {max} grupuri de servere."
+        "limitReached": "Ești limitat la {max} grupuri de servere.",
+        "deleteConfirm": "Ești sigur că vrei să ștergi **{group}** din contul tău?",
+        "removeConfirm": "Sigur vrei să elimini **{server}** din **{group}**?",
+        "full": "Un grup nu poate conține mai mult de {max} servere.",
+        "servers": "Servere"
       }
     },
     "serverSort": {
@@ -102,6 +106,7 @@
       "changeBanner": "Schimbă bannerul",
       "removeBanner": "Elimină bannerul",
       "changeAvatar": "Schimbă avatarul",
+      "avatarTitle": "Avatar",
       "bannerFile": "Imagine",
       "bannerHint": "PNG, JPEG, WebP sau GIF. Trage-o pentru a alege partea afișată. Doar tu o vezi.",
       "admin": "Administrator",
@@ -135,6 +140,8 @@
     },
     "navSearch": {
       "placeholder": "Caută...",
+      "searchServers": "Caută servere…",
+      "searchServersUsers": "Caută servere și utilizatori…",
       "servers": "Servere",
       "allServers": "Toate serverele",
       "users": "Utilizatori",
@@ -144,7 +151,8 @@
       "switchServer": "Schimbă serverul"
     },
     "topBar": {
-      "navigation": "Meniu principal"
+      "navigation": "Meniu principal",
+      "more": "Mai mult"
     },
     "bottomNav": {
       "label": "Navigare pe telefon",
@@ -160,6 +168,7 @@
       },
       "move": "Mută {name}",
       "moveSection": "Mută secțiunea {name}",
+      "barEnd": "Deasupra acestei linii: în bara de jos",
       "reset": "Resetează",
       "cancel": "Anulează",
       "save": "Salvează"
@@ -183,7 +192,10 @@
     "console": {
       "commands": "Comenzi rapide",
       "connect": "Conectare",
-      "history": "Istoric resurse"
+      "history": "Istoric resurse",
+      "networkIn": "Rețea (Intrare)",
+      "networkOut": "Rețea (Ieșire)",
+      "offline": "Serverul este offline"
     },
     "editor": {
       "contrast": {
@@ -200,7 +212,12 @@
         "roles": {
           "links": "linkuri",
           "dimmed": "text estompat",
-          "accentFills": "insigne, casete de bifat și comutatoare"
+          "accentFills": "insigne, etichete de meniu, casete de bifat și comutatoare",
+          "placeholder": "substituenți",
+          "inputBorder": "chenarele câmpurilor",
+          "focus": "inel de focalizare",
+          "buttonLabel": "etichetele butoanelor",
+          "badges": "textul insignelor"
         }
       },
       "favicon": {
@@ -260,7 +277,9 @@
       "search": {
         "placeholder": "Caută setări",
         "clear": "Șterge căutarea",
-        "empty": "Nicio setare nu se potrivește cu „{query}”."
+        "empty": "Nicio setare nu se potrivește cu „{query}”.",
+        "title": "Rezultatele căutării",
+        "resultsFor": "Setări care corespund cu „{query}”"
       },
       "device": {
         "desktop": "Desktop",
@@ -312,11 +331,11 @@
         "emails": "E-mailuri",
         "emailsDescription": "Șabloane de e-mail personalizate opționale, sincronizate cu culorile temei, cu previzualizare live.",
         "interface": "Comportament",
-        "interfaceDescription": "Notificări, titluri de pagină și editorul de fișiere pe telefon.",
+        "interfaceDescription": "Titluri de pagină, editorul de fișiere pe telefon și Pure Black.",
         "motion": "Animații",
         "motionDescription": "Tranziții de pagină, apariția cardurilor, efecte la trecerea mouse-ului și la clic, modul în care se deschid dialogurile și meniurile, și viteza tuturor.",
         "components": "Componente",
-        "componentsDescription": "Casete, carduri de statistici și tabele din tot panoul."
+        "componentsDescription": "Casete, carduri de statistici, tabele și notificări în tot panoul."
       },
       "accent": "Accent",
       "accentDescription": "Butoane, linkuri și elementul de meniu activ",
@@ -329,7 +348,8 @@
       "text": "Text",
       "textDescription": "Textul estompat și bordurile sunt amestecate din aceasta",
       "derived": "Derivată din culorile de mai sus",
-      "clearColor": "Revino la culoarea derivată",
+      "clearColor": "Readu {name} la culoarea derivată",
+      "pickColor": "Alege {name} de pe ecran",
       "group": {
         "accents": "Accente",
         "surfaces": "Suprafețe",
@@ -388,6 +408,8 @@
         "opacityDescription": "Sub 100%, fundalul paginii sau imaginea sa se vede prin carduri și bara laterală.",
         "glass": "Efect de sticlă",
         "glassHint": "Pentru un aspect de sticlă, setează opacitatea blocurilor la aproximativ 80% și activează Efect de sticlă și Bordură blocuri.",
+        "glassOpaque": "Sticlă nu arată nimic cât timp blocurile sunt complet opace: scade opacitatea blocurilor ca să vezi prin ele.",
+        "glassUseOpacity": "Folosește {percent}%",
         "glassOff": "Implicit",
         "glassOn": "Sticlă",
         "border": "Bordură blocuri",
@@ -431,6 +453,8 @@
       "eggBanner": "URL imagine banner",
       "eggIcon": "URL imagine pictogramă",
       "layoutDescription": "Trage pentru a reordona, mută un card în cealaltă coloană sau ascunde-l.",
+      "homePhoneOrder": "Cardurile live primele pe telefon",
+      "homePhoneOrderDescription": "Acolo unde cele două coloane se suprapun (telefoane și ferestre înguste), arată consola și utilizarea imediat după banner, apoi informațiile, rețeaua, instalarea și linkurile. Dezactivat, cardurile păstrează ordinea de mai sus, coloana stângă întâi.",
       "columnEmpty": "Încă nu există carduri aici.",
       "moveColumn": "Mută în cealaltă coloană",
       "reorderCard": "Reordonează {name}",
@@ -633,7 +657,7 @@
           "glass": "Sticlă"
         },
         "height": "Înălțimea terminalului",
-        "heightDescription": "„Umple fereastra” extinde terminalul până la baza ferestrei pe ecranele late; ecranele înguste păstrează înălțimea normală.",
+        "heightDescription": "Umplere extinde terminalul până la baza ferestrei, deasupra barei de telefon pe telefoane.",
         "heights": {
           "auto": "Normală",
           "fill": "Umple fereastra",
@@ -652,7 +676,7 @@
         "lineHeight": "Înălțimea rândului",
         "bannerTitle": "Banner",
         "banner": "Stilul bannerului",
-        "bannerDescription": "Componenta banner: bannerul de pe Acasă cu statistici live, un singur rând sau o linie de stare subțire.",
+        "bannerDescription": "Componenta banner: bannerul Home cu statistici live, un rând sau o linie subțire de stare. Pe telefoane bannerul complet renunță la statistici și la înălțimea imaginii, ca terminalul să rămână vizibil.",
         "banners": {
           "full": "Complet",
           "compact": "Compact",
@@ -701,7 +725,7 @@
         }
       },
       "navStyle": {
-        "hover": "Efect la trecerea cursorului",
+        "linkStyle": "Stilul linkurilor din meniu",
         "hoverDescription": "Cum arată linkurile din meniu sub cursor și cât timp pagina lor este deschisă. Treci cu cursorul peste o casetă pentru a le vedea pe amândouă.",
         "hovers": {
           "default": "Implicit",
@@ -788,6 +812,14 @@
         "reset": "Înapoi la ordinea panoului"
       },
       "previewZoom": "Scalat la {percent}% ({width}px)",
+      "live": {
+        "chip": "Panou live",
+        "chipDescription": "Previzualizarea este panoul tău real, autentificat ca tine. Butoanele de alimentare și comenzile din ea cer confirmare, apoi rulează cu adevărat.",
+        "confirmTitle": "Rulezi asta pe panoul live?",
+        "confirmPower": "Previzualizarea este panoul tău real: {action} ajunge cu adevărat la server.",
+        "confirmCommand": "Previzualizarea este panoul tău real: comanda „{command}” ajunge cu adevărat la server.",
+        "confirm": "Rulează"
+      },
       "collapseNav": "Ascunde meniul de secțiuni",
       "expandNav": "Afișează meniul de secțiuni",
       "expandPreview": "Extinde previzualizarea",
@@ -861,7 +893,10 @@
       "delete": "Șterge",
       "deleteTitle": "Șterge presetarea",
       "deleteConfirm": "Ștergi {name}? Utilizatorii care au ales-o revin la tema implicită a panoului.",
-      "users": "Utilizatorii o pot alege",
+      "actionsFor": "Acțiuni pentru {name}",
+      "offer": "Oferă utilizatorilor",
+      "stopOffering": "Nu mai oferi utilizatorilor",
+      "offered": "Oferit utilizatorilor",
       "apply": "Aplică {name}",
       "overwrite": "Salvează ciorna în această presetare",
       "overwriteTitle": "Salvează ciorna în presetare",
@@ -892,7 +927,11 @@
       "kindColours": "Culori",
       "kindFull": "Stil complet",
       "offeredCount": "{count} oferite utilizatorilor",
-      "saveBehaviorHint": "Făcând clic pe o presetare se actualizează ciorna; opțiunile pentru utilizatori se salvează imediat."
+      "saveBehaviorHint": "Clic pe o presetare actualizează ciorna. Oferirea ei utilizatorilor, din meniul ei, se salvează imediat.",
+      "includeLayout": "Include aspectul navigării",
+      "includeLayoutDescription": "Dezactivat păstrează aspectul barei laterale din ciornă, dock-ul, navigarea pe telefon, căutarea, stilul linkurilor din meniu și secțiunile meniului.",
+      "applied": "{name} aplicat. Modificat: {sections}.",
+      "appliedNothing": "{name} aplicat. Nimic nu s-a schimbat."
     },
     "share": {
       "copyCode": "Copiază codul de partajare",

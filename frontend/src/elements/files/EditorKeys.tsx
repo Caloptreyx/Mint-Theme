@@ -32,6 +32,7 @@ import {
   isReadOnly,
   NOTHING_TO_UNDO,
   reserveEditorBottom,
+  subscribeCoarse,
   subscribeEditors,
 } from '../../lib/mobileEditor.ts';
 import { useExtTranslations } from '../../translations.ts';
@@ -89,11 +90,6 @@ const SYMBOLS = [
 
 // the editor's text field keeps focus (and the on-screen keyboard stays open) when a key is pressed
 const keepFocus = (e: SyntheticEvent) => e.preventDefault();
-
-const subscribeCoarse = (listener: () => void) => {
-  coarsePointer().addEventListener('change', listener);
-  return () => coarsePointer().removeEventListener('change', listener);
-};
 
 function Key({ label, onPress, children }: { label: string; onPress: () => void; children: ReactNode }) {
   return (
@@ -303,7 +299,7 @@ export default function EditorKeys() {
               ))}
             </div>
             {typing && (
-              <div className='flex shrink-0 items-center self-stretch border-l border-(--mantine-color-default-border) py-1 pr-[max(0.5rem,env(safe-area-inset-right))] pl-1'>
+              <div className='flex shrink-0 items-center self-stretch border-s border-(--mantine-color-default-border) py-1 pe-[max(0.5rem,env(safe-area-inset-right))] ps-1'>
                 <Key label={t('mobileEditor.hideKeyboard', {})} onPress={hideKeyboard}>
                   <FontAwesomeIcon icon={faKeyboard} />
                 </Key>

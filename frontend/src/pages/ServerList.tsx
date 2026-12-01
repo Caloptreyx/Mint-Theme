@@ -14,7 +14,9 @@ import { Pagination } from '@mantine/core';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import type { ServerListView } from '../lib/theme.ts';
+import BulkPowerBar from '../elements/dashboard/BulkPowerBar.tsx';
 import ServerCard, { GRID_CLASS } from '../elements/dashboard/ServerCard.tsx';
+import { ServerAddGroupModal } from '../elements/dashboard/ServerGroupModals.tsx';
 import {
   filterServers,
   GROUP_KEYS,
@@ -42,12 +44,12 @@ import {
 import ServerRow, { COLUMN_CLASS, COLUMNS, ROW_GRID, type Server } from '../elements/dashboard/ServerRow.tsx';
 import ServersHeader from '../elements/dashboard/ServersHeader.tsx';
 import { useSelectKeyHeld } from '../elements/dashboard/useSelectKeyHeld.ts';
+import { guardLive } from '../elements/page/LiveGuard.tsx';
 import { useNebulaTheme } from '../lib/apply.ts';
 import {
   ActionIcon,
   AdminCan,
   Badge,
-  BulkActionBar,
   Card,
   Checkbox,
   Group,
@@ -56,7 +58,6 @@ import {
   queryKeys,
   SegmentedControl,
   Select,
-  ServerAddGroupModal,
   Spinner,
   Switch,
   type serverPowerAction,
@@ -235,10 +236,11 @@ export default function ServerList() {
       checked ? (prev.includes(uuid) ? prev : [...prev, uuid]) : prev.filter((other) => other !== uuid),
     );
 
-  const onBulkAction = async (action: z.infer<typeof serverPowerAction>) => {
-    await handleBulkPowerAction(chosen, action);
-    setSelected([]);
-  };
+  const onBulkAction = (action: z.infer<typeof serverPowerAction>) =>
+    guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, async () => {
+      await handleBulkPowerAction(chosen, action);
+      setSelected([]);
+    });
 
   // a group's heading ticks or clears just that group's servers
   const groupHeading = (entry: ServerGroup, className: string) => {
@@ -298,7 +300,7 @@ export default function ServerList() {
               <button
                 type='button'
                 onClick={() => changeSort(nextSort(sort, column))}
-                className='inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-sm font-semibold tracking-wider uppercase hover:text-(--mantine-color-text) focus-visible:outline-2 focus-visible:outline-(--mantine-color-blue-filled)'
+                className='inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-sm font-semibold! tracking-wider uppercase! hover:text-(--mantine-color-text) focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
               >
                 <span className='truncate'>{tExt(`servers.column.${column}`, {})}</span>
                 <FontAwesomeIcon
@@ -366,8 +368,8 @@ export default function ServerList() {
           aria-label={tExt('serverSort.groupBy', {})}
           w={170}
         />
-        {/* the list's headers sort once every column shows; until then (and in the grid) this does */}
-        <div className={`flex items-center gap-1 ${view === 'list' ? 'lg:hidden' : ''}`}>
+        {/* in both views, so the toolbar keeps one shape; at lg the list's headers sort too, through the same state */}
+        <div className='flex items-center gap-1'>
           <Select
             data={[
               { value: 'none', label: tExt('serverSort.sort.none', {}) },
@@ -402,9 +404,10 @@ export default function ServerList() {
             },
           ]}
         />
-        <div className='flex-1' />
+        {/* right aligned, on the toolbar's last line when it wraps */}
         <AdminCan action='servers.read'>
           <Switch
+            className='ml-auto'
             label={t('pages.account.home.tabs.allServers.page.input.showOtherUsersServers', {})}
             checked={showOthers}
             onChange={(e) => {
@@ -488,7 +491,7 @@ export default function ServerList() {
         </Group>
       )}
 
-      <BulkActionBar
+      <BulkPowerBar
         selectedCount={chosen.length}
         onClear={() => setSelected([])}
         onAction={onBulkAction}

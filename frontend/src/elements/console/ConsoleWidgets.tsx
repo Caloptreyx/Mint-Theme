@@ -17,6 +17,7 @@ import { useShallow } from 'zustand/react/shallow';
 import type { ChartHeight, ConsoleWidget } from '../../lib/theme.ts';
 import { useNebulaTheme } from '../../lib/apply.ts';
 import {
+  axiosInstance,
   bytesToString,
   Card,
   ChartBlock,
@@ -43,8 +44,10 @@ import {
   useTranslations,
 } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
+import { parseSeed, type SeedPoint, seedChart, seedRequest } from '../../lib/resourceSeed.ts';
 import { useExtTranslations } from '../../translations.ts';
 import HeroCard, { Pill } from '../home/HeroCard.tsx';
+import Indicators from '../home/Indicators.tsx';
 import PowerButtons from '../home/PowerButtons.tsx';
 import ServerState from '../ServerState.tsx';
 
@@ -101,6 +104,7 @@ export function BannerWidget(props: WidgetProps) {
 /** The Home banner with the live stats as pills and the power buttons. */
 function FullBanner({ className }: WidgetProps) {
   const { t } = useTranslations();
+  const { t: tExt } = useExtTranslations();
   const theme = useNebulaTheme();
   const { server, stats, state } = useServerStore(
     useShallow((s) => ({ server: s.server, stats: s.stats, state: s.state })),
@@ -114,7 +118,7 @@ function FullBanner({ className }: WidgetProps) {
 
   return (
     <div className={className}>
-      <HeroCard banner={eggImages?.banner || theme.homeBanner} icon={eggImages?.icon}>
+      <HeroCard banner={eggImages?.banner || theme.homeBanner} icon={eggImages?.icon} compactOnPhone>
         <Pill icon={faClock} label={t('common.stat.uptime', {})}>
           {live(formatMilliseconds(stats?.uptime || 0))}
         </Pill>
@@ -129,10 +133,10 @@ function FullBanner({ className }: WidgetProps) {
           {bytesToString(stats?.diskBytes || 0)} /{' '}
           {server.limits.disk ? bytesToString(mbToBytes(server.limits.disk)) : unlimited}
         </Pill>
-        <Pill icon={faCloudArrowDown} label={t('pages.server.console.details.networkIn', {})}>
+        <Pill icon={faCloudArrowDown} label={tExt('console.networkIn', {})}>
           {live(`${bytesToString(Math.round(rate.rx))}/s`)}
         </Pill>
-        <Pill icon={faCloudArrowUp} label={t('pages.server.console.details.networkOut', {})}>
+        <Pill icon={faCloudArrowUp} label={tExt('console.networkOut', {})}>
           {live(`${bytesToString(Math.round(rate.tx))}/s`)}
         </Pill>
       </HeroCard>
@@ -163,10 +167,12 @@ function CompactBanner({ className }: WidgetProps) {
           <Title order={3} className='wrap-break-word min-w-0'>
             {server.name}
           </Title>
+          <Indicators at='prepended' />
           <ServerState />
           <CopyOnClick content={address} enabled={copyable} className='max-w-full'>
             <Pill right={copyable && <FontAwesomeIcon icon={faCopy} />}>{shown}</Pill>
           </CopyOnClick>
+          <Indicators at='appended' />
         </div>
         <PowerButtons size='xs' />
       </div>
@@ -199,6 +205,7 @@ function MinimalBanner({ className }: WidgetProps) {
           <CopyOnClick content={address} enabled={copyable} className='min-w-0 text-left!'>
             <span className='block truncate text-(--mantine-color-dimmed) tabular-nums'>{shown}</span>
           </CopyOnClick>
+          <Indicators at='appended' />
         </div>
         <PowerButtons size='compact-sm' />
       </div>
@@ -209,6 +216,7 @@ function MinimalBanner({ className }: WidgetProps) {
 /** Core's stat cards for uptime, CPU, memory, disk and network; a grid in a row, a stack beside the terminal. */
 export function StatsWidget({ placement, className }: WidgetProps) {
   const { t } = useTranslations();
+  const { t: tExt } = useExtTranslations();
   const { server, stats, state } = useServerStore(
     useShallow((s) => ({ server: s.server, stats: s.stats, state: s.state })),
   );
@@ -254,12 +262,12 @@ export function StatsWidget({ placement, className }: WidgetProps) {
       />
       <StatCard
         icon={faCloudArrowDown}
-        label={t('pages.server.console.details.networkIn', {})}
+        label={tExt('console.networkIn', {})}
         value={offline ? offlineLabel : `${bytesToString(Math.round(rate.rx))}/s`}
       />
       <StatCard
         icon={faCloudArrowUp}
-        label={t('pages.server.console.details.networkOut', {})}
+        label={tExt('console.networkOut', {})}
         value={offline ? offlineLabel : `${bytesToString(Math.round(rate.tx))}/s`}
       />
     </div>
@@ -347,9 +355,39 @@ interface ConsoleCharts {
   memory: StreamChartData;
   network: StreamChartData;
   offline: boolean;
+  /** The newest second of resource history (panel 1.2.9+), standing in until the first live stats arrive. */
+  seed: SeedPoint | null;
 }
 
 const ConsoleChartsContext = createContext<ConsoleCharts | null>(null);
+
+/** The last second of resource history the page fetched, null without one (older panels, no history yet). */
+export const useResourceSeed = () => useContext(ConsoleChartsContext)?.seed ?? null;
+
+/**
+ * The last seconds of core's resource history (panel 1.2.9+, the API behind its history page), fetched once per
+ * page, so the charts and gauges start filled. A failed or refused fetch only loses that head start.
+ */
+function useSeed(uuid: string): SeedPoint[] {
+  const [seed, setSeed] = useState<SeedPoint[]>([]);
+
+  useEffect(() => {
+    if (!resourceHistory) return;
+    let current = true;
+    const { start, end, points } = seedRequest(Date.now());
+    axiosInstance
+      .get(`/api/client/servers/${uuid}/resources/history`, {
+        params: { start: start.toISOString(), end: end.toISOString(), points },
+      })
+      .then(({ data }) => current && setSeed(parseSeed(data)))
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, [uuid]);
+
+  return seed;
+}
 
 /**
  * The data behind the chart widgets, fed exactly like core's `ServerStats` (which only exports all three at once).
@@ -387,7 +425,9 @@ export function ConsoleChartsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (offline) {
       networkPrevious.current = null;
-      if (!wasOffline.current) {
+      // nothing is known before the first stats (the overlay shows meanwhile), and a zero there would cut the
+      // history's line in front of the live one
+      if (!wasOffline.current && stats) {
         wasOffline.current = true;
         cpu.push(0);
         memory.push(0);
@@ -426,9 +466,30 @@ export function ConsoleChartsProvider({ children }: { children: ReactNode }) {
     };
   }, [stats, offline, cpu.push, memory.push, network.push]);
 
-  return (
-    <ConsoleChartsContext.Provider value={{ cpu, memory, network, offline }}>{children}</ConsoleChartsContext.Provider>
-  );
+  // the history goes in front of the live samples (core's hook stamps each push with the time it happens)
+  const seed = useSeed(server.uuid);
+  const last = seed.at(-1) ?? null;
+  const charts: ConsoleCharts = {
+    cpu: {
+      props: seedChart(cpu.props, seed, (point) => [point.cpu], 'decimal'),
+      legend: cpu.legend,
+      value: cpu.value ?? (last?.cpu == null ? null : formatPercent(last.cpu)),
+    },
+    memory: {
+      props: seedChart(memory.props, seed, (point) => [point.memory], 'binary'),
+      legend: memory.legend,
+      value: memory.value ?? (last?.memory == null ? null : formatBytes(last.memory)),
+    },
+    network: {
+      props: seedChart(network.props, seed, (point) => [point.tx, point.rx], 'binary'),
+      legend: network.legend,
+      value: network.value,
+    },
+    offline,
+    seed: last,
+  };
+
+  return <ConsoleChartsContext.Provider value={charts}>{children}</ConsoleChartsContext.Provider>;
 }
 
 /**
@@ -453,7 +514,7 @@ function HistoryLink() {
     <Tooltip label={label}>
       <NavLink
         to={`/server/${server.uuidShort}${RESOURCE_HISTORY_PATH}`}
-        className='inline-flex p-1 text-(--mantine-color-dimmed) hover:text-(--mantine-color-text)'
+        className='nebula-touch-slop inline-flex p-1 text-(--mantine-color-dimmed) hover:text-(--mantine-color-text)'
         aria-label={label}
       >
         <FontAwesomeIcon icon={faClockRotateLeft} size='sm' />
@@ -469,6 +530,12 @@ const CHART_HEIGHT_CLASS: Record<ChartHeight, string | undefined> = {
   large: '[&>div:last-child]:min-h-80',
 };
 /**
+ * Core stacks the legend's entries under each other in a narrow chart header, which made the network chart's header
+ * a line taller than the CPU and memory ones (title over value) and its plot start lower. One wrapping row instead.
+ */
+const LEGEND_ROW_CLASS =
+  '[&>div:first-child>div>span]:flex-row [&>div:first-child>div>span]:flex-wrap [&>div:first-child>div>span]:items-center [&>div:first-child>div>span]:gap-x-3';
+/**
  * A run of core's live charts; three in a row use core's own grid, so the default page is unchanged. `chartStyle`,
  * `chartHeight` and `chartArrangement` are classes on these elements only, so core's charts elsewhere keep theirs.
  */
@@ -479,13 +546,14 @@ export function ChartsWidget({
   className,
 }: WidgetProps & { charts: ChartWidget[]; withBlocks: boolean }) {
   const { t } = useTranslations();
+  const { t: tExt } = useExtTranslations();
   const { chartStyle, chartHeight, chartArrangement } = useNebulaTheme();
   const data = useContext(ConsoleChartsContext);
   if (!data) throw new Error('ChartsWidget renders inside ConsoleChartsProvider');
   const { cpu, memory, network, offline } = data;
 
   const overlayIcon = <FontAwesomeIcon icon={faPowerOff} className='text-2xl' />;
-  const overlayLabel = offline ? t('pages.server.console.stats.offline', {}) : undefined;
+  const overlayLabel = offline ? tExt('console.offline', {}) : undefined;
   const blockClass = CHART_HEIGHT_CLASS[chartHeight];
   const action = resourceHistory ? <HistoryLink /> : undefined;
 
@@ -521,7 +589,7 @@ export function ChartsWidget({
     networkChart: (
       <ChartBlock
         key='networkChart'
-        className={blockClass}
+        className={`${blockClass ?? ''} ${LEGEND_ROW_CLASS}`}
         icon={<FontAwesomeIcon icon={faCloudDownload} />}
         title={t('common.stat.network', {})}
         legend={<ChartLegend {...network.legend} />}

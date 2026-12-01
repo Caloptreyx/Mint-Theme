@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { DEVICE_WIDTH, previewViewport, STAGE_PADDING } from '../frontend/src/lib/previewViewport.ts';
+import {
+  DEVICE_WIDTH,
+  parsePreviewDevices,
+  previewDeviceFor,
+  previewViewport,
+  STAGE_PADDING,
+} from '../frontend/src/lib/previewViewport.ts';
 
 describe('previewViewport', () => {
   test('desktop keeps a real 1280px logical viewport and scales to fit a narrow 3-pane stage', () => {
@@ -34,5 +40,26 @@ describe('previewViewport', () => {
     assert.equal(vp.stagePadding, 8);
     assert.equal(vp.logicalWidth, 1280);
     assert.equal(vp.scale, 374 / 1280);
+  });
+});
+
+describe('preview device per layout', () => {
+  test('without a pick wide screens preview Desktop and the one pane layout Mobile', () => {
+    assert.equal(previewDeviceFor({}, true), 'desktop');
+    assert.equal(previewDeviceFor({}, false), 'mobile');
+  });
+
+  test("each layout keeps its own pick; the other one's default is untouched", () => {
+    const devices = parsePreviewDevices(JSON.stringify({ narrow: 'tablet' }));
+    assert.equal(previewDeviceFor(devices, false), 'tablet');
+    assert.equal(previewDeviceFor(devices, true), 'desktop');
+  });
+
+  test('stored values that are not a device, or not JSON, are dropped', () => {
+    assert.deepEqual(parsePreviewDevices(JSON.stringify({ wide: 'watch', narrow: 'mobile' })), { narrow: 'mobile' });
+    assert.deepEqual(parsePreviewDevices(JSON.stringify({ wide: 'toString' })), {});
+    assert.deepEqual(parsePreviewDevices('{oops'), {});
+    assert.deepEqual(parsePreviewDevices('"desktop"'), {});
+    assert.deepEqual(parsePreviewDevices(null), {});
   });
 });
