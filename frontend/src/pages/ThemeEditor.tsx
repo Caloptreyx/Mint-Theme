@@ -873,13 +873,13 @@ export default function ThemeEditor() {
                 setPage(value);
               }}
               size={wide ? 'sm' : 'xs'}
-              w={wide ? 200 : undefined}
+              w={wide ? 150 : undefined}
               className={wide ? undefined : 'flex-1 min-w-36'}
             />
             {!isEmailPreview && (
               // the frame is the real panel signed in as the admin; its power buttons and commands ask first (LiveGuard)
               <Tooltip label={t('editor.live.chipDescription', {})} multiline w={280}>
-                <Badge variant='dot' color='red' size='sm' className='shrink-0'>
+                <Badge variant='dot' color='red' size='xs' className='shrink-0'>
                   {t('editor.live.chip', {})}
                 </Badge>
               </Tooltip>

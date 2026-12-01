@@ -404,17 +404,19 @@ export default function ServerList() {
             },
           ]}
         />
-        {/* right aligned, on the toolbar's last line when it wraps */}
+        {/* right aligned, on the toolbar's last line when it wraps; a plain div, since Mantine's own styles beat a
+            utility margin on the Switch */}
         <AdminCan action='servers.read'>
-          <Switch
-            className='ml-auto'
-            label={t('pages.account.home.tabs.allServers.page.input.showOtherUsersServers', {})}
-            checked={showOthers}
-            onChange={(e) => {
-              setPage(1);
-              setShowOthers(e.currentTarget.checked);
-            }}
-          />
+          <div className='ms-auto'>
+            <Switch
+              label={t('pages.account.home.tabs.allServers.page.input.showOtherUsersServers', {})}
+              checked={showOthers}
+              onChange={(e) => {
+                setPage(1);
+                setShowOthers(e.currentTarget.checked);
+              }}
+            />
+          </div>
         </AdminCan>
       </Group>
 

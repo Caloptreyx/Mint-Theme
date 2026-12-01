@@ -532,10 +532,12 @@ and break silently when core moves a file. Everything here is runtime:
   dropped first); the editor's clock icon lists them (`GET .../history`, `settings.read` or `mint-theme.update`) and loads one into the draft.
 - Share codes (`lib/shareCode.ts`, `elements/library/ShareCodeModal.tsx`, `tests/shareCode.test.ts`).
   `encodeShareCode(theme)` takes the normalized theme's look (`pickUserTheme`), keeps the fields that differ from
-  `DEFAULT_THEME`'s look, and writes them as JSON, deflate-raw (`CompressionStream`), base64url, prefixed `mint1.`.
+  `SHARE_BASE`, and writes them as JSON, deflate-raw (`CompressionStream`), base64url, prefixed `mint1.`. `SHARE_BASE`
+  is the look `DEFAULT_THEME` had up to 2.4.10 (the violet Midnight colours), frozen: codes already shared omit those
+  values, so moving it would recolour them (a test pins its hash; a new baseline needs a new prefix).
   `decodeShareCode(text)` finds `mint1.<base64url>` anywhere in the text (a pasted link works), refuses input over
   16 KiB and stops inflating past 64 KiB, needs a plain object, and returns
-  `{ ...pickUserTheme(DEFAULT_THEME), ...pickUserTheme(parsed) }`: a full look, absent fields being the default's. Its
+  `{ ...SHARE_BASE, ...pickUserTheme(parsed) }`: a full look, absent fields being the baseline's. Its
   values are unchecked; callers lay it over the draft with `normalizeTheme({ ...draft, ...look }, draft)`, so
   normalizeTheme stays the security boundary (the modal's swatches show `normalizeTheme(look)` for the same reason).
   The editor's More actions menu has Copy share code, Copy share link (`<origin>/admin/mint#mint-share=<code>`,

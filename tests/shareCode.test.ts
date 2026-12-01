@@ -1,6 +1,7 @@
 // Share codes carry a look between panels; whatever a code holds must go through normalizeTheme and only
 // ever change look fields, never the receiving site's content or settings.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { describe, test } from 'node:test';
 import { normalizeTheme } from '../frontend/src/lib/normalize.ts';
 import { PRESETS } from '../frontend/src/lib/presets.ts';
@@ -9,6 +10,7 @@ import {
   encodeShareCode,
   MAX_SHARE_INPUT,
   MAX_SHARE_JSON,
+  SHARE_BASE,
   SHARE_PREFIX,
 } from '../frontend/src/lib/shareCode.ts';
 import { DEFAULT_THEME, type NebulaTheme, pickUserTheme, USER_THEME_FIELDS } from '../frontend/src/lib/theme.ts';
@@ -72,11 +74,24 @@ describe('share codes', () => {
     assert.deepEqual(pickUserTheme(apply(DRAFT, look)), pickUserTheme(DEFAULT_THEME));
   });
 
-  test('only fields that differ from the default are encoded, so codes stay short', async () => {
-    const plain = await encodeShareCode(DEFAULT_THEME);
+  test('only fields that differ from the share baseline are encoded, so codes stay short', async () => {
+    const plain = await encodeShareCode(SHARE_BASE);
     const bigger = await encodeShareCode(SOURCE);
     assert.ok(plain.length < 20, plain);
     assert.ok(bigger.length < 300, bigger);
+  });
+
+  test('the share baseline never moves: codes shared before keep their colours', async () => {
+    // every mint1 code (the Cala-Extensions gallery's too) omits what equals this baseline; a change needs a new prefix
+    const sorted = Object.fromEntries(Object.entries(SHARE_BASE).sort(([a], [b]) => (a < b ? -1 : 1)));
+    assert.equal(
+      createHash('sha256').update(JSON.stringify(sorted)).digest('hex'),
+      '3c304a79f6871ffac08c1eff25f024d53d12c6d625f8616688d33e4c9bf7a6b0',
+    );
+    // 2.4.10 encoded Midnight (then the default look) as an empty object
+    const look = await decodeShareCode(await craft('{}'));
+    assert.equal(look?.accent, '#1e88c7');
+    assert.equal(look?.background, '#16122a');
   });
 
   test('every built-in preset round trips', async () => {

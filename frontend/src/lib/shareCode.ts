@@ -67,10 +67,24 @@ async function inflate(bytes: Uint8Array<ArrayBuffer>): Promise<string | null> {
   }
 }
 
-/** The theme's look as a share code; only fields that differ from the default look are kept. */
+/**
+ * What a `mint1.` code leaves out: the look `DEFAULT_THEME` had when the format shipped (2.4.x up to 2.4.10). Codes
+ * already shared (and the Cala-Extensions gallery) omit these values, so they stay fixed even though the default look
+ * is now the Mint preset; a new baseline needs a new prefix.
+ */
+export const SHARE_BASE: Partial<NebulaTheme> = {
+  ...pickUserTheme(DEFAULT_THEME),
+  accent: '#1e88c7',
+  highlight: '#8fe3c8',
+  background: '#16122a',
+  surface: '#110b21',
+  text: '#e6e4f0',
+};
+
+/** The theme's look as a share code; only fields that differ from `SHARE_BASE` are kept. */
 export async function encodeShareCode(theme: Partial<NebulaTheme>): Promise<string> {
   const look = pickUserTheme(normalizeTheme(theme)) as Record<string, unknown>;
-  const base = pickUserTheme(DEFAULT_THEME) as Record<string, unknown>;
+  const base = SHARE_BASE as Record<string, unknown>;
   const diff: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(look)) {
     if (JSON.stringify(value) !== JSON.stringify(base[key])) diff[key] = value;
@@ -81,7 +95,7 @@ export async function encodeShareCode(theme: Partial<NebulaTheme>): Promise<stri
 }
 
 /**
- * The full look a share code (found anywhere in `text`) carries, absent fields being the default's, or null.
+ * The full look a share code (found anywhere in `text`) carries, absent fields being `SHARE_BASE`'s, or null.
  * The values are unchecked: lay the result over the draft with `normalizeTheme({ ...draft, ...look }, draft)`.
  */
 export async function decodeShareCode(text: string): Promise<Partial<NebulaTheme> | null> {
@@ -99,5 +113,5 @@ export async function decodeShareCode(text: string): Promise<Partial<NebulaTheme
     return null;
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
-  return { ...pickUserTheme(DEFAULT_THEME), ...pickUserTheme(parsed) };
+  return { ...SHARE_BASE, ...pickUserTheme(parsed) };
 }

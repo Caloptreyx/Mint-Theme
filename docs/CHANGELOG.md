@@ -3,6 +3,31 @@
 What changed in each Mint Theme release, newest first. Upgrading is always: replace the extension archive and
 restart the panel. Older releases: [GitHub releases](https://github.com/Caloptreyx/Mint-Theme/releases).
 
+## 2.4.11 (2026-12-01)
+
+- Ready for the next panel release: Mint ships its own servers list bulk power bar and server group dialogs, and its
+  own copies of the core strings panel `main` removed. Still works from panel 1.2.1; CI checks the 1.2.1 floor and,
+  weekly, panel `main`.
+- No wrong-colour flash on reload: the first frame uses the saved theme's colours and background image, from
+  `/mint/boot.css`.
+- The default look is the Mint preset (`#2fbf8f` on `#101a1b`); saved themes keep their colours.
+- Visible colour changes: an empty **Text on accent** now gives dark text where white would be hard to read on the
+  accent; light mode status text, off switches, placeholders, input borders and the focus ring meet WCAG AA; default
+  *Tinted* buttons are fuller with an accent border. Contrast warnings check every painted pair, and Fix tries the
+  palette's own colours first.
+- Theme editor: previews your own servers, traps focus and returns to the page it was opened from, loads only when
+  opened, starts the phone preview on Mobile; presets keep the navigation layout unless **Include navigation layout**
+  is ticked (with Undo); offering a preset to users moved into its menu; font and button style tiles; a **Live panel**
+  badge, with power buttons and commands asking first in the preview.
+- Phones and touch: console first on Home (**Live cards first on phones**), compact console banner, 16 px command
+  input, 44 px touch targets, scroll cues on tables and long menus, a **More** menu for the horizontal layout, bottom
+  bar fixes.
+- Server pages: power buttons shown once, one banner layout on Home and Console, the file editor follows the theme,
+  console charts start from recent history (1.2.9+), other extensions' console indicators (1.3.0+).
+- Accessibility: focus rings on raw buttons, reduced motion in dialogs and menus, named colour pickers and preset
+  actions, right-to-left layouts.
+- Admin → Updates backs off for 2 minutes after a failed GitHub check; translations in all 17 languages.
+
 ## 2.4.10 (2026-11-25)
 
 - Mint's email templates are opt-in (off by default). 2.4.9 switched every panel email to Mint's layout on install;
