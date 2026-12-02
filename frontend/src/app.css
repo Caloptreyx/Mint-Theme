@@ -598,7 +598,8 @@ html[data-nebula-page-power]
   height: 4rem;
 }
 
-:is(#sidebar-content > .shrink-0:first-child, .nebula-dock-origin) > a:has(+ .nebula-scheme-toggle) {
+/* core's logo link is inline: padding on it opens an empty line box, so its row (one block child) takes the room */
+:is(#sidebar-content > .shrink-0:first-child, .nebula-dock-origin) > a:has(+ .nebula-scheme-toggle) > div {
   padding-inline-end: 2.5rem;
 }
 
@@ -617,7 +618,8 @@ html[data-nebula-layout='slim']
   #sidebar-desktop
   #sidebar-content
   > .shrink-0:first-child
-  > a:has(+ .nebula-scheme-toggle) {
+  > a:has(+ .nebula-scheme-toggle)
+  > div {
   padding-inline-end: 0;
 }
 

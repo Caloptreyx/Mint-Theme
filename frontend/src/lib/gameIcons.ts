@@ -58,6 +58,8 @@ const RULES: readonly (readonly [RegExp, GameGlyph])[] = [
   [/\b(node(\.?js)?|nodejs|bun|deno|javascript|typescript)\b/i, 'node'],
   [/\bpython\b|\.py\b/i, 'python'],
   [/\bjava\b.*\b(generic|bot)\b|\b(generic|bot)\b.*\bjava\b/i, 'java'],
+  // the CurseForge and Modrinth modpack eggs are called "... Generic", which is Minecraft, not a language
+  [/curseforge|modrinth|\bftb\b|feed the beast|atlauncher/i, 'modded'],
   [/\b(generic|golang|dotnet)\b|\.net\b/i, 'code'],
   [/maria ?db|mysql|postgre|redis|valkey|keydb|mongo|sqlite|influx|clickhouse|cockroach|couchdb|database/i, 'database'],
   [/nginx|apache|caddy|lighttpd|\bphp\b|wordpress|web ?server|website/i, 'web'],
@@ -93,7 +95,10 @@ const RULES: readonly (readonly [RegExp, GameGlyph])[] = [
     'space',
   ],
   [/nuclear option|vtol|\bdcs\b|war thunder/i, 'jet'],
-  [/factorio|clusterio|satisfactory|foundry|mindustry|dyson sphere|captain of industry|techtonica|shapez/i, 'factory'],
+  [
+    /factorio|clusterio|satisfactory|foundry(?! ?vtt)|mindustry|dyson sphere|captain of industry|techtonica|shapez/i,
+    'factory',
+  ],
   [/openttd|transport tycoon|simutrans|railroad|\btrains?\b/i, 'train'],
   [/barotrauma|windrose|voyagers of nera|\batlas\b|sunkenland|stormworks|subnautica|pirate/i, 'sea'],
   [

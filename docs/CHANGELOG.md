@@ -3,7 +3,29 @@
 What changed in each Mint Theme release, newest first. Upgrading is always: replace the extension archive and
 restart the panel. Older releases: [GitHub releases](https://github.com/Caloptreyx/Mint-Theme/releases).
 
-## 2.4.11 (2026-12-01)
+## 2.5.0 (2026-12-01)
+
+2.4.11 was never released on its own; its fixes ship here, after the new features.
+
+New (every new look option is off by default, so saved themes look the same):
+
+- Server Home: a **More stats** card shows other extensions' stat cards and blocks. It is added to saved layouts and
+  shows nothing until an extension fills it.
+- Servers without an uploaded egg icon get a game glyph picked from the egg name, else their initials on an accent
+  tile (on by default; an uploaded icon always wins).
+- Console: the **commands** widget also lists your own command snippets for the server's game; eight named terminal
+  palettes (Dracula, Nord, Gruvbox Dark, One Dark, Monokai, Tokyo Night, Catppuccin Mocha, Rosé Pine); **Window** and
+  **CRT** terminal frames; a **Download log** button in the terminal header.
+- Servers list: **Stop** and **Restart** wait 4 seconds with **Undo** before anything is sent; the status filter
+  shows counts.
+- Theme editor: a dot marks each section with unsaved changes, each section has **Revert**, saving changes in
+  several sections shows a review first, and holding the compare button shows the saved theme in the preview.
+- Look options: **Page tabs** style (pills, segmented, underline), **Content width** (narrow, medium, wide), a **Skip
+  to content** link, **Support links in the menu**, and a **Light and dark** button in the navigation.
+- Login page: a heading, subheading and footer line, a separate light-mode background image, and previews of the
+  registration and forgot-password pages.
+
+Fixes from the 2.4.11 review:
 
 - Ready for the next panel release: Mint ships its own servers list bulk power bar and server group dialogs, and its
   own copies of the core strings panel `main` removed. Still works from panel 1.2.1; CI checks the 1.2.1 floor and,

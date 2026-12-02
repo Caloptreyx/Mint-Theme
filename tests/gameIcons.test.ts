@@ -44,6 +44,9 @@ const CASES: [string, GameGlyph][] = [
   ["Terraria: tModLoader", "tree"],
   ["Factorio", "factory"],
   ["Satisfactory", "factory"],
+  ["Foundry", "factory"],
+  ["CurseForge Generic", "modded"],
+  ["Modrinth Generic", "modded"],
   ["Palworld (Proton)", "creature"],
   ["7 Days To Die", "zombie"],
   ["Project Zomboid", "zombie"],
@@ -107,6 +110,7 @@ test("names of no known game match nothing", () => {
   for (const name of [
     "Sonic Robo Blast 2",
     "Tower Unite",
+    "Foundry VTT",
     "My custom egg",
     "",
     "Darkness",

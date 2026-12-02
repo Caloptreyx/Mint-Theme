@@ -735,8 +735,11 @@ and break silently when core moves a file. Everything here is runtime:
   counting down, whose Undo cancels it before anything is sent and whose close button sends it at once. Sending Start
   after a Stop would not undo it (players are already thrown off) and a Restart has no inverse, hence the delay.
   Start and Kill go straight out and take their servers out of a waiting request first (a request left empty ends
-  without sending). The waiting list is module wide, so a request still goes out after its card or page unmounts;
-  while one waits, `beforeunload` asks before the tab closes or reloads, which would drop it.
+  without sending), and so does any action from Mint's `PowerButtons` on a server's own page (`releasePendingPower`);
+  core's own power controls (the sidebar block, the rail) can't be hooked, so a waiting Stop still lands after those.
+  An empty list (a group whose servers are all busy) skips the wait. The waiting list is module wide, so a request
+  still goes out after its card or page unmounts; while one waits, `beforeunload` asks before the tab closes or
+  reloads, which would drop it.
   Group headings are siblings of the rows (grid: `col-span-full`), so a row changing group moves, not
   remounts. Sort, group and view persist as `nebula:server-sort`, `nebula:server-group`, `nebula:server-view`.
   The toolbar is one shape in both views (the sort select and direction stay in the list too; the 'other users'

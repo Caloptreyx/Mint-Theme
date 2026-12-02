@@ -17,6 +17,11 @@ window.addEventListener('beforeunload', (event) => {
   if (pending.size > 0) event.preventDefault();
 });
 
+/** Takes these servers out of a waiting Stop or Restart: a newer power action sent elsewhere (a server's own page). */
+export function releasePendingPower(uuids: string[]) {
+  pending.release(uuids);
+}
+
 /**
  * Core's `useBulkPowerActions` with an undo: Stop and Restart wait UNDO_DELAY_MS under a countdown toast (core's
  * progress toast, as on 1.2.1) whose Undo cancels them and whose close button sends them at once. Start and Kill go
@@ -30,7 +35,8 @@ export function usePowerUndo() {
 
   /** `name` names a lone server in the toast; without it the toast counts the servers. */
   const handleBulkPowerAction = async (uuids: string[], action: PowerAction, name?: string) => {
-    if (!isUndoable(action)) {
+    // nothing to wait for (a group whose servers are all busy): core answers at once, as before
+    if (!isUndoable(action) || uuids.length === 0) {
       pending.release(uuids);
       return send(uuids, action);
     }

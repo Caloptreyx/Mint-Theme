@@ -12,6 +12,7 @@ import {
   useServerStore,
   useTranslations,
 } from '../../lib/core.ts';
+import { releasePendingPower } from '../dashboard/usePowerUndo.ts';
 import { guardLive } from '../page/LiveGuard.tsx';
 
 /** Mounted power button rows; while there is one, html carries `data-nebula-page-power`. */
@@ -49,7 +50,11 @@ export default function PowerButtons({ size }: { size?: 'xs' | 'compact-sm' }) {
   const blocked = !socketConnected || !!server.status || server.isSuspended || server.isTransferring;
   // in the editor's preview frame start, restart and stop ask first; kill has its own confirmation
   const send = (action: 'start' | 'stop' | 'restart' | 'kill') => {
-    const go = () => socketInstance?.send(SocketRequest.SET_STATE, action);
+    // a Stop or Restart still waiting from the servers list must not land after this newer action
+    const go = () => {
+      releasePendingPower([server.uuid]);
+      socketInstance?.send(SocketRequest.SET_STATE, action);
+    };
     if (action === 'kill') go();
     else guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, go);
   };
