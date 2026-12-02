@@ -55,6 +55,8 @@ Fixes from the 2.4.11 review:
 - Admin → Updates backs off for 2 minutes after a failed GitHub check; translations in all 17 languages.
 - With a **Browser tab icon** set, the home screen icon the panel's Metadata settings give (panel 1.2.11+) is no longer
   replaced.
+- Light mode: outline buttons (the panel's **Autofill**, **Cancel** and the like) use the readable accent ink, not the
+  raw accent.
 
 ## 2.4.10 (2026-11-25)
 

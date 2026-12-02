@@ -87,7 +87,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 191, 143, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 191, 143, 0.14);
 --mantine-color-blue-light-color:#21765c;
---mantine-color-blue-outline:#2fbf8f;
+--mantine-color-blue-outline:#21765c;
 --mantine-color-blue-outline-hover:rgba(47, 191, 143, 0.05);
 --mantine-color-blue-text:#21765c;
 --chart-series-1:#2fbf8f;
@@ -327,7 +327,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 191, 143, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 191, 143, 0.14);
 --mantine-color-blue-light-color:#227661;
---mantine-color-blue-outline:#2fbf8f;
+--mantine-color-blue-outline:#227661;
 --mantine-color-blue-outline-hover:rgba(47, 191, 143, 0.05);
 --mantine-color-blue-text:#227661;
 --chart-series-1:#38bdf8;
@@ -1229,7 +1229,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 191, 143, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 191, 143, 0.14);
 --mantine-color-blue-light-color:#21765c;
---mantine-color-blue-outline:#2fbf8f;
+--mantine-color-blue-outline:#21765c;
 --mantine-color-blue-outline-hover:rgba(47, 191, 143, 0.05);
 --mantine-color-blue-text:#21765c;
 --chart-series-1:#2fbf8f;
@@ -1575,7 +1575,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 191, 143, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 191, 143, 0.14);
 --mantine-color-blue-light-color:#21765c;
---mantine-color-blue-outline:#2fbf8f;
+--mantine-color-blue-outline:#21765c;
 --mantine-color-blue-outline-hover:rgba(47, 191, 143, 0.05);
 --mantine-color-blue-text:#21765c;
 --chart-series-1:#2fbf8f;
@@ -1966,7 +1966,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 191, 143, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 191, 143, 0.14);
 --mantine-color-blue-light-color:#21765c;
---mantine-color-blue-outline:#2fbf8f;
+--mantine-color-blue-outline:#21765c;
 --mantine-color-blue-outline-hover:rgba(47, 191, 143, 0.05);
 --mantine-color-blue-text:#21765c;
 --chart-series-1:#2fbf8f;
@@ -2185,7 +2185,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(255, 204, 0, 0.1);
 --mantine-color-blue-light-hover:rgba(255, 204, 0, 0.14);
 --mantine-color-blue-light-color:#8f7200;
---mantine-color-blue-outline:#ffcc00;
+--mantine-color-blue-outline:#8f7200;
 --mantine-color-blue-outline-hover:rgba(255, 204, 0, 0.05);
 --mantine-color-blue-text:#8f7200;
 --chart-series-1:#ffcc00;
@@ -2682,7 +2682,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 111, 191, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 111, 191, 0.14);
 --mantine-color-blue-light-color:#2d62a5;
---mantine-color-blue-outline:#2f6fbf;
+--mantine-color-blue-outline:#2d62a5;
 --mantine-color-blue-outline-hover:rgba(47, 111, 191, 0.05);
 --mantine-color-blue-text:#2d62a5;
 --chart-series-1:#2f6fbf;
@@ -3391,7 +3391,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(217, 98, 43, 0.1);
 --mantine-color-blue-light-hover:rgba(217, 98, 43, 0.14);
 --mantine-color-blue-light-color:#a04a23;
---mantine-color-blue-outline:#d9622b;
+--mantine-color-blue-outline:#a04a23;
 --mantine-color-blue-outline-hover:rgba(217, 98, 43, 0.05);
 --mantine-color-blue-text:#a04a23;
 --chart-series-1:#d9622b;
@@ -3793,7 +3793,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(21, 128, 61, 0.1);
 --mantine-color-blue-light-hover:rgba(21, 128, 61, 0.14);
 --mantine-color-blue-light-color:#136f36;
---mantine-color-blue-outline:#15803d;
+--mantine-color-blue-outline:#136f36;
 --mantine-color-blue-outline-hover:rgba(21, 128, 61, 0.05);
 --mantine-color-blue-text:#136f36;
 --chart-series-1:#15803d;
@@ -4180,7 +4180,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(108, 124, 255, 0.1);
 --mantine-color-blue-light-hover:rgba(108, 124, 255, 0.14);
 --mantine-color-blue-light-color:#525ebb;
---mantine-color-blue-outline:#6c7cff;
+--mantine-color-blue-outline:#525ebb;
 --mantine-color-blue-outline-hover:rgba(108, 124, 255, 0.05);
 --mantine-color-blue-text:#525ebb;
 --chart-series-1:#6c7cff;
@@ -4583,7 +4583,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(30, 136, 199, 0.1);
 --mantine-color-blue-light-hover:rgba(30, 136, 199, 0.14);
 --mantine-color-blue-light-color:#1c6598;
---mantine-color-blue-outline:#1e88c7;
+--mantine-color-blue-outline:#1c6598;
 --mantine-color-blue-outline-hover:rgba(30, 136, 199, 0.05);
 --mantine-color-blue-text:#1c6598;
 --chart-series-1:#1e88c7;
@@ -4986,7 +4986,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 191, 143, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 191, 143, 0.14);
 --mantine-color-blue-light-color:#21765c;
---mantine-color-blue-outline:#2fbf8f;
+--mantine-color-blue-outline:#21765c;
 --mantine-color-blue-outline-hover:rgba(47, 191, 143, 0.05);
 --mantine-color-blue-text:#21765c;
 --chart-series-1:#2fbf8f;
@@ -5391,7 +5391,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(169, 177, 186, 0.1);
 --mantine-color-blue-light-hover:rgba(169, 177, 186, 0.14);
 --mantine-color-blue-light-color:#676c71;
---mantine-color-blue-outline:#a9b1ba;
+--mantine-color-blue-outline:#676c71;
 --mantine-color-blue-outline-hover:rgba(169, 177, 186, 0.05);
 --mantine-color-blue-text:#676c71;
 --chart-series-1:#a9b1ba;
@@ -5935,7 +5935,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(59, 108, 222, 0.1);
 --mantine-color-blue-light-hover:rgba(59, 108, 222, 0.14);
 --mantine-color-blue-light-color:#365fc2;
---mantine-color-blue-outline:#3b6cde;
+--mantine-color-blue-outline:#365fc2;
 --mantine-color-blue-outline-hover:rgba(59, 108, 222, 0.05);
 --mantine-color-blue-text:#365fc2;
 --chart-series-1:#3b6cde;
@@ -6322,7 +6322,7 @@ html:root[data-mantine-color-scheme="light"]{
 --mantine-color-blue-light:rgba(47, 191, 143, 0.1);
 --mantine-color-blue-light-hover:rgba(47, 191, 143, 0.14);
 --mantine-color-blue-light-color:#21765c;
---mantine-color-blue-outline:#2fbf8f;
+--mantine-color-blue-outline:#21765c;
 --mantine-color-blue-outline-hover:rgba(47, 191, 143, 0.05);
 --mantine-color-blue-text:#21765c;
 --chart-series-1:#2fbf8f;

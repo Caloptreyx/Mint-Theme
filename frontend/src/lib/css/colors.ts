@@ -137,7 +137,9 @@ export function colorCss(t: NebulaTheme): string[] {
     ['--mantine-color-blue-light', alpha(t.accent, 0.1)],
     ['--mantine-color-blue-light-hover', alpha(t.accent, 0.14)],
     ['--mantine-color-blue-light-color', accentInk],
-    ['--mantine-color-blue-outline', blue[6]],
+    // Mantine's outline buttons (core's Autofill, Cancel, ...) take their label from this: the readable link ink, as the
+    // raw accent is often under 3:1 on light surfaces
+    ['--mantine-color-blue-outline', accentInk],
     ['--mantine-color-blue-outline-hover', alpha(t.accent, 0.05)],
     ['--mantine-color-blue-text', accentInk],
     ['--chart-series-1', t.chartOne || blue[6]],

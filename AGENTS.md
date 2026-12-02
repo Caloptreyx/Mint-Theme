@@ -254,7 +254,9 @@ editor can repaint the panel live without a reload.
   near white with a hint of accent, and Mantine's `gray` scale plus `white`/`black` are repainted,
   because that is what Mantine's light styles draw cards, inputs, borders and hovers from. The dark only
   overrides (raised, overlay, muted, faint, hairline) are ignored there; `lightBackground`,
-  `lightSurface` and `lightText` override the three base colours. It also repaints what core hardcodes for
+  `lightSurface` and `lightText` override the three base colours. Anchors, `-light-color`, `-text` and `-outline` (the
+  label and border of Mantine's outline buttons, core's Autofill and Cancel) take the readable link ink, not the raw
+  accent. It also repaints what core hardcodes for
   a white page: xterm's viewport (core's light terminal theme paints `#ffffff` inline on
   `.xterm-scrollable-element`, which core's xterm.css misses) goes transparent and its default text takes the
   theme's, the chart tick grey becomes the dimmed colour, and so do core's Tailwind greys (`text-neutral-400`,
