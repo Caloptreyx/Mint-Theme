@@ -113,6 +113,12 @@ export type HomeColumn = 'left' | 'right';
  */
 export const HOME_PHONE_ORDERS = ['smart', 'saved'] as const;
 export type HomePhoneOrder = (typeof HOME_PHONE_ORDERS)[number];
+/**
+ * The browser's `theme-color` (the phone browser bar, an installed app's title bar): 'panel' leaves the panel's
+ * Metadata setting alone, 'background' takes the page colour of the scheme showing, 'accent' the accent.
+ */
+export const BROWSER_BAR_COLORS = ['panel', 'background', 'accent'] as const;
+export type BrowserBarColor = (typeof BROWSER_BAR_COLORS)[number];
 
 export interface HomeCard {
   id: HomeCardId;
@@ -340,6 +346,8 @@ export interface NebulaTheme {
   dockPosition: DockPosition;
   /** The browser tab and home screen icon; '' keeps the panel's own. */
   favicon: string;
+  /** The browser bar colour (meta theme-color) at runtime; 'panel' keeps the panel's Metadata setting. */
+  browserBarColor: BrowserBarColor;
   mobileNav: MobileNav;
   /** Phones (touch, editor under 768px wide): Monaco gets phone settings and the file editor a key row. */
   mobileEditor: boolean;
@@ -458,6 +466,7 @@ export const DEFAULT_THEME: NebulaTheme = {
   sidebarLayout: 'default',
   dockPosition: 'sidebar',
   favicon: '',
+  browserBarColor: 'panel',
   mobileNav: 'drawer',
   mobileEditor: true,
   allowPureBlack: false,

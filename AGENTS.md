@@ -58,6 +58,7 @@ frontend/src/lib/editorSections.ts  SECTION_FIELDS (from SETTINGS' fields), sect
 frontend/src/lib/editorDraft.ts   checks on the editor's raw draft: urlValid, invalidUrls, isThemeFile, toHexColor
 frontend/src/lib/email.ts  resolveEmailPalette() (matches backend/src/mail.rs), renderEmailPreviewHtml() for the editor's live email preview, parseEmailTemplatesStatus()/templatesWithoutMint()
 frontend/src/lib/redact.ts  core's 'Hide server addresses' setting: useRedactAddresses(), shownAddress(), maskAddress()
+frontend/src/lib/sharing.ts  browserBarColor() (meta theme-color per scheme), readLinkPreview() and readManifest(): what the editor's Browser & sharing section reads from the panel
 frontend/src/lib/initials.ts  initials(): a server name's letters (game icon fallback); railInitials(): the same as a CSS string for the slim rail's tile
 frontend/src/lib/gameIcons.ts  gameGlyph(): an egg name's glyph family; serverEmblem(): uploaded icon, glyph or initials
 frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), emailTemplates, updateAnnouncementCta
@@ -86,6 +87,7 @@ tests/initials.test.ts, gameIcons.test.ts  node:test cases for lib/initials.ts a
 tests/cta.test.ts, serverOrder.test.ts, routeOrder.test.ts  node:test cases for lib/cta.ts, the servers list ordering and status filter counts, and lib/routeOrder.ts (not shipped)
 tests/quickCommands.test.ts, powerUndo.test.ts  node:test cases for the commands widget's snippets and the servers pages' power undo (not shipped)
 tests/email.test.ts        node:test cases for the email fields, palette parity with mail.rs, preview and template checks (not shipped)
+tests/sharing.test.ts      node:test cases for lib/sharing.ts and the browserBarColor field (not shipped)
 tests/themeVariant.test.ts, previewViewport.test.ts, serverListView.test.ts, editorReturn.test.ts  node:test cases for those lib/ modules (not shipped)
 tests/page.test.ts         node:test cases for tabStyle, contentWidth and the navigation switches (skipLink, schemeToggle, menuSupportLinks) (not shipped)
 tests/translations.test.ts every language file has exactly translations.ts's English keys; lists what is missing or extra (not shipped)
@@ -170,8 +172,29 @@ editor can repaint the panel live without a reload.
   history link; not on an ActionIcon, which clips its overflow), the editor keys grow to 44px, and the 'Arrange
   menu' grip's `::before` covers its row. Touch layouts get taller.
 - `favicon` is not CSS: `applyTheme()` parks core's icon links (`.app-icon`, whose href core's App sets from
-  `settings.app.icon`) under another rel and adds its own `icon` and `apple-touch-icon` links, so core can keep
-  updating its links and clearing the option restores them. The public theme route covers logged out pages.
+  `settings.app.icon`) under another rel and adds its own `icon` link, plus an `apple-touch-icon` only where one of the
+  parked links was one (panels before 1.2.11), so core can keep updating its links and clearing the option restores
+  them. Panel 1.2.11+ renders the home screen icon from its Metadata settings (PWA icons) without the class; Mint never
+  touches that one. The public theme route covers logged out pages.
+- The panel's Metadata settings (Admin → Settings → Metadata: description, Theme colour, OG image, Twitter card,
+  indexing, and from 1.2.10 the PWA's name, display, background colour and icons) belong to the panel: Mint stores no
+  copy and never writes the description, `og:`/`twitter:` tags, `robots` or the manifest. Core renders them into
+  index.html; nothing in core writes them at runtime. `browserBarColor` (site wide, not in `USER_THEME_FIELDS`, so share
+  codes are unchanged; 'panel' by default) is the one thing laid over them: `applyBrowserBar()` (apply.ts, from
+  `applyTheme()`, so bootTheme's first paint, users' picks, Apply in this browser and the preview frame all follow)
+  writes `browserBarColor()` (`lib/sharing.ts`: 'background' is the page colour buildCss paints per scheme, black for
+  Pure Black when `allowPureBlack`; 'accent' the accent) into core's `meta[name="theme-color"]`, keeps the panel's value
+  in `data-nebula-panel` and puts it back for 'panel' and in `dropTheme()`; a MutationObserver on html's
+  `data-mantine-color-scheme` and `data-theme-variant` follows scheme changes while set. Crawlers run no script, so link
+  previews (Discord's embed edge) and the installed app's splash (manifest `theme_color`/`background_color`) keep the
+  panel's colours; the HTML's first bytes too, until Mint's module runs (CSS cannot set a meta tag, so boot.css carries
+  nothing for it). Changing those needs a panel hook. The editor's Browser & sharing section
+  (`elements/editor/SharingFields.tsx`) shows the option over phone-top mocks, then a link preview read from the panel
+  itself: it fetches `/` (index.html as served, parsed with DOMParser through `readLinkPreview()`) and
+  `/site.webmanifest` (`readManifest()`; 404 when the PWA is off on 1.2.10+, a static file before), draws a chat embed
+  and a social card in the twitter:card layout, the indexing state, the installed app's splash, copyable colour swatches
+  (panel Theme colour, Mint accent and background) and a new-tab link to `/admin/settings/metadata` (with
+  `settings.read`); Reload fetches again after the admin saved there. Tested in `tests/sharing.test.ts`.
 - Button styles (solid, tinted, outline, glass) are CSS rules keyed off `--button-bg`, the per-colour
   value Mantine sets inline. That keeps red and green buttons their own colour. Their fill and label shares are
   `BUTTON_MIX` (`lib/color.ts`), which the contrast checks read too. Tinted (the default) is a 34% fill with a
@@ -1001,7 +1024,8 @@ the editor's draft checks in `tests/editorDraft.test.ts`, the local theme in
 `tests/localTheme.test.ts`, the side menu orders in `tests/navOrder.test.ts`, the contrast fixes in
 `tests/contrast.test.ts`, the share codes in `tests/shareCode.test.ts`, the servers list
 ordering and status filter counts in `tests/serverOrder.test.ts`, the power undo in `tests/powerUndo.test.ts`, the
-commands widget's snippets in `tests/quickCommands.test.ts`, the game icons in `tests/gameIcons.test.ts`, the route order fix in `tests/routeOrder.test.ts`, the side menu's node
+commands widget's snippets in `tests/quickCommands.test.ts`, the game icons in `tests/gameIcons.test.ts`, the browser bar
+colour and the link preview readers in `tests/sharing.test.ts`, the route order fix in `tests/routeOrder.test.ts`, the side menu's node
 logic in `tests/nav.test.ts`, apply.ts's decisions in `tests/paint.test.ts`, the first-frame stylesheet in
 `tests/boot.test.ts` and the language files' keys in `tests/translations.test.ts` (plain `node:test`, no
 dependencies, kept outside `frontend/src` so the panel never compiles them). Run them with

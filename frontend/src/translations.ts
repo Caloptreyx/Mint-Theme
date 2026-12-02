@@ -250,8 +250,42 @@ const translations = defineTranslations({
       favicon: {
         label: 'Browser tab icon',
         description:
-          'Replaces the panel icon in browser tabs and on home screens, login pages included. Leave empty to keep the panel icon. A square PNG, ICO or SVG works best.',
+          "Replaces the panel icon in browser tabs, login pages included. From panel 1.2.11 the home screen icon stays the one from the panel's Metadata settings. Leave empty to keep the panel icon. A square PNG, ICO or SVG works best.",
         preview: 'Tab preview',
+      },
+      sharing: {
+        barColor: 'Browser bar colour',
+        barColorDescription:
+          "The colour phone browsers and installed apps paint their top bar in. Panel setting keeps the Theme colour from the panel's Metadata settings; Page background follows light and dark mode.",
+        barColors: {
+          panel: 'Panel setting',
+          background: 'Page background',
+          accent: 'Accent',
+        },
+        linkPreview: 'Link preview',
+        linkPreviewDescription:
+          "How chat apps and social sites show a link to the panel. They read the panel's Metadata settings (name, description, image, Theme colour), never the theme, so edit them there.",
+        editMetadata: 'Edit in Metadata settings',
+        reload: 'Reload',
+        loadFailed: "Couldn't read the panel's link tags. Try Reload.",
+        chat: 'Chat apps (Discord)',
+        social: 'Social sites (X)',
+        noImage: 'No image',
+        from: 'From {host}',
+        colorsHint:
+          "The embed's edge is the panel's Theme colour. To match Mint, copy a colour below into the Metadata settings.",
+        panelColor: 'Panel Theme colour',
+        mintAccent: 'Mint accent',
+        mintBackground: 'Mint background',
+        indexable: 'Search engines may list the panel.',
+        notIndexable: 'Search engines are asked not to list the panel.',
+        app: 'Installed app',
+        appDescription:
+          "The panel can be installed as an app. Its name, icon and splash screen come from the panel's Metadata settings; the browser bar colour above also colours the app's bar.",
+        appOff: "Installing the panel as an app is off in the panel's Metadata settings.",
+        splashColor: 'Splash colour',
+        splashHint:
+          "The splash screen shows while the app opens. Its colour is the panel's PWA background colour; set it to Mint's background to match.",
       },
       close: 'Close editor',
       support: 'Support and feature requests on Discord',
@@ -375,6 +409,9 @@ const translations = defineTranslations({
         background: 'Background & branding',
         backgroundDescription:
           'An image behind the whole panel, dimmed with the page colour, and the browser tab icon.',
+        sharing: 'Browser & sharing',
+        sharingDescription:
+          "The browser bar colour, and how links to the panel and the installed app look. Their texts and images are the panel's Metadata settings.",
         sidebar: 'Sidebar & dock',
         sidebarDescription: 'Where the menu sits on desktop, where its logo and search go, and how phones navigate.',
         menu: 'Menu style & search',

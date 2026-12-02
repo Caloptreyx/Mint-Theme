@@ -33,6 +33,7 @@ import MotionFields from './MotionFields.tsx';
 import NavOrderField from './NavOrderField.tsx';
 import NavStyleFields from './NavStyleFields.tsx';
 import ServerCardFields, { TableStyleField } from './ServerCardFields.tsx';
+import SharingFields from './SharingFields.tsx';
 import SidebarLayoutFields from './SidebarLayoutFields.tsx';
 import { ButtonStyleMock, BlockMock, FontMock, GlassMock, InputMock } from './StyleMocks.tsx';
 import UrlInput from './UrlInput.tsx';
@@ -59,6 +60,7 @@ export type Section =
   | 'colours'
   | 'style'
   | 'background'
+  | 'sharing'
   | 'sidebar'
   | 'menu'
   | 'menuOrder'
@@ -467,5 +469,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
       return <ConsoleLayoutField theme={theme} set={set} />;
     case 'emails':
       return <EmailFields theme={theme} valid={valid} set={set} />;
+    case 'sharing':
+      return <SharingFields theme={theme} valid={valid} set={set} />;
   }
 }

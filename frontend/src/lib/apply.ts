@@ -7,8 +7,14 @@ import { normalizeChoices, type PresetLibrary, THEME_CHOICE_KEY, type ThemeChoic
 import { LOCAL_THEME_KEY, paintedTheme, parseLocalTheme } from './localTheme.ts';
 import { normalizeTheme } from './normalize.ts';
 import { needsPendingGuard, pickKey, schemeFor } from './paint.ts';
+import { browserBarColor } from './sharing.ts';
 import { DEFAULT_THEME, type NebulaTheme } from './theme.ts';
-import { clearStaleThemeVariant, clearStoredThemeVariant, syncPanelThemeVariants } from './themeVariant.ts';
+import {
+  clearStaleThemeVariant,
+  clearStoredThemeVariant,
+  syncPanelThemeVariants,
+  THEME_VARIANT_ATTR,
+} from './themeVariant.ts';
 
 const STYLE_ID = 'nebula-theme';
 const CACHE_KEY = 'nebula:theme';
@@ -189,12 +195,16 @@ export function watchUserTheme() {
 }
 
 const FAVICON_CLASS = 'nebula-favicon';
-const PANEL_ICONS = 'link[rel~="icon"],link[rel="apple-touch-icon"]';
+/**
+ * Core's icon links, which its App points at `settings.app.icon`. Panel 1.2.11+ renders the home screen icon
+ * (`apple-touch-icon`) from its Metadata settings (the PWA icons) without the class instead; that one stays.
+ */
+const PANEL_ICONS = 'link.app-icon';
 let favicon = '';
 
 /**
- * `favicon`: core's own icon links (`.app-icon`, whose href its App sets from `settings.app.icon`) are parked under
- * another rel rather than edited, so core can keep updating them and clearing the option restores them as they are.
+ * `favicon`: core's own icon links are parked under another rel rather than edited, so core can keep updating them
+ * and clearing the option restores them as they are. Mint adds a home screen icon only where core's was one of them.
  */
 function applyFavicon(href: string) {
   if (href === favicon) return;
@@ -208,17 +218,58 @@ function applyFavicon(href: string) {
     }
     return;
   }
+  let touchIcon = false;
   for (const link of document.head.querySelectorAll<HTMLLinkElement>(PANEL_ICONS)) {
-    link.dataset.nebulaRel = link.rel;
-    link.rel = 'nebula-parked-icon';
+    // parked already when the favicon changes from one URL to another
+    if (link.dataset.nebulaRel === undefined) {
+      link.dataset.nebulaRel = link.rel;
+      link.rel = 'nebula-parked-icon';
+    }
+    if (link.dataset.nebulaRel === 'apple-touch-icon') touchIcon = true;
   }
-  for (const rel of ['icon', 'apple-touch-icon']) {
+  for (const rel of touchIcon ? ['icon', 'apple-touch-icon'] : ['icon']) {
     const link = document.createElement('link');
     link.className = FAVICON_CLASS;
     link.rel = rel;
     link.href = href;
     document.head.appendChild(link);
   }
+}
+
+let barWatch: MutationObserver | undefined;
+
+/**
+ * `browserBarColor`: writes the `theme-color` Mint picks for the scheme showing into core's tag, keeping the panel's
+ * own (its Metadata setting, rendered into index.html; core never writes the tag) in `data-nebula-panel` to put back
+ * for 'panel'. Follows Mantine's scheme and core's Pure Black variant while set.
+ */
+function applyBrowserBar(theme: NebulaTheme) {
+  const meta = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!meta) return;
+  const root = document.documentElement;
+  const scheme = root.getAttribute(SCHEME_ATTR) === 'light' ? 'light' : 'dark';
+  const color = browserBarColor(theme, scheme, root.getAttribute(THEME_VARIANT_ATTR));
+  if (color === null) {
+    barWatch?.disconnect();
+    barWatch = undefined;
+    if (meta.dataset.nebulaPanel !== undefined) {
+      meta.content = meta.dataset.nebulaPanel;
+      delete meta.dataset.nebulaPanel;
+    }
+    return;
+  }
+  meta.dataset.nebulaPanel ??= meta.content;
+  if (meta.content !== color) meta.content = color;
+  if (!barWatch) {
+    barWatch = new MutationObserver(() => applyBrowserBar(current));
+    barWatch.observe(root, { attributes: true, attributeFilter: [SCHEME_ATTR, THEME_VARIANT_ATTR] });
+  }
+}
+
+/** The panel's own `theme-color` (its Metadata setting), whatever Mint shows in its place. */
+export function panelThemeColor(): string {
+  const meta = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  return meta?.dataset.nebulaPanel ?? meta?.content ?? '';
 }
 
 /**
@@ -250,6 +301,7 @@ function applyTheme(theme: NebulaTheme) {
   if (data.nebulaLayout !== theme.sidebarLayout) data.nebulaLayout = theme.sidebarLayout;
   if (data.nebulaDock !== theme.dockPosition) data.nebulaDock = theme.dockPosition;
   applyFavicon(theme.favicon);
+  applyBrowserBar(theme);
   if ('nebulaPending' in data) delete data.nebulaPending;
   // normalizeTheme() builds a fresh object every time, so compare what it holds
   if (theme === current || JSON.stringify(theme) === JSON.stringify(current)) return;
@@ -364,6 +416,7 @@ function dropTheme() {
   window.clearTimeout(pendingTimer);
   pendingTimer = undefined;
   applyFavicon('');
+  applyBrowserBar(DEFAULT_THEME);
   dropped = true;
   document.getElementById(STYLE_ID)?.remove();
   const data = document.documentElement.dataset;

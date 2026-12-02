@@ -10,6 +10,7 @@ import {
   faListOl,
   faRightToBracket,
   faServer,
+  faShareNodes,
   faSliders,
   faSwatchbook,
   faTableColumns,
@@ -34,6 +35,7 @@ const SECTION_GROUPS: { id: SectionGroup; sections: { id: Section; icon: IconDef
       { id: 'colours', icon: faDroplet },
       { id: 'style', icon: faFont },
       { id: 'background', icon: faImage },
+      { id: 'sharing', icon: faShareNodes },
     ],
   },
   {

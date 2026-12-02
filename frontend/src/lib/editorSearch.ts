@@ -142,6 +142,29 @@ export const SETTINGS: Setting[] = [
   },
 
   {
+    section: 'sharing',
+    label: 'editor.sharing.barColor',
+    also: ['editor.sharing.barColorDescription', 'editor.sharing.barColors.'],
+    fields: ['browserBarColor'],
+  },
+  {
+    section: 'sharing',
+    label: 'editor.sharing.linkPreview',
+    also: [
+      'editor.sharing.linkPreviewDescription',
+      'editor.sharing.editMetadata',
+      'editor.sharing.chat',
+      'editor.sharing.social',
+      'editor.sharing.colorsHint',
+    ],
+  },
+  {
+    section: 'sharing',
+    label: 'editor.sharing.app',
+    also: ['editor.sharing.appDescription', 'editor.sharing.splashColor', 'editor.sharing.splashHint'],
+  },
+
+  {
     section: 'sidebar',
     label: 'editor.navLayout.layout',
     also: ['editor.navLayout.layoutDescription', 'editor.navLayout.layouts.'],
@@ -590,6 +613,10 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   help: ['support'],
   accessibility: ['skip', 'keyboard'],
   container: ['width'],
+  pwa: ['installed app'],
+  manifest: ['installed app'],
+  og: ['link preview'],
+  unfurl: ['link preview'],
 };
 
 /** The texts a query word finds: itself and its aliases. */

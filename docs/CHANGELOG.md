@@ -24,6 +24,10 @@ New (every new look option is off by default, so saved themes look the same):
   to content** link, **Support links in the menu**, and a **Light and dark** button in the navigation.
 - Login page: a heading, subheading and footer line, a separate light-mode background image, and previews of the
   registration and forgot-password pages.
+- **Browser & sharing** (Theme editor → Look): a **Browser bar colour** for phone browsers and installed apps (the
+  panel's Theme colour by default, or Mint's page background per light/dark mode, or the accent), a preview of how
+  links to the panel look in chat apps and social sites and of the installed app's splash screen, read from the
+  panel's Metadata settings with a link to edit them there. Mint keeps no copy of those settings.
 
 Fixes from the 2.4.11 review:
 
@@ -49,6 +53,8 @@ Fixes from the 2.4.11 review:
 - Accessibility: focus rings on raw buttons, reduced motion in dialogs and menus, named colour pickers and preset
   actions, right-to-left layouts.
 - Admin → Updates backs off for 2 minutes after a failed GitHub check; translations in all 17 languages.
+- With a **Browser tab icon** set, the home screen icon the panel's Metadata settings give (panel 1.2.11+) is no longer
+  replaced.
 
 ## 2.4.10 (2026-11-25)
 
