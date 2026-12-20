@@ -45,6 +45,7 @@ frontend/src/lib/routeOrder.ts  withConsoleRoute(): fixes an egg's route order f
 frontend/src/lib/customIcon.ts  menu link custom icons (panel 1.2.7+), read defensively for older panels
 frontend/src/lib/cta.ts, ctaStore.ts  announcement buttons: the checks shared with backend/src/cta.rs, and their fetch/cache hooks
 frontend/src/lib/serverListView.ts  the servers list layout choice (table or a card style): stored user choice, theme default, editor picker patch
+frontend/src/lib/sidebarFold.ts  `sidebarCollapse`'s decisions: foldMode(), foldView(), railState(), the stored fold key (SidebarFold.tsx binds them)
 frontend/src/lib/previewViewport.ts  the editor preview's device widths, scale to fit and stored device choice
 frontend/src/lib/previewCard.ts  watchPreviewCards(): marks a hovered PreviewCard on its grid's first row (app.css)
 frontend/src/lib/editorReturn.ts  the pages visited (RouteTrail) and the one the editor's close button returns to
@@ -80,7 +81,8 @@ tests/editorDraft.test.ts  node:test cases for lib/editorDraft.ts (not shipped)
 tests/localTheme.test.ts   node:test cases for lib/localTheme.ts (not shipped)
 tests/contrast.test.ts, shareCode.test.ts  node:test cases for the contrast fixes and the share codes (not shipped)
 tests/navOrder.test.ts     node:test cases for lib/navOrder.ts (not shipped)
-tests/nav.test.ts          node:test cases for elements/sidebar/navTree.ts on plain element objects (not shipped)
+tests/nav.test.ts          node:test cases for elements/sidebar/navTree.ts on plain element objects, the top bar's fitTopNav and moreEntries (not shipped)
+tests/navLayout.test.ts    node:test cases for lib/sidebarFold.ts and the sidebarCollapse rules (not shipped)
 tests/paint.test.ts        node:test cases for lib/paint.ts (not shipped)
 tests/boot.test.ts         node:test cases for backend/src/boot-cases.json against buildCss(), lib/boot.ts and app.css's import (not shipped)
 tests/initials.test.ts, gameIcons.test.ts  node:test cases for lib/initials.ts and lib/gameIcons.ts (not shipped)
@@ -386,6 +388,45 @@ and break silently when core moves a file. Everything here is runtime:
   flat `…` menu button. From panel 1.2.5 core's server block is a `Card` inside a `NavLink`, so selectors reach it
   as `a > .mantine-Card-root` too (the dock's rules in app.css match both shapes).
   `applyTheme()` mirrors both options onto html as `data-nebula-layout` and `data-nebula-dock` for static CSS.
+  The top bar's fitting is `fitTopNav` (navTree.ts, `tests/nav.test.ts`): every entry when all fit beside `end`, else
+  as many as fit beside 'More' too, backing off past rules (a labelled divider is one while `sidebarGroups` is off) and
+  entries that render nothing, so the row never ends on a divider before 'More'. 'More' lists what `moreEntries` keeps
+  (no rule at its ends or after a rule or label; a labelled divider while `sidebarGroups` is off shows its label, kept
+  only over a link). A section whose links all render nothing (`ServerCan` without access) is dropped: the row item
+  holds a `hidden` copy of its links (`.nebula-topnav-probe`) and app.css hides the item while that is `:empty`; in
+  'More' the section is a `display: contents` group hidden while it holds no link.
+  `topBarStyle` (horizontal only; site wide, not in `USER_THEME_FIELDS`) is SidebarShell's choice of the bar's classes
+  (`TOP_BAR_CLASS`) and children plus `data-nebula-top-bar` on the bar ('stacked', the 2.5.1 bar, sets none), styled
+  by static app.css, so `buildCss` emits nothing for it. 'row' puts the dock, `TopNav` and the account in one row
+  (the menu `flex: 1 1 0` with 9rem kept for 'More' and the end icons; the search and server block narrower, the
+  switcher 10rem, the account as its avatar); 'floating' is the stacked rows in an inset rounded card, the links
+  centred by auto margins before them and before `end` (0 once the row overflows); 'tabs' drops the button fills
+  (outranking `navHover`'s rules), dims idle links and underlines the current link, section or 'More'
+  (`data-nebula-current` on NavMenu's trigger) with a 2px inset shadow in the accent read on the bar
+  (`--nebula-tab-accent`; `buttonColor` repaints it on buttons) over a hairline the bar's `::after` draws at
+  `z-index: -1` (the card's own border is off). The fitting is the same in every style.
+- `sidebarCollapse` ('default' and 'floating' layouts only, `FOLDING_LAYOUTS`; site wide, not in `USER_THEME_FIELDS`;
+  `lib/sidebarFold.ts`, `elements/sidebar/SidebarFold.tsx`, `tests/navLayout.test.ts`). A Sidebar props interceptor
+  (`withSidebarFold`) puts `SidebarFold` last in the footer. Only the copy inside the desktop card beside a router's
+  content column acts: in a layout effect it sets `data-nebula-fold` on html, 'rail' or 'open' (before the bars
+  measure and before the first paint, so a folded sidebar never slides shut on load). `buildCss` (`foldCss`) scopes
+  `railCss()` to `html:root[data-nebula-fold='rail']`, gives the open card `max-width: 16rem` (core pins `w-64!`, so
+  widths are max-widths) and moves `max-width`, `margin-inline-end` and the shadow under `motion.moving()`. 'toggle'
+  is a fold button (`ActionIcon` with a tooltip, `aria-expanded`, `aria-controls='sidebar-desktop'`), kept per browser
+  in `nebula:sidebar-folded` ('1'), never written from the preview frame, followed across tabs; the content column
+  moves with the card. 'hover' rests as the rail and opens over the page: `margin-inline-end: -12rem` gives back what
+  the card grows by and `z-index: 40` lifts it (core's card is `sticky!`) over the bars. It opens on `pointerenter` and
+  on focus that is `:focus-visible` (a click's focus does not count), folds `FOLD_LEAVE_MS` after both left (also
+  under reduced motion; only the width change is instant there), not while a menu opened from inside it is expanded
+  (`[aria-haspopup][aria-expanded='true']`), at once on Escape (until pointer and focus have left), and on touch a
+  touch outside folds it. The rail's pieces ask `useRail()`: `railable` (slim or a folding layout) renders the same
+  tree folded or not (RailTip's wrapper, RailLogo's icon, RailServer's tile, GroupedNav's rules and closed sections'
+  links), so folding never remounts core's links; `tips` (slim, or 'toggle' while folded) turns their tooltips on.
+  app.css keeps the fold button in the rail's footer (`!important` over the rail's hiding) and extends the slim
+  rail's static rules (search icon, light/dark button) to `html[data-nebula-fold='rail']`. The drawer below `lg`
+  keeps the full menu, and the setup wizard's sidebar never folds. The editor's Sidebar & dock section shows both
+  options after Dock position as tiles (`FoldMock`, `TopBarMock`), each resting (`inert`, dimmed, the description
+  saying why) while the layout ignores it.
 - `mobileNav: 'bottomBar' | 'floatingBar'` (`elements/sidebar/BottomNav.tsx`), a second `Sidebar.addRenderInterceptor`
   registered after the shell: below `lg` a fixed bar with up to four links taken from the menu the Sidebar received,
   wrappers kept, so a `ServerCan` without access renders nothing and the next link fills in. 'bottomBar' spans the
@@ -1054,7 +1095,8 @@ the editor's draft checks in `tests/editorDraft.test.ts`, the local theme in
 ordering and status filter counts in `tests/serverOrder.test.ts`, the power undo in `tests/powerUndo.test.ts`, the
 commands widget's snippets in `tests/quickCommands.test.ts`, the game icons in `tests/gameIcons.test.ts`, the browser bar
 colour and the link preview readers in `tests/sharing.test.ts`, the route order fix in `tests/routeOrder.test.ts`, the side menu's node
-logic in `tests/nav.test.ts`, apply.ts's decisions in `tests/paint.test.ts`, the first-frame stylesheet in
+logic and the top bar's fitting in `tests/nav.test.ts`, the sidebar folding in `tests/navLayout.test.ts`, apply.ts's
+decisions in `tests/paint.test.ts`, the first-frame stylesheet in
 `tests/boot.test.ts` and the language files' keys in `tests/translations.test.ts` (plain `node:test`, no
 dependencies, kept outside `frontend/src` so the panel never compiles them). Run them with
 `node --test "tests/*.test.ts"` (Node 24 strips the types; a bare `tests/` is not accepted as a path). Add a
@@ -1136,7 +1178,10 @@ replaced by hand today).
   columns with the same `COLUMN_CLASS` on both.
 - The panel's `sm`/`md`/`lg`/`xl` (and `max-*`) are container queries on the page content beside the
   sidebar (`@container page`, see core's `breakpoints.css`), not the window, so the same class switches
-  at a wider window when the sidebar is showing. Check layouts at real window sizes.
+  at a wider window when the sidebar is showing. Check layouts at real window sizes. Panel 1.2.1 has plain media
+  queries and no `page` container (core names body one from 1.2.2), so app.css declares core's exact body rule for the
+  bars' `@container page` grid; on 1.2.1 a window less than a classic scrollbar past 64rem still shows the bar
+  (`lg:flex!`, a media query) without the grid.
 - The panel builds with the React Compiler, which caches a component's calls by their arguments. A call that
   reads a module level store must take that store's `useSyncExternalStore` value as an argument, or the
   component keeps the first answer (see `activeEditorIn(scope, version)` in `lib/mobileEditor.ts`).

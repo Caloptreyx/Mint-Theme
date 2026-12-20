@@ -22,6 +22,17 @@ const SRC = 'frontend/src';
 const ANCHORS: Anchor[] = [
   // the side menu and the routers' content columns
   { pattern: /id='sidebar-desktop'/, in: `${SRC}/elements/navigation/Sidebar.tsx`, uses: 'app.css, css/nav.ts' },
+  {
+    pattern: /className='[^']*\bsticky![^']*\bw-64![^']*'\s*p='sm'\s*id='sidebar-desktop'/,
+    in: `${SRC}/elements/navigation/Sidebar.tsx`,
+    uses: "css/nav.ts (sidebarCollapse: the open card's 16rem, which its margin gives back, and its z-index)",
+  },
+  {
+    pattern: /body\s*\{[^}]*container-type: inline-size;\s*container-name: page;/,
+    in: `${SRC}/app.css`,
+    since: '1.2.2',
+    uses: "app.css (the same declaration for the 1.2.1 floor's bar grid)",
+  },
   { pattern: /id='sidebar-content'/, in: `${SRC}/elements/navigation/Sidebar.tsx`, uses: 'app.css, css/nav.ts' },
   {
     pattern: /<div className='shrink-0'>\{header\}<\/div>/,

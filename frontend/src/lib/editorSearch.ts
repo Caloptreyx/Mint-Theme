@@ -178,6 +178,26 @@ export const SETTINGS: Setting[] = [
   },
   {
     section: 'sidebar',
+    label: 'editor.navLayout.collapse',
+    also: [
+      'editor.navLayout.collapseDescription',
+      'editor.navLayout.collapseUnavailable',
+      'editor.navLayout.collapses.',
+    ],
+    fields: ['sidebarCollapse'],
+  },
+  {
+    section: 'sidebar',
+    label: 'editor.navLayout.topBar',
+    also: [
+      'editor.navLayout.topBarDescription',
+      'editor.navLayout.topBarUnavailable',
+      'editor.navLayout.topBarStyles.',
+    ],
+    fields: ['topBarStyle'],
+  },
+  {
+    section: 'sidebar',
     label: 'editor.mobileNav.label',
     also: ['editor.mobileNav.description', 'editor.mobileNav.options.'],
     fields: ['mobileNav'],
@@ -651,6 +671,8 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   popup: ['toast'],
   navigation: ['menu', 'nav'],
   navbar: ['menu'],
+  collapse: ['fold'],
+  minimize: ['fold'],
   sidebar: ['menu'],
   transparency: ['opacity'],
   transparent: ['opacity'],

@@ -2,6 +2,7 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { cloneElement, isValidElement, type ReactElement, type ReactNode, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
+import type { TopBarStyle } from '../../lib/theme.ts';
 import { useNebulaTheme } from '../../lib/apply.ts';
 import { Card, Sidebar, useRelativePageStore } from '../../lib/core.ts';
 import ArrangeMenu from './ArrangeMenu.tsx';
@@ -13,18 +14,28 @@ import TopNav from './TopNav.tsx';
 type Bar = 'header' | 'floating' | 'pill' | 'nav';
 
 // `!` outranks Mantine's unlayered card styles; `lg` is the breakpoint core shows its desktop sidebar at
-const BAR_CLASS: Record<Bar, string> = {
+const BAR_CLASS: Record<Exclude<Bar, 'nav'>, string> = {
   header: 'top-0 flex-row! items-center gap-3 rounded-none! border-x-0! border-t-0! px-6! py-2!',
   floating: 'top-3 mx-6 mt-3 flex-row! items-center gap-3 px-3! py-2!',
   pill: 'top-3 mx-6 mt-3 flex-row! items-center gap-3 rounded-full! py-1.5! pr-2! pl-5!',
-  nav: 'top-0 flex-col! gap-1.5 rounded-none! border-x-0! border-t-0! px-6! pt-2! pb-1.5!',
+};
+
+/**
+ * The horizontal layout's bar per `topBarStyle`: the dock row over the menu row ('stacked'), both in one row, an inset
+ * rounded card, or tabs sitting on the bar's bottom edge (app.css draws their hairline, so the card's border goes).
+ */
+const TOP_BAR_CLASS: Record<TopBarStyle, string> = {
+  stacked: 'top-0 flex-col! gap-1.5 rounded-none! border-x-0! border-t-0! px-6! pt-2! pb-1.5!',
+  row: 'top-0 flex-row! items-center gap-3 rounded-none! border-x-0! border-t-0! px-6! py-2!',
+  floating: 'top-3 mx-6 mt-3 flex-col! gap-1.5 px-3! pt-2! pb-1.5!',
+  tabs: 'top-0 flex-col! gap-1 rounded-none! border-0! px-6! pt-2! pb-0!',
 };
 
 /**
  * A card across the top of the content column, desktop only. app.css puts it in the column's grid cell so it
  * sticks while the page scrolls, and pushes the column down by its height, measured into `--nebula-bar-h`.
  */
-function ContentBar({ bar, children }: { bar: Bar; children: ReactNode }) {
+function ContentBar({ bar, topBar, children }: { bar: Bar; topBar?: TopBarStyle; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -45,13 +56,14 @@ function ContentBar({ bar, children }: { bar: Bar; children: ReactNode }) {
       observer.disconnect();
       shell.style.removeProperty('--nebula-bar-h');
     };
-  }, [bar]);
+  }, [bar, topBar]);
 
   return (
     <Card
       ref={ref}
       data-nebula-bar={bar}
-      className={`nebula-bar hidden! lg:flex! sticky! z-30 backdrop-blur-md ${BAR_CLASS[bar]}`}
+      data-nebula-top-bar={topBar}
+      className={`nebula-bar hidden! lg:flex! sticky! z-30 backdrop-blur-md ${bar === 'nav' ? TOP_BAR_CLASS[topBar ?? 'stacked'] : BAR_CLASS[bar]}`}
     >
       {children}
     </Card>
@@ -86,7 +98,7 @@ function PageTitle() {
  * same elements, so a copy stays mounted in the desktop card, hidden by `buildCss`; the drawer keeps them all.
  */
 export default function SidebarShell({ element, ...sidebar }: SidebarProps & { element: ReactElement<SidebarProps> }) {
-  const { sidebarLayout: layout, dockPosition, sidebarGroups } = useNebulaTheme();
+  const { sidebarLayout: layout, dockPosition, sidebarGroups, topBarStyle } = useNebulaTheme();
   const { pathname } = useLocation();
   const { site, own } = useNavOrders();
   const horizontal = layout === 'horizontal';
@@ -107,24 +119,40 @@ export default function SidebarShell({ element, ...sidebar }: SidebarProps & { e
       'menu/',
     );
 
+    const dockRow = <div className='nebula-dock'>{dock}</div>;
+    const endRow = <div className='nebula-bar-end'>{footer}</div>;
+    const topNav = (
+      <TopNav
+        items={[...nav, ...arrangeMenu(menu, [site, own])]}
+        groups={sidebarGroups}
+        end={
+          <>
+            <SupportMenu />
+            <ArrangeMenu nodes={menu} header={sidebar.header} compact />
+          </>
+        }
+      />
+    );
+
     return (
       <>
         {element}
-        <ContentBar bar='nav'>
-          <div className='flex min-w-0 items-center gap-3'>
-            <div className='nebula-dock'>{dock}</div>
-            <div className='nebula-bar-end'>{footer}</div>
-          </div>
-          <TopNav
-            items={[...nav, ...arrangeMenu(menu, [site, own])]}
-            groups={sidebarGroups}
-            end={
-              <>
-                <SupportMenu />
-                <ArrangeMenu nodes={menu} header={sidebar.header} compact />
-              </>
-            }
-          />
+        <ContentBar bar='nav' topBar={topBarStyle === 'stacked' ? undefined : topBarStyle}>
+          {topBarStyle === 'row' ? (
+            <>
+              {dockRow}
+              {topNav}
+              {endRow}
+            </>
+          ) : (
+            <>
+              <div className='flex min-w-0 items-center gap-3'>
+                {dockRow}
+                {endRow}
+              </div>
+              {topNav}
+            </>
+          )}
         </ContentBar>
       </>
     );

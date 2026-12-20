@@ -1,6 +1,7 @@
-// The menu link styles and the sidebar layouts.
-import type { MobileMenuWidth, NavHover, NebulaTheme } from '../theme.ts';
+import type { MobileMenuWidth, NavHover, NebulaTheme, SidebarCollapse } from '../theme.ts';
 import type { Motion } from './motion.ts';
+// The menu link styles and the sidebar layouts.
+import { foldMode } from '../sidebarFold.ts';
 
 const NAV_SOLID = 'background-color:var(--nebula-nav-accent);color:var(--mantine-primary-color-contrast);';
 const NAV_TINT = 'background-color:var(--nebula-nav-tint);color:var(--mantine-color-text);';
@@ -34,7 +35,7 @@ const NAV_STYLES: Record<
 export function navCss(t: NebulaTheme, motion: Motion): string[] {
   return [
     ...(t.navHover === 'default' ? [] : navHoverCss(t.navHover, motion)),
-    ...layoutCss(t),
+    ...layoutCss(t, motion),
     ...desktopLogoCss(t),
     ...phoneMenuCss(t),
   ];
@@ -107,10 +108,17 @@ function navHoverCss(hover: Exclude<NavHover, 'default'>, motion: Motion): strin
  * and core's drawer shows, which only phoneMenuCss touches. The bars across the content, the rail's logo and tooltips
  * are elements/sidebar/*; their static styles live in app.css.
  */
-const SIDEBAR = 'html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root))';
+const sidebarUnder = (root: string) => `${root} #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root))`;
+const SIDEBAR = sidebarUnder('html:root');
 // core's header (logo, Quick actions, the server block) and footer (server switcher, account) wrappers
-const SIDEBAR_HEADER = `${SIDEBAR} #sidebar-content > .shrink-0:first-child`;
-const SIDEBAR_FOOTER = `${SIDEBAR} #sidebar-content > .shrink-0:last-child`;
+const headerOf = (sidebar: string) => `${sidebar} #sidebar-content > .shrink-0:first-child`;
+const SIDEBAR_HEADER = headerOf(SIDEBAR);
+/**
+ * `sidebarCollapse`: SidebarFold (elements/sidebar/SidebarFold.tsx) mirrors how the desktop card shows onto html as
+ * `data-nebula-fold`, 'rail' while folded and 'open' at its full width.
+ */
+const FOLDED = sidebarUnder("html:root[data-nebula-fold='rail']");
+const UNFOLDED = sidebarUnder("html:root[data-nebula-fold='open']");
 
 /**
  * `logoHeight`: the logo in the desktop card's header, in the bars across the content (the dock, also the horizontal
@@ -120,35 +128,42 @@ const SIDEBAR_FOOTER = `${SIDEBAR} #sidebar-content > .shrink-0:last-child`;
 function desktopLogoCss(t: NebulaTheme): string[] {
   const height = t.logoHeight;
   if (height <= 0) return [];
+  const railLogo = (sidebar: string) =>
+    `${sidebar} .nebula-rail-logo{width:min(${height}px,3rem);height:min(${height}px,3rem);}`;
   return [
     // the rail hides core's AppIcon for its square icon (the header rules would outrank that)
-    ...(t.sidebarLayout === 'slim'
-      ? [`${SIDEBAR} .nebula-rail-logo{width:min(${height}px,3rem);height:min(${height}px,3rem);}`]
-      : logoCss(SIDEBAR_HEADER, height)),
+    ...(t.sidebarLayout === 'slim' ? [railLogo(SIDEBAR)] : logoCss(SIDEBAR_HEADER, height)),
+    // a sidebar that folds has both: the folded rail hides core's AppIcon again, over the header rules
+    ...(foldMode(t)
+      ? [railLogo(FOLDED), `${headerOf(FOLDED)} a:has(> .nebula-rail-logo) > :not(.nebula-rail-logo){display:none;}`]
+      : []),
     `html:root .nebula-dock > a > div{height:min(${height}px,4rem);}`,
   ];
 }
 
-/** 'slim': a fixed 64px icon rail; RailTip names the links in tooltips, GroupedNav shows every section's links. */
-function railCss(): string[] {
+/**
+ * 'slim': a fixed 64px icon rail; RailTip names the links in tooltips, GroupedNav shows every section's links. `sidebar`
+ * is the desktop card's selector: the slim layout's, or a sidebar folded by `sidebarCollapse`.
+ */
+function railCss(sidebar = SIDEBAR): string[] {
   // core's links, and 'Arrange menu' (elements/sidebar/ArrangeMenu.tsx), which copies their button
-  const LINK = `${SIDEBAR} :is(a > .mantine-Button-root,.nebula-arrange)`;
-  const SEARCH = `${SIDEBAR_HEADER} > .mantine-Button-root`;
+  const LINK = `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange)`;
+  const SEARCH = `${headerOf(sidebar)} > .mantine-Button-root`;
   // core's server block (in a link to the server from panel 1.2.5), inside RailServer's wrapper
-  const SERVER = `${SIDEBAR} .nebula-rail-server .mantine-Card-root`;
-  const ACCOUNT = `${SIDEBAR} #sidebar-account-card`;
+  const SERVER = `${sidebar} .nebula-rail-server .mantine-Card-root`;
+  const ACCOUNT = `${sidebar} #sidebar-account-card`;
   return [
     // core pads the card with an inline style (Mantine's `p`), as it does the server block and account cards below
-    `${SIDEBAR}{max-width:4rem;padding:0.5rem!important;}`,
+    `${sidebar}{max-width:4rem;padding:0.5rem!important;}`,
     // app.css lets the scroller reach into the padding for its bar; the rail is too narrow for one
-    `${SIDEBAR} #sidebar-content > .overflow-y-auto{margin-inline-end:-0.5rem;padding-inline-end:0.5rem;scrollbar-width:none;}`,
+    `${sidebar} #sidebar-content > .overflow-y-auto{margin-inline-end:-0.5rem;padding-inline-end:0.5rem;scrollbar-width:none;}`,
     // the names shrink to nothing rather than going, so screen readers still read them
     `${LINK}{padding-inline:0;}`,
     `${LINK} .mantine-Button-label{justify-content:center;font-size:0;}`,
     `${LINK} .mantine-Button-label > :is(svg,.svg-inline--fa){margin:0;font-size:1rem;}`,
     // RailLogo's square icon stands in for the logo or banner
-    `${SIDEBAR} .nebula-rail-logo{display:block;}`,
-    `${SIDEBAR} a:has(> .nebula-rail-logo) > :not(.nebula-rail-logo){display:none;}`,
+    `${sidebar} .nebula-rail-logo{display:block;}`,
+    `${sidebar} a:has(> .nebula-rail-logo) > :not(.nebula-rail-logo){display:none;}`,
     // core's Quick actions button keeps its magnifier; its inner row is aligned by an inline style
     `${SEARCH}{padding-inline:0;}`,
     `${SEARCH} .mantine-Button-inner{justify-content:center!important;}`,
@@ -173,7 +188,7 @@ function railCss(): string[] {
     // the restart button's icon is its label, not a section
     `${SERVER} .mantine-Button-label > :is(svg,.svg-inline--fa){font-size:0.75rem;}`,
     // the footer keeps the account: its avatar at the menu icons' size over the menu button, turned to lie flat
-    `${SIDEBAR_FOOTER} > :not(#sidebar-account-card){display:none;}`,
+    `${sidebar} #sidebar-content > .shrink-0:last-child > :not(#sidebar-account-card){display:none;}`,
     `${ACCOUNT}{flex-wrap:wrap;justify-content:center;row-gap:0.125rem;padding:0.375rem 0 0.125rem!important;}`,
     `${ACCOUNT} > :first-child{flex:0 0 100%;justify-content:center;}`,
     `${ACCOUNT} > :first-child > span{display:none;}`,
@@ -181,11 +196,11 @@ function railCss(): string[] {
     `${ACCOUNT} > .mantine-ActionIcon-root{width:100%;height:1.25rem;min-height:0;}`,
     `${ACCOUNT} > .mantine-ActionIcon-root svg{transform:rotate(90deg);}`,
     // section toggles and labelled dividers become plain rules
-    `${SIDEBAR} .nebula-sb-toggle,${SIDEBAR} .mantine-Divider-label{display:none;}`,
-    `${SIDEBAR} .nebula-sb-rule{display:block;}`,
-    `${SIDEBAR} .nebula-sb-items{display:block;margin:0;padding:0;border:0;}`,
-    `${SIDEBAR} .nebula-sb-items a::before{content:none;}`,
-    `${SIDEBAR} .mantine-Divider-root[data-with-label]{border-top:1px solid var(--mantine-color-default-border);}`,
+    `${sidebar} .nebula-sb-toggle,${sidebar} .mantine-Divider-label{display:none;}`,
+    `${sidebar} .nebula-sb-rule{display:block;}`,
+    `${sidebar} .nebula-sb-items{display:block;margin:0;padding:0;border:0;}`,
+    `${sidebar} .nebula-sb-items a::before{content:none;}`,
+    `${sidebar} .mantine-Divider-root[data-with-label]{border-top:1px solid var(--mantine-color-default-border);}`,
   ];
 }
 
@@ -244,8 +259,27 @@ function phoneMenuCss(t: NebulaTheme): string[] {
   return css;
 }
 
-/** `sidebarLayout` and `dockPosition`; the defaults (flush sidebar, dock in it) emit nothing. */
-function layoutCss(t: NebulaTheme): string[] {
+/**
+ * `sidebarCollapse` (the 'default' and 'floating' layouts): folded, the card is the slim rail; open, it is core's 16rem
+ * again, a number so the width can move between the two. 'toggle' moves the content column with it. 'hover' opens over
+ * the page: the margin gives back what the card grew by, so the column stays put, and the card rises over the bars.
+ */
+function foldCss(mode: Exclude<SidebarCollapse, 'off'>, motion: Motion): string[] {
+  const css = [
+    ...railCss(FOLDED),
+    `${UNFOLDED}{max-width:16rem;}`,
+    motion.moving(
+      `${SIDEBAR}{transition:max-width ${motion.ms(200)}ms ease,margin-inline-end ${motion.ms(200)}ms ease,box-shadow ${motion.ms(200)}ms ease;}`,
+    ),
+  ];
+  if (mode === 'hover') {
+    css.push(`${UNFOLDED}{z-index:40;margin-inline-end:-12rem;box-shadow:var(--mantine-shadow-xl);}`);
+  }
+  return css;
+}
+
+/** `sidebarLayout`, `dockPosition` and `sidebarCollapse`; the defaults (flush sidebar, dock in it) emit nothing. */
+function layoutCss(t: NebulaTheme, motion: Motion): string[] {
   const css: string[] = [];
   // core's own inset card, which app.css flattens
   if (t.sidebarLayout === 'floating') {
@@ -261,6 +295,8 @@ function layoutCss(t: NebulaTheme): string[] {
     );
   }
   if (t.sidebarLayout === 'slim') css.push(...railCss());
+  const fold = foldMode(t);
+  if (fold) css.push(...foldCss(fold, motion));
   // SidebarShell's top bar takes over; the card stays mounted for core but takes no room
   if (t.sidebarLayout === 'horizontal') {
     css.push(`${SIDEBAR}{max-width:0;max-height:0;margin:0;padding:0;border:0;visibility:hidden;}`);

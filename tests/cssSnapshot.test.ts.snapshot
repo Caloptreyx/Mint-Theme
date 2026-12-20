@@ -1474,6 +1474,212 @@ border-radius:var(--paper-radius);
 border-width:1px;
 }
 
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+max-width:4rem;
+padding:0.5rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .overflow-y-auto{
+margin-inline-end:-0.5rem;
+padding-inline-end:0.5rem;
+scrollbar-width:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange){
+padding-inline:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{
+justify-content:center;
+font-size:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label > :is(svg,.svg-inline--fa){
+margin:0;
+font-size:1rem;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-logo{
+display:block;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) a:has(> .nebula-rail-logo) > :not(.nebula-rail-logo){
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root{
+padding-inline:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-inner{
+justify-content:center!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-label{
+font-size:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-section{
+margin:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-section[data-position="right"]{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root{
+display:grid;
+justify-items:center;
+row-gap:0.375rem;
+padding:0.375rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :first-child{
+grid-area:1/1;
+justify-content:center;
+width:2.25rem;
+height:2.25rem;
+border-radius:var(--mantine-radius-md);
+background-color:color-mix(in srgb,var(--mantine-color-blue-filled) 20%,transparent);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :first-child > *{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :first-child::before{
+content:var(--nebula-rail-initials);
+font-size:0.8125rem;
+font-weight:600;
+line-height:1;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2){
+grid-area:1/1;
+align-self:end;
+justify-content:flex-end;
+width:2.25rem;
+height:auto;
+transform:translate(0.25rem,0.25rem);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2):dir(rtl){
+transform:translate(-0.25rem,0.25rem);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2) > :not(:first-child){
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2) > :first-child{
+box-sizing:content-box;
+padding:1px;
+border-radius:9999px;
+background-color:var(--mantine-color-body);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(3){
+grid-area:2/1;
+flex-direction:column;
+justify-self:stretch;
+gap:0.25rem;
+margin:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(3) > *,html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-root{
+flex:none;
+width:100%;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-root{
+padding-inline:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-label{
+font-size:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-section{
+margin:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-label > :is(svg,.svg-inline--fa){
+font-size:0.75rem;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:last-child > :not(#sidebar-account-card){
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card{
+flex-wrap:wrap;
+justify-content:center;
+row-gap:0.125rem;
+padding:0.375rem 0 0.125rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > :first-child{
+flex:0 0 100%;
+justify-content:center;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > :first-child > span{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card .mantine-Avatar-root{
+--avatar-size:2.25rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > .mantine-ActionIcon-root{
+width:100%;
+height:1.25rem;
+min-height:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > .mantine-ActionIcon-root svg{
+transform:rotate(90deg);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-toggle,html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-Divider-label{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-rule{
+display:block;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-items{
+display:block;
+margin:0;
+padding:0;
+border:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-items a::before{
+content:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-Divider-root[data-with-label]{
+border-top:1px solid var(--mantine-color-default-border);
+}
+
+html:root[data-nebula-fold='open'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+max-width:16rem;
+}
+
+@media (prefers-reduced-motion:no-preference){
+html:root:not([data-animations='off']) #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+transition:max-width 120ms ease,margin-inline-end 120ms ease,box-shadow 120ms ease;
+}
+}
+
+html:root[data-nebula-fold='open'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+z-index:40;
+margin-inline-end:-12rem;
+box-shadow:var(--mantine-shadow-xl);
+}
+
 html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-dock-origin{
 display:none;
 }
@@ -1503,6 +1709,15 @@ min-height:2.75rem;
 
 html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle{
 height:max(72px,2.75rem);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-logo{
+width:min(72px,3rem);
+height:min(72px,3rem);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a:has(> .nebula-rail-logo) > :not(.nebula-rail-logo){
+display:none;
 }
 
 html:root .nebula-dock > a > div{
@@ -6652,6 +6867,206 @@ color:var(--nebula-nav-ink);
 
 html:root .nebula-sb-items a:not(.active):hover::before{
 background:transparent;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+max-width:4rem;
+padding:0.5rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .overflow-y-auto{
+margin-inline-end:-0.5rem;
+padding-inline-end:0.5rem;
+scrollbar-width:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange){
+padding-inline:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{
+justify-content:center;
+font-size:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label > :is(svg,.svg-inline--fa){
+margin:0;
+font-size:1rem;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-logo{
+display:block;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) a:has(> .nebula-rail-logo) > :not(.nebula-rail-logo){
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root{
+padding-inline:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-inner{
+justify-content:center!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-label{
+font-size:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-section{
+margin:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-section[data-position="right"]{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root{
+display:grid;
+justify-items:center;
+row-gap:0.375rem;
+padding:0.375rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :first-child{
+grid-area:1/1;
+justify-content:center;
+width:2.25rem;
+height:2.25rem;
+border-radius:var(--mantine-radius-md);
+background-color:color-mix(in srgb,var(--mantine-color-blue-filled) 20%,transparent);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :first-child > *{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :first-child::before{
+content:var(--nebula-rail-initials);
+font-size:0.8125rem;
+font-weight:600;
+line-height:1;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2){
+grid-area:1/1;
+align-self:end;
+justify-content:flex-end;
+width:2.25rem;
+height:auto;
+transform:translate(0.25rem,0.25rem);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2):dir(rtl){
+transform:translate(-0.25rem,0.25rem);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2) > :not(:first-child){
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(2) > :first-child{
+box-sizing:content-box;
+padding:1px;
+border-radius:9999px;
+background-color:var(--mantine-color-body);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(3){
+grid-area:2/1;
+flex-direction:column;
+justify-self:stretch;
+gap:0.25rem;
+margin:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root > :nth-child(3) > *,html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-root{
+flex:none;
+width:100%;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-root{
+padding-inline:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-label{
+font-size:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-section{
+margin:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-server .mantine-Card-root .mantine-Button-label > :is(svg,.svg-inline--fa){
+font-size:0.75rem;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:last-child > :not(#sidebar-account-card){
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card{
+flex-wrap:wrap;
+justify-content:center;
+row-gap:0.125rem;
+padding:0.375rem 0 0.125rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > :first-child{
+flex:0 0 100%;
+justify-content:center;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > :first-child > span{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card .mantine-Avatar-root{
+--avatar-size:2.25rem!important;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > .mantine-ActionIcon-root{
+width:100%;
+height:1.25rem;
+min-height:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-account-card > .mantine-ActionIcon-root svg{
+transform:rotate(90deg);
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-toggle,html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-Divider-label{
+display:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-rule{
+display:block;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-items{
+display:block;
+margin:0;
+padding:0;
+border:0;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-items a::before{
+content:none;
+}
+
+html:root[data-nebula-fold='rail'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-Divider-root[data-with-label]{
+border-top:1px solid var(--mantine-color-default-border);
+}
+
+html:root[data-nebula-fold='open'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+max-width:16rem;
+}
+
+@media (prefers-reduced-motion:no-preference){
+html:root:not([data-animations='off']) #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+transition:max-width 200ms ease,margin-inline-end 200ms ease,box-shadow 200ms ease;
+}
 }
 
 `;

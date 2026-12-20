@@ -12,22 +12,23 @@ import { useNebulaTheme } from '../../lib/apply.ts';
 import { ServerStatusIndicator, useGlobalStore, useServerStore } from '../../lib/core.ts';
 import { railInitials } from '../../lib/initials.ts';
 import { type SidebarLinkProps, swapElements } from './nav.ts';
+import { useRail } from './SidebarFold.tsx';
 
 /**
- * Wraps every Sidebar.Link (a render interceptor) so the slim rail can name its icon only links. The same link
- * also renders in the drawer, which shows the names, so the tooltip only turns on inside the desktop card.
+ * Wraps every Sidebar.Link (a render interceptor) so the slim rail, and a folded sidebar (`sidebarCollapse`), can name
+ * its icon only links. The same link also renders in the drawer, which shows the names, so the tooltip only turns on
+ * inside the desktop card, and only while it shows as the rail.
  */
 export function RailTip({ link, name }: SidebarLinkProps & { link: ReactElement }) {
-  const { sidebarLayout } = useNebulaTheme();
-  const rail = sidebarLayout === 'slim';
+  const { railable, tips } = useRail();
   const ref = useRef<HTMLDivElement>(null);
   const [inRail, setInRail] = useState(false);
 
   useLayoutEffect(() => {
-    setInRail(rail && !!ref.current?.closest('#sidebar-desktop'));
-  }, [rail]);
+    setInRail(tips && !!ref.current?.closest('#sidebar-desktop'));
+  }, [tips]);
 
-  if (!rail || !name) return link;
+  if (!railable || !name) return link;
 
   return (
     <Tooltip label={name} position='right' offset={14} disabled={!inRail} withinPortal>
@@ -40,14 +41,15 @@ export function RailTip({ link, name }: SidebarLinkProps & { link: ReactElement 
 
 /**
  * Wraps core's AppIcon (a render interceptor): the rail has no room for the name or a banner, so in the slim
- * layout the square icon comes along, and `buildCss` swaps it in inside the desktop card only.
+ * layout (and a sidebar that folds) the square icon comes along, and `buildCss` swaps it in inside the desktop card
+ * only, while it shows as the rail.
  */
 export function RailLogo({ fallback }: { fallback: ReactElement; className?: string }) {
-  const { sidebarLayout } = useNebulaTheme();
+  const { railable } = useRail();
   const app = useGlobalStore((state) => state.settings.app);
   const isLight = useComputedColorScheme('dark') === 'light';
 
-  if (sidebarLayout !== 'slim') return fallback;
+  if (!railable) return fallback;
 
   return (
     <>
@@ -68,18 +70,18 @@ export function RailLogo({ fallback }: { fallback: ReactElement; className?: str
  * its corner over icon-only power buttons, and the tooltip names the server. The drawer shows the same element whole.
  */
 function RailServer({ fallback }: { fallback: ReactNode }) {
-  const { sidebarLayout, dockPosition } = useNebulaTheme();
+  const { dockPosition } = useNebulaTheme();
+  const { railable, tips } = useRail();
   // core renders the sidebar before the server has loaded, with an empty server object
   const name = useServerStore((state) => state.server.name) ?? '';
-  const rail = sidebarLayout === 'slim' && dockPosition === 'sidebar';
   const ref = useRef<HTMLDivElement>(null);
   const [inRail, setInRail] = useState(false);
 
   useLayoutEffect(() => {
-    setInRail(rail && !!ref.current?.closest('#sidebar-desktop'));
-  }, [rail]);
+    setInRail(tips && !!ref.current?.closest('#sidebar-desktop'));
+  }, [tips]);
 
-  if (!rail) return fallback;
+  if (!railable || dockPosition !== 'sidebar') return fallback;
 
   const style = { '--nebula-rail-initials': railInitials(name) } as CSSProperties;
   return (

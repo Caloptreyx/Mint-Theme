@@ -36,6 +36,52 @@ export type NavSection = {
 };
 export type NavEntry = { kind: 'node'; node: ReactNode } | NavSection;
 
+/**
+ * How many of the top bar's entries (TopNav) fit in its row before 'More' and `end`: all of them when they fit beside
+ * `end` alone, else as many as fit beside 'More' too, backing off past entries that are rules (`rules`) or render nothing
+ * (width 0) so the row never ends on a divider before 'More'. Widths include the row's gap.
+ */
+export function fitTopNav({
+  widths,
+  rules,
+  room,
+  more,
+  end,
+}: {
+  widths: number[];
+  rules: boolean[];
+  room: number;
+  more: number;
+  end: number;
+}): number {
+  if (widths.reduce((sum, width) => sum + width, 0) + end <= room) return widths.length;
+  let used = more + end;
+  let count = 0;
+  while (count < widths.length && used + widths[count] <= room) used += widths[count++];
+  while (count > 0 && (rules[count - 1] || widths[count - 1] === 0)) count--;
+  return count;
+}
+
+/** What an entry past the cut is in 'More': a link, a section (its label over its links), a rule or a lone label. */
+export type MoreKind = 'item' | 'section' | 'rule' | 'label';
+
+/**
+ * Which of the entries past the cut 'More' lists: no rule at its top or bottom or right after another rule or a label,
+ * and no label (a labelled divider while `sidebarGroups` is off) without a link after it.
+ */
+export function moreEntries(kinds: MoreKind[]): boolean[] {
+  const shown = kinds.map(() => false);
+  let last: MoreKind | null = null;
+  kinds.forEach((kind, index) => {
+    const next = kinds.slice(index + 1).find((after) => after !== 'rule' && after !== 'label');
+    if (kind === 'rule') shown[index] = (last === 'item' || last === 'section') && next !== undefined;
+    else if (kind === 'label') shown[index] = kinds[index + 1] === 'item';
+    else shown[index] = true;
+    if (shown[index]) last = kind;
+  });
+  return shown;
+}
+
 /** The side menu's node logic over `kit`'s React and sidebar parts; `L` is Sidebar.Link's props. */
 export function navTree<L extends NavLinkProps>(kit: NavKit) {
   const { Children, isValidElement, cloneElement, createElement, Fragment, Divider, Link, matchPath } = kit;
