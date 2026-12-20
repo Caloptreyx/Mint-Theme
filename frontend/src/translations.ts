@@ -412,6 +412,9 @@ const translations = defineTranslations({
         sharing: 'Browser & sharing',
         sharingDescription:
           "The browser bar colour, and how links to the panel and the installed app look. Their texts and images are the panel's Metadata settings.",
+        layouts: 'Layout presets',
+        layoutsDescription:
+          'Set the menu, phone navigation, spacing and server pages in one click, and let users choose their own layout.',
         sidebar: 'Sidebar & dock',
         sidebarDescription: 'Where the menu sits on desktop, where its logo and search go, and how phones navigate.',
         menu: 'Menu style & search',
@@ -945,6 +948,31 @@ const translations = defineTranslations({
           cards: 'Cards',
         },
       },
+      layoutPresets: {
+        label: 'Layout presets',
+        description:
+          'Each one sets the menu layout, dock, sidebar folding, top bar, phone navigation, search, menu sections, density, Home and the console page. It changes the draft only; colours and fonts stay.',
+        names: {
+          classic: 'Classic sidebar',
+          topBar: 'Top bar',
+          consoleFirst: 'Console first',
+          compactAdmin: 'Compact admin',
+          rail: 'Rail & dock',
+        },
+        details: {
+          classic: 'The sidebar, Home and console as Mint sets them up.',
+          topBar: 'The menu and search in one bar along the top, a bottom bar on phones.',
+          consoleFirst: 'No Home page: servers open on the console with their stats and charts.',
+          compactAdmin: 'Compact spacing, a sidebar that folds to icons and a full height terminal.',
+          rail: 'An icon rail, the logo and search across the top, charts beside the console.',
+        },
+        usersTitle: 'Users',
+        userNavigation: 'Users can choose their navigation layout',
+        userNavigationDescription:
+          "Their account page offers these presets' navigation: the menu layout, dock, folding, top bar, phone navigation, search and menu sections. The look and the server pages stay the panel's.",
+        userDensity: 'Users can choose their density',
+        userDensityDescription: 'Their account page offers default or compact spacing.',
+      },
       navLayout: {
         layout: 'Dashboard layout',
         layoutDescription:
@@ -1149,6 +1177,18 @@ const translations = defineTranslations({
         label: 'Your theme',
         description: 'How the panel looks for you. Only you see it, on every device you sign in on.',
         default: 'Panel default',
+      },
+      layoutChoice: {
+        title: 'Layout',
+        navigation: 'Navigation',
+        navigationDescription: 'Where the menu and search sit, and how phones navigate.',
+        density: 'Density',
+        densityDescription: 'Compact fits more on the screen.',
+        default: 'Panel default',
+        densities: {
+          default: 'Default',
+          compact: 'Compact',
+        },
       },
     },
     share: {

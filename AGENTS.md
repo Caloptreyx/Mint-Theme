@@ -31,6 +31,7 @@ frontend/src/lib/core.ts   the one module that re-exports every core import (see
 frontend/src/lib/theme.ts  the theme model: fields and their options, DEFAULT_THEME, USER_THEME_FIELDS, pickUserTheme()
 frontend/src/lib/normalize.ts  normalizeTheme(), SAFE_URL, withUserTheme(): the security boundary, alone in its file
 frontend/src/lib/presets.ts  the built-in presets
+frontend/src/lib/layoutPresets.ts  the layout presets (navigation, density, server pages), the console page presets, users' own layout (resolveLayoutChoice())
 frontend/src/lib/color.ts  colour maths (mix, shades, luminance, readable()) and derivedColors()
 frontend/src/lib/contrast.ts  contrastIssues(), fixContrast(), fixAllContrast(): the WCAG checks behind the editor's contrast warnings and their fixes
 frontend/src/lib/shareCode.ts  share codes (`mint1.`): encodeShareCode(), decodeShareCode()
@@ -63,7 +64,7 @@ frontend/src/lib/initials.ts  initials(): a server name's letters (game icon fal
 frontend/src/lib/gameIcons.ts  gameGlyph(): an egg name's glyph family; serverEmblem(): uploaded icon, glyph or initials
 frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), emailTemplates, updateAnnouncementCta
 frontend/src/pages/        ServerHome, ServerConsole, ServerList and GroupedServerList (dashboard), ThemeEditor
-frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, theme choice), sidebar/, page/ pieces
+frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, theme and layout choice), sidebar/, page/ pieces
 frontend/src/elements/sidebar/navTree.ts  the side menu's node logic (flatten, groupNav, arrangeMenu, isNavActive…) over injected React and Sidebar parts; nav.ts binds it to the real ones
 frontend/src/elements/console/quickCommands.ts  snippetCommands(): the commands widget's list of the visitor's own command snippets for the open server's egg
 frontend/src/elements/dashboard/powerUndo.ts  PendingPower: Stop and Restart from the servers pages wait UNDO_DELAY_MS for Undo; usePowerUndo.ts binds it to core's toasts and power requests
@@ -74,6 +75,7 @@ tests/cssSnapshot.test.ts  buildCss() output per built-in preset and for themes 
 tests/motion.test.ts       node:test cases for the Animations section's fields (not shipped)
 tests/console.test.ts      node:test cases for the console page's fields, the named terminal schemes and lib/terminalLog.ts (not shipped)
 tests/library.test.ts      node:test cases for lib/library.ts and the per user fields (not shipped)
+tests/layoutPresets.test.ts node:test cases for lib/layoutPresets.ts: the layout presets and users' own layout (not shipped)
 tests/editorSearch.test.ts node:test cases for the editor search's matching and ranking, and that every theme field is in some `SETTINGS` entry's `fields` (not shipped)
 tests/editorSections.test.ts node:test cases for lib/editorSections.ts: every theme field in exactly one section, changes, revert (not shipped)
 tests/editorDraft.test.ts  node:test cases for lib/editorDraft.ts (not shipped)
@@ -516,8 +518,9 @@ and break silently when core moves a file. Everything here is runtime:
   a 16px command input on a coarse pointer so iOS does not zoom.
   `consoleBanner` picks the banner widget's shape. `chartStyle`, `chartHeight` and `chartArrangement` are classes on
   `ChartsWidget` and its `ChartBlock`s only ('line' sets `fill:none` on recharts' `.recharts-area-area`, the heights
-  outrank `ChartBlock`'s `min-h-60` plot), so core's charts elsewhere never change. The editor's layout presets
-  (`classic`, `sidebar`, `focus`, `dashboard`; `focus` also sets the compact banner and 'fill') are not stored: a
+  outrank `ChartBlock`'s `min-h-60` plot), so core's charts elsewhere never change. The editor's console layout presets
+  (`CONSOLE_PRESET_PATCHES` in `lib/layoutPresets.ts`, which the page layout presets reuse: `classic`, `sidebar`,
+  `focus`, `dashboard`; `focus` also sets the compact banner and 'fill') are not stored: a
   tile patches the draft and shows as selected while the draft matches it. The `gauges`, `commands` and `connect`
   widgets are in `elements/console/ExtraWidgets.tsx`: Mantine `RingProgress` rings from the server store's live
   stats against the limits (empty without one); `consoleCommands` (at most 8, labels up to 40 and commands up to 200
@@ -598,8 +601,9 @@ and break silently when core moves a file. Everything here is runtime:
   is hidden when the panel's `allowChangingAvatar` (1.2.6+) is off; older panels lack it, which allows it. For a frozen
   account (core's red notice above the page) the banner buttons are disabled and get the look core gives its own
   account cards then (`pointer-events-none select-none blur-sm opacity-60`, `aria-disabled`). Core's settings API
-  itself does not refuse frozen accounts, so users' own picks (`nebula::theme_choice`, `nebula::nav_order`) stay
-  theirs to change, like core's own preferences; the theme choice card sits in core's account grid, which core locks.
+  itself does not refuse frozen accounts, so users' own picks (`nebula::theme_choice`, `nebula::layout_choice`,
+  `nebula::nav_order`) stay theirs to change, like core's own preferences; the theme and layout choice cards sit in
+  core's account grid, which core locks.
 - Presets, users' own themes and the theme history (`backend/src/presets.rs`, `history.rs`, `lib/library.ts`,
   `elements/library/`). Custom presets are full normalized themes in the `presets` setting
   (`{ custom: [{ id, name, theme, users }], builtin: [id] }`, at most 20, each theme under the theme PUT's
@@ -637,6 +641,28 @@ and break silently when core moves a file. Everything here is runtime:
   its preview frame (which then shows the draft). Every theme PUT that changes the theme moves the replaced
   one into `theme_history` with who saved it and when (the last 10, and at most 4 × 64 KiB in total, oldest
   dropped first); the editor's clock icon lists them (`GET .../history`, `settings.read` or `mint-theme.update`) and loads one into the draft.
+- Layout presets and users' own layout (`lib/layoutPresets.ts`, `elements/editor/LayoutPresetsField.tsx`,
+  `elements/library/LayoutChoiceCard.tsx`, `tests/layoutPresets.test.ts`). Apart from the look presets: the editor's
+  Layout presets section (first in the Navigation group) has tiles (Classic sidebar, Top bar, Console first, Compact
+  admin, Rail & dock), each a `patch` setting every `LAYOUT_PRESET_FIELDS` field, the navigation (`LAYOUT_NAV_FIELDS`:
+  `sidebarLayout`, `dockPosition`, `sidebarCollapse`, `topBarStyle`, `mobileNav`, `searchComponent`, `sidebarGroups`),
+  `density` and the server pages (`serverHome`, `consoleLayout`, `consoleBanner`, `terminalHeight`), so applying one
+  over another leaves nothing behind; Classic is `DEFAULT_THEME`'s values. Nothing about them is stored: a tile applies
+  through `useApplyPatch()` (`elements/editor/useApplyPatch.ts`, which the Presets section uses too: one `set`, so one
+  undo step, and a toast naming `changedSections()` with Undo putting back only the fields the patch set) and shows as
+  selected while the draft has exactly its fields (`matchingLayoutPreset()`). Below the tiles, `userLayout` (theme,
+  site wide, not in `USER_THEME_FIELDS`, both off by default) lets users pick a preset's navigation and/or the density
+  for themselves: `LayoutChoiceCard`, appended to core's account grid after `ThemeChoiceCard` (order-71, blurred and
+  inert like it until 2FA is set up; core's grid locks both for a frozen account), shows a Navigation select (Panel
+  default and each preset's name) and a Density select (Panel default, Default, Compact), only those the site allows,
+  and renders nothing while neither is. The pick is core's synced user setting `nebula::layout_choice`
+  (`{ navigation?, density? }`, removed when both are the panel's). `repaint()` (apply.ts) lays it over the painted
+  theme after the look pick with `resolveLayoutChoice(theme, choice)`: the preset's `LAYOUT_NAV_FIELDS` only where
+  `userLayout.navigation`, the density only where `userLayout.density`, through `normalizeTheme`; unknown ids and
+  densities (`parseLayoutChoice()`) are the site's, and a disallowed part is ignored, not removed, so allowing it again
+  restores it. The look, the server pages and every other field stay the site's. Like the pick, it is skipped while
+  signed out and while `holdSiteTheme()` holds (auth pages, the editor, its preview frame), and `watchUserTheme()`
+  repaints when it changes.
 - Share codes (`lib/shareCode.ts`, `elements/library/ShareCodeModal.tsx`, `tests/shareCode.test.ts`).
   `encodeShareCode(theme)` takes the normalized theme's look (`pickUserTheme`), keeps the fields that differ from
   `SHARE_BASE`, and writes them as JSON, deflate-raw (`CompressionStream`), base64url, prefixed `mint1.`. `SHARE_BASE`

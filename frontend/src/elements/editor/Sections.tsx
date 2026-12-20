@@ -29,6 +29,7 @@ import EmailFields from './EmailFields.tsx';
 import FaviconField from './FaviconField.tsx';
 import InterfaceField, { TabStyleField, ToastStyleField } from './InterfaceField.tsx';
 import LayoutField from './LayoutField.tsx';
+import LayoutPresetsField from './LayoutPresetsField.tsx';
 import MotionFields from './MotionFields.tsx';
 import NavOrderField from './NavOrderField.tsx';
 import NavStyleFields from './NavStyleFields.tsx';
@@ -61,6 +62,7 @@ export type Section =
   | 'style'
   | 'background'
   | 'sharing'
+  | 'layouts'
   | 'sidebar'
   | 'menu'
   | 'menuOrder'
@@ -456,6 +458,8 @@ export default function Sections({ section, theme, valid, set }: Props) {
           </div>
         </Stack>
       );
+    case 'layouts':
+      return <LayoutPresetsField theme={theme} set={set} />;
     case 'sidebar':
       return <SidebarLayoutFields theme={theme} set={set} />;
     case 'menu':

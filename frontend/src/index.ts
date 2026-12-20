@@ -14,6 +14,7 @@ import { noteResourceHistory, RESOURCE_HISTORY_PATH } from './elements/console/C
 import DownloadLogButton from './elements/console/DownloadLogButton.tsx';
 import RouteTrail from './elements/editor/RouteTrail.tsx';
 import EditorKeys from './elements/files/EditorKeys.tsx';
+import LayoutChoiceCard from './elements/library/LayoutChoiceCard.tsx';
 import ThemeChoiceCard from './elements/library/ThemeChoiceCard.tsx';
 import LiveGuard from './elements/page/LiveGuard.tsx';
 import LocalThemeNotice from './elements/page/LocalThemeNotice.tsx';
@@ -131,6 +132,8 @@ class DevCaloptreyxMintExtension extends Extension {
       .prependContentComponent(ProfileCard);
     // users pick their own theme among the presets an admin offers, in a card of core's account grid
     ctx.extensionRegistry.pages.dashboard.account.accountContainers.appendComponent(ThemeChoiceCard);
+    // and their own navigation layout and density, where the theme's `userLayout` allows it
+    ctx.extensionRegistry.pages.dashboard.account.accountContainers.appendComponent(LayoutChoiceCard);
 
     // the login background and logo only apply while an auth page is mounted
     ctx.extensionRegistry.pages.auth.prependComponent(AuthScope);
