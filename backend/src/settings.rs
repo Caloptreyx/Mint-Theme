@@ -9,7 +9,8 @@ use utoipa::ToSchema;
 /// validates it before use, so new editor options never need a backend change.
 /// `announcement_ctas` is the JSON map of announcement buttons, see `cta.rs`;
 /// `presets` the custom presets and user choices, see `presets.rs`; `theme_history`
-/// the previously saved themes, see `history.rs`. All are empty on older installs.
+/// the previously saved themes, see `history.rs`; `schedules` the scheduled themes, see `schedules.rs`.
+/// All are empty on older installs.
 /// `email_templates` turns Mint's email templates on, see `mail.rs`; off unless saved as "true".
 #[derive(ToSchema, Serialize, Deserialize, Clone, Default)]
 pub struct ExtensionSettingsData {
@@ -17,6 +18,7 @@ pub struct ExtensionSettingsData {
     pub announcement_ctas: compact_str::CompactString,
     pub presets: compact_str::CompactString,
     pub theme_history: compact_str::CompactString,
+    pub schedules: compact_str::CompactString,
     pub email_templates: bool,
 }
 
@@ -36,6 +38,7 @@ impl SettingsSerializeExt for ExtensionSettingsData {
             .write_raw_setting("announcement_ctas", self.announcement_ctas.clone())
             .write_raw_setting("presets", self.presets.clone())
             .write_raw_setting("theme_history", self.theme_history.clone())
+            .write_raw_setting("schedules", self.schedules.clone())
             .write_raw_setting(
                 "email_templates",
                 if self.email_templates { "true" } else { "false" },
@@ -59,6 +62,9 @@ impl SettingsDeserializeExt for ExtensionSettingsDataDeserializer {
             presets: deserializer.take_raw_setting("presets").unwrap_or_default(),
             theme_history: deserializer
                 .take_raw_setting("theme_history")
+                .unwrap_or_default(),
+            schedules: deserializer
+                .take_raw_setting("schedules")
                 .unwrap_or_default(),
             email_templates: flag(deserializer.take_raw_setting("email_templates")),
         }))

@@ -15,6 +15,7 @@ mod mail;
 mod permissions;
 mod presets;
 mod routes;
+mod schedules;
 pub mod settings;
 mod updates;
 
@@ -61,6 +62,10 @@ impl Extension for ExtensionStruct {
                     .nest(
                         "/extensions/dev.caloptreyx.mint/history",
                         history::admin(&state),
+                    )
+                    .nest(
+                        "/extensions/dev.caloptreyx.mint/schedules",
+                        schedules::admin(&state),
                     )
                     .nest(
                         "/extensions/dev.caloptreyx.mint/email-templates",

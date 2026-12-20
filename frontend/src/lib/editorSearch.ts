@@ -82,6 +82,17 @@ export const SETTINGS: Setting[] = [
     label: 'library.builtin',
     also: ['library.offer', 'library.offered', 'library.includeLayout', 'library.includeLayoutDescription'],
   },
+  {
+    section: 'schedules',
+    label: 'schedule.add',
+    also: [
+      'schedule.description',
+      'schedule.yearly',
+      'schedule.yearlyDescription',
+      'schedule.timeZone',
+      'schedule.activeNow',
+    ],
+  },
 
   ...COLOR_GROUPS.flatMap(({ group, keys, optional }) =>
     keys.map((key): Setting => ({
@@ -639,6 +650,9 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   cellphone: ['phone'],
   touch: ['phone'],
   phone: ['mobile'],
+  holiday: ['schedule'],
+  seasonal: ['schedule'],
+  calendar: ['schedule'],
   drawer: ['phone menu'],
   banner: ['logo'],
   size: ['height', 'width'],

@@ -1,5 +1,6 @@
 import {
   faBars,
+  faCalendarDays,
   faChevronDown,
   faCubes,
   faDroplet,
@@ -32,6 +33,7 @@ const SECTION_GROUPS: { id: SectionGroup; sections: { id: Section; icon: IconDef
     id: 'look',
     sections: [
       { id: 'presets', icon: faSwatchbook },
+      { id: 'schedules', icon: faCalendarDays },
       { id: 'colours', icon: faDroplet },
       { id: 'style', icon: faFont },
       { id: 'background', icon: faImage },

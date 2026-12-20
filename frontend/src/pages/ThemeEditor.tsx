@@ -42,6 +42,7 @@ import {
   useSettingSearch,
 } from '../elements/editor/SettingsSearch.tsx';
 import HistoryModal from '../elements/library/HistoryModal.tsx';
+import { ScheduleNotice } from '../elements/library/SchedulesSection.tsx';
 import ShareCodeModal, { useShareCode } from '../elements/library/ShareCodeModal.tsx';
 import {
   applyLocalTheme,
@@ -298,8 +299,8 @@ export default function ThemeEditor() {
     e.returnValue = '';
   });
 
-  // the editor edits the site theme, so it shows that, never the admin's own pick
-  useEffect(() => holdSiteTheme(), []);
+  // the editor edits the saved site theme, so it shows that, never the admin's own pick or a scheduled theme
+  useEffect(() => holdSiteTheme(true), []);
 
   // the panel behind is inert and its focused element gone, so focus starts on the dialog
   useEffect(() => dialogRef.current?.focus({ preventScroll: true }), []);
@@ -869,6 +870,7 @@ export default function ThemeEditor() {
               {t('editor.noPermission', {})}
             </Text>
           )}
+          <ScheduleNotice />
 
           <div ref={contentRef} className={`flex-1 min-h-0 overflow-y-auto ${wide ? 'px-5' : 'px-3'} py-4`}>
             {query.trim() ? (

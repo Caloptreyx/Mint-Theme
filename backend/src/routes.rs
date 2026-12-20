@@ -89,14 +89,31 @@ pub(crate) fn store_theme(
 
 #[derive(utoipa::ToSchema, serde::Serialize)]
 struct ThemeResponse {
+    /// The stored (base) theme, what the editor edits and saves; never the scheduled one.
     theme: Option<serde_json::Value>,
-    /// Identifies the stored theme; empty for the built-in look. Also the ETag.
+    /// Identifies the stored theme; empty for the built-in look. The ETag while no schedule is active.
     version: String,
+    /// The scheduled theme active now (schedules.rs), laid over `theme` as a look; left out while none is.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    scheduled: Option<ScheduledTheme>,
 }
 
-/// The public routes' answers for one stored theme string, built once per saved version.
+#[derive(utoipa::ToSchema, serde::Serialize)]
+struct ScheduledTheme {
+    id: uuid::Uuid,
+    name: String,
+    /// When its current run ends, unix milliseconds (another schedule may start before).
+    until: i64,
+    #[schema(value_type = Object)]
+    theme: serde_json::Value,
+}
+
+/// The public routes' answers for one stored theme string and the schedule active then, built once for each.
 struct Built {
     stored: compact_str::CompactString,
+    /// The schedules it was built from and the one active: a schedule starting or ending builds it again.
+    plan: Arc<crate::schedules::Plan>,
+    active: Option<crate::schedules::Active>,
     etag: String,
     body: axum::body::Bytes,
     /// `/mint/boot.css` (boot.rs). Its ETag hashes the stylesheet itself, which carries the stored theme, so it
@@ -107,19 +124,49 @@ struct Built {
 
 static BUILT: RwLock<Option<Arc<Built>>> = RwLock::new(None);
 
-fn build(stored: &str) -> Built {
+fn build(
+    stored: &str,
+    plan: Arc<crate::schedules::Plan>,
+    active: Option<crate::schedules::Active>,
+) -> Built {
     use sha2::Digest;
 
     let version = version(stored);
-    let etag = format!("\"{version}\"");
     let theme = parse(stored);
-    let boot = crate::boot::css(stored, theme.as_ref());
+    let scheduled = active.map(|a| (a.until, plan.get(a.index)));
+    let boot = crate::boot::css(
+        stored,
+        theme.as_ref(),
+        scheduled.map(|(_, (_, _, value, json))| (json, value)),
+    );
     let boot_etag = format!("\"{}\"", hex::encode(sha2::Sha256::digest(boot.as_bytes())));
-    let body =
-        serde_json::to_vec(&ThemeResponse { theme, version }).unwrap_or_else(|_| b"{}".to_vec());
+    let response = ThemeResponse {
+        theme,
+        scheduled: scheduled.map(|(until, (id, name, value, _))| ScheduledTheme {
+            id,
+            name: name.into(),
+            until,
+            theme: value.clone(),
+        }),
+        version,
+    };
+    let body = serde_json::to_vec(&response).unwrap_or_else(|_| b"{}".to_vec());
+    // the stored theme's version alone while no schedule is active (as before schedules), else also the schedule's
+    // id and a hash of the answer, which changes with the schedule's theme, name and run
+    let etag = match &response.scheduled {
+        None => format!("\"{}\"", response.version),
+        Some(s) => format!(
+            "\"{}~{}~{}\"",
+            response.version,
+            s.id,
+            &hex::encode(sha2::Sha256::digest(&body))[..16]
+        ),
+    };
 
     Built {
         stored: stored.into(),
+        plan,
+        active,
         etag,
         body: body.into(),
         boot_etag,
@@ -127,15 +174,18 @@ fn build(stored: &str) -> Built {
     }
 }
 
-fn built(stored: &str) -> Arc<Built> {
+fn built(stored: &str, plan: Arc<crate::schedules::Plan>, now: i64) -> Arc<Built> {
+    let active = plan.active(now);
     let cached = BUILT.read().unwrap_or_else(PoisonError::into_inner).clone();
     if let Some(cached) = cached
         && cached.stored == stored
+        && Arc::ptr_eq(&cached.plan, &plan)
+        && cached.active == active
     {
         return cached;
     }
 
-    let fresh = Arc::new(build(stored));
+    let fresh = Arc::new(build(stored, plan, active));
     *BUILT.write().unwrap_or_else(PoisonError::into_inner) = Some(fresh.clone());
     fresh
 }
@@ -148,8 +198,9 @@ fn etag_matches(if_none_match: &str, etag: &str) -> bool {
         .any(|tag| tag == "*" || tag.strip_prefix("W/").unwrap_or(tag) == etag)
 }
 
-/// The prebuilt answer for the stored theme: `boot` picks the stylesheet, else the JSON. 304 for a matching
-/// `If-None-Match`; every load revalidates (`no-cache`), so a saved theme shows on the next one.
+/// The prebuilt answer for the stored theme and the schedule active now: `boot` picks the stylesheet, else the JSON.
+/// 304 for a matching `If-None-Match`; every load revalidates (`no-cache`), so a saved theme or a schedule starting
+/// or ending shows on the next one.
 async fn answer(
     state: &shared::GetState,
     headers: &axum::http::HeaderMap,
@@ -162,11 +213,13 @@ async fn answer(
     use shared::response::ApiResponse;
 
     let settings = state.settings.get().await?;
+    let stored = settings
+        .find_extension_settings::<crate::settings::ExtensionSettingsData>()
+        .ok();
     let built = built(
-        settings
-            .find_extension_settings::<crate::settings::ExtensionSettingsData>()
-            .map(|s| s.theme.as_str())
-            .unwrap_or_default(),
+        stored.map(|s| s.theme.as_str()).unwrap_or_default(),
+        crate::schedules::plan(stored.map(|s| s.schedules.as_str()).unwrap_or_default()),
+        crate::history::now(),
     );
     drop(settings);
 
@@ -476,27 +529,76 @@ mod tests {
         store_theme(&mut stored, Some(json!({ "radius": 4 })), None, "bob", 4).unwrap();
     }
 
+    fn unscheduled(stored: &str) -> super::Built {
+        build(stored, std::sync::Arc::default(), None)
+    }
+
     #[test]
     fn built_body_carries_theme_and_version() {
         let stored = r##"{"accent":"#1e88c7"}"##;
-        let built = build(stored);
+        let built = unscheduled(stored);
         let body: serde_json::Value = serde_json::from_slice(&built.body).unwrap();
         assert_eq!(body["theme"], json!({ "accent": "#1e88c7" }));
         assert_eq!(body["version"], version(stored));
         assert!(body.get("choices").is_none());
         assert_eq!(built.etag, format!("\"{}\"", version(stored)));
 
-        let empty: serde_json::Value = serde_json::from_slice(&build("").body).unwrap();
+        let empty: serde_json::Value = serde_json::from_slice(&unscheduled("").body).unwrap();
         assert_eq!(empty, json!({ "theme": null, "version": "" }));
+    }
+
+    #[test]
+    fn built_answers_follow_the_active_schedule() {
+        let stored = r##"{"accent":"#1e88c7"}"##;
+        let id = "6a2f41a0-0000-4000-8000-000000000001";
+        let raw = format!(
+            r##"{{"schedules":[{{"id":"{id}","name":"Halloween","theme":{{"accent":"#ff7518"}},"start":"2026-10-31T00:00","end":"2026-11-01T00:00","yearly":true}}]}}"##
+        );
+        let plan = crate::schedules::plan(&raw);
+        // 2026-10-31T12:00Z
+        let during = 1_793_448_000_000;
+        let active = plan.active(during);
+        assert!(active.is_some());
+        let built = build(stored, plan.clone(), active);
+
+        let body: serde_json::Value = serde_json::from_slice(&built.body).unwrap();
+        assert_eq!(
+            body["theme"],
+            json!({ "accent": "#1e88c7" }),
+            "the base theme, for the editor"
+        );
+        assert_eq!(body["version"], version(stored));
+        assert_eq!(body["scheduled"]["id"], id);
+        assert_eq!(body["scheduled"]["name"], "Halloween");
+        assert_eq!(body["scheduled"]["until"], 1_793_491_200_000_i64);
+        assert_eq!(body["scheduled"]["theme"], json!({ "accent": "#ff7518" }));
+
+        // the ETag names the schedule and differs from the unscheduled one, so a revalidation gets the new answer
+        let plain = unscheduled(stored);
+        assert_ne!(built.etag, plain.etag);
+        assert!(
+            built
+                .etag
+                .starts_with(&format!("\"{}~{id}~", version(stored)))
+        );
+        assert_ne!(built.boot_etag, plain.boot_etag);
+        assert!(
+            std::str::from_utf8(&built.boot)
+                .unwrap()
+                .contains("--mantine-color-blue-filled:#ff7518;")
+        );
+        // after it, the plain answer again
+        assert_eq!(plan.active(1_793_491_200_000), None);
+        assert_eq!(build(stored, plan, None).etag, plain.etag);
     }
 
     #[test]
     fn built_boot_stylesheet_follows_the_stored_theme() {
         let stored = r##"{"background":"#223344"}"##;
-        let built = build(stored);
+        let built = unscheduled(stored);
         assert_eq!(
             built.boot,
-            crate::boot::css(stored, parse(stored).as_ref()).into_bytes()
+            crate::boot::css(stored, parse(stored).as_ref(), None).into_bytes()
         );
         assert!(
             built
@@ -505,8 +607,8 @@ mod tests {
         );
         assert_eq!(built.boot_etag.len(), 66, "a quoted sha256");
         assert_ne!(built.boot_etag, built.etag);
-        assert_ne!(built.boot_etag, build("").boot_etag);
-        assert_eq!(built.boot_etag, build(stored).boot_etag);
+        assert_ne!(built.boot_etag, unscheduled("").boot_etag);
+        assert_eq!(built.boot_etag, unscheduled(stored).boot_etag);
     }
 
     #[test]

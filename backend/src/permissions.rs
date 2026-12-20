@@ -19,7 +19,7 @@ pub(crate) fn register(builder: ExtensionPermissionsBuilder) -> ExtensionPermiss
     };
     group.add_permission(
         "update",
-        "Allows saving the site theme in the Mint theme editor and managing its presets (create, save into, rename, delete, offer to users). Also allows loading the presets and the theme history.",
+        "Allows saving the site theme in the Mint theme editor and managing its presets (create, save into, rename, delete, offer to users) and scheduled themes. Also allows loading the presets, the scheduled themes and the theme history.",
     );
 
     builder.add_admin_permission_group(GROUP, group)
@@ -40,12 +40,13 @@ fn any_of<E>(permissions: &[&str], mut check: impl FnMut(&str) -> Result<(), E>)
     first.map_or(Ok(()), Err)
 }
 
-/// Theme and preset writes: `settings.update` or `mint-theme.update`.
+/// Theme, preset and schedule writes: `settings.update` or `mint-theme.update`.
 pub(crate) fn can_update(permissions: &PermissionManager) -> Result<(), ApiResponse> {
     any_of(&["settings.update", UPDATE], |p| permissions.has_admin_permission(p))
 }
 
-/// Loading presets and history: `settings.read` or `mint-theme.update` (who may save must be able to load them).
+/// Loading presets, schedules and history: `settings.read` or `mint-theme.update` (who may save must be able to load
+/// them).
 pub(crate) fn can_read(permissions: &PermissionManager) -> Result<(), ApiResponse> {
     any_of(&["settings.read", UPDATE], |p| permissions.has_admin_permission(p))
 }
@@ -56,7 +57,7 @@ mod tests {
 
     fn granted<'a>(held: &'a [&'a str]) -> impl FnMut(&str) -> Result<(), String> + 'a {
         move |p| {
-            if held.iter().any(|h| *h == p) {
+            if held.contains(&p) {
                 Ok(())
             } else {
                 Err(format!("missing {p}"))
