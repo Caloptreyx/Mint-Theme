@@ -19,6 +19,7 @@ import {
 } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import PresetsSection from '../library/PresetsSection.tsx';
+import SchedulesSection from '../library/SchedulesSection.tsx';
 import AuthLayoutFields, { AuthTextFields, SupportLinksFields } from './AuthLayoutFields.tsx';
 import BoxFields from './BoxFields.tsx';
 import ChoiceCards from './ChoiceCards.tsx';
@@ -58,6 +59,7 @@ const MONO_FONT_LABELS = {
 
 export type Section =
   | 'presets'
+  | 'schedules'
   | 'colours'
   | 'style'
   | 'background'
@@ -119,6 +121,8 @@ export default function Sections({ section, theme, valid, set }: Props) {
   switch (section) {
     case 'presets':
       return <PresetsSection theme={theme} set={set} />;
+    case 'schedules':
+      return <SchedulesSection />;
     case 'colours': {
       const issues = contrastIssues(valid);
       // fixes come from the valid draft and go through `set`, so each is one undo step

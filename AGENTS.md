@@ -15,8 +15,8 @@ An extension is a Rust crate plus a TypeScript frontend that the panel compiles 
 ```
 Metadata.toml              package name, display name, panel version range
 backend/src/lib.rs         Extension impl: mounts the routers, hands over the settings deserializer
-backend/src/settings.rs    six opaque settings: `theme` (the editor's JSON), `announcement_ctas`, `presets`, `theme_history`, `email_templates` (bool, off unless "true"), `browser_bar` (browser_bar.rs's record)
-backend/src/routes.rs      GET /mint/theme (public, `{ theme, version }` with an ETag), GET /mint/boot.css (public, the first frame) and PUT /api/admin/.../theme (settings.update or mint-theme.update)
+backend/src/settings.rs    seven opaque settings: `theme` (the editor's JSON), `announcement_ctas`, `presets`, `theme_history`, `schedules`, `email_templates` (bool, off unless "true"), `browser_bar` (browser_bar.rs's record)
+backend/src/routes.rs      GET /mint/theme (public, `{ theme, version, scheduled? }` with an ETag), GET /mint/boot.css (public, the first frame) and PUT /api/admin/.../theme (settings.update or mint-theme.update)
 backend/src/boot.rs        the stored theme's first-frame stylesheet served as /mint/boot.css; boot-cases.json beside it is its expected output
 backend/src/browser_bar.rs opt-in `browserBarSync`: writes the browser bar colour into core's Metadata settings (theme PUT, boot sync), puts the panel's own back; GET .../browser-bar (admin API)
 backend/src/permissions.rs the `mint-theme.update` admin permission and the checks every theme, preset and history route uses
@@ -24,6 +24,7 @@ backend/src/banner.rs      per user account banner GET/upload/remove (client API
 backend/src/cta.rs         announcement call to action buttons: GET (client API) and PUT (admin API)
 backend/src/presets.rs     custom presets and user selectable presets: GET/POST/PATCH/DELETE (admin API), theme-choices GET (client API)
 backend/src/history.rs     the last 10 replaced themes (written by the theme PUT), GET (admin API)
+backend/src/schedules.rs   scheduled themes: GET/POST/PATCH/DELETE (admin API), the time matching and the cached plan the public routes ask which one shows now
 backend/src/mail.rs        opt-in email templates (`backend/mails/*.html`): GET/PUT .../email-templates (admin API), boot reconcile, `mint_email_*` globals synced from the saved theme
 backend/src/updates.rs     check_for_updates: GitHub releases of Caloptreyx/Mint-Theme, cached 10 min in memory, ETag revalidated; a failed check (5 s timeout) is not retried for 2 min, a stale list is served meanwhile
 migrations/                copies the old `dev.s4way.nebula` settings to this ID (see the top of this file)
@@ -56,6 +57,7 @@ frontend/src/lib/terminalLog.ts  the 'Download log' button's bufferText() (xterm
 frontend/src/lib/mobileEditor.ts  the phone-friendly Monaco options and the active editor for the keys toolbar
 frontend/src/lib/permissions.ts  useCanSaveTheme(): settings.update or mint-theme.update
 frontend/src/lib/library.ts  presets, users' theme choices and history: ids, normalizers, resolveUserTheme()
+frontend/src/lib/schedule.ts  scheduled themes: scheduledSite() (the overlay), snapshots, the range checks, the API's normalizers
 frontend/src/lib/editorSearch.ts  the editor's settings index (SETTINGS, COLOR_GROUPS) and searchSettings()
 frontend/src/lib/editorSections.ts  SECTION_FIELDS (from SETTINGS' fields), sectionChanges(), changedSections(), revertSection()
 frontend/src/lib/editorDraft.ts   checks on the editor's raw draft: urlValid, invalidUrls, isThemeFile, toHexColor
@@ -64,9 +66,9 @@ frontend/src/lib/redact.ts  core's 'Hide server addresses' setting: useRedactAdd
 frontend/src/lib/sharing.ts  browserBarColor() (meta theme-color per scheme), readLinkPreview(), readManifest() and readBrowserBarStatus(): what the editor's Browser & sharing section reads from the panel and from browser_bar.rs
 frontend/src/lib/initials.ts  initials(): a server name's letters (game icon fallback); railInitials(): the same as a CSS string for the slim rail's tile
 frontend/src/lib/gameIcons.ts  gameGlyph(): an egg name's glyph family; serverEmblem(): uploaded icon, glyph or initials
-frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), emailTemplates, browserBar, updateAnnouncementCta
+frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), schedules, emailTemplates, browserBar, updateAnnouncementCta
 frontend/src/pages/        ServerHome, ServerConsole, ServerList and GroupedServerList (dashboard), ThemeEditor
-frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, theme and layout choice), sidebar/, page/ pieces
+frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, scheduled themes, theme and layout choice), sidebar/, page/ pieces
 frontend/src/elements/sidebar/navTree.ts  the side menu's node logic (flatten, groupNav, arrangeMenu, isNavActive…) over injected React and Sidebar parts; nav.ts binds it to the real ones
 frontend/src/elements/console/quickCommands.ts  snippetCommands(): the commands widget's list of the visitor's own command snippets for the open server's egg
 frontend/src/elements/dashboard/powerUndo.ts  PendingPower: Stop and Restart from the servers pages wait UNDO_DELAY_MS for Undo; usePowerUndo.ts binds it to core's toasts and power requests
@@ -82,6 +84,7 @@ tests/editorSearch.test.ts node:test cases for the editor search's matching and 
 tests/editorSections.test.ts node:test cases for lib/editorSections.ts: every theme field in exactly one section, changes, revert (not shipped)
 tests/editorDraft.test.ts  node:test cases for lib/editorDraft.ts (not shipped)
 tests/localTheme.test.ts   node:test cases for lib/localTheme.ts (not shipped)
+tests/schedule.test.ts     node:test cases for lib/schedule.ts: the paint order with picks and the local theme, snapshots, ranges (not shipped)
 tests/contrast.test.ts, shareCode.test.ts  node:test cases for the contrast fixes and the share codes (not shipped)
 tests/navOrder.test.ts     node:test cases for lib/navOrder.ts (not shipped)
 tests/nav.test.ts          node:test cases for elements/sidebar/navTree.ts on plain element objects, the top bar's fitTopNav and moreEntries (not shipped)
@@ -326,7 +329,11 @@ editor can repaint the panel live without a reload.
   page (`lightBase()`) under the light scheme, the Pure Black page (black when `allowPureBlack`, else the theme's
   background over core's variant) and the dimmed background image, each the value buildCss() paints, so nothing changes
   when the script takes over. No scheme attribute (panels before 1.2.11 have no `themeBoot.js`) is core's dark. It also
-  carries the stored JSON base64 in a CSS string (`--nebula-boot-theme`, nothing to escape). boot.rs mirrors
+  carries the stored JSON base64 in a CSS string (`--nebula-boot-theme`, nothing to escape). While a scheduled theme
+  shows, those values are the scheduled look over the stored theme (`LOOK_FIELDS`, the `USER_THEME_FIELDS` boot.rs
+  reads, each falling back to the stored theme's value as withUserTheme() does; `allowPureBlack` stays the site's) and
+  the schedule's JSON rides along in `--nebula-boot-scheduled` (absent otherwise; a case's `scheduled` in
+  boot-cases.json). boot.rs mirrors
   normalizeTheme's checks, `lightBase()`, `mix()`, `luminance()` and `dimmedImage()`: change them together, rewrite
   `backend/src/boot-cases.json` with `UPDATE_BOOT_CASES=1 node --test tests/boot.test.ts` (it derives every value from
   buildCss()) and make boot.rs's cargo test reproduce it. A disabled Mint's stylesheet is disabled by core (in
@@ -335,7 +342,8 @@ editor can repaint the panel live without a reload.
   colours before that. app.css's own fallbacks (`#101a1b`, `#2fbf8f`) are only for a failed boot stylesheet.
 - The look paints before core mounts. Core's entry awaits its startup requests (settings, and icons from 1.2.7)
   before it initialises extensions, showing its boot spinner meanwhile, so `index.ts` calls `bootTheme()` as the module
-  loads: it reads the site theme from `--nebula-boot-theme` (`readBootTheme()`, through `normalizeTheme()`), sets
+  loads: it reads the site theme from `--nebula-boot-theme` (`readBootTheme()`, through `normalizeTheme()`) and the
+  scheduled look from `--nebula-boot-scheduled` (`readBootScheduled()`), sets
   Mantine's `data-mantine-color-scheme` as the provider will (the stored choice, `auto` resolved, else core's dark) and
   paints that theme (or the user's pick, from core's settings replica) without a fetch, caching it in `nebula:theme`.
   Without it (the boot stylesheet failed) it paints the cached theme and starts `loadTheme()`, so a stale cache is
@@ -755,8 +763,9 @@ and break silently when core moves a file. Everything here is runtime:
   (laid over the default and normalized) for the Cala-Extensions gallery at `/mint-themes/`, which opens codes in a
   visitor's panel through the share link. Rerun it whenever `PRESETS` or the look fields change.
 - Theme version and conflicts. `GET /mint/theme` returns `{ theme, version }` (`version` = sha256 hex of the stored
-  string, `""` for none), built once per stored string, with `ETag`, `Cache-Control: no-cache` and 304 on a matching
-  `If-None-Match`; `loadTheme()` resolves to `{ theme, version }` (or null) and relies on the browser's revalidation.
+  string, `""` for none), built once per stored string and active schedule, with `ETag`, `Cache-Control: no-cache` and
+  304 on a matching `If-None-Match`; `loadTheme()` resolves to `{ theme, version }` (or null) and relies on the
+  browser's revalidation. `theme` and `version` are always the stored (base) theme; a scheduled theme comes beside it.
   The theme PUT body is `{ theme, base? }`: `theme` is required (null resets, missing is 400); a `base` that is not
   the current version gives 409 and saves nothing; success returns `{ version }`. The logic is `routes::store_theme`,
   tested with cargo. `updateTheme(theme | null, base?)` returns that version.
@@ -853,6 +862,35 @@ and break silently when core moves a file. Everything here is runtime:
   ('Save as preset', save into, rename, delete, offering to users) are off with `editor.noPermission` as their
   tooltip and as a line in the Presets section and above the settings panel; drafts, presets applied to the draft,
   history loads, import and export still work.
+- Scheduled themes (`backend/src/schedules.rs`, `lib/schedule.ts`, `elements/library/SchedulesSection.tsx`,
+  `api/schedules.ts`, `tests/schedule.test.ts`). The `schedules` setting, apart from the theme (saves, the history and
+  share codes never see it), holds `{ schedules: [{ id, name, theme, source, start, end, offset, yearly, enabled }] }`:
+  at most 20, each theme under the theme PUT's 64 KiB (`presets::validate_theme`, the PUT's checks) and all four times
+  that. `theme` is a snapshot the editor makes when scheduling (`snapshotOf()`: normalized, only the fields the source
+  sets, so a full theme for custom presets and saved themes and a colours only built-in preset's own fields, as users'
+  picks of it lay them); `source` is `{ kind: builtin|custom|history, id }` (a preset id or uuid, a save's time) so the
+  list can name it and offer 'Update from preset' once that preset's look (`sourceSnapshot()`, built-ins as this
+  version ships them) differs. Time: `start`/`end` are wall clock `YYYY-MM-DDTHH:MM` at a fixed `offset` (minutes east
+  of UTC, -720 to 840), start included, end excluded; `yearly` ignores both years, and an end before the start in the
+  year runs over New Year; February 29 in a common year is March 1. The editor's time zone defaults to the browser's
+  offset at the start (summer time) until picked. The server's clock decides (`history::now()`). Overlaps: the enabled
+  schedule whose current run started last shows (a tie: the later in the list), so a holiday inside a season shows,
+  then the season again. Admin API `/api/admin/extensions/dev.caloptreyx.mint/schedules`: GET (`can_read`), POST,
+  PATCH/DELETE `/{id}` (`can_update`, activity `mint:schedule.create|update|delete`), each answering
+  `{ schedules, active: { id, until } | null, now }`; every field is checked server side (`Window::new`, mirrored by
+  `rangeProblem()`). Serving: the public routes parse the setting once per stored string (`schedules::plan()`) and
+  ask it per request which schedule shows; `Built` is cached per stored theme, plan and active run. `GET /mint/theme`
+  adds `scheduled: { id, name, until, theme }` (left out while none shows, so the answer is 2.5.1's) and its ETag
+  becomes `"<version>~<id>~<hash of the answer>"` (the plain `"<version>"` while none). Painting:
+  `paintedTheme(saved, local, choices, pick, scheduled)` lays the look over the saved theme with `scheduledSite()`
+  (`withUserTheme()`, the users' picks semantics and security boundary), the user's pick over that; a theme applied
+  in this browser stands in for the saved theme and its schedule, so a draft tried there shows as it is. Auth pages
+  show the schedule (boot.css paints it before any session is known); `holdSiteTheme(true)` (the editor and its
+  preview frame) drops it, so the editor and its draft only ever see the saved theme, and `ScheduleNotice` above the
+  settings says which schedule visitors see until when (`useActiveSchedule()`). Open tabs ask `/mint/theme` again
+  every 15 minutes while shown, when shown again after a minute or more, and a second after the run showing ends
+  (`startTheme()`, `setSchedule()`; 304 while nothing moved; boot.css carries only the look, so a page that booted
+  into a schedule asks once at start for its end); a change in the section refetches at once.
 - 'Apply in this browser' (`localTheme.*`). The editor's top bar button stores `normalizeTheme(draft, saved)` in
   `nebula:local-theme`; `apply.ts` paints `paintedTheme(saved, local, choices, pick)`: the local theme stands in for
   the site theme in this browser only (auth pages included, `holdSiteTheme()` holds it too), users' picks still go
@@ -862,7 +900,8 @@ and break silently when core moves a file. Everything here is runtime:
   is active (below `sm` a one line pill, 'Local theme', with the full text as its title), with Stop
   (`clearLocalTheme()`); z-80 keeps it under core's ActionBar and toasts, app.css lifts it over
   the bottom bar, and it never renders in the preview frame. The editor shows the same state with its own Stop.
-  `siteTheme()` (local ?? saved) is what the account page's theme choice shows as the panel default.
+  `siteTheme()` (local ?? saved with the active schedule) is what the account page's theme choice shows as the panel
+  default.
 - The editor's search (`elements/editor/SettingsSearch.tsx`, `lib/editorSearch.ts`) runs over `SETTINGS`, a
   hand kept index: each setting's section, its label key and the keys of its descriptions, headings and options
   (a key ending in `.` takes every key under it), searched in the current language and in English, with
@@ -1164,7 +1203,7 @@ tests/coreAnchors.test.ts`; the shared CI's checkout at `../panel` is found with
 `tests/motion.test.ts`, the console page's in `tests/console.test.ts`), the announcement button checks
 in `tests/cta.test.ts`, presets, user choices and history in `tests/library.test.ts`, the editor search in
 `tests/editorSearch.test.ts`, the editor's sections over fields (changes, revert) in `tests/editorSections.test.ts`,
-the editor's draft checks in `tests/editorDraft.test.ts`, the local theme in
+the editor's draft checks in `tests/editorDraft.test.ts`, the scheduled themes in `tests/schedule.test.ts`, the local theme in
 `tests/localTheme.test.ts`, the side menu orders in `tests/navOrder.test.ts`, the contrast fixes in
 `tests/contrast.test.ts`, the share codes in `tests/shareCode.test.ts`, the servers list
 ordering and status filter counts in `tests/serverOrder.test.ts`, the power undo in `tests/powerUndo.test.ts`, the

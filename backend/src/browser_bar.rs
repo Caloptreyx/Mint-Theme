@@ -56,10 +56,10 @@ fn desired(theme: Option<&Value>) -> Option<Fields> {
     if t.get("browserBarSync") != Some(&Value::Bool(true)) {
         return None;
     }
-    let background = color(t, "background", DEFAULT_BACKGROUND);
+    let background = color(t, "background", DEFAULT_BACKGROUND.to_string());
     let bar = match t.get("browserBarColor").and_then(Value::as_str) {
         Some("background") => background.clone(),
-        Some("accent") => color(t, "accent", DEFAULT_ACCENT),
+        Some("accent") => color(t, "accent", DEFAULT_ACCENT.to_string()),
         _ => return None,
     };
     Some(Fields::from([

@@ -4,23 +4,43 @@
 // the switch from the boot stylesheet to the theme's own changes nothing on screen. After an intended change (to
 // buildCss's page colours, lightBase(), DEFAULT_THEME's look, or a new case with `css: ""`), rewrite the expected output
 // with `UPDATE_BOOT_CASES=1 node --test tests/boot.test.ts`, then change boot.rs until its cargo test agrees.
+// A case's `scheduled` is the active scheduled theme's stored JSON: the boot stylesheet paints it laid over the stored
+// theme as the script will (withUserTheme()).
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
-import { BOOT_THEME_PROPERTY, readBootTheme } from '../frontend/src/lib/boot.ts';
+import {
+  BOOT_SCHEDULED_PROPERTY,
+  BOOT_THEME_PROPERTY,
+  readBootScheduled,
+  readBootTheme,
+} from '../frontend/src/lib/boot.ts';
 import { buildCss } from '../frontend/src/lib/css/index.ts';
 import { normalizeTheme } from '../frontend/src/lib/normalize.ts';
-import { DEFAULT_THEME } from '../frontend/src/lib/theme.ts';
+import { scheduledSite } from '../frontend/src/lib/schedule.ts';
+import { DEFAULT_THEME, pickUserTheme, USER_THEME_FIELDS } from '../frontend/src/lib/theme.ts';
 
 interface Case {
   name: string;
   stored: string;
+  scheduled?: string;
   css: string;
 }
 
 const CASES_URL = new URL('../backend/src/boot-cases.json', import.meta.url);
 const CASES = JSON.parse(readFileSync(CASES_URL, 'utf8')) as Case[];
 const APP_CSS = readFileSync(new URL('../frontend/src/app.css', import.meta.url), 'utf8');
+const BOOT_RS = readFileSync(new URL('../backend/src/boot.rs', import.meta.url), 'utf8');
+/** Every theme field boot.css reads. */
+const BOOT_FIELDS = [
+  'accent',
+  'background',
+  'lightBackground',
+  'lightText',
+  'backgroundImage',
+  'backgroundDim',
+  'allowPureBlack',
+];
 
 const SCOPE = ':not([data-nebula-layout])';
 const DARK = 'html:root[data-mantine-color-scheme="dark"]';
@@ -50,18 +70,24 @@ function storedObject(stored: string): object | null {
   }
 }
 
-/** The boot stylesheet for `stored`, every value taken from buildCss()'s output for the normalized theme. */
-function expectedBootCss(stored: string): string {
+/**
+ * The boot stylesheet for `stored` (and `scheduled` over it), every value taken from buildCss()'s output for the
+ * theme the script paints.
+ */
+function expectedBootCss(stored: string, scheduled?: string): string {
   const object = storedObject(stored);
-  const css = buildCss(normalizeTheme(object));
+  const look = scheduled === undefined ? null : pickUserTheme(storedObject(scheduled));
+  const css = buildCss(scheduledSite(normalizeTheme(object), look));
   const body = (selector: string) => declared(css, selector, '--mantine-color-body');
   const dark = body(DARK);
   const accent = declared(css, DARK, '--mantine-color-blue-filled');
   assert.equal(declared(css, LIGHT, '--mantine-color-blue-filled'), accent, 'one spinner colour for both schemes');
   const image = declared(css, 'html:root', 'background-image');
   const carried = object ? Buffer.from(stored, 'utf8').toString('base64') : '';
+  const schedule =
+    scheduled === undefined ? '' : `${BOOT_SCHEDULED_PROPERTY}:"${Buffer.from(scheduled, 'utf8').toString('base64')}";`;
   return [
-    `html:root${SCOPE}{${BOOT_THEME_PROPERTY}:"${carried}";--mantine-color-body:${dark};--mantine-color-blue-filled:${accent};${
+    `html:root${SCOPE}{${BOOT_THEME_PROPERTY}:"${carried}";${schedule}--mantine-color-body:${dark};--mantine-color-blue-filled:${accent};${
       image ? `background-image:${image};` : ''
     }}`,
     `${LIGHT}${SCOPE}{--mantine-color-body:${body(LIGHT)};}`,
@@ -72,7 +98,7 @@ function expectedBootCss(stored: string): string {
 }
 
 if (process.env.UPDATE_BOOT_CASES) {
-  for (const c of CASES) c.css = expectedBootCss(c.stored);
+  for (const c of CASES) c.css = expectedBootCss(c.stored, c.scheduled);
   writeFileSync(CASES_URL, `${JSON.stringify(CASES, null, 2)}\n`);
 }
 
@@ -83,13 +109,47 @@ describe('boot.css cases (backend/src/boot-cases.json)', () => {
     assert.ok(CASES.some((c) => c.stored === ''));
     assert.ok(CASES.some((c) => c.css.includes('--mantine-color-body:#000000')));
     assert.ok(CASES.some((c) => c.css.includes('background-image:')));
+    assert.ok(CASES.some((c) => c.scheduled !== undefined));
   });
 
   for (const c of CASES) {
     test(c.name, () => {
-      assert.equal(c.css, expectedBootCss(c.stored));
+      assert.equal(c.css, expectedBootCss(c.stored, c.scheduled));
     });
   }
+
+  test("a schedule replaces exactly the look fields boot.css reads (boot.rs's LOOK_FIELDS)", () => {
+    const listed = /const LOOK_FIELDS: \[&str; \d+\] = \[([^\]]*)\]/.exec(BOOT_RS)?.[1];
+    assert.ok(listed);
+    assert.deepEqual(
+      [...listed.matchAll(/"(\w+)"/g)].map((m) => m[1]),
+      BOOT_FIELDS.filter((field) => (USER_THEME_FIELDS as readonly string[]).includes(field)),
+    );
+  });
+});
+
+describe('readBootScheduled', () => {
+  test('reads back the look each scheduled case carries; nothing when none is', () => {
+    for (const c of CASES) {
+      const value = /--nebula-boot-scheduled:("[^"]*")/.exec(c.css)?.[1];
+      if (c.scheduled === undefined) {
+        assert.equal(value, undefined, c.name);
+        continue;
+      }
+      assert.ok(value, c.name);
+      assert.deepEqual(readBootScheduled(value), pickUserTheme(JSON.parse(c.scheduled)), c.name);
+    }
+    // the property is not set while no schedule is active
+    assert.equal(readBootScheduled(''), null);
+  });
+
+  test('only an object, and only its look fields', () => {
+    const encoded = (v: unknown) => `"${Buffer.from(JSON.stringify(v)).toString('base64')}"`;
+    assert.equal(readBootScheduled(encoded([1])), null);
+    assert.equal(readBootScheduled(encoded(null)), null);
+    assert.equal(readBootScheduled('"not base64!"'), null);
+    assert.deepEqual(readBootScheduled(encoded({ accent: '#123456', homeBanner: '/x.png' })), { accent: '#123456' });
+  });
 });
 
 describe('readBootTheme', () => {

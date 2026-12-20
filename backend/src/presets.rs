@@ -52,7 +52,7 @@ pub struct Choice {
 }
 
 /// Trimmed, 1 to 40 characters, no control characters; the message is shown to the admin as is.
-fn validate_name(name: &str) -> Result<String, String> {
+pub(crate) fn validate_name(name: &str) -> Result<String, String> {
     let name = name.trim();
     let chars = name.chars().count();
     if chars == 0 {
@@ -67,7 +67,8 @@ fn validate_name(name: &str) -> Result<String, String> {
     Ok(name.into())
 }
 
-fn validate_theme(theme: serde_json::Value) -> Result<serde_json::Value, String> {
+/// The theme PUT's checks: an object within `MAX_THEME_BYTES`.
+pub(crate) fn validate_theme(theme: serde_json::Value) -> Result<serde_json::Value, String> {
     if !theme.is_object() {
         return Err("theme must be an object".into());
     }

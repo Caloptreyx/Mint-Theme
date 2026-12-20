@@ -62,6 +62,7 @@ fn parse(raw: &str) -> History {
     }
 }
 
+/// The server's clock in unix milliseconds (also what decides the scheduled themes).
 pub(crate) fn now() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

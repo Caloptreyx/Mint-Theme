@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { z } from 'zod';
-import { BOOT_THEME_PROPERTY, readBootTheme } from './boot.ts';
+import { BOOT_SCHEDULED_PROPERTY, BOOT_THEME_PROPERTY, readBootScheduled, readBootTheme } from './boot.ts';
 import { axiosInstance, getUserSetting, useUserSettingsStore } from './core.ts';
 import { buildCss } from './css/index.ts';
 import {
@@ -15,6 +15,7 @@ import { normalizeChoices, type PresetLibrary, THEME_CHOICE_KEY, type ThemeChoic
 import { LOCAL_THEME_KEY, paintedTheme, parseLocalTheme } from './localTheme.ts';
 import { normalizeTheme } from './normalize.ts';
 import { needsPendingGuard, pickKey, schemeFor } from './paint.ts';
+import { type ActiveSchedule, parseScheduled, scheduledSite } from './schedule.ts';
 import { browserBarColor } from './sharing.ts';
 import { DEFAULT_THEME, type NebulaTheme } from './theme.ts';
 import {
@@ -43,6 +44,20 @@ let choices: ThemeChoice[] = [];
 let signedOut = false;
 /** Pages that always show the site theme: auth pages, the editor, its preview frame. */
 let siteHolds = 0;
+/** Of those, the ones showing the saved theme without the active schedule: the editor and its preview frame. */
+let savedHolds = 0;
+/**
+ * The scheduled theme showing now by the server's clock (backend/src/schedules.rs): its look from /mint/boot.css at
+ * boot, then with its id, name and end from every loadTheme(). Laid over `saved` (lib/schedule.ts).
+ */
+let scheduledLook: Partial<NebulaTheme> | null = null;
+let activeSchedule: Omit<ActiveSchedule, 'theme'> | null = null;
+/** Open tabs re-check the schedule this often while shown, and on coming back after at least `RECHECK_MIN_MS`. */
+const RECHECK_MS = 15 * 60_000;
+const RECHECK_MIN_MS = 60_000;
+let checkedAt = 0;
+/** The run end a timer waits for, so one end is only fetched once even when this browser's clock runs ahead. */
+let timedUntil = 0;
 let shownKey = '';
 let shownLayout: LayoutChoice = NO_LAYOUT_CHOICE;
 /**
@@ -63,8 +78,11 @@ let dropped = false;
 
 export const savedTheme = () => saved;
 
-/** The site theme as this browser shows it: the applied local theme, else the saved one. */
-export const siteTheme = () => local ?? saved;
+/** The site theme as this browser shows it: the applied local theme, else the saved one with the active schedule. */
+export const siteTheme = () => local ?? scheduledSite(saved, scheduledLook);
+
+/** The scheduled theme showing now, as the last loadTheme() heard; re-renders when it changes. */
+export const useActiveSchedule = () => useSyncExternalStore(subscribeTheme, () => activeSchedule);
 
 /** The theme applied in this browser only, or null; re-renders when it changes. */
 export const useLocalTheme = () => useSyncExternalStore(subscribeTheme, () => local);
@@ -116,7 +134,12 @@ function repaint() {
   shownKey = userKey();
   shownLayout = userLayout();
   if (previewing || pendingTimer !== undefined) return;
-  applyTheme(resolveLayoutChoice(paintedTheme(saved, local, choices, shownKey), shownLayout));
+  applyTheme(
+    resolveLayoutChoice(
+      paintedTheme(saved, local, choices, shownKey, savedHolds > 0 ? null : scheduledLook),
+      shownLayout,
+    ),
+  );
 }
 
 /** Swaps this browser's local theme and repaints; listeners hear of it even when the look stays the same. */
@@ -156,17 +179,43 @@ function reveal() {
   repaint();
 }
 
-/** Shows the site theme instead of the user's pick until the returned release runs. */
-export function holdSiteTheme(): () => void {
+/**
+ * Shows the site theme instead of the user's pick until the returned release runs; `withoutSchedule` shows the saved
+ * theme without the active schedule's look (the editor edits that one).
+ */
+export function holdSiteTheme(withoutSchedule = false): () => void {
   siteHolds++;
+  if (withoutSchedule) savedHolds++;
   repaint();
   let held = true;
   return () => {
     if (!held) return;
     held = false;
     siteHolds--;
+    if (withoutSchedule) savedHolds--;
     repaint();
   };
+}
+
+/** The schedule GET /mint/theme named; listeners hear of a change, and a run ending soon gets fetched again then. */
+function setSchedule(next: ActiveSchedule | null) {
+  scheduledLook = next?.theme ?? null;
+  const info = next && { id: next.id, name: next.name, until: next.until };
+  if (JSON.stringify(info) !== JSON.stringify(activeSchedule)) {
+    activeSchedule = info;
+    notify();
+  }
+  const wait = next ? next.until - Date.now() : Infinity;
+  if (next && wait < RECHECK_MS && next.until !== timedUntil) {
+    timedUntil = next.until;
+    window.setTimeout(() => void loadTheme(), Math.max(0, wait) + 1000);
+  }
+}
+
+/** Fetches the theme again while the tab shows, unless that happened in the last minute; 304 while nothing moved. */
+function recheckSchedule() {
+  if (document.visibilityState !== 'visible' || Date.now() - checkedAt < RECHECK_MIN_MS) return;
+  void loadTheme();
 }
 
 /** The presets a signed in user may pick; a failed request keeps the cached list. */
@@ -394,7 +443,7 @@ export function setChoicesFromLibrary(lib: PresetLibrary) {
  * Paints the site theme /mint/boot.css carried (`boot`), else the last known one, or the user's pick, right away so a
  * custom look doesn't flash in after the fetch. The boot theme is cached too, for a load whose stylesheet fails.
  */
-function applyCachedTheme(boot: NebulaTheme | null) {
+function applyCachedTheme(boot: NebulaTheme | null, bootScheduled: Partial<NebulaTheme> | null) {
   let cachedTheme: string | null = null;
   try {
     cachedTheme = localStorage.getItem(CACHE_KEY);
@@ -404,6 +453,7 @@ function applyCachedTheme(boot: NebulaTheme | null) {
     // storage blocked: nothing cached
   }
   saved = boot ?? ((cachedTheme !== null && readTheme(cachedTheme)) || DEFAULT_THEME);
+  scheduledLook = bootScheduled;
   if (boot) {
     storeTheme(boot);
   } else if (needsPendingGuard(cachedTheme, local)) {
@@ -460,9 +510,10 @@ export function bootTheme() {
   if (inactive?.includes(IDENTIFIER)) return;
   booted = true;
   // read before applyTheme() sets `data-nebula-layout`, which ends the boot stylesheet's rules
-  const boot = readBootTheme(getComputedStyle(document.documentElement).getPropertyValue(BOOT_THEME_PROPERTY));
+  const style = getComputedStyle(document.documentElement);
+  const boot = readBootTheme(style.getPropertyValue(BOOT_THEME_PROPERTY));
   seedScheme();
-  applyCachedTheme(boot);
+  applyCachedTheme(boot, boot && readBootScheduled(style.getPropertyValue(BOOT_SCHEDULED_PROPERTY)));
   if (!siteTheme().allowPureBlack) clearStaleThemeVariant(document.documentElement);
   if (!boot) void loadTheme();
 
@@ -477,25 +528,36 @@ export function bootTheme() {
 
 /**
  * Core initialised Mint: keeps what bootTheme() painted, or paints now if index.html had listed it as inactive (its
- * stylesheet, the boot one included, was disabled then).
+ * stylesheet, the boot one included, was disabled then), and starts following the schedule.
  */
 export function startTheme() {
   started = true;
-  if (booted) return;
-  applyCachedTheme(null);
+  // a schedule starts and ends by the server's clock while tabs stay open: they ask again every RECHECK_MS while
+  // shown and when shown again (setSchedule() adds the end of the run showing)
+  window.setInterval(recheckSchedule, RECHECK_MS);
+  document.addEventListener('visibilitychange', recheckSchedule);
+  if (booted) {
+    // boot.css carries a schedule's look only: its end (and name, for the editor) come from the route
+    if (scheduledLook) void loadTheme();
+    return;
+  }
+  applyCachedTheme(null, null);
   void loadTheme();
 }
 
 /**
- * Fetches the site theme, never a user's pick, and the version of it the server holds (the editor's save sends it
- * back so a save over someone else's is refused). The route answers 304 to the browser's revalidation.
+ * Fetches the site theme, never a user's pick or the scheduled one (that comes beside it and only paints), and the
+ * version of it the server holds (the editor's save sends it back so a save over someone else's is refused). The
+ * route answers 304 to the browser's revalidation.
  */
 export async function loadTheme(): Promise<{ theme: NebulaTheme; version: string } | null> {
+  checkedAt = Date.now();
   try {
     const res = await fetch('/mint/theme', { credentials: 'same-origin' });
     if (!res.ok) return null;
-    const data = (await res.json()) as { theme?: unknown; version?: unknown };
+    const data = (await res.json()) as { theme?: unknown; version?: unknown; scheduled?: unknown };
     const theme = normalizeTheme(data.theme);
+    setSchedule(parseScheduled(data.scheduled));
     rememberTheme(theme);
     return { theme, version: typeof data.version === 'string' ? data.version : '' };
   } catch {
@@ -529,8 +591,8 @@ function holdScheme() {
 
 export function listenForPreview() {
   if (window.parent === window) return;
-  // the editor's preview shows the site theme until its draft arrives, never the admin's own pick
-  holdSiteTheme();
+  // the editor's preview shows the saved theme until its draft arrives, never the admin's own pick or a schedule
+  holdSiteTheme(true);
 
   window.addEventListener('message', (event) => {
     if (event.origin !== window.location.origin || event.source !== window.parent) return;
