@@ -56,7 +56,7 @@ mod tests {
 
     fn granted<'a>(held: &'a [&'a str]) -> impl FnMut(&str) -> Result<(), String> + 'a {
         move |p| {
-            if held.iter().any(|h| *h == p) {
+            if held.contains(&p) {
                 Ok(())
             } else {
                 Err(format!("missing {p}"))

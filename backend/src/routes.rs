@@ -286,6 +286,13 @@ mod put {
         let mut settings = state.settings.get_mut().await?;
         let stored =
             settings.find_mut_extension_settings::<crate::settings::ExtensionSettingsData>()?;
+        // turning `browserBarSync` on or off writes or restores core's Metadata colours, which takes core's
+        // settings permission; later syncs from saves by `mint-theme.update` holders are fine
+        if crate::browser_bar::sync_on(super::parse(&stored.theme).as_ref())
+            != crate::browser_bar::sync_on(theme.as_ref())
+        {
+            permissions.has_admin_permission("settings.update")?;
+        }
         let version = match super::store_theme(
             stored,
             theme,
@@ -308,6 +315,8 @@ mod put {
             }
             Err(super::StoreError::Internal(err)) => return Err(err.into()),
         };
+        let browser_bar =
+            crate::browser_bar::sync(&mut settings, crate::browser_bar::Mode::Save)?;
         settings.save().await?;
 
         let email_sync_failed = match crate::mail::sync_current(&state).await {
@@ -319,7 +328,14 @@ mod put {
         };
 
         activity_logger
-            .log("mint:theme.update", serde_json::json!({}))
+            .log(
+                "mint:theme.update",
+                if browser_bar.written.is_empty() {
+                    serde_json::json!({})
+                } else {
+                    serde_json::json!({ "browser_bar": browser_bar.written })
+                },
+            )
             .await;
 
         ApiResponse::new_serialized(Response {

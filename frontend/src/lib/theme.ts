@@ -406,6 +406,7 @@ export interface NebulaTheme {
   /**
    * Opt-in: Mint's backend writes the browser bar colour into the panel's Metadata settings (theme colour, and the PWA
    * background colour where the panel has one), so the first bytes, link previews and the installed app match.
+   * One colour for every scheme (the dark one); a save that turns it on or off needs `settings.update`.
    */
   browserBarSync: boolean;
   /** The browser tab and home screen icon; '' keeps the panel's own. */

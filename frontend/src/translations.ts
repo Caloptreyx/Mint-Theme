@@ -262,6 +262,14 @@ const translations = defineTranslations({
           background: 'Page background',
           accent: 'Accent',
         },
+        sync: 'Also save it in the panel settings',
+        syncDescription:
+          "Writes this colour into the panel's Metadata settings when the theme is saved: its Theme colour, and on panels that have one the installed app's background colour. Pages then load in it, and link previews and the installed app match. The panel keeps one colour for every scheme, so it is the dark one; light mode and Pure Black visitors still switch when the page loads. Turning this off puts the panel's own colours back.",
+        syncNoPermission:
+          "Turning this on or off changes the panel's Metadata settings, so it needs the settings.update admin permission.",
+        syncPanel: "Nothing is written while Panel setting is chosen; saving puts the panel's own colours back.",
+        syncHeld:
+          'Someone changed the Theme colour in the Metadata settings after Mint wrote it. Their colour stays until the theme is saved again.',
         linkPreview: 'Link preview',
         linkPreviewDescription:
           "How chat apps and social sites show a link to the panel. They read the panel's Metadata settings (name, description, image, Theme colour), never the theme, so edit them there.",
@@ -274,6 +282,8 @@ const translations = defineTranslations({
         from: 'From {host}',
         colorsHint:
           "The embed's edge is the panel's Theme colour. To match Mint, copy a colour below into the Metadata settings.",
+        colorsHintSynced:
+          "The embed's edge is Mint's colour, saved in the panel's Metadata settings. The panel's own Theme colour below comes back when saving it there is turned off.",
         panelColor: 'Panel Theme colour',
         mintAccent: 'Mint accent',
         mintBackground: 'Mint background',
@@ -284,8 +294,11 @@ const translations = defineTranslations({
           "The panel can be installed as an app. Its name, icon and splash screen come from the panel's Metadata settings; the browser bar colour above also colours the app's bar.",
         appOff: "Installing the panel as an app is off in the panel's Metadata settings.",
         splashColor: 'Splash colour',
+        panelSplashColor: 'Panel splash colour',
         splashHint:
           "The splash screen shows while the app opens. Its colour is the panel's PWA background colour; set it to Mint's background to match.",
+        splashHintSynced:
+          "The splash screen shows while the app opens. Mint saves its background as the panel's PWA background colour; the panel's own comes back when saving it there is turned off.",
       },
       close: 'Close editor',
       support: 'Support and feature requests on Discord',

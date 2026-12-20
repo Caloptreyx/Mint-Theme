@@ -32,6 +32,40 @@ const color = (value: unknown) => (typeof value === 'string' && COLOR.test(value
 const link = (value: unknown) => (typeof value === 'string' && LINK.test(value.trim()) ? value.trim() : '');
 const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
 
+/**
+ * `browserBarSync` as the backend reports it (`GET .../browser-bar`, backend/src/browser_bar.rs): whether Mint
+ * writes its colour into the panel's Metadata settings now, and the panel's own values it puts back when it stops.
+ */
+export interface BrowserBarStatus {
+  managed: boolean;
+  /** The panel's own Theme colour while managed; '' otherwise. */
+  panelThemeColor: string;
+  /** The panel's own PWA background colour while managed; '' otherwise or on panels without one. */
+  panelSplashColor: string;
+  /** An admin changed the Theme colour in Metadata since Mint's write: it stays until the theme is saved again. */
+  held: boolean;
+}
+
+/** Reads the backend's answer; anything unexpected is "not managed". */
+export function readBrowserBarStatus(json: unknown): BrowserBarStatus {
+  const r = json && typeof json === 'object' ? (json as Record<string, unknown>) : {};
+  const managed = r.managed === true;
+  const panel = managed && r.panel && typeof r.panel === 'object' ? (r.panel as Record<string, unknown>) : {};
+  return {
+    managed,
+    panelThemeColor: color(panel.theme_color),
+    panelSplashColor: color(panel.pwa_background_color),
+    held: managed && Array.isArray(r.held) && r.held.includes('theme_color'),
+  };
+}
+
+/**
+ * The panel's own Theme colour: the value remembered while Mint manages the setting (the served page carries Mint's
+ * then), else the served page's, else `runtime` (this page's tag as the panel rendered it).
+ */
+export const panelOwnThemeColor = (status: BrowserBarStatus | null, served: string, runtime: string): string =>
+  (status?.managed && status.panelThemeColor) || served || runtime;
+
 /** A shared link as the panel's index.html describes it to crawlers (Open Graph and Twitter tags). */
 export interface LinkPreview {
   siteName: string;
