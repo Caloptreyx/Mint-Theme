@@ -46,9 +46,13 @@ import {
   MOBILE_MENU_HEADERS,
   MOBILE_MENU_WIDTHS,
   MOBILE_NAVS,
+  DENSITIES,
+  SIDEBAR_COLLAPSES,
+  TOP_BAR_STYLES,
   MONO_FONTS,
   NAV_HOVERS,
   type NebulaTheme,
+  type UserLayout,
   OVERLAY_MOTIONS,
   PAGE_TRANSITIONS,
   pickUserTheme,
@@ -93,6 +97,15 @@ const color = (v: unknown, fallback: string) => (typeof v === 'string' && HEX.te
 const url = (v: unknown, fallback: string) => (typeof v === 'string' && (v === '' || SAFE_URL.test(v)) ? v : fallback);
 
 const text = (v: unknown, max: number, fallback: string) => (typeof v === 'string' ? v.slice(0, max) : fallback);
+
+/** `userLayout`: both switches, each a boolean or the fallback's. */
+function userLayout(v: unknown, fallback: UserLayout): UserLayout {
+  const r = (v && typeof v === 'object' && !Array.isArray(v) ? v : {}) as Record<string, unknown>;
+  return {
+    navigation: typeof r.navigation === 'boolean' ? r.navigation : fallback.navigation,
+    density: typeof r.density === 'boolean' ? r.density : fallback.density,
+  };
+}
 
 function articles(v: unknown, fallback: Article[]): Article[] {
   if (!Array.isArray(v)) return fallback;
@@ -308,6 +321,11 @@ export function normalizeTheme(raw: unknown, d: NebulaTheme = DEFAULT_THEME): Ne
     searchComponent: SEARCH_COMPONENTS.find((search) => search === r.searchComponent) ?? d.searchComponent,
     sidebarLayout: SIDEBAR_LAYOUTS.find((layout) => layout === r.sidebarLayout) ?? d.sidebarLayout,
     dockPosition: DOCK_POSITIONS.find((position) => position === r.dockPosition) ?? d.dockPosition,
+    sidebarCollapse: SIDEBAR_COLLAPSES.find((collapse) => collapse === r.sidebarCollapse) ?? d.sidebarCollapse,
+    topBarStyle: TOP_BAR_STYLES.find((style) => style === r.topBarStyle) ?? d.topBarStyle,
+    density: DENSITIES.find((density) => density === r.density) ?? d.density,
+    userLayout: userLayout(r.userLayout, d.userLayout),
+    browserBarSync: typeof r.browserBarSync === 'boolean' ? r.browserBarSync : d.browserBarSync,
     favicon: url(r.favicon, d.favicon),
     browserBarColor: BROWSER_BAR_COLORS.find((mode) => mode === r.browserBarColor) ?? d.browserBarColor,
     mobileNav: MOBILE_NAVS.find((nav) => nav === r.mobileNav) ?? d.mobileNav,

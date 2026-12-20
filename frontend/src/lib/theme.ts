@@ -46,6 +46,27 @@ export type SidebarLayout = (typeof SIDEBAR_LAYOUTS)[number];
 /** Where the sidebar's header block (logo, search, the server block) sits; the horizontal layout ignores it. */
 export const DOCK_POSITIONS = ['sidebar', 'header', 'top'] as const;
 export type DockPosition = (typeof DOCK_POSITIONS)[number];
+/**
+ * Folding the desktop sidebar (the 'default' and 'floating' layouts) to the slim rail: 'off' never folds, 'toggle' is a
+ * button remembered per browser, 'hover' rests folded and opens over the page on hover or keyboard focus.
+ */
+export const SIDEBAR_COLLAPSES = ['off', 'toggle', 'hover'] as const;
+export type SidebarCollapse = (typeof SIDEBAR_COLLAPSES)[number];
+/**
+ * The horizontal layout's bar: 'stacked' is the dock row over the menu row (2.5.1's), 'row' puts both in one row,
+ * 'floating' an inset rounded bar with the links centred, 'tabs' the menu row as tabs with an accent underline.
+ */
+export const TOP_BAR_STYLES = ['stacked', 'row', 'floating', 'tabs'] as const;
+export type TopBarStyle = (typeof TOP_BAR_STYLES)[number];
+/** The whole panel's spacing on desktop: 'compact' has shorter table rows and buttons, smaller cards and less padding. */
+export const DENSITIES = ['default', 'compact'] as const;
+export type Density = (typeof DENSITIES)[number];
+/** What users may choose for themselves on their account page (layout presets' navigation, and the density). */
+export interface UserLayout {
+  navigation: boolean;
+  density: boolean;
+}
+export const NO_USER_LAYOUT: UserLayout = { navigation: false, density: false };
 /** Phone navigation below lg: 'drawer' is core's floating menu button, 'bottomBar' a fixed bar of links on the bottom
  * edge and 'floatingBar' the same bar as a rounded pill above it (BottomNav).
  */
@@ -374,6 +395,16 @@ export interface NebulaTheme {
   searchComponent: SearchComponent;
   sidebarLayout: SidebarLayout;
   dockPosition: DockPosition;
+  sidebarCollapse: SidebarCollapse;
+  topBarStyle: TopBarStyle;
+  density: Density;
+  /** Admins let users pick their own navigation layout and density (account page); both off by default. */
+  userLayout: UserLayout;
+  /**
+   * Opt-in: Mint's backend writes the browser bar colour into the panel's Metadata settings (theme colour, and the PWA
+   * background colour where the panel has one), so the first bytes, link previews and the installed app match.
+   */
+  browserBarSync: boolean;
   /** The browser tab and home screen icon; '' keeps the panel's own. */
   favicon: string;
   /** The browser bar colour (meta theme-color) at runtime; 'panel' keeps the panel's Metadata setting. */
@@ -506,6 +537,11 @@ export const DEFAULT_THEME: NebulaTheme = {
   searchComponent: 'palette',
   sidebarLayout: 'default',
   dockPosition: 'sidebar',
+  sidebarCollapse: 'off',
+  topBarStyle: 'stacked',
+  density: 'default',
+  userLayout: NO_USER_LAYOUT,
+  browserBarSync: false,
   favicon: '',
   browserBarColor: 'panel',
   mobileNav: 'drawer',
