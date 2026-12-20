@@ -3,6 +3,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Slider } from '@mantine/core';
 import { ActionIcon, Button, Group, Stack, Switch, Text, TextInput } from '../../lib/core.ts';
 import {
+  CONSOLE_PRESET_PATCHES as PRESET_PATCHES,
+  CONSOLE_PRESETS,
+  type ConsolePreset,
+} from '../../lib/layoutPresets.ts';
+import {
   CHART_ARRANGEMENTS,
   CHART_HEIGHTS,
   CHART_STYLES,
@@ -12,7 +17,6 @@ import {
   CONSOLE_BANNERS,
   type ConsoleBanner,
   type ConsoleLayout,
-  DEFAULT_CONSOLE_LAYOUT,
   MAX_COMMAND_LABEL,
   MAX_COMMAND_LENGTH,
   MAX_CONSOLE_COMMANDS,
@@ -47,37 +51,8 @@ const BUTTONS = (
   </span>
 );
 
-/** Starting points for the console page; nothing about them is stored, a tile is selected while the draft matches. */
-const CONSOLE_PRESETS = ['classic', 'sidebar', 'focus', 'dashboard'] as const;
-type ConsolePreset = (typeof CONSOLE_PRESETS)[number];
-
-const PRESET_PATCHES: Record<ConsolePreset, Partial<NebulaTheme> & { consoleLayout: ConsoleLayout }> = {
-  classic: { consoleLayout: DEFAULT_CONSOLE_LAYOUT },
-  sidebar: {
-    consoleLayout: {
-      top: ['banner'],
-      left: ['info', 'stats'],
-      right: ['cpuChart', 'memoryChart', 'networkChart'],
-      bottom: ['extensionCards'],
-    },
-  },
-  focus: {
-    consoleLayout: { top: ['banner'], left: [], right: [], bottom: [] },
-    consoleBanner: 'compact',
-    terminalHeight: 'fill',
-  },
-  dashboard: {
-    consoleLayout: {
-      top: ['banner', 'stats'],
-      left: [],
-      right: ['cpuChart', 'memoryChart', 'networkChart'],
-      bottom: ['info', 'extensionCards'],
-    },
-  },
-};
-
-/** The page's slots as blocks around the terminal, one bar per widget above and below. */
-function LayoutMock({ layout }: { layout: ConsoleLayout }) {
+/** The page's slots as blocks around the terminal, one bar per widget above and below; layout preset tiles too. */
+export function LayoutMock({ layout }: { layout: ConsoleLayout }) {
   const bars = (count: number) =>
     Array.from({ length: Math.min(count, 2) }, (_, index) => (
       <span key={index} className={`${BLOCK} h-1.5 shrink-0`} />

@@ -13,6 +13,7 @@ import {
   faShareNodes,
   faSliders,
   faSwatchbook,
+  faTableCellsLarge,
   faTableColumns,
   faTerminal,
   faWandMagicSparkles,
@@ -41,6 +42,7 @@ const SECTION_GROUPS: { id: SectionGroup; sections: { id: Section; icon: IconDef
   {
     id: 'navigation',
     sections: [
+      { id: 'layouts', icon: faTableCellsLarge },
       { id: 'sidebar', icon: faTableColumns },
       { id: 'menu', icon: faBars },
       { id: 'menuOrder', icon: faListOl },

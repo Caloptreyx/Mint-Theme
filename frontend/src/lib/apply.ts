@@ -3,6 +3,14 @@ import { z } from 'zod';
 import { BOOT_THEME_PROPERTY, readBootTheme } from './boot.ts';
 import { axiosInstance, getUserSetting, useUserSettingsStore } from './core.ts';
 import { buildCss } from './css/index.ts';
+import {
+  LAYOUT_CHOICE_KEY,
+  type LayoutChoice,
+  NO_LAYOUT_CHOICE,
+  parseLayoutChoice,
+  resolveLayoutChoice,
+  sameLayoutChoice,
+} from './layoutPresets.ts';
 import { normalizeChoices, type PresetLibrary, THEME_CHOICE_KEY, type ThemeChoice } from './library.ts';
 import { LOCAL_THEME_KEY, paintedTheme, parseLocalTheme } from './localTheme.ts';
 import { normalizeTheme } from './normalize.ts';
@@ -36,6 +44,7 @@ let signedOut = false;
 /** Pages that always show the site theme: auth pages, the editor, its preview frame. */
 let siteHolds = 0;
 let shownKey = '';
+let shownLayout: LayoutChoice = NO_LAYOUT_CHOICE;
 /**
  * A first visit with no theme from /mint/boot.css (the stylesheet failed) and none cached: the page stays hidden
  * (`data-nebula-pending`, app.css) until loadTheme() settles, and at most this long, so a slow or failing request
@@ -89,11 +98,25 @@ function userKey() {
   return pickKey(signedOut, siteHolds, () => getUserSetting(THEME_CHOICE_KEY, CHOICE_SCHEMA, ''));
 }
 
-/** The site theme (or this browser's local one), or the preset the user picked while it is still offered. */
+/** `nebula::layout_choice` as this version reads it; the account page's card reads it with the same instance. */
+export const LAYOUT_CHOICE_SCHEMA = z.unknown().transform(parseLayoutChoice);
+
+/** The user's own navigation and density: none while signed out or while a page holds the site theme, as the pick. */
+function userLayout(): LayoutChoice {
+  return signedOut || siteHolds > 0
+    ? NO_LAYOUT_CHOICE
+    : getUserSetting(LAYOUT_CHOICE_KEY, LAYOUT_CHOICE_SCHEMA, NO_LAYOUT_CHOICE);
+}
+
+/**
+ * The site theme (or this browser's local one), or the preset the user picked while it is still offered, then the
+ * user's own layout where the site allows it.
+ */
 function repaint() {
   shownKey = userKey();
+  shownLayout = userLayout();
   if (previewing || pendingTimer !== undefined) return;
-  applyTheme(paintedTheme(saved, local, choices, shownKey));
+  applyTheme(resolveLayoutChoice(paintedTheme(saved, local, choices, shownKey), shownLayout));
 }
 
 /** Swaps this browser's local theme and repaints; listeners hear of it even when the look stays the same. */
@@ -168,7 +191,7 @@ export function watchUserTheme() {
     if (state.userUuid) signedOut = false;
     else if (prev.userUuid) signedOut = true;
     if (state.userUuid && state.userUuid !== prev.userUuid) loadChoices(state.userUuid);
-    if (userKey() !== shownKey) repaint();
+    if (userKey() !== shownKey || !sameLayoutChoice(userLayout(), shownLayout)) repaint();
   });
   const user = useUserSettingsStore.getState().userUuid;
   if (user) loadChoices(user);

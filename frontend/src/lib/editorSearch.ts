@@ -165,6 +165,24 @@ export const SETTINGS: Setting[] = [
   },
 
   {
+    section: 'layouts',
+    label: 'editor.layoutPresets.label',
+    also: ['editor.layoutPresets.description', 'editor.layoutPresets.names.', 'editor.layoutPresets.details.'],
+  },
+  {
+    section: 'layouts',
+    label: 'editor.layoutPresets.userNavigation',
+    also: ['editor.layoutPresets.usersTitle', 'editor.layoutPresets.userNavigationDescription'],
+    // both switches are one field
+    fields: ['userLayout'],
+  },
+  {
+    section: 'layouts',
+    label: 'editor.layoutPresets.userDensity',
+    also: ['editor.layoutPresets.usersTitle', 'editor.layoutPresets.userDensityDescription'],
+  },
+
+  {
     section: 'sidebar',
     label: 'editor.navLayout.layout',
     also: ['editor.navLayout.layoutDescription', 'editor.navLayout.layouts.'],

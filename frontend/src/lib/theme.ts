@@ -61,7 +61,10 @@ export type TopBarStyle = (typeof TOP_BAR_STYLES)[number];
 /** The whole panel's spacing on desktop: 'compact' has shorter table rows and buttons, smaller cards and less padding. */
 export const DENSITIES = ['default', 'compact'] as const;
 export type Density = (typeof DENSITIES)[number];
-/** What users may choose for themselves on their account page (layout presets' navigation, and the density). */
+/**
+ * What users may choose for themselves on their account page (`LayoutChoiceCard`, `nebula::layout_choice`): a layout
+ * preset's navigation fields (`LAYOUT_NAV_FIELDS`, lib/layoutPresets.ts), and the density.
+ */
 export interface UserLayout {
   navigation: boolean;
   density: boolean;

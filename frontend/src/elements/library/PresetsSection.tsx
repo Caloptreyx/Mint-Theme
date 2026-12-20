@@ -1,5 +1,4 @@
 import {
-  faArrowRotateLeft,
   faEllipsisVertical,
   faFileArrowUp,
   faFloppyDisk,
@@ -33,7 +32,6 @@ import {
   UnstyledButton,
   useToast,
 } from '../../lib/core.ts';
-import { changedSections } from '../../lib/editorSections.ts';
 import {
   builtinId,
   type CustomPreset,
@@ -47,6 +45,7 @@ import { useCanSaveTheme } from '../../lib/permissions.ts';
 import { isFullStylePreset, PRESETS, presetMatchesTheme } from '../../lib/presets.ts';
 import { type NebulaTheme, presetLook } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
+import { useApplyPatch } from '../editor/useApplyPatch.ts';
 import { useShareCode } from './ShareCodeModal.tsx';
 import Swatches from './Swatches.tsx';
 
@@ -284,21 +283,7 @@ export default function PresetsSection({
   const offeredCount = (library?.builtin.length ?? 0) + (library?.custom.filter((preset) => preset.users).length ?? 0);
 
   /** Lays a preset's look over the draft (one undo step) and says which sections changed, with Undo. */
-  const apply = (name: string, look: Partial<NebulaTheme>) => {
-    const sections = changedSections(theme, { ...theme, ...look });
-    set(look);
-    if (sections.length === 0) {
-      addToast(t('library.appliedNothing', { name }), 'success');
-      return;
-    }
-    // only the fields the preset set go back, so edits to other fields since then stay
-    const before = Object.fromEntries(Object.keys(look).map((key) => [key, theme[key as keyof NebulaTheme]]));
-    addToast(
-      t('library.applied', { name, sections: sections.map((id) => t(`editor.section.${id}`, {})).join(', ') }),
-      'success',
-      [{ name: t('editor.undo', {}), icon: faArrowRotateLeft, onClick: () => set(before) }],
-    );
-  };
+  const apply = useApplyPatch(theme, set);
 
   return (
     <Stack gap='sm'>
