@@ -350,11 +350,11 @@ html[data-nebula-pending] body {
   display: none;
 }
 
-html[data-nebula-layout='slim'] #sidebar-desktop .nebula-nav-search-full {
+:is(html[data-nebula-layout='slim'], html[data-nebula-fold='rail']) #sidebar-desktop .nebula-nav-search-full {
   display: none;
 }
 
-html[data-nebula-layout='slim'] #sidebar-desktop .nebula-nav-search-icon {
+:is(html[data-nebula-layout='slim'], html[data-nebula-fold='rail']) #sidebar-desktop .nebula-nav-search-icon {
   display: flex;
   justify-content: center;
 }
@@ -383,6 +383,37 @@ html[data-nebula-layout='slim'] #sidebar-desktop .nebula-nav-search-icon {
 
 .nebula-rail-tip > a {
   display: block;
+}
+
+/* `sidebarCollapse: 'toggle'`'s fold button (elements/sidebar/SidebarFold.tsx), last in the footer: in the desktop card
+   only (the drawer keeps the full menu), at the inline end, centred in the rail. buildCss's rail hides every footer
+   piece but the account, which `!important` outranks; the arrows point to the side the card folds to */
+.nebula-fold {
+  display: none;
+}
+
+#sidebar-desktop .nebula-fold {
+  display: flex !important;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+html[data-nebula-fold='rail'] #sidebar-desktop .nebula-fold {
+  justify-content: center;
+}
+
+html:not([data-nebula-fold='rail']) .nebula-fold-icon:dir(rtl),
+html[data-nebula-fold='rail'] .nebula-fold-icon:dir(ltr) {
+  transform: scaleX(-1);
+}
+
+/* core makes body the `page` container its breakpoints query from panel 1.2.2; the 1.2.1 floor defines none (its `lg`
+   and the rest are media queries), so the grid below never applied there. The same declaration as core's, a no-op from
+   1.2.2. The media query counts the page scrollbar and the container does not, so on 1.2.1 with a classic scrollbar
+   a window up to the scrollbar's width past 64rem shows the bar (`lg:flex!`) without its grid */
+body {
+  container-type: inline-size;
+  container-name: page;
 }
 
 /* SidebarShell's bar across the content shares the content column's grid cell, so it sticks while the page
@@ -539,6 +570,7 @@ html[data-nebula-page-power]
 }
 
 .nebula-topnav-item:not(:has(> :not(div:empty))),
+.nebula-topnav-item:has(> .nebula-topnav-probe:empty),
 .nebula-topnav-end:empty {
   display: none;
 }
@@ -575,6 +607,96 @@ html[data-nebula-page-power]
   flex-direction: column;
   gap: 0.125rem;
   min-width: 12rem;
+}
+
+/* a section in 'More': its label over its links, gone when none of them rendered */
+.nebula-topnav-group {
+  display: contents;
+}
+
+.nebula-topnav-group:not(:has(a)) {
+  display: none;
+}
+
+/* `topBarStyle` (SidebarShell sets `data-nebula-top-bar` on the bar; 'stacked' has none). 'row': the dock, the menu
+   and the account in one row. The menu takes the room between them, keeping enough for 'More' and the end icons;
+   the dock and the account give up what they can spare (a narrower search and server block, the switcher at 10rem,
+   the account as its avatar) */
+.nebula-bar[data-nebula-top-bar='row'] > .nebula-dock {
+  flex: 0 1 auto;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] > .nebula-topnav {
+  flex: 1 1 0;
+  min-width: 9rem;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock > :is(.mantine-Button-root, .nebula-nav-search) {
+  flex-basis: 12rem;
+  width: 12rem;
+  min-width: 6rem;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock > .mantine-Card-root,
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock > a > .mantine-Card-root {
+  grid-template-columns: minmax(0, 9rem) auto;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-bar-end > :not(#sidebar-account-card) {
+  width: 10rem;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] #sidebar-account-card > :first-child > span {
+  display: none;
+}
+
+/* 'floating': the menu row's links sit in the middle of the room before the end icons. Once some run out of room the
+   row is full and the auto margins are 0 */
+.nebula-bar[data-nebula-top-bar='floating'] .nebula-topnav > .nebula-topnav-item:first-child,
+.nebula-bar[data-nebula-top-bar='floating'] .nebula-topnav > .nebula-topnav-end {
+  margin-inline-start: auto;
+}
+
+/* 'tabs': the menu row's links and section triggers without fills, dimmed until hovered, the current one (or the
+   section or 'More' holding it) underlined in the accent on the hairline under the row. The hairline sits behind the
+   row (the bar is a stacking context), so the underline covers it. Outranks the menu styles (`navHover`); the accent
+   is read on the bar, since `buttonColor` repaints it on buttons */
+.nebula-bar[data-nebula-top-bar='tabs'] {
+  --nebula-tab-accent: var(--mantine-color-blue-filled);
+}
+
+.nebula-bar[data-nebula-top-bar='tabs']::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  bottom: 0;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.nebula-bar[data-nebula-top-bar='tabs'] .nebula-topnav :is(a > .mantine-Button-root, .nebula-topnav-section) {
+  border-color: transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--mantine-color-dimmed);
+}
+
+@media (hover: hover) {
+  .nebula-bar[data-nebula-top-bar='tabs']
+    .nebula-topnav
+    :is(a > .mantine-Button-root, .nebula-topnav-section):not(.active, [data-nebula-current]):hover {
+    background-color: transparent;
+    color: var(--mantine-color-text);
+  }
+}
+
+.nebula-bar[data-nebula-top-bar='tabs']
+  .nebula-topnav
+  :is(a > .mantine-Button-root.active, .nebula-topnav-section[data-nebula-current]) {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--mantine-color-text);
+  box-shadow: inset 0 -2px 0 var(--nebula-tab-accent);
 }
 
 /* the top bar's end: the support links' menu (SupportNav.tsx) and 'Arrange menu' */
@@ -617,14 +739,18 @@ html[data-nebula-page-power]
   order: 1;
 }
 
-html[data-nebula-layout='slim'] #sidebar-desktop #sidebar-content > .shrink-0:first-child > .nebula-scheme-toggle {
+:is(html[data-nebula-layout='slim'], html[data-nebula-fold='rail'])
+  #sidebar-desktop
+  #sidebar-content
+  > .shrink-0:first-child
+  > .nebula-scheme-toggle {
   position: static;
   justify-content: center;
   height: auto;
   margin-bottom: 0.5rem;
 }
 
-html[data-nebula-layout='slim']
+:is(html[data-nebula-layout='slim'], html[data-nebula-fold='rail'])
   #sidebar-desktop
   #sidebar-content
   > .shrink-0:first-child

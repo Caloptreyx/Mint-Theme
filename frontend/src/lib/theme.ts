@@ -54,7 +54,8 @@ export const SIDEBAR_COLLAPSES = ['off', 'toggle', 'hover'] as const;
 export type SidebarCollapse = (typeof SIDEBAR_COLLAPSES)[number];
 /**
  * The horizontal layout's bar: 'stacked' is the dock row over the menu row (2.5.1's), 'row' puts both in one row,
- * 'floating' an inset rounded bar with the links centred, 'tabs' the menu row as tabs with an accent underline.
+ * 'floating' the two rows in an inset rounded card with the links centred, 'tabs' the menu row as tabs with an accent
+ * underline on a hairline.
  */
 export const TOP_BAR_STYLES = ['stacked', 'row', 'floating', 'tabs'] as const;
 export type TopBarStyle = (typeof TOP_BAR_STYLES)[number];

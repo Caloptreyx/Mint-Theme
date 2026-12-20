@@ -104,6 +104,7 @@ const FIXTURES: Record<string, Partial<NebulaTheme>> = {
     statStyle: 'minimal',
     navHover: 'filled',
     sidebarLayout: 'floating',
+    sidebarCollapse: 'hover',
     dockPosition: 'header',
     terminalCursor: 'underline',
     tabStyle: 'underline',
@@ -116,7 +117,12 @@ const FIXTURES: Record<string, Partial<NebulaTheme>> = {
     density: 'compact',
   },
   'pill layout': { blockOpacity: 85, navHover: 'pill', sidebarLayout: 'pill' },
-  'secondary fill menu': { navHover: 'filledSecondary', overlayMotion: 'default', pageTransition: 'blur' },
+  'secondary fill menu': {
+    navHover: 'filledSecondary',
+    overlayMotion: 'default',
+    pageTransition: 'blur',
+    sidebarCollapse: 'toggle',
+  },
 };
 
 describe('buildCss output', () => {

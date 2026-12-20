@@ -1,11 +1,11 @@
 // The side menu's node logic (elements/sidebar/navTree.ts) over plain element objects: core's dividers open and close
 // sections, the header splits into dock and links, saved orders move links and sections without dropping any, and
-// a link counts as the current page the way core's Sidebar.Link decides it.
+// a link counts as the current page the way core's Sidebar.Link decides it. Then the top bar's fitting and its 'More'.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import type { ReactNode } from 'react';
 import { EMPTY_NAV_ORDER, type NavOrder, navLinkId } from '../frontend/src/lib/navOrder.ts';
-import { type NavKit, navTree } from '../frontend/src/elements/sidebar/navTree.ts';
+import { fitTopNav, moreEntries, type NavKit, navTree } from '../frontend/src/elements/sidebar/navTree.ts';
 
 // a stand-in for React: elements are plain objects, children are arrays or single nodes
 const ELEMENT = Symbol('element');
@@ -205,5 +205,53 @@ describe('isNavActive', () => {
     assert.equal(nav.isNavActive(link('/admin/nodes', { activeMatches: ['/admin/node'] }), '/admin/node/3'), true);
     assert.equal(nav.isNavActive(link('https://docs.example.com'), '/'), false);
     assert.equal(nav.isNavActive(divider('d'), '/'), false);
+  });
+});
+
+describe('fitTopNav', () => {
+  const fit = (widths: number[], room: number, rules: boolean[] = widths.map(() => false)) =>
+    fitTopNav({ widths, rules, room, more: 50, end: 30 });
+
+  test('every entry stays in the row when all of them fit beside the end alone, without More', () => {
+    assert.equal(fit([40, 40, 40], 150), 3);
+  });
+
+  test('otherwise as many as fit beside More and the end', () => {
+    assert.equal(fit([40, 40, 40, 40], 170), 2);
+    assert.equal(fit([100, 40], 120), 0);
+  });
+
+  test('the row never ends on a rule or on an entry that renders nothing before More', () => {
+    assert.equal(fit([40, 10, 40, 40], 140, [false, true, false, false]), 1);
+    assert.equal(fit([40, 10, 0, 40, 40], 140, [false, true, false, false, false]), 1);
+    assert.equal(fit([10, 40, 40], 100, [true, false, false]), 0);
+  });
+});
+
+describe('moreEntries', () => {
+  test('drops rules at the top, at the bottom and after another rule', () => {
+    assert.deepEqual(moreEntries(['rule', 'item', 'rule', 'rule', 'item', 'rule']), [
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+    ]);
+  });
+
+  test('keeps a label (sidebarGroups off) only over a link, and no rule right under it', () => {
+    assert.deepEqual(moreEntries(['label', 'rule', 'item', 'label', 'item', 'label']), [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+    ]);
+  });
+
+  test('sections count as content for the rules around them', () => {
+    assert.deepEqual(moreEntries(['section', 'rule', 'section']), [true, true, true]);
   });
 });

@@ -12,10 +12,10 @@ import {
   useState,
 } from 'react';
 import { useLocation } from 'react-router';
-import type { NavEntry } from './navTree.ts';
 import { Button, Menu } from '../../lib/core.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { groupNav, isNavActive, isNavDivider } from './nav.ts';
+import { fitTopNav, type MoreKind, moreEntries, type NavEntry } from './navTree.ts';
 
 /** A dropdown in the top bar: a section's links, or the entries that ran out of room ('More'). */
 function NavMenu({ label, active, children }: { label: string; active: boolean; children: ReactNode }) {
@@ -44,6 +44,7 @@ function NavMenu({ label, active, children }: { label: string; active: boolean; 
           variant={active ? 'light' : 'subtle'}
           color={active ? 'blue' : 'gray'}
           className='nebula-topnav-section'
+          data-nebula-current={active || undefined}
           rightSection={<FontAwesomeIcon icon={faChevronDown} size='xs' />}
         >
           {label}
@@ -58,8 +59,8 @@ function NavMenu({ label, active, children }: { label: string; active: boolean; 
 }
 
 /**
- * How many of the row's entries fit before 'More' and `end`. Entries past the count stay laid out after them,
- * hidden (app.css), so their widths can still be measured; one that renders nothing measures nothing.
+ * How many of the row's entries fit before 'More' and `end` (`fitTopNav`). Entries past the count stay laid out after
+ * them, hidden (app.css), so their widths can still be measured; one that renders nothing measures nothing.
  */
 function useFitting(nav: RefObject<HTMLElement | null>, signature: string): number {
   const [fitting, setFitting] = useState(Number.POSITIVE_INFINITY);
@@ -72,18 +73,16 @@ function useFitting(nav: RefObject<HTMLElement | null>, signature: string): numb
       const gap = Number.parseFloat(getComputedStyle(el).columnGap) || 0;
       const room = (node: Element | null) =>
         node instanceof HTMLElement && node.getClientRects().length > 0 ? node.offsetWidth + gap : 0;
-      const items = [...el.querySelectorAll(':scope > .nebula-topnav-item')].map(room);
-      const end = room(el.querySelector(':scope > .nebula-topnav-end'));
-      const available = el.clientWidth + gap;
-      const all = items.reduce((sum, width) => sum + width, 0);
-      if (all + end <= available) {
-        setFitting(items.length);
-        return;
-      }
-      let used = room(el.querySelector(':scope > .nebula-topnav-more')) + end;
-      let count = 0;
-      while (count < items.length && used + items[count] <= available) used += items[count++];
-      setFitting(count);
+      const items = [...el.querySelectorAll(':scope > .nebula-topnav-item')];
+      setFitting(
+        fitTopNav({
+          widths: items.map(room),
+          rules: items.map((item) => item.hasAttribute('data-nebula-rule')),
+          room: el.clientWidth + gap,
+          more: room(el.querySelector(':scope > .nebula-topnav-more')),
+          end: room(el.querySelector(':scope > .nebula-topnav-end')),
+        }),
+      );
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -99,7 +98,9 @@ function useFitting(nav: RefObject<HTMLElement | null>, signature: string): numb
 /**
  * The horizontal layout's menu: core's Sidebar.Link elements in a row. With `sidebarGroups` on, each labelled
  * divider's links go in a dropdown; other dividers are thin rules. What runs out of room goes into a trailing
- * 'More' dropdown (measured with a ResizeObserver), and `end` comes last in the row ('Arrange menu').
+ * 'More' dropdown (measured with a ResizeObserver), and `end` comes last in the row ('Arrange menu'). A section
+ * whose links all render nothing (core's `ServerCan` without access) shows neither its dropdown nor its label in
+ * 'More': a hidden copy of its links tells app.css.
  */
 export default function TopNav({ items, groups, end }: { items: ReactNode[]; groups: boolean; end: ReactNode }) {
   const { t } = useExtTranslations();
@@ -119,9 +120,13 @@ export default function TopNav({ items, groups, end }: { items: ReactNode[]; gro
       : isNavActive(entry.node, pathname),
   );
   const fitting = useFitting(nav, keys.join('|'));
-  const overflow = entries.slice(fitting);
-  // a rule right after the cut would open the dropdown
-  const firstShown = overflow.findIndex((entry) => entry.kind === 'section' || !isNavDivider(entry.node));
+  const kinds = entries.map((entry): MoreKind => {
+    if (entry.kind === 'section') return 'section';
+    if (!isNavDivider(entry.node)) return 'item';
+    return entry.node.props.label ? 'label' : 'rule';
+  });
+  const overflow = fitting < entries.length;
+  const shownInMore = moreEntries(kinds.slice(fitting));
 
   return (
     <nav ref={nav} className='nebula-topnav' aria-label={t('topBar.navigation', {})}>
@@ -131,13 +136,19 @@ export default function TopNav({ items, groups, end }: { items: ReactNode[]; gro
           <div
             key={keys[index]}
             className={`nebula-topnav-item${over ? ' nebula-topnav-over' : ''}`}
+            data-nebula-rule={kinds[index] === 'rule' || kinds[index] === 'label' || undefined}
             inert={over}
             aria-hidden={over || undefined}
           >
             {entry.kind === 'section' ? (
-              <NavMenu label={entry.label} active={active[index]}>
-                {entry.items}
-              </NavMenu>
+              <>
+                <NavMenu label={entry.label} active={active[index]}>
+                  {entry.items}
+                </NavMenu>
+                <div className='nebula-topnav-probe' hidden>
+                  {entry.items}
+                </div>
+              </>
             ) : isNavDivider(entry.node) ? (
               <span className='nebula-topnav-rule' />
             ) : (
@@ -146,23 +157,27 @@ export default function TopNav({ items, groups, end }: { items: ReactNode[]; gro
           </div>
         );
       })}
-      <div className={`nebula-topnav-more${overflow.length ? '' : ' nebula-topnav-spare'}`} inert={!overflow.length}>
+      <div className={`nebula-topnav-more${overflow ? '' : ' nebula-topnav-spare'}`} inert={!overflow}>
         <NavMenu label={t('topBar.more', {})} active={active.slice(fitting).some(Boolean)}>
-          {firstShown !== -1 &&
-            overflow.slice(firstShown).map((entry, index) => (
-              <Fragment key={keys[fitting + firstShown + index]}>
+          {entries.slice(fitting).map((entry, index) =>
+            shownInMore[index] ? (
+              <Fragment key={keys[fitting + index]}>
                 {entry.kind === 'section' ? (
-                  <>
+                  <div className='nebula-topnav-group'>
                     <Menu.Label>{entry.label}</Menu.Label>
                     {entry.items}
-                  </>
-                ) : isNavDivider(entry.node) ? (
-                  <Menu.Divider />
-                ) : (
+                  </div>
+                ) : !isNavDivider(entry.node) ? (
                   entry.node
+                ) : entry.node.props.label ? (
+                  // with `sidebarGroups` off the row draws a labelled divider as a rule; 'More' keeps its name
+                  <Menu.Label>{entry.node.props.label}</Menu.Label>
+                ) : (
+                  <Menu.Divider />
                 )}
               </Fragment>
-            ))}
+            ) : null,
+          )}
         </NavMenu>
       </div>
       <div className='nebula-topnav-end'>{end}</div>

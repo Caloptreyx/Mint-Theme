@@ -167,6 +167,10 @@ const translations = defineTranslations({
       navigation: 'Main menu',
       more: 'More',
     },
+    sidebarFold: {
+      fold: 'Fold sidebar',
+      unfold: 'Unfold sidebar',
+    },
     menuSupport: {
       label: 'Support',
     },
@@ -1005,6 +1009,25 @@ const translations = defineTranslations({
           sidebar: 'Sidebar',
           header: 'Header',
           top: 'Top',
+        },
+        collapse: 'Sidebar folding',
+        collapseDescription:
+          'Folds the desktop sidebar to the slim icon rail. Fold button adds a button at the foot of the sidebar; each browser remembers its choice. On hover keeps it folded and opens it over the page while the pointer or the keyboard is in it. Phones always show the full menu.',
+        collapseUnavailable: 'Only the Default and Floating layouts fold.',
+        collapses: {
+          off: 'Off',
+          toggle: 'Fold button',
+          hover: 'On hover',
+        },
+        topBar: 'Top bar style',
+        topBarDescription:
+          "How the horizontal layout's bar looks. Stacked puts the logo, search and account above the menu, One row puts everything in a single row, Floating is an inset card with the menu in the middle, Tabs underlines the current page.",
+        topBarUnavailable: 'Only the horizontal layout has a top bar.',
+        topBarStyles: {
+          stacked: 'Stacked',
+          row: 'One row',
+          floating: 'Floating',
+          tabs: 'Tabs',
         },
         mockConsole: 'Console',
       },

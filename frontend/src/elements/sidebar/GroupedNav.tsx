@@ -7,6 +7,7 @@ import { UnstyledButton } from '../../lib/core.ts';
 import ArrangeMenu from './ArrangeMenu.tsx';
 import { arrangeMenu, flatten, groupNav, isNavActive, useNavOrders } from './nav.ts';
 import { publishAdminMenu } from './NavArranger.tsx';
+import { useRail } from './SidebarFold.tsx';
 import { MenuSupportLinks } from './SupportNav.tsx';
 
 const CLOSED_KEY = 'nebula:sidebar-closed';
@@ -66,9 +67,9 @@ function openSections(labels: string[]) {
 }
 
 /**
- * The slim rail has no room for a toggle, so there the section is a rule over all of its links. The same nodes
- * render in the drawer too, which keeps the toggle: `buildCss` shows the rule and every link inside the rail
- * only, app.css hides a closed section's links everywhere else.
+ * The slim rail (and a sidebar that folds to it) has no room for a toggle, so there the section is a rule over all of
+ * its links. The same nodes render in the drawer and the unfolded card too, which keep the toggle: `buildCss` shows the
+ * rule and every link inside the rail only, app.css hides a closed section's links everywhere else.
  */
 function Section({
   label,
@@ -100,7 +101,8 @@ function Section({
  * 'Arrange menu' list.
  */
 export default function GroupedNav({ header, children }: { header: ReactNode; children: ReactNode }) {
-  const { sidebarGroups, sidebarLayout } = useNebulaTheme();
+  const { sidebarGroups } = useNebulaTheme();
+  const { railable, tips } = useRail();
   const { pathname } = useLocation();
   const { menu, site, own } = useNavOrders();
   const closed = useSyncExternalStore(subscribe, () => closedSections);
@@ -124,11 +126,10 @@ export default function GroupedNav({ header, children }: { header: ReactNode; ch
 
   if (!menu) return <>{children}</>;
 
-  const rail = sidebarLayout === 'slim';
   const end = (
     <>
-      <ArrangeMenu nodes={raw} header={header} rail={rail} />
-      <MenuSupportLinks rail={rail} />
+      <ArrangeMenu nodes={raw} header={header} rail={tips} />
+      <MenuSupportLinks rail={tips} />
     </>
   );
   if (!sidebarGroups) {
@@ -146,7 +147,12 @@ export default function GroupedNav({ header, children }: { header: ReactNode; ch
         entry.kind === 'node' ? (
           entry.node
         ) : (
-          <Section key={`section-${entry.label}`} label={entry.label} open={!closed.includes(entry.label)} rail={rail}>
+          <Section
+            key={`section-${entry.label}`}
+            label={entry.label}
+            open={!closed.includes(entry.label)}
+            rail={railable}
+          >
             {entry.items}
           </Section>
         ),

@@ -1,5 +1,6 @@
 import { Slider } from '@mantine/core';
 import { Group, Stack, Text } from '../../lib/core.ts';
+import { FOLDING_LAYOUTS } from '../../lib/sidebarFold.ts';
 import {
   DOCK_POSITIONS,
   type DockPosition,
@@ -14,8 +15,12 @@ import {
   type MobileMenuWidth,
   type MobileNav,
   type NebulaTheme,
+  SIDEBAR_COLLAPSES,
   SIDEBAR_LAYOUTS,
+  type SidebarCollapse,
   type SidebarLayout,
+  TOP_BAR_STYLES,
+  type TopBarStyle,
 } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import ChoiceCards from './ChoiceCards.tsx';
@@ -142,6 +147,97 @@ function LayoutMock({ layout, dock, label }: { layout: SidebarLayout; dock: Dock
         )}
         <ConsoleBox label={label} />
       </div>
+    </div>
+  );
+}
+
+/**
+ * `sidebarCollapse`: the full sidebar, the rail with its fold button at the foot, or the rail with the full sidebar
+ * open over the page (the console stays where it was).
+ */
+function FoldMock({ collapse, label }: { collapse: SidebarCollapse; label: string }) {
+  const rail = collapse !== 'off';
+  return (
+    <div className='relative flex size-full gap-1.5'>
+      <div className={`flex shrink-0 flex-col gap-1 ${SURFACE} ${SIDEBAR_SHAPE[rail ? 'slim' : 'default']}`}>
+        {rail ? (
+          <span className='size-1.5 shrink-0 rounded-[2px] bg-(--mantine-color-blue-filled)' />
+        ) : (
+          <DockMark className='w-full' />
+        )}
+        <MockLinks slim={rail} />
+        {collapse === 'toggle' && (
+          <span className='mt-auto mb-1 h-1 w-1.5 shrink-0 rounded-[1px] border border-(--mantine-color-dimmed)' />
+        )}
+      </div>
+      <div className='flex min-w-0 flex-1 flex-col gap-1'>
+        <span className='h-1 w-1/2 shrink-0 rounded-full bg-(--mantine-color-text)' />
+        <ConsoleBox label={label} />
+      </div>
+      {collapse === 'hover' && (
+        <div className={`absolute -inset-y-2 -left-2 flex w-9 flex-col gap-1 border-r p-1 pt-2 shadow-md ${SURFACE}`}>
+          <DockMark className='w-full' />
+          <MockLinks slim={false} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The horizontal layout's bar per `topBarStyle`: the dock over the links, all in one row, an inset card with the links
+ * in the middle, or the links as tabs with the current one underlined.
+ */
+function TopBarMock({ style, label }: { style: TopBarStyle; label: string }) {
+  const links = (
+    <span className={`flex items-center gap-1 ${style === 'floating' ? 'mx-auto' : ''}`}>
+      {[0, 1, 2].map((index) =>
+        style === 'tabs' ? (
+          <span
+            key={index}
+            className={`flex h-2 w-2.5 shrink-0 items-center border-b ${index === 0 ? 'border-(--mantine-color-blue-filled)' : 'border-transparent'}`}
+          >
+            <span
+              className={`h-0.5 w-full rounded-full ${index === 0 ? 'bg-(--mantine-color-text)' : 'bg-(--mantine-color-dimmed)'}`}
+            />
+          </span>
+        ) : (
+          <span
+            key={index}
+            className={`h-1 w-2.5 shrink-0 rounded-full ${index === 0 ? 'bg-(--mantine-color-blue-filled)' : 'bg-(--mantine-color-dimmed)'}`}
+          />
+        ),
+      )}
+    </span>
+  );
+  const end = <span className='ml-auto size-1.5 shrink-0 rounded-full bg-(--mantine-color-dimmed)' />;
+  const shape =
+    style === 'floating'
+      ? 'flex-col gap-1 rounded-[4px] border px-1.5 py-1'
+      : style === 'row'
+        ? '-mx-2 -mt-2 items-center gap-1 border-b px-2 py-1'
+        : `-mx-2 -mt-2 flex-col gap-1 border-b px-2 ${style === 'tabs' ? 'pt-1' : 'py-1'}`;
+
+  return (
+    <div className='flex size-full flex-col gap-1'>
+      <div className={`flex shrink-0 ${SURFACE} ${shape}`}>
+        {style === 'row' ? (
+          <>
+            <DockMark className='w-5' />
+            {links}
+            {end}
+          </>
+        ) : (
+          <>
+            <span className='flex items-center gap-1'>
+              <DockMark className='w-5' />
+              {end}
+            </span>
+            {links}
+          </>
+        )}
+      </div>
+      <ConsoleBox label={label} />
     </div>
   );
 }
@@ -278,6 +374,7 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
   const { t } = useExtTranslations();
   const label = t('editor.navLayout.mockConsole', {});
   const horizontal = theme.sidebarLayout === 'horizontal';
+  const folds = FOLDING_LAYOUTS.includes(theme.sidebarLayout);
 
   return (
     <Stack gap='lg'>
@@ -308,6 +405,38 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
             preview: <LayoutMock layout={horizontal ? 'default' : theme.sidebarLayout} dock={dock} label={label} />,
           }))}
           onChange={(dockPosition) => set({ dockPosition })}
+        />
+      </div>
+      {/* only the default and floating sidebars fold, and only the horizontal layout has a top bar */}
+      <div inert={!folds} className={folds ? undefined : 'opacity-50'}>
+        <ChoiceCards
+          label={t('editor.navLayout.collapse', {})}
+          description={
+            folds ? t('editor.navLayout.collapseDescription', {}) : t('editor.navLayout.collapseUnavailable', {})
+          }
+          value={theme.sidebarCollapse}
+          columns={3}
+          choices={SIDEBAR_COLLAPSES.map((collapse) => ({
+            value: collapse,
+            label: t(`editor.navLayout.collapses.${collapse}`, {}),
+            preview: <FoldMock collapse={collapse} label={label} />,
+          }))}
+          onChange={(sidebarCollapse) => set({ sidebarCollapse })}
+        />
+      </div>
+      <div inert={!horizontal} className={horizontal ? undefined : 'opacity-50'}>
+        <ChoiceCards
+          label={t('editor.navLayout.topBar', {})}
+          description={
+            horizontal ? t('editor.navLayout.topBarDescription', {}) : t('editor.navLayout.topBarUnavailable', {})
+          }
+          value={theme.topBarStyle}
+          choices={TOP_BAR_STYLES.map((style) => ({
+            value: style,
+            label: t(`editor.navLayout.topBarStyles.${style}`, {}),
+            preview: <TopBarMock style={style} label={label} />,
+          }))}
+          onChange={(topBarStyle) => set({ topBarStyle })}
         />
       </div>
       <div>

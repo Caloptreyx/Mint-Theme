@@ -26,6 +26,7 @@ import GroupedNav from './elements/sidebar/GroupedNav.tsx';
 import { withNavSearch } from './elements/sidebar/NavSearch.tsx';
 import { RailLogo, RailTip, withRailServer } from './elements/sidebar/Rail.tsx';
 import { withSchemeToggle } from './elements/sidebar/SchemeToggle.tsx';
+import { withSidebarFold } from './elements/sidebar/SidebarFold.tsx';
 import SidebarShell from './elements/sidebar/SidebarShell.tsx';
 import { bootTheme, currentTheme, listenForPreview, savedTheme, startTheme, watchUserTheme } from './lib/apply.ts';
 import { Alert, AppIcon, AuthWrapper, Notification, ServerContentContainer, Sidebar, Spinner } from './lib/core.ts';
@@ -85,6 +86,8 @@ class DevCaloptreyxMintExtension extends Extension {
     Sidebar.addPropsInterceptor(withRailServer);
     // `schemeToggle`: a light/dark button after core's logo (renders nothing while off)
     Sidebar.addPropsInterceptor(withSchemeToggle);
+    // `sidebarCollapse`: the fold button, or the pointer and keyboard watch for 'hover', last in the footer
+    Sidebar.addPropsInterceptor(withSidebarFold);
     // `sidebarLayout` and `dockPosition`: the shell adds the bars across the content (a render interceptor, so it
     // sees the props above), the slim rail names its links in tooltips and shows the square app icon
     Sidebar.addRenderInterceptor((element, props) => createElement(SidebarShell, { ...props, element }));
