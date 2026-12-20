@@ -533,6 +533,8 @@
       "layoutDescription": "Potiahnutím zmeníte poradie, kartu môžete presunúť do druhého stĺpca alebo ju skryť.",
       "homePhoneOrder": "Živé karty najprv na telefónoch",
       "homePhoneOrderDescription": "Tam, kde sa dva stĺpce skladajú pod seba (telefóny a úzke okná), zobrazí konzolu a využitie hneď po banneri, potom informácie, sieť, ďalšie štatistiky, inštalované a odkazy. Vypnuté: karty si ponechajú poradie vyššie, najprv ľavý stĺpec.",
+      "homeHideRepeats": "Skryť opakujúce sa údaje",
+      "homeHideRepeatsDescription": "Karta hlavičky už zobrazuje stav a adresu servera. Po zapnutí Informácie vynechajú riadky adresy a stavu a Sieť riadky adresy a uzla (uzol zostane v Informáciách). Tlačidlá napájania sa vždy zobrazia len raz: serverový blok v bočnom paneli skryje svoje, kým ich zobrazuje karta hlavičky.",
       "columnEmpty": "Zatiaľ tu nie sú žiadne karty.",
       "moveColumn": "Presunúť do druhého stĺpca",
       "reorderCard": "Zmeniť poradie: {name}",
@@ -559,6 +561,8 @@
         "dim": "Stmavenie",
         "logo": "URL loga",
         "logoDescription": "Nahradí logo panela na týchto stránkach. Ak ho chcete ponechať, nechajte prázdne.",
+        "logoLight": "URL loga vo svetlom režime",
+        "logoLightDescription": "Zobrazí sa namiesto loga vyššie, keď je stránka svetlá – pre logo čitateľné len na tmavom pozadí. Nechajte prázdne, ak chcete v oboch režimoch jedno logo.",
         "previewPages": "Náhľad zobrazuje tieto stránky tak, ako ich vidia neprihlásení návštevníci. Jeho ponuka stránok prepína medzi prihlasovacou, registračnou stránkou a stránkou zabudnutého hesla."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Plávajúca lišta"
         }
       },
+      "logo": {
+        "height": "Výška loga",
+        "heightDescription": "Výška loga v bočnom paneli, v hornej lište (tam do 64px) a v úzkej lište (do 48px). Zachováva si pomer strán a nikdy nie je širšie ako bočný panel. Veľkosť panela ponechá veľkosť panela: logo vo forme bannera vyplní šírku bočného panela.",
+        "auto": "Veľkosť panela",
+        "lightNote": "Vlastná ikona a banner panela pre svetlý režim (Admin → Nastavenia → Aplikácia) sa zobrazia v bočnom paneli a v mobilnej ponuke, keď je stránka svetlá."
+      },
       "mobileMenu": {
         "logoHeight": "Výška loga v mobilnej ponuke",
-        "logoHeightDescription": "Výška loga v ponuke, ktorá sa vysúva na telefónoch a tabletoch. Zachováva si pomer strán a nikdy nie je širšie ako ponuka. Veľkosť panela ponechá veľkosť panela: logo vo forme bannera vyplní šírku ponuky, čo môže nechať málo miesta pre odkazy.",
+        "logoHeightDescription": "Výška loga v ponuke, ktorá sa vysúva na telefónoch a tabletoch. Zachováva si pomer strán a nikdy nie je širšie ako ponuka. Ako na počítači sa riadi výškou loga vyššie; ak je nastavená na Veľkosť panela, logo vo forme bannera vyplní šírku ponuky, čo môže nechať málo miesta pre odkazy.",
         "logoAuto": "Veľkosť panela",
+        "logoDesktop": "Ako na počítači",
+        "header": "Hlavička mobilnej ponuky",
+        "headerDescription": "Pevná drží logo, vyhľadávanie a serverový blok na mieste a posúvajú sa len odkazy. Posúva sa s odkazmi dá odkazom celú ponuku: hlavička odíde posunom preč, účet zostane dole.",
+        "headers": {
+          "fixed": "Pevná",
+          "scroll": "Posúva sa s odkazmi"
+        },
         "width": "Šírka mobilnej ponuky",
         "widthDescription": "Akú časť obrazovky mobilná ponuka zakrýva. Predvolená je šírka panela (celá obrazovka); Široká a Úzka nechajú stránku viditeľnú vedľa a ťuknutie na stránku ponuku zavrie.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Značka a pätička",
         "logo": "URL loga v e-maile",
         "logoDescription": "Voliteľné logo PNG, JPEG alebo WebP nad názvom panela. Cesty začínajúce / sa doplnia o URL panela.",
+        "logoLight": "URL loga pre svetlú paletu",
+        "logoLightDescription": "Použije sa namiesto loga v e-maile, keď e-maily používajú svetlú paletu. Nechajte prázdne, ak chcete jedno logo pre všetky palety.",
         "footer": "Poznámka v pätičke",
         "footerDescription": "Voliteľný krátky riadok pod kartou e-mailu (do {max} znakov).",
         "adminHint": "Texty, preklady alebo HTML jednotlivých šablón upravte v Admin → Nastavenia → E-mailové šablóny. Mint nikdy neprepíše ručne upravené šablóny, pokiaľ nezvolíte „Použiť rozloženie Mint“.",

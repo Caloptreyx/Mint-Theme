@@ -90,7 +90,7 @@ tests/email.test.ts        node:test cases for the email fields, palette parity 
 tests/sharing.test.ts      node:test cases for lib/sharing.ts and the browserBarColor field (not shipped)
 tests/themeVariant.test.ts, previewViewport.test.ts, serverListView.test.ts, editorReturn.test.ts  node:test cases for those lib/ modules (not shipped)
 tests/page.test.ts         node:test cases for tabStyle, contentWidth and the navigation switches (skipLink, schemeToggle, menuSupportLinks) (not shipped)
-tests/phoneMenu.test.ts    node:test cases for the phone menu options (mobileLogoHeight, mobileMenuWidth, mobileMenuDensity) (not shipped)
+tests/phoneMenu.test.ts    node:test cases for the logo heights (logoHeight, mobileLogoHeight) and the phone menu options (mobileMenuWidth, mobileMenuDensity, mobileMenuHeader) (not shipped)
 tests/translations.test.ts every language file has exactly translations.ts's English keys; lists what is missing or extra (not shipped)
 tests/coreAnchors.test.ts  the core DOM anchors and strings Mint's CSS and code rely on, grepped in a panel checkout (`PANEL_SRC`, else `../panel`; skipped without one)
 docs/                      README images and CHANGELOG.md (not shipped)
@@ -427,18 +427,28 @@ and break silently when core moves a file. Everything here is runtime:
   icons themselves, so they resolve the route icon an admin picked (panel 1.2.7+, `customIcon` on `Sidebar.Link`) with
   `lib/customIcon.ts`, a copy of core's `useCustomIcon` that reads the link prop and the global store's `icons` only
   where they exist.
-  The phone menu itself (core's drawer, whichever of the three opens it) has three site wide options, not in
+  The phone menu itself (core's drawer, whichever of the three opens it) has four site wide options, not in
   `USER_THEME_FIELDS` (`phoneMenuCss`, lib/css/nav.ts, `tests/phoneMenu.test.ts`; every rule is scoped to
   `.mantine-Drawer-content:has(#sidebar-content)`, the only drawer holding a side menu, and the defaults emit nothing).
   Core keeps the header (logo, Quick actions, server block) and footer fixed and scrolls only the links between them,
   and core's AppIcon draws a banner logo at the drawer's full width (`w-full h-auto`), so a tall banner left the links
-  a strip. `mobileLogoHeight` (px, 0 = core's) sets the AppIcon's image (`a > div.select-none:has(> img)`) to that
+  a strip. `mobileLogoHeight` (px; 0 follows `logoHeight`, which is 0 = core's by default) sets the AppIcon's image
+  (`a > div.select-none:has(> img)`, `logoCss()`) to that
   height, `width:auto`, `max-width:100%`, `object-fit:contain`; the icon beside the name stays square as core draws it,
-  and with `schemeToggle` its row keeps 44px for the button. `mobileMenuWidth` sets Mantine's `--drawer-size`
+  and with `schemeToggle` its row keeps 44px for the button. `mobileMenuHeader: 'scroll'` makes `#sidebar-content`
+  the scroller (the links' own `overflow-y-auto` box grows to its content, `flex:1 0 auto`) and keeps the footer
+  `position:sticky` at the bottom on `--mantine-color-body`. `mobileMenuWidth` sets Mantine's `--drawer-size`
   (`PHONE_MENU_WIDTH`; core's is 100% from 1.2.4, an inline 16rem cap before, which still wins below it).
   `mobileMenuDensity: 'compact'` drops `--button-height-sm` to 36px there (over the touch layer's 44px), the drawer's
   `--mb-padding`, divider margins, the routers' empty `.mt-2` spacers, the footer's gap and the cards' inline `p`
   (`!important`). The editor shows them under the phone navigation tiles.
+  `logoHeight` (site wide, `desktopLogoCss`, 0 = core's, emits nothing) is the same `logoCss()` on the desktop card's
+  header (`#sidebar-desktop`), `min(<px>,4rem)` on the bars' logo (`.nebula-dock > a > div`, app.css's 2.5rem) and, in
+  the slim rail, `min(<px>,3rem)` on RailLogo's square icon instead (the header rules would outrank the rail's hiding of
+  core's AppIcon). Light mode logos are core's own (`settings.app.iconLight`/`bannerLight`, Admin → Settings →
+  Application, 1.2.1+), which AppIcon and RailLogo already follow; Mint adds `loginLogoLight` (AuthLogo, while the
+  computed scheme is light; '' = `loginLogo`) and `emailLogoLight` (mail.rs and `resolveEmailPalette`: the logo while
+  the resolved email `color_scheme` is light; '' = `emailLogo`).
 - `routes.addServerRouteInterceptor` puts Home at `/` and replaces the console route with a copy
   (`{ ...route, path: '/console', element: ServerConsole }`), never changing it in place: core runs server route
   interceptors on its shared route objects in ServerRouter, the quick actions palette and the egg configuration
@@ -530,6 +540,9 @@ and break silently when core moves a file. Everything here is runtime:
   `contents` and each card gets `max-xl:order-N` (`PHONE_ORDER` in ServerHome: console, usage, information,
   network, extensions, installed, articles) in the one column grid; 'saved' keeps the layout's order. Below `sm` the Home
   terminal drops the title card's padding and core's card frame, so xterm gets the phone's width.
+  `homeHideRepeats` (site wide, default off): `HeroCard` always shows the status and the address, so Information drops
+  its address and status rows and Network its address and node rows (the node stays in Network while Information is
+  hidden). The power row of core's server block is already hidden while Home shows (`data-nebula-page-power`).
   While a server installs, restores or transfers (`server.status !== null || server.isTransferring`), core's
   `ServerStateGuard` blocks every page except the server root, so Home always shows its console card then
   (whatever the Home layout says; `normalizeTheme` keeps every card in the layout) and hides the 'Full log' link

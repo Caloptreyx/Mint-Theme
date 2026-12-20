@@ -184,8 +184,14 @@ export const SETTINGS: Setting[] = [
   },
   {
     section: 'sidebar',
+    label: 'editor.logo.height',
+    also: ['editor.logo.heightDescription', 'editor.logo.auto', 'editor.logo.lightNote'],
+    fields: ['logoHeight'],
+  },
+  {
+    section: 'sidebar',
     label: 'editor.mobileMenu.logoHeight',
-    also: ['editor.mobileMenu.logoHeightDescription', 'editor.mobileMenu.logoAuto'],
+    also: ['editor.mobileMenu.logoHeightDescription', 'editor.mobileMenu.logoAuto', 'editor.mobileMenu.logoDesktop'],
     fields: ['mobileLogoHeight'],
   },
   {
@@ -199,6 +205,12 @@ export const SETTINGS: Setting[] = [
     label: 'editor.mobileMenu.density',
     also: ['editor.mobileMenu.densityDescription', 'editor.mobileMenu.densities.'],
     fields: ['mobileMenuDensity'],
+  },
+  {
+    section: 'sidebar',
+    label: 'editor.mobileMenu.header',
+    also: ['editor.mobileMenu.headerDescription', 'editor.mobileMenu.headers.'],
+    fields: ['mobileMenuHeader'],
   },
 
   {
@@ -257,6 +269,12 @@ export const SETTINGS: Setting[] = [
     label: 'editor.homePhoneOrder',
     also: ['editor.homeCards', 'editor.homePhoneOrderDescription'],
     fields: ['homePhoneOrder'],
+  },
+  {
+    section: 'home',
+    label: 'editor.homeHideRepeats',
+    also: ['editor.homeCards', 'editor.homeHideRepeatsDescription'],
+    fields: ['homeHideRepeats'],
   },
   {
     section: 'home',
@@ -429,6 +447,12 @@ export const SETTINGS: Setting[] = [
   { section: 'login', label: 'editor.login.logo', also: ['editor.login.logoDescription'], fields: ['loginLogo'] },
   {
     section: 'login',
+    label: 'editor.login.logoLight',
+    also: ['editor.login.logoLightDescription'],
+    fields: ['loginLogoLight'],
+  },
+  {
+    section: 'login',
     label: 'editor.authLayout.linksTitle',
     also: ['editor.authLayout.linksDescription', 'editor.authLayout.icons.', 'editor.authLayout.addLink'],
     fields: ['supportLinks'],
@@ -462,6 +486,12 @@ export const SETTINGS: Setting[] = [
     label: 'editor.email.logo',
     also: ['editor.email.brandingTitle', 'editor.email.logoDescription'],
     fields: ['emailLogo'],
+  },
+  {
+    section: 'emails',
+    label: 'editor.email.logoLight',
+    also: ['editor.email.brandingTitle', 'editor.email.logoLightDescription'],
+    fields: ['emailLogoLight'],
   },
   {
     section: 'emails',

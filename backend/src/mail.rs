@@ -599,10 +599,16 @@ pub(crate) fn resolve_vars(raw_theme: &str, app_url: &str) -> ResolvedEmailVars 
     let success_bg = mix(&success, &card_surface, 0.14);
     let success_text = readable(&success, &heading, &success_bg, 4.5);
 
-    let logo_raw = obj
-        .and_then(|m| m.get("emailLogo"))
-        .and_then(|v| v.as_str())
-        .unwrap_or("");
+    // a light palette takes the light mode logo when one is set (`emailLogoLight`), else the one logo
+    let logo_field = |key: &str| {
+        obj.and_then(|m| m.get(key))
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+    };
+    let logo_raw = match logo_field("emailLogoLight") {
+        light if color_scheme == "light" && !light.is_empty() => light,
+        _ => logo_field("emailLogo"),
+    };
     let footer_raw = obj
         .and_then(|m| m.get("emailFooter"))
         .and_then(|v| v.as_str())
@@ -990,6 +996,31 @@ mod tests {
         assert!(luminance(&light.surface) > 0.9);
         assert!(contrast_ratio(&light.text, &light.surface) >= 7.0);
         assert!(contrast_ratio(&light.success_text, &light.success_bg) >= 4.5);
+    }
+
+    #[test]
+    fn light_palette_takes_the_light_logo() {
+        let both = |mode: &str| {
+            format!(
+                r#"{{"emailTheme":"{mode}","emailLogo":"https://cdn.example.com/dark.png","emailLogoLight":"/light.png"}}"#
+            )
+        };
+        assert_eq!(
+            resolve_vars(&both("dark"), "https://panel.example.com").logo,
+            "https://cdn.example.com/dark.png"
+        );
+        assert_eq!(
+            resolve_vars(&both("light"), "https://panel.example.com").logo,
+            "https://panel.example.com/light.png"
+        );
+        // without a light logo the one logo serves every palette
+        let one = r#"{"emailTheme":"light","emailLogo":"https://cdn.example.com/dark.png"}"#;
+        assert_eq!(
+            resolve_vars(one, "https://panel.example.com").logo,
+            "https://cdn.example.com/dark.png"
+        );
+        let unsafe_light = r#"{"emailTheme":"light","emailLogo":"/a.png","emailLogoLight":"javascript:alert(1)"}"#;
+        assert_eq!(resolve_vars(unsafe_light, "https://panel.example.com").logo, "");
     }
 
     #[test]

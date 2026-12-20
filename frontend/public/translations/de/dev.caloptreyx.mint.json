@@ -533,6 +533,8 @@
       "layoutDescription": "Ziehen zum Neuanordnen, eine Karte in die andere Spalte verschieben oder ausblenden.",
       "homePhoneOrder": "Live-Karten zuerst auf Handys",
       "homePhoneOrderDescription": "Wo die zwei Spalten untereinander stehen (Handys und schmale Fenster), erscheinen Konsole und Auslastung direkt nach dem Banner, dann Informationen, Netzwerk, weitere Statistiken, Installiert und die Links. Ausgeschaltet behalten die Karten die obige Reihenfolge, linke Spalte zuerst.",
+      "homeHideRepeats": "Doppelte Angaben ausblenden",
+      "homeHideRepeatsDescription": "Die Kopfkarte zeigt Status und Adresse des Servers bereits an. Eingeschaltet lässt Informationen die Zeilen für Adresse und Status weg und Netzwerk die Zeilen für Adresse und Node (der Node bleibt in Informationen). Die Power-Buttons erscheinen immer nur einmal: Der Serverblock in der Seitenleiste blendet seine aus, solange die Kopfkarte sie zeigt.",
       "columnEmpty": "Hier sind noch keine Karten.",
       "moveColumn": "In die andere Spalte verschieben",
       "reorderCard": "{name} neu anordnen",
@@ -559,6 +561,8 @@
         "dim": "Abdunkeln",
         "logo": "Logo-URL",
         "logoDescription": "Ersetzt das Logo des Panels auf diesen Seiten. Leer lassen, um es zu behalten.",
+        "logoLight": "Logo-URL im hellen Modus",
+        "logoLightDescription": "Wird statt des Logos oben gezeigt, solange die Seite hell ist – für ein Logo, das nur auf dunklem Grund lesbar ist. Leer lassen, um ein Logo in beiden Modi zu verwenden.",
         "previewPages": "Die Vorschau zeigt diese Seiten so, wie abgemeldete Besucher sie sehen. Ihr Seitenmenü wechselt zwischen Anmelde-, Registrierungs- und „Passwort vergessen“-Seite."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Schwebende Leiste"
         }
       },
+      "logo": {
+        "height": "Logohöhe",
+        "heightDescription": "Die Höhe des Logos in der Seitenleiste, in der Leiste oben (dort bis 64px) und in der schmalen Leiste (bis 48px). Es behält seine Proportionen und wird nie breiter als die Seitenleiste. Panel-Größe behält die des Panels: Ein Banner-Logo füllt die Breite der Seitenleiste.",
+        "auto": "Panel-Größe",
+        "lightNote": "Das eigene Icon und Banner des Panels für den hellen Modus (Admin → Einstellungen → Anwendung) erscheinen in der Seitenleiste und im Smartphone-Menü, solange die Seite hell ist."
+      },
       "mobileMenu": {
         "logoHeight": "Logohöhe im Smartphone-Menü",
-        "logoHeightDescription": "Die Höhe des Logos im Menü, das auf Smartphones und Tablets hereingleitet. Es behält seine Proportionen und wird nie breiter als das Menü. Panel-Größe behält die des Panels: Ein Banner-Logo füllt die Breite des Menüs, was wenig Platz für die Links lassen kann.",
+        "logoHeightDescription": "Die Höhe des Logos im Menü, das auf Smartphones und Tablets hereingleitet. Es behält seine Proportionen und wird nie breiter als das Menü. Wie am Desktop folgt der Logohöhe oben; steht diese auf Panel-Größe, füllt ein Banner-Logo die Breite des Menüs, was wenig Platz für die Links lassen kann.",
         "logoAuto": "Panel-Größe",
+        "logoDesktop": "Wie am Desktop",
+        "header": "Kopfbereich des Smartphone-Menüs",
+        "headerDescription": "Fest hält Logo, Suche und Serverblock an ihrem Platz, während nur die Links scrollen. Scrollt mit den Links gibt den Links das ganze Menü: Der Kopfbereich scrollt weg, das Konto bleibt unten.",
+        "headers": {
+          "fixed": "Fest",
+          "scroll": "Scrollt mit den Links"
+        },
         "width": "Breite des Smartphone-Menüs",
         "widthDescription": "Wie viel des Bildschirms das Smartphone-Menü bedeckt. Standard ist die des Panels (der ganze Bildschirm); Breit und Schmal lassen die Seite daneben sichtbar, ein Tippen auf die Seite schließt das Menü.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Branding & Fußzeile",
         "logo": "E-Mail-Logo-URL",
         "logoDescription": "Optionales PNG-, JPEG- oder WebP-Logo über dem Panelnamen. Relative /-Pfade werden über die Panel-URL aufgelöst.",
+        "logoLight": "Logo-URL für helle Palette",
+        "logoLightDescription": "Wird statt des E-Mail-Logos verwendet, solange die E-Mails eine helle Palette nutzen. Leer lassen, um ein Logo mit jeder Palette zu verwenden.",
         "footer": "Fußzeilenhinweis",
         "footerDescription": "Optionale kurze Zeile unterhalb der E-Mail-Karte (bis zu {max} Zeichen).",
         "adminHint": "Texte, Übersetzungen oder individuelles HTML kannst du unter Admin → Einstellungen → Mail-Vorlagen bearbeiten. Von Hand bearbeitete Vorlagen überschreibt Mint nur, wenn du „Mint-Layout verwenden“ wählst.",

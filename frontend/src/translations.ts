@@ -558,6 +558,9 @@ const translations = defineTranslations({
       homePhoneOrder: 'Live cards first on phones',
       homePhoneOrderDescription:
         'Where the two columns stack (phones and narrow windows), show the console and usage right after the banner, then information, network, more stats, installed and the links. Turned off, the cards keep the order above, left column first.',
+      homeHideRepeats: 'Hide repeated details',
+      homeHideRepeatsDescription:
+        "The header card already shows the server's status and address. Turned on, Information leaves out its address and status rows and Network its address and node rows (the node stays in Information). The power buttons always show once: the sidebar's server block hides its own while the header card shows them.",
       columnEmpty: 'No cards here yet.',
       moveColumn: 'Move to the other column',
       reorderCard: 'Reorder {name}',
@@ -584,6 +587,9 @@ const translations = defineTranslations({
         dim: 'Dim',
         logo: 'Logo URL',
         logoDescription: "Replaces the panel's logo on these pages. Leave empty to keep it.",
+        logoLight: 'Light mode logo URL',
+        logoLightDescription:
+          'Shown instead of the logo above while the page is light, for a logo that only reads on dark. Leave empty to use one logo in both.',
         previewPages:
           'The preview shows these pages as signed out visitors see them. Its page menu switches between the login, registration and forgot password pages.',
       },
@@ -964,11 +970,27 @@ const translations = defineTranslations({
           floatingBar: 'Floating bar',
         },
       },
+      logo: {
+        height: 'Logo height',
+        heightDescription:
+          "The logo's height in the sidebar, in the bar across the top (up to 64px there) and in the slim rail (up to 48px). It keeps its proportions and never gets wider than the sidebar. Panel size keeps the panel's own: a banner logo fills the sidebar's width.",
+        auto: 'Panel size',
+        lightNote:
+          "The panel's own light mode icon and banner (Admin → Settings → Application) show in the sidebar and the phone menu while the page is light.",
+      },
       mobileMenu: {
         logoHeight: 'Phone menu logo height',
         logoHeightDescription:
-          "The logo's height in the menu that slides in on phones and tablets. It keeps its proportions and never gets wider than the menu. Panel size keeps the panel's own: a banner logo fills the menu's width, which can leave little room for the links.",
+          "The logo's height in the menu that slides in on phones and tablets. It keeps its proportions and never gets wider than the menu. Same as desktop follows the logo height above; with that at Panel size, a banner logo fills the menu's width, which can leave little room for the links.",
         logoAuto: 'Panel size',
+        logoDesktop: 'Same as desktop',
+        header: 'Phone menu header',
+        headerDescription:
+          'Fixed keeps the logo, the search and the server block in place while only the links scroll. Scrolls with the links gives the links the whole menu: the header scrolls away, the account stays at the bottom.',
+        headers: {
+          fixed: 'Fixed',
+          scroll: 'Scrolls with the links',
+        },
         width: 'Phone menu width',
         widthDescription:
           "How much of the screen the phone menu covers. Default is the panel's own (the whole screen); Wide and Narrow keep the page in view beside it, and tapping the page closes the menu.",
@@ -1032,6 +1054,9 @@ const translations = defineTranslations({
         logo: 'Email logo URL',
         logoDescription:
           'Optional PNG, JPEG or WebP logo shown above the panel name. Root-relative / paths resolve against the panel URL.',
+        logoLight: 'Light palette logo URL',
+        logoLightDescription:
+          'Used instead of the email logo while the emails use a light palette. Leave empty to use one logo with every palette.',
         footer: 'Footer note',
         footerDescription: 'Optional short line shown below the email card (up to {max} characters).',
         adminHint:

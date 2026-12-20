@@ -533,6 +533,8 @@
       "layoutDescription": "Trage pentru a reordona, mută un card în cealaltă coloană sau ascunde-l.",
       "homePhoneOrder": "Cardurile live primele pe telefon",
       "homePhoneOrderDescription": "Acolo unde cele două coloane se suprapun (telefoane și ferestre înguste), arată consola și utilizarea imediat după banner, apoi informațiile, rețeaua, statisticile suplimentare, instalarea și linkurile. Dezactivat, cardurile păstrează ordinea de mai sus, coloana stângă întâi.",
+      "homeHideRepeats": "Ascunde detaliile repetate",
+      "homeHideRepeatsDescription": "Cardul de antet arată deja starea și adresa serverului. Activat, Informații omite rândurile de adresă și stare, iar Rețea rândurile de adresă și nod (nodul rămâne în Informații). Butoanele de alimentare apar mereu o singură dată: blocul serverului din bara laterală le ascunde pe ale sale cât timp cardul de antet le afișează.",
       "columnEmpty": "Încă nu există carduri aici.",
       "moveColumn": "Mută în cealaltă coloană",
       "reorderCard": "Reordonează {name}",
@@ -559,6 +561,8 @@
         "dim": "Estompare",
         "logo": "URL logo",
         "logoDescription": "Înlocuiește logoul panoului pe aceste pagini. Lasă gol pentru a-l păstra.",
+        "logoLight": "URL logo în modul luminos",
+        "logoLightDescription": "Afișat în locul logoului de mai sus când pagina e luminoasă, pentru un logo lizibil doar pe fundal întunecat. Lasă gol pentru a folosi un singur logo în ambele moduri.",
         "previewPages": "Previzualizarea arată aceste pagini așa cum le văd vizitatorii neautentificați. Meniul ei de pagini comută între paginile de autentificare, înregistrare și parolă uitată."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Bară flotantă"
         }
       },
+      "logo": {
+        "height": "Înălțimea logoului",
+        "heightDescription": "Înălțimea logoului în bara laterală, în bara de sus (acolo până la 64px) și în bara îngustă (până la 48px). Își păstrează proporțiile și nu devine niciodată mai lat decât bara laterală. Dimensiunea panoului păstrează dimensiunea panoului: un logo de tip banner umple lățimea barei laterale.",
+        "auto": "Dimensiunea panoului",
+        "lightNote": "Iconița și bannerul proprii ale panoului pentru modul luminos (Admin → Setări → Aplicație) apar în bara laterală și în meniul de telefon când pagina e luminoasă."
+      },
       "mobileMenu": {
         "logoHeight": "Înălțimea logoului în meniul de telefon",
-        "logoHeightDescription": "Înălțimea logoului în meniul care glisează pe telefoane și tablete. Își păstrează proporțiile și nu devine niciodată mai lat decât meniul. Dimensiunea panoului păstrează dimensiunea panoului: un logo de tip banner umple lățimea meniului, ceea ce poate lăsa puțin loc pentru linkuri.",
+        "logoHeightDescription": "Înălțimea logoului în meniul care glisează pe telefoane și tablete. Își păstrează proporțiile și nu devine niciodată mai lat decât meniul. La fel ca pe desktop urmează înălțimea logoului de mai sus; dacă aceasta e pe Dimensiunea panoului, un logo de tip banner umple lățimea meniului, ceea ce poate lăsa puțin loc pentru linkuri.",
         "logoAuto": "Dimensiunea panoului",
+        "logoDesktop": "La fel ca pe desktop",
+        "header": "Antetul meniului de telefon",
+        "headerDescription": "Fix ține logoul, căutarea și blocul serverului pe loc, iar doar linkurile derulează. Derulează cu linkurile dă linkurilor tot meniul: antetul iese din vedere la derulare, contul rămâne jos.",
+        "headers": {
+          "fixed": "Fix",
+          "scroll": "Derulează cu linkurile"
+        },
         "width": "Lățimea meniului de telefon",
         "widthDescription": "Cât din ecran acoperă meniul de telefon. Implicit este cea a panoului (tot ecranul); Lat și Îngust lasă pagina vizibilă alături, iar o atingere pe pagină închide meniul.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Branding și subsol",
         "logo": "URL logo e-mail",
         "logoDescription": "Logo PNG, JPEG sau WebP opțional afișat deasupra numelui panoului. Căile care încep cu / folosesc URL-ul panoului.",
+        "logoLight": "URL logo pentru paleta luminoasă",
+        "logoLightDescription": "Folosit în locul logoului de e-mail când e-mailurile folosesc o paletă luminoasă. Lasă gol pentru a folosi un singur logo cu orice paletă.",
         "footer": "Notă subsol",
         "footerDescription": "Rând scurt opțional afișat sub cardul de e-mail (până la {max} caractere).",
         "adminHint": "Editează textele, traducerile sau HTML-ul fiecărui șablon în Admin → Setări → Șabloane e-mail. Mint nu suprascrie niciodată șabloanele editate manual, decât dacă alegi „Folosește aspectul Mint”.",

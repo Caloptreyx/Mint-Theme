@@ -533,6 +533,8 @@
       "layoutDescription": "Trascina per riordinare, sposta una scheda nell'altra colonna o nascondila.",
       "homePhoneOrder": "Schede live prima sui telefoni",
       "homePhoneOrderDescription": "Dove le due colonne si impilano (telefoni e finestre strette), mostra la console e l'utilizzo subito dopo il banner, poi informazioni, rete, altre statistiche, installato e i link. Disattivato, le schede mantengono l'ordine sopra, prima la colonna sinistra.",
+      "homeHideRepeats": "Nascondi i dettagli ripetuti",
+      "homeHideRepeatsDescription": "La scheda di intestazione mostra già lo stato e l'indirizzo del server. Se attivo, Informazioni omette le righe di indirizzo e stato e Rete quelle di indirizzo e nodo (il nodo resta in Informazioni). I pulsanti di alimentazione compaiono sempre una sola volta: il blocco server della barra laterale nasconde i propri mentre la scheda di intestazione li mostra.",
       "columnEmpty": "Ancora nessuna scheda qui.",
       "moveColumn": "Sposta nell'altra colonna",
       "reorderCard": "Riordina {name}",
@@ -559,6 +561,8 @@
         "dim": "Attenuazione",
         "logo": "URL del logo",
         "logoDescription": "Sostituisce il logo del pannello in queste pagine. Lascia vuoto per mantenerlo.",
+        "logoLight": "URL del logo in modalità chiara",
+        "logoLightDescription": "Mostrato al posto del logo sopra quando la pagina è chiara, per un logo leggibile solo su sfondo scuro. Lascia vuoto per usare un solo logo in entrambe le modalità.",
         "previewPages": "L'anteprima mostra queste pagine come le vedono i visitatori non connessi. Il suo menu delle pagine passa tra le pagine di accesso, registrazione e password dimenticata."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Barra fluttuante"
         }
       },
+      "logo": {
+        "height": "Altezza del logo",
+        "heightDescription": "L'altezza del logo nella barra laterale, nella barra in alto (fino a 64px) e nella barra sottile (fino a 48px). Mantiene le proporzioni e non supera mai la larghezza della barra laterale. Dimensione del pannello mantiene quella del pannello: un logo banner riempie la larghezza della barra laterale.",
+        "auto": "Dimensione del pannello",
+        "lightNote": "L'icona e il banner del pannello per la modalità chiara (Admin → Impostazioni → Applicazione) compaiono nella barra laterale e nel menu mobile quando la pagina è chiara."
+      },
       "mobileMenu": {
         "logoHeight": "Altezza del logo nel menu mobile",
-        "logoHeightDescription": "L'altezza del logo nel menu che scorre su telefoni e tablet. Mantiene le proporzioni e non supera mai la larghezza del menu. Dimensione del pannello mantiene quella del pannello: un logo banner riempie la larghezza del menu, lasciando poco spazio ai link.",
+        "logoHeightDescription": "L'altezza del logo nel menu che scorre su telefoni e tablet. Mantiene le proporzioni e non supera mai la larghezza del menu. Come su desktop segue l'altezza del logo sopra; se è su Dimensione del pannello, un logo banner riempie la larghezza del menu, lasciando poco spazio ai link.",
         "logoAuto": "Dimensione del pannello",
+        "logoDesktop": "Come su desktop",
+        "header": "Intestazione del menu mobile",
+        "headerDescription": "Fissa tiene fermi il logo, la ricerca e il blocco server mentre scorrono solo i link. Scorre con i link lascia ai link tutto il menu: l'intestazione scorre via, l'account resta in basso.",
+        "headers": {
+          "fixed": "Fissa",
+          "scroll": "Scorre con i link"
+        },
         "width": "Larghezza del menu mobile",
         "widthDescription": "Quanta parte dello schermo copre il menu mobile. Predefinito è quella del pannello (tutto lo schermo); Ampio e Stretto lasciano la pagina visibile accanto, e toccare la pagina chiude il menu.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Branding e piè di pagina",
         "logo": "URL logo email",
         "logoDescription": "Logo PNG, JPEG o WebP opzionale mostrato sopra il nome del pannello. I percorsi che iniziano con / usano l'URL del pannello.",
+        "logoLight": "URL logo per palette chiara",
+        "logoLightDescription": "Usato al posto del logo email quando le email usano una palette chiara. Lascia vuoto per usare un solo logo con ogni palette.",
         "footer": "Nota piè di pagina",
         "footerDescription": "Breve riga opzionale mostrata sotto la scheda email (fino a {max} caratteri).",
         "adminHint": "Modifica testo, traduzioni o HTML per modello in Admin → Impostazioni → Modelli email. Mint non sovrascrive mai i modelli modificati a mano, a meno che tu non scelga \"Usa layout Mint\".",

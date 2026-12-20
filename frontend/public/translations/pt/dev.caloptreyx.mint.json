@@ -533,6 +533,8 @@
       "layoutDescription": "Arraste para reordenar, mover um card para a outra coluna ou ocultá-lo.",
       "homePhoneOrder": "Cartões ao vivo primeiro no celular",
       "homePhoneOrderDescription": "Onde as duas colunas se empilham (celulares e janelas estreitas), mostra o console e o uso logo após o banner, depois informações, rede, mais estatísticas, instalado e os links. Desligado, os cartões mantêm a ordem acima, coluna esquerda primeiro.",
+      "homeHideRepeats": "Ocultar detalhes repetidos",
+      "homeHideRepeatsDescription": "O cartão do cabeçalho já mostra o status e o endereço do servidor. Ativado, Informações omite as linhas de endereço e status, e Rede as linhas de endereço e nó (o nó continua em Informações). Os botões de energia sempre aparecem uma só vez: o bloco do servidor na barra lateral esconde os seus enquanto o cartão do cabeçalho os mostra.",
       "columnEmpty": "Nenhum card aqui ainda.",
       "moveColumn": "Mover para a outra coluna",
       "reorderCard": "Reordenar {name}",
@@ -559,6 +561,8 @@
         "dim": "Escurecimento",
         "logo": "URL do logo",
         "logoDescription": "Substitui o logo do painel nestas páginas. Deixe vazio para mantê-lo.",
+        "logoLight": "URL do logo no modo claro",
+        "logoLightDescription": "Mostrado no lugar do logo acima quando a página está clara, para um logo que só aparece bem no escuro. Deixe vazio para usar um único logo nos dois modos.",
         "previewPages": "A pré-visualização mostra estas páginas como os visitantes sem sessão iniciada as veem. O menu de páginas alterna entre as páginas de início de sessão, registo e palavra-passe esquecida."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Barra flutuante"
         }
       },
+      "logo": {
+        "height": "Altura do logo",
+        "heightDescription": "A altura do logo na barra lateral, na barra do topo (até 64px ali) e na barra estreita (até 48px). Mantém as proporções e nunca fica mais largo que a barra lateral. Tamanho do painel mantém o do próprio painel: um logo em banner ocupa a largura da barra lateral.",
+        "auto": "Tamanho do painel",
+        "lightNote": "O ícone e o banner do próprio painel para o modo claro (Admin → Configurações → Aplicação) aparecem na barra lateral e no menu do celular quando a página está clara."
+      },
       "mobileMenu": {
         "logoHeight": "Altura do logo no menu do celular",
-        "logoHeightDescription": "A altura do logo no menu que desliza em celulares e tablets. Mantém as proporções e nunca fica mais largo que o menu. Tamanho do painel mantém o do próprio painel: um logo em banner ocupa a largura do menu, o que pode deixar pouco espaço para os links.",
+        "logoHeightDescription": "A altura do logo no menu que desliza em celulares e tablets. Mantém as proporções e nunca fica mais largo que o menu. Igual ao desktop segue a altura do logo acima; se ela estiver em Tamanho do painel, um logo em banner ocupa a largura do menu, o que pode deixar pouco espaço para os links.",
         "logoAuto": "Tamanho do painel",
+        "logoDesktop": "Igual ao desktop",
+        "header": "Cabeçalho do menu do celular",
+        "headerDescription": "Fixo mantém o logo, a busca e o bloco do servidor no lugar enquanto só os links rolam. Rola com os links dá aos links o menu inteiro: o cabeçalho sai rolando e a conta fica embaixo.",
+        "headers": {
+          "fixed": "Fixo",
+          "scroll": "Rola com os links"
+        },
         "width": "Largura do menu do celular",
         "widthDescription": "Quanto da tela o menu do celular cobre. Padrão é o do próprio painel (a tela inteira); Largo e Estreito mantêm a página visível ao lado, e tocar na página fecha o menu.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Marca e rodapé",
         "logo": "URL do logotipo do e-mail",
         "logoDescription": "Logotipo PNG, JPEG ou WebP opcional exibido acima do nome do painel. Caminhos iniciados com / usam a URL do painel.",
+        "logoLight": "URL do logotipo para paleta clara",
+        "logoLightDescription": "Usado no lugar do logotipo do e-mail quando os e-mails usam uma paleta clara. Deixe vazio para usar um único logotipo com todas as paletas.",
         "footer": "Nota de rodapé",
         "footerDescription": "Linha curta opcional exibida abaixo do cartão do e-mail (até {max} caracteres).",
         "adminHint": "Edite textos, traduções ou HTML por modelo em Admin → Configurações → Modelos de e-mail. O Mint nunca sobrescreve modelos editados manualmente, a menos que você escolha \"Usar layout do Mint\".",

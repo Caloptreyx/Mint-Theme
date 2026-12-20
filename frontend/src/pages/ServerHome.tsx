@@ -143,6 +143,10 @@ export default function ServerHome() {
     : 'linear-gradient(120deg, color-mix(in srgb, var(--mantine-color-blue-filled) 24%, var(--nebula-card)), var(--nebula-card))';
 
   const smart = theme.homePhoneOrder === 'smart';
+  // `homeHideRepeats`: HeroCard shows the status and the address, so the cards below leave them out
+  const repeats = !theme.homeHideRepeats;
+  // the node stays in Network while Information, which keeps it, is hidden
+  const nodeInNetwork = repeats || !theme.layout.some((card) => card.id === 'information' && card.enabled);
   const place = (id: HomeCardId) => (smart ? `min-w-0 ${PHONE_ORDER[id]}` : undefined);
   const { statCards, statBlocks } = window.extensionContext.extensionRegistry.pages.server.console;
 
@@ -165,12 +169,14 @@ export default function ServerHome() {
             </ServerCan>
           </Group>
         </Row>
-        <Row label={t('home.address', {})}>
-          <CopyOnClick content={address} enabled={!!server.allocation}>
-            <span>{shownAllocation}</span>
-          </CopyOnClick>
-        </Row>
-        <Row label={t('home.status', {})}>{statusLabel}</Row>
+        {repeats && (
+          <Row label={t('home.address', {})}>
+            <CopyOnClick content={address} enabled={!!server.allocation}>
+              <span>{shownAllocation}</span>
+            </CopyOnClick>
+          </Row>
+        )}
+        {repeats && <Row label={t('home.status', {})}>{statusLabel}</Row>}
         <Row label={t('home.uptime', {})}>{stats?.uptime ? formatMilliseconds(stats.uptime, true, false) : NONE}</Row>
         <Row label={t('home.location', {})}>
           <Group gap={6} wrap='nowrap' justify='flex-end'>
@@ -290,12 +296,14 @@ export default function ServerHome() {
 
     network: (
       <TitleCard title={t('home.network', {})} className={place('network')}>
-        <Row label={t('home.address', {})}>
-          <CopyOnClick content={address} enabled={!!server.allocation}>
-            <span>{shownAllocation}</span>
-          </CopyOnClick>
-        </Row>
-        <Row label={t('home.node', {})}>{server.nodeName}</Row>
+        {repeats && (
+          <Row label={t('home.address', {})}>
+            <CopyOnClick content={address} enabled={!!server.allocation}>
+              <span>{shownAllocation}</span>
+            </CopyOnClick>
+          </Row>
+        )}
+        {nodeInNetwork && <Row label={t('home.node', {})}>{server.nodeName}</Row>}
         <Row label={t('home.inbound', {})}>{offline ? NONE : bytesToString(stats?.network.rxBytes ?? 0)}</Row>
         <Row label={t('home.outbound', {})}>{offline ? NONE : bytesToString(stats?.network.txBytes ?? 0)}</Row>
         <Row label={t('home.sftp', {})}>

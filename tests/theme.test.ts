@@ -78,7 +78,9 @@ const URL_FIELDS = [
   'loginBackground',
   'loginBackgroundLight',
   'loginLogo',
+  'loginLogoLight',
   'favicon',
+  'emailLogoLight',
 ] as const;
 
 const BAD_COLORS: unknown[] = [

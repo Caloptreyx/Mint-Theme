@@ -40,8 +40,10 @@ import {
   MAX_EMAIL_FOOTER,
   MAX_SUPPORT_LINK_LABEL,
   MAX_SUPPORT_LINKS,
+  LOGO_HEIGHT,
   MOBILE_LOGO_HEIGHT,
   MOBILE_MENU_DENSITIES,
+  MOBILE_MENU_HEADERS,
   MOBILE_MENU_WIDTHS,
   MOBILE_NAVS,
   MONO_FONTS,
@@ -249,9 +251,11 @@ export function normalizeTheme(raw: unknown, d: NebulaTheme = DEFAULT_THEME): Ne
     serverHome: typeof r.serverHome === 'boolean' ? r.serverHome : d.serverHome,
     layout: layout(r.layout),
     homePhoneOrder: HOME_PHONE_ORDERS.find((order) => order === r.homePhoneOrder) ?? d.homePhoneOrder,
+    homeHideRepeats: typeof r.homeHideRepeats === 'boolean' ? r.homeHideRepeats : d.homeHideRepeats,
     loginBackground: url(r.loginBackground, d.loginBackground),
     loginDim: clamp(r.loginDim, 0, 100, d.loginDim),
     loginLogo: url(r.loginLogo, d.loginLogo),
+    loginLogoLight: url(r.loginLogoLight, d.loginLogoLight),
     monoFont: MONO_FONTS.find((font) => font === r.monoFont) ?? d.monoFont,
     lightBackground: optional(r.lightBackground, d.lightBackground),
     lightSurface: optional(r.lightSurface, d.lightSurface),
@@ -307,9 +311,11 @@ export function normalizeTheme(raw: unknown, d: NebulaTheme = DEFAULT_THEME): Ne
     favicon: url(r.favicon, d.favicon),
     browserBarColor: BROWSER_BAR_COLORS.find((mode) => mode === r.browserBarColor) ?? d.browserBarColor,
     mobileNav: MOBILE_NAVS.find((nav) => nav === r.mobileNav) ?? d.mobileNav,
+    logoHeight: clamp(r.logoHeight, LOGO_HEIGHT.min, LOGO_HEIGHT.max, d.logoHeight),
     mobileLogoHeight: clamp(r.mobileLogoHeight, MOBILE_LOGO_HEIGHT.min, MOBILE_LOGO_HEIGHT.max, d.mobileLogoHeight),
     mobileMenuWidth: MOBILE_MENU_WIDTHS.find((width) => width === r.mobileMenuWidth) ?? d.mobileMenuWidth,
     mobileMenuDensity: MOBILE_MENU_DENSITIES.find((density) => density === r.mobileMenuDensity) ?? d.mobileMenuDensity,
+    mobileMenuHeader: MOBILE_MENU_HEADERS.find((header) => header === r.mobileMenuHeader) ?? d.mobileMenuHeader,
     mobileEditor: typeof r.mobileEditor === 'boolean' ? r.mobileEditor : d.mobileEditor,
     allowPureBlack: typeof r.allowPureBlack === 'boolean' ? r.allowPureBlack : d.allowPureBlack,
     adminNavOrder:
@@ -325,6 +331,7 @@ export function normalizeTheme(raw: unknown, d: NebulaTheme = DEFAULT_THEME): Ne
     emailAccent: optional(r.emailAccent, d.emailAccent),
     emailAccentText: optional(r.emailAccentText, d.emailAccentText),
     emailLogo: url(r.emailLogo, d.emailLogo),
+    emailLogoLight: url(r.emailLogoLight, d.emailLogoLight),
     emailFooter:
       typeof r.emailFooter === 'string'
         ? [...r.emailFooter.replace(CONTROL, '').replace(/[{}]/g, '')].slice(0, MAX_EMAIL_FOOTER).join('')

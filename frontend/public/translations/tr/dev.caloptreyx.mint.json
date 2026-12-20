@@ -533,6 +533,8 @@
       "layoutDescription": "Yeniden sıralamak için sürükleyin, bir kartı diğer sütuna taşıyın veya gizleyin.",
       "homePhoneOrder": "Telefonlarda önce canlı kartlar",
       "homePhoneOrderDescription": "İki sütunun alt alta dizildiği yerlerde (telefonlar ve dar pencereler), konsol ve kullanım bannerın hemen ardından, sonra bilgi, ağ, diğer istatistikler, kurulum ve bağlantılar gösterilir. Kapalıyken kartlar yukarıdaki sırayı korur, önce sol sütun.",
+      "homeHideRepeats": "Tekrarlanan ayrıntıları gizle",
+      "homeHideRepeatsDescription": "Başlık kartı sunucunun durumunu ve adresini zaten gösterir. Açıkken Bilgi kartı adres ve durum satırlarını, Ağ kartı da adres ve düğüm satırlarını göstermez (düğüm Bilgi kartında kalır). Güç düğmeleri her zaman bir kez görünür: başlık kartı onları gösterirken kenar çubuğundaki sunucu bloğu kendi düğmelerini gizler.",
       "columnEmpty": "Burada henüz kart yok.",
       "moveColumn": "Diğer sütuna taşı",
       "reorderCard": "{name} öğesini yeniden sırala",
@@ -559,6 +561,8 @@
         "dim": "Karartma",
         "logo": "Logo URL'si",
         "logoDescription": "Bu sayfalarda panelin logosunun yerini alır. Korumak için boş bırakın.",
+        "logoLight": "Açık mod logo URL'si",
+        "logoLightDescription": "Sayfa açıkken yukarıdaki logonun yerine gösterilir; yalnızca koyu zeminde okunan bir logo için. Her iki modda tek logo kullanmak için boş bırakın.",
         "previewPages": "Önizleme bu sayfaları oturum açmamış ziyaretçilerin gördüğü gibi gösterir. Sayfa menüsü giriş, kayıt ve şifremi unuttum sayfaları arasında geçiş yapar."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Yüzen çubuk"
         }
       },
+      "logo": {
+        "height": "Logo yüksekliği",
+        "heightDescription": "Logonun kenar çubuğunda, üstteki çubukta (orada en fazla 64px) ve ince şeritte (en fazla 48px) yüksekliği. Oranlarını korur ve hiçbir zaman kenar çubuğundan geniş olmaz. Panel boyutu, panelin kendi boyutunu korur: banner logo kenar çubuğunun genişliğini doldurur.",
+        "auto": "Panel boyutu",
+        "lightNote": "Panelin kendi açık mod simgesi ve banner'ı (Yönetici → Ayarlar → Uygulama) sayfa açıkken kenar çubuğunda ve telefon menüsünde gösterilir."
+      },
       "mobileMenu": {
         "logoHeight": "Telefon menüsünde logo yüksekliği",
-        "logoHeightDescription": "Telefon ve tabletlerde kayarak açılan menüdeki logonun yüksekliği. Oranlarını korur ve hiçbir zaman menüden geniş olmaz. Panel boyutu, panelin kendi boyutunu korur: banner logo menünün genişliğini doldurur ve bağlantılara az yer kalabilir.",
+        "logoHeightDescription": "Telefon ve tabletlerde kayarak açılan menüdeki logonun yüksekliği. Oranlarını korur ve hiçbir zaman menüden geniş olmaz. Masaüstüyle aynı, yukarıdaki logo yüksekliğini izler; o Panel boyutu ise banner logo menünün genişliğini doldurur ve bağlantılara az yer kalabilir.",
         "logoAuto": "Panel boyutu",
+        "logoDesktop": "Masaüstüyle aynı",
+        "header": "Telefon menüsü başlığı",
+        "headerDescription": "Sabit, yalnızca bağlantılar kayarken logoyu, aramayı ve sunucu bloğunu yerinde tutar. Bağlantılarla kayar, menünün tamamını bağlantılara verir: başlık kayıp gider, hesap altta kalır.",
+        "headers": {
+          "fixed": "Sabit",
+          "scroll": "Bağlantılarla kayar"
+        },
         "width": "Telefon menüsü genişliği",
         "widthDescription": "Telefon menüsünün ekranın ne kadarını kapladığı. Varsayılan panelin kendisidir (tüm ekran); Geniş ve Dar sayfayı yanında görünür bırakır, sayfaya dokunmak menüyü kapatır.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Marka ve alt bilgi",
         "logo": "E-posta logosu URL",
         "logoDescription": "Panel adının üzerinde gösterilen isteğe bağlı PNG, JPEG veya WebP logosu. / ile başlayan yollar panel URL'sine göre çözümlenir.",
+        "logoLight": "Açık palet logo URL'si",
+        "logoLightDescription": "E-postalar açık bir palet kullanırken e-posta logosunun yerine kullanılır. Her palette tek logo kullanmak için boş bırakın.",
         "footer": "Alt bilgi notu",
         "footerDescription": "E-posta kartının altında gösterilen isteğe bağlı kısa satır (en fazla {max} karakter).",
         "adminHint": "Metinleri, çevirileri veya şablon HTML'lerini Yönetici → Ayarlar → Posta Şablonları bölümünden düzenleyin. Mint, \"Mint düzenini kullan\" seçmediğiniz sürece elle düzenlenmiş şablonların üzerine asla yazmaz.",

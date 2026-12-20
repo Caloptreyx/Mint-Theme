@@ -32,7 +32,29 @@ const NAV_STYLES: Record<
 
 /** Menu links (navHoverCss; 'default' is app.css's accent tint on the current link), then the sidebar layout. */
 export function navCss(t: NebulaTheme, motion: Motion): string[] {
-  return [...(t.navHover === 'default' ? [] : navHoverCss(t.navHover, motion)), ...layoutCss(t), ...phoneMenuCss(t)];
+  return [
+    ...(t.navHover === 'default' ? [] : navHoverCss(t.navHover, motion)),
+    ...layoutCss(t),
+    ...desktopLogoCss(t),
+    ...phoneMenuCss(t),
+  ];
+}
+
+/**
+ * Core's AppIcon at `height` px inside a sidebar `header` (the desktop card's or the drawer's): a banner image (core
+ * fills the width at its own height, `w-full h-auto`) or the square icon beside the panel's name (an h1, `h-12 w-12`
+ * in an `h-16` row). The image keeps its proportions and is capped at the header's width.
+ */
+function logoCss(header: string, height: number): string[] {
+  const logo = `${header} a > div.select-none:has(> img)`;
+  return [
+    `${logo}{height:auto;}`,
+    `${logo} > img{display:block;flex:none;height:${height}px;width:auto;max-width:100%;object-fit:contain;}`,
+    `${logo}:has(> h1) > img{width:${height}px;}`,
+    // the light/dark button (app.css: absolute over a 4rem row) keeps its row from overlapping what follows
+    `${header} a:has(+ .nebula-scheme-toggle) > div.select-none{display:flex;align-items:center;min-height:2.75rem;}`,
+    `${header} .nebula-scheme-toggle{height:max(${height}px,2.75rem);}`,
+  ];
 }
 
 /**
@@ -89,6 +111,23 @@ const SIDEBAR = 'html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-ro
 // core's header (logo, Quick actions, the server block) and footer (server switcher, account) wrappers
 const SIDEBAR_HEADER = `${SIDEBAR} #sidebar-content > .shrink-0:first-child`;
 const SIDEBAR_FOOTER = `${SIDEBAR} #sidebar-content > .shrink-0:last-child`;
+
+/**
+ * `logoHeight`: the logo in the desktop card's header, in the bars across the content (the dock, also the horizontal
+ * layout's, which app.css sizes at 2.5rem; at most 4rem there) and the slim rail's square icon (at most the rail's
+ * 3rem). 0 emits nothing. The phone menu follows it unless `mobileLogoHeight` is set (phoneMenuCss).
+ */
+function desktopLogoCss(t: NebulaTheme): string[] {
+  const height = t.logoHeight;
+  if (height <= 0) return [];
+  return [
+    // the rail hides core's AppIcon for its square icon (the header rules would outrank that)
+    ...(t.sidebarLayout === 'slim'
+      ? [`${SIDEBAR} .nebula-rail-logo{width:min(${height}px,3rem);height:min(${height}px,3rem);}`]
+      : logoCss(SIDEBAR_HEADER, height)),
+    `html:root .nebula-dock > a > div{height:min(${height}px,4rem);}`,
+  ];
+}
 
 /** 'slim': a fixed 64px icon rail; RailTip names the links in tooltips, GroupedNav shows every section's links. */
 function railCss(): string[] {
@@ -159,32 +198,33 @@ export const PHONE_MENU_WIDTH: Record<Exclude<MobileMenuWidth, 'default'>, strin
 /**
  * Core's phone menu: the Drawer its Sidebar opens below lg (also from the bottom bar's Menu), the only drawer holding a
  * `#sidebar-content`. Mantine unmounts it while closed. Its header and footer stay put while the links between them
- * scroll, so every px the logo and the paddings give back goes to the links.
+ * scroll ('fixed'), so every px the logo and the paddings give back goes to the links.
  */
 const PHONE_MENU = 'html:root .mantine-Drawer-content:has(#sidebar-content)';
 const PHONE_SIDEBAR = `${PHONE_MENU} #sidebar-content`;
+// core's header (logo, also inside the drawer's copy of a moved dock, Quick actions, the server block) and footer
 const PHONE_HEADER = `${PHONE_SIDEBAR} > .shrink-0:first-child`;
-// core's AppIcon in the header's logo link (also inside the drawer's copy of a moved dock): a banner image, or the
-// square icon beside the panel's name (an h1)
-const PHONE_LOGO = `${PHONE_HEADER} a > div.select-none:has(> img)`;
+const PHONE_FOOTER = `${PHONE_SIDEBAR} > .shrink-0:last-child:not(:first-child)`;
 
-/** `mobileLogoHeight`, `mobileMenuWidth` and `mobileMenuDensity`; the defaults emit nothing. */
+/**
+ * `mobileLogoHeight` (else `logoHeight`), `mobileMenuWidth`, `mobileMenuDensity` and `mobileMenuHeader`; the defaults
+ * emit nothing.
+ */
 function phoneMenuCss(t: NebulaTheme): string[] {
   const css: string[] = [];
-  const logo = t.mobileLogoHeight;
-  if (logo > 0) {
+  const logo = t.mobileLogoHeight || t.logoHeight;
+  if (logo > 0) css.push(...logoCss(PHONE_HEADER, logo));
+  if (t.mobileMenuWidth !== 'default') css.push(`${PHONE_MENU}{--drawer-size:${PHONE_MENU_WIDTH[t.mobileMenuWidth]};}`);
+  if (t.mobileMenuHeader === 'scroll') {
     css.push(
-      // core's icon row is h-16; the banner fills the width at its own height (w-full h-auto)
-      `${PHONE_LOGO}{height:auto;}`,
-      `${PHONE_LOGO} > img{display:block;flex:none;height:${logo}px;width:auto;max-width:100%;object-fit:contain;}`,
-      // core squares the icon (h-12 w-12)
-      `${PHONE_LOGO}:has(> h1) > img{width:${logo}px;}`,
-      // the light/dark button (app.css: absolute over a 4rem row) keeps its row from overlapping what follows
-      `${PHONE_HEADER} a:has(+ .nebula-scheme-toggle) > div.select-none{display:flex;align-items:center;min-height:2.75rem;}`,
-      `${PHONE_HEADER} .nebula-scheme-toggle{height:max(${logo}px,2.75rem);}`,
+      // the whole menu scrolls instead of the links alone; the links' scroller (flex-1 overflow-y-auto min-h-0) grows
+      // to its content, at least filling the room so a short menu keeps the footer at the bottom
+      `${PHONE_SIDEBAR}{overflow-y:auto;overscroll-behavior:contain;}`,
+      `${PHONE_SIDEBAR} > .overflow-y-auto{flex:1 0 auto;overflow:visible;}`,
+      // the account and server switcher stay in reach, over the links scrolling under them (drawers are never translucent)
+      `${PHONE_FOOTER}{position:sticky;bottom:0;z-index:1;background-color:var(--mantine-color-body);}`,
     );
   }
-  if (t.mobileMenuWidth !== 'default') css.push(`${PHONE_MENU}{--drawer-size:${PHONE_MENU_WIDTH[t.mobileMenuWidth]};}`);
   if (t.mobileMenuDensity === 'compact') {
     css.push(
       // the drawer's padding (Mantine's ModalBase body)
@@ -196,7 +236,7 @@ function phoneMenuCss(t: NebulaTheme): string[] {
       `${PHONE_SIDEBAR} .mantine-Divider-root{margin-block:0.25rem;}`,
       // the routers' spacers under Quick actions and at the top of the links, and the footer's gap
       `${PHONE_SIDEBAR} > * > .mt-2:empty{margin-top:0.375rem;}`,
-      `${PHONE_SIDEBAR} > .shrink-0:last-child:not(:first-child){padding-top:0.375rem;}`,
+      `${PHONE_FOOTER}{padding-top:0.375rem;}`,
       // the server block and the account card; core pads them with Mantine's `p`, an inline style
       `${PHONE_SIDEBAR} .mantine-Card-root{padding:0.5rem!important;}`,
     );

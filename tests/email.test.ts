@@ -29,6 +29,7 @@ describe('email theme fields', () => {
     assert.equal(old.emailAccent, '');
     assert.equal(old.emailAccentText, '');
     assert.equal(old.emailLogo, '');
+    assert.equal(old.emailLogoLight, '');
     assert.equal(old.emailFooter, '');
 
     assert.equal(
@@ -45,6 +46,7 @@ describe('email theme fields', () => {
       'emailAccent',
       'emailAccentText',
       'emailLogo',
+      'emailLogoLight',
       'emailFooter',
     ] as const;
     for (const field of emailFields) {
@@ -148,6 +150,18 @@ describe('resolveEmailPalette', () => {
     assert.deepEqual(globals, { ...resolveEmailPalette(DEFAULT_THEME) });
     // the default accent is too light for white: the email takes the dark ink, as the panel does
     assert.equal(globals.accentText, '#0b1314');
+  });
+
+  test('a light palette takes the light logo, as mail.rs does; without one the logo serves every palette', () => {
+    const logos = { emailLogo: '/dark.png', emailLogoLight: '/light.png' };
+    assert.equal(resolveEmailPalette(normalizeTheme({ ...logos, emailTheme: 'dark' })).logo, '/dark.png');
+    assert.equal(resolveEmailPalette(normalizeTheme({ ...logos, emailTheme: 'light' })).logo, '/light.png');
+    const lightCustom = { emailTheme: 'custom', emailBackground: '#f4f5f7', emailSurface: '#ffffff', emailText: '#111827' };
+    assert.equal(resolveEmailPalette(normalizeTheme({ ...logos, ...lightCustom })).logo, '/light.png');
+    assert.equal(
+      resolveEmailPalette(normalizeTheme({ emailLogo: '/dark.png', emailTheme: 'light' })).logo,
+      '/dark.png',
+    );
   });
 
   test('light mode and custom mode resolve readable palettes', () => {

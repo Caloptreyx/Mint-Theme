@@ -533,6 +533,8 @@
       "layoutDescription": "Arrastra para reordenar, mueve una tarjeta a la otra columna u ocúltala.",
       "homePhoneOrder": "Tarjetas en vivo primero en móviles",
       "homePhoneOrderDescription": "Donde las dos columnas se apilan (móviles y ventanas estrechas), muestra la consola y el uso justo después del banner, luego información, red, más estadísticas, instalado y los enlaces. Desactivado, las tarjetas mantienen el orden de arriba, primero la columna izquierda.",
+      "homeHideRepeats": "Ocultar detalles repetidos",
+      "homeHideRepeatsDescription": "La tarjeta de cabecera ya muestra el estado y la dirección del servidor. Al activarlo, Información omite sus filas de dirección y estado, y Red sus filas de dirección y nodo (el nodo sigue en Información). Los botones de encendido siempre aparecen una sola vez: el bloque del servidor de la barra lateral oculta los suyos mientras la tarjeta de cabecera los muestra.",
       "columnEmpty": "Aún no hay tarjetas aquí.",
       "moveColumn": "Mover a la otra columna",
       "reorderCard": "Reordenar {name}",
@@ -559,6 +561,8 @@
         "dim": "Atenuación",
         "logo": "URL del logo",
         "logoDescription": "Sustituye el logo del panel en estas páginas. Déjalo vacío para mantenerlo.",
+        "logoLight": "URL del logo en modo claro",
+        "logoLightDescription": "Se muestra en lugar del logo de arriba cuando la página está en claro, para un logo que solo se lee sobre fondo oscuro. Déjalo vacío para usar un solo logo en ambos modos.",
         "previewPages": "La vista previa muestra estas páginas como las ven los visitantes sin sesión. Su menú de páginas cambia entre las páginas de inicio de sesión, registro y contraseña olvidada."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Barra flotante"
         }
       },
+      "logo": {
+        "height": "Altura del logo",
+        "heightDescription": "La altura del logo en la barra lateral, en la barra superior (hasta 64px allí) y en la barra estrecha (hasta 48px). Mantiene sus proporciones y nunca es más ancho que la barra lateral. Tamaño del panel mantiene el del panel: un logo de banner ocupa todo el ancho de la barra lateral.",
+        "auto": "Tamaño del panel",
+        "lightNote": "El icono y el banner propios del panel para el modo claro (Admin → Ajustes → Aplicación) se muestran en la barra lateral y en el menú del móvil cuando la página está en claro."
+      },
       "mobileMenu": {
         "logoHeight": "Altura del logo en el menú del móvil",
-        "logoHeightDescription": "La altura del logo en el menú que se desliza en móviles y tabletas. Mantiene sus proporciones y nunca es más ancho que el menú. Tamaño del panel mantiene el del panel: un logo de banner ocupa todo el ancho del menú, lo que puede dejar poco espacio para los enlaces.",
+        "logoHeightDescription": "La altura del logo en el menú que se desliza en móviles y tabletas. Mantiene sus proporciones y nunca es más ancho que el menú. Igual que en escritorio sigue la altura del logo de arriba; si esta está en Tamaño del panel, un logo de banner ocupa todo el ancho del menú, lo que puede dejar poco espacio para los enlaces.",
         "logoAuto": "Tamaño del panel",
+        "logoDesktop": "Igual que en escritorio",
+        "header": "Cabecera del menú del móvil",
+        "headerDescription": "Fija mantiene el logo, la búsqueda y el bloque del servidor en su sitio mientras solo se desplazan los enlaces. Se desplaza con los enlaces da a los enlaces todo el menú: la cabecera se desplaza y la cuenta queda abajo.",
+        "headers": {
+          "fixed": "Fija",
+          "scroll": "Se desplaza con los enlaces"
+        },
         "width": "Ancho del menú del móvil",
         "widthDescription": "Cuánto de la pantalla cubre el menú del móvil. Por defecto es el del panel (toda la pantalla); Ancho y Estrecho dejan la página visible al lado, y tocar la página cierra el menú.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Marca y pie de página",
         "logo": "URL del logotipo del correo",
         "logoDescription": "Logotipo PNG, JPEG o WebP opcional sobre el nombre del panel. Las rutas que empiezan por / usan la URL del panel.",
+        "logoLight": "URL del logotipo para paleta clara",
+        "logoLightDescription": "Se usa en lugar del logotipo del correo cuando los correos usan una paleta clara. Déjalo vacío para usar un solo logotipo con todas las paletas.",
         "footer": "Nota al pie",
         "footerDescription": "Línea breve opcional debajo de la tarjeta del correo (hasta {max} caracteres).",
         "adminHint": "Edita los textos, traducciones o HTML por plantilla en Admin → Ajustes → Plantillas de correo. Mint nunca sobrescribe plantillas editadas a mano salvo que elijas «Usar diseño de Mint».",

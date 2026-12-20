@@ -533,6 +533,8 @@
       "layoutDescription": "Velciet, lai mainītu secību, pārvietotu kartīti uz otru kolonnu vai paslēptu to.",
       "homePhoneOrder": "Tiešsaistes kartītes vispirms tālrunī",
       "homePhoneOrderDescription": "Kur abas kolonnas sakrājas viena zem otras (tālruņi un šauri logi), rāda konsoli un lietojumu uzreiz pēc baneru, tad informāciju, tīklu, papildu statistiku, instalēto un saites. Izslēgts — kartītes saglabā augstāk norādīto secību, kreisā kolonna vispirms.",
+      "homeHideRepeats": "Slēpt atkārtotās detaļas",
+      "homeHideRepeatsDescription": "Galvenes kartīte jau rāda servera statusu un adresi. Ieslēdzot Informācija izlaiž adreses un statusa rindas, bet Tīkls — adreses un mezgla rindas (mezgls paliek Informācijā). Barošanas pogas vienmēr redzamas tikai vienreiz: sānjoslas servera bloks paslēpj savējās, kamēr tās rāda galvenes kartīte.",
       "columnEmpty": "Šeit vēl nav kartīšu.",
       "moveColumn": "Pārvietot uz otru kolonnu",
       "reorderCard": "Pārkārtot {name}",
@@ -559,6 +561,8 @@
         "dim": "Aptumšojums",
         "logo": "Logotipa URL",
         "logoDescription": "Aizstāj paneļa logotipu šajās lapās. Atstājiet tukšu, lai to paturētu.",
+        "logoLight": "Gaišā režīma logotipa URL",
+        "logoLightDescription": "Tiek rādīts augstāk norādītā logotipa vietā, kad lapa ir gaiša, — logotipam, kas salasāms tikai uz tumša fona. Atstājiet tukšu, lai abos režīmos izmantotu vienu logotipu.",
         "previewPages": "Priekšskatījums rāda šīs lapas tā, kā tās redz neautorizēti apmeklētāji. Tā lapu izvēlne pārslēdz pieteikšanās, reģistrācijas un aizmirstas paroles lapas."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Peldoša josla"
         }
       },
+      "logo": {
+        "height": "Logotipa augstums",
+        "heightDescription": "Logotipa augstums sānjoslā, augšējā joslā (tur līdz 64px) un šaurajā joslā (līdz 48px). Tas saglabā proporcijas un nekad nav platāks par sānjoslu. Paneļa izmērs saglabā paneļa paša izmēru: reklāmkaroga logotips aizpilda visu sānjoslas platumu.",
+        "auto": "Paneļa izmērs",
+        "lightNote": "Paneļa paša gaišā režīma ikona un reklāmkarogs (Admin → Iestatījumi → Lietotne) tiek rādīti sānjoslā un tālruņa izvēlnē, kad lapa ir gaiša."
+      },
       "mobileMenu": {
         "logoHeight": "Logotipa augstums tālruņa izvēlnē",
-        "logoHeightDescription": "Logotipa augstums izvēlnē, kas tālruņos un planšetēs iebīdās no malas. Tas saglabā proporcijas un nekad nav platāks par izvēlni. Paneļa izmērs saglabā paneļa paša izmēru: reklāmkaroga logotips aizpilda visu izvēlnes platumu, un saitēm var palikt maz vietas.",
+        "logoHeightDescription": "Logotipa augstums izvēlnē, kas tālruņos un planšetēs iebīdās no malas. Tas saglabā proporcijas un nekad nav platāks par izvēlni. Kā datorā seko augstāk iestatītajam logotipa augstumam; ja tas ir Paneļa izmērs, reklāmkaroga logotips aizpilda visu izvēlnes platumu, un saitēm var palikt maz vietas.",
         "logoAuto": "Paneļa izmērs",
+        "logoDesktop": "Kā datorā",
+        "header": "Tālruņa izvēlnes galvene",
+        "headerDescription": "Fiksēta notur logotipu, meklēšanu un servera bloku vietā, kamēr ritinās tikai saites. Ritinās ar saitēm atdod saitēm visu izvēlni: galvene aizritinās prom, konts paliek apakšā.",
+        "headers": {
+          "fixed": "Fiksēta",
+          "scroll": "Ritinās ar saitēm"
+        },
         "width": "Tālruņa izvēlnes platums",
         "widthDescription": "Cik daudz ekrāna aizņem tālruņa izvēlne. Noklusējums ir paneļa paša (viss ekrāns); Plaša un Šaura atstāj lapu redzamu blakus, un pieskāriens lapai aizver izvēlni.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Zīmols un kājene",
         "logo": "E-pasta logotipa URL",
         "logoDescription": "Neobligāts PNG, JPEG vai WebP logotips virs paneļa nosaukuma. Ceļi ar / tiek atrisināti pret paneļa URL.",
+        "logoLight": "Gaišās paletes logotipa URL",
+        "logoLightDescription": "Tiek izmantots e-pasta logotipa vietā, kad e-pasti izmanto gaišu paleti. Atstājiet tukšu, lai visām paletēm izmantotu vienu logotipu.",
         "footer": "Kājenes piezīme",
         "footerDescription": "Neobligāta īsa rinda zem e-pasta kartītes (līdz {max} rakstzīmēm).",
         "adminHint": "Rediģējiet tekstu, tulkojumus vai HTML katrai veidnei sadaļā Admin → Iestatījumi → E-pasta veidnes. Mint nekad nepārraksta manuāli rediģētas veidnes, ja vien neizvēlaties “Izmantot Mint izkārtojumu”.",

@@ -533,6 +533,8 @@
       "layoutDescription": "Dra för att ändra ordning, flytta ett kort till den andra kolumnen eller dölj det.",
       "homePhoneOrder": "Livekort först i mobilen",
       "homePhoneOrderDescription": "Där de två kolumnerna staplas (mobiler och smala fönster) visas konsol och användning direkt efter bannern, sedan information, nätverk, mer statistik, installerat och länkarna. Avstängt behåller korten ordningen ovan, vänster kolumn först.",
+      "homeHideRepeats": "Dölj upprepade uppgifter",
+      "homeHideRepeatsDescription": "Rubrikkortet visar redan serverns status och adress. När det är på utelämnar Information sina rader för adress och status, och Nätverk sina rader för adress och nod (noden stannar i Information). Strömknapparna visas alltid en gång: serverblocket i sidofältet döljer sina medan rubrikkortet visar dem.",
       "columnEmpty": "Inga kort här än.",
       "moveColumn": "Flytta till den andra kolumnen",
       "reorderCard": "Ändra ordning på {name}",
@@ -559,6 +561,8 @@
         "dim": "Nedtoning",
         "logo": "Logotyp-URL",
         "logoDescription": "Ersätter panelens logotyp på dessa sidor. Lämna tomt för att behålla den.",
+        "logoLight": "Logotyp-URL i ljust läge",
+        "logoLightDescription": "Visas i stället för logotypen ovan när sidan är ljus, för en logotyp som bara syns på mörkt. Lämna tomt för att använda en logotyp i båda lägena.",
         "previewPages": "Förhandsvisningen visar de här sidorna som utloggade besökare ser dem. Dess sidmeny växlar mellan inloggnings-, registrerings- och glömt lösenord-sidan."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Flytande fält"
         }
       },
+      "logo": {
+        "height": "Logohöjd",
+        "heightDescription": "Logotypens höjd i sidofältet, i fältet överst (upp till 64px där) och i den smala listen (upp till 48px). Den behåller sina proportioner och blir aldrig bredare än sidofältet. Panelens storlek behåller panelens egen: en bannerlogotyp fyller sidofältets bredd.",
+        "auto": "Panelens storlek",
+        "lightNote": "Panelens egen ikon och banner för ljust läge (Admin → Inställningar → Applikation) visas i sidofältet och mobilmenyn när sidan är ljus."
+      },
       "mobileMenu": {
         "logoHeight": "Logohöjd i mobilmenyn",
-        "logoHeightDescription": "Logotypens höjd i menyn som glider in på telefoner och surfplattor. Den behåller sina proportioner och blir aldrig bredare än menyn. Panelens storlek behåller panelens egen: en bannerlogotyp fyller menyns bredd, vilket kan lämna lite plats åt länkarna.",
+        "logoHeightDescription": "Logotypens höjd i menyn som glider in på telefoner och surfplattor. Den behåller sina proportioner och blir aldrig bredare än menyn. Samma som på datorn följer logohöjden ovan; står den på Panelens storlek fyller en bannerlogotyp menyns bredd, vilket kan lämna lite plats åt länkarna.",
         "logoAuto": "Panelens storlek",
+        "logoDesktop": "Samma som på datorn",
+        "header": "Mobilmenyns sidhuvud",
+        "headerDescription": "Fast håller logotypen, sökningen och serverblocket på plats medan bara länkarna rullar. Rullar med länkarna ger länkarna hela menyn: sidhuvudet rullar bort och kontot stannar längst ned.",
+        "headers": {
+          "fixed": "Fast",
+          "scroll": "Rullar med länkarna"
+        },
         "width": "Mobilmenyns bredd",
         "widthDescription": "Hur mycket av skärmen mobilmenyn täcker. Standard är panelens egen (hela skärmen); Bred och Smal låter sidan synas bredvid, och ett tryck på sidan stänger menyn.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Varumärke och sidfot",
         "logo": "URL för e-postlogotyp",
         "logoDescription": "Valfri PNG-, JPEG- eller WebP-logotyp ovanför panelnamnet. Sökvägar som börjar med / använder panelens URL.",
+        "logoLight": "Logotyp-URL för ljus palett",
+        "logoLightDescription": "Används i stället för e-postlogotypen när e-posten använder en ljus palett. Lämna tomt för att använda en logotyp med alla paletter.",
         "footer": "Sidfotstext",
         "footerDescription": "Valfri kort rad under e-postkortet (upp till {max} tecken).",
         "adminHint": "Redigera text, översättningar eller HTML per mall under Admin → Inställningar → E-postmallar. Mint skriver aldrig över handredigerade mallar om du inte väljer \"Använd Mint-layout\".",

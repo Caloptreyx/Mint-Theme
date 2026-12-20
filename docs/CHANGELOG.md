@@ -5,8 +5,8 @@ restart the panel. Older releases: [GitHub releases](https://github.com/Caloptre
 
 ## 2.5.1 (2026-12-20)
 
-New phone menu options under **Theme Editor → Navigation → Sidebar & dock**; each is off by default, so saved themes
-look the same:
+New logo and phone menu options, most under **Theme Editor → Navigation → Sidebar & dock**; each is off by default,
+so saved themes look the same:
 
 - **Phone menu logo height**: sets the logo's height in the menu that slides in on phones and tablets (up to 160 px;
   **Panel size** keeps the panel's own). The logo keeps its proportions and never gets wider than the menu, so a large
@@ -15,6 +15,17 @@ look the same:
   screen.
 - **Phone menu spacing**: **Compact** fits more links: 36 px link rows instead of 44 px and less padding around the
   logo, the search, the server block and the account card.
+- **Phone menu header**: **Scrolls with the links** lets the logo, the search and the server block scroll away with
+  the links instead of staying on top; the account stays at the bottom. **Fixed** (the default) keeps the panel's
+  behaviour.
+- **Logo height** (same section): the logo's height in the desktop sidebar, the bar across the top (up to 64 px) and
+  the slim rail (up to 48 px), aspect kept. The phone menu follows it unless its own height is set (its slider now
+  shows **Same as desktop** at zero).
+- **Light mode logos**: a **Light mode logo URL** for the sign-in pages (Pages → Login page) and a **Light palette
+  logo URL** for emails (Pages → Emails), each used while the page or the email palette is light. The sidebar and the
+  phone menu already use the panel's own light mode icon and banner (Admin → Settings → Application).
+- **Hide repeated details** (Pages → Server home): the header card already shows the status and the address, so
+  Information leaves out its address and status rows and Network its address and node rows.
 
 Fixed: with the **Light and dark** button on, the phone menu showed it under the menu's close button; it now sits
 just before it.

@@ -353,6 +353,12 @@ export default function Sections({ section, theme, valid, set }: Props) {
               value={theme.loginLogo}
               onChange={(loginLogo) => set({ loginLogo })}
             />
+            <UrlInput
+              label={t('editor.login.logoLight', {})}
+              description={t('editor.login.logoLightDescription', {})}
+              value={theme.loginLogoLight}
+              onChange={(loginLogoLight) => set({ loginLogoLight })}
+            />
           </Stack>
           <SupportLinksFields theme={theme} set={set} />
           <Text size='xs' c='dimmed'>
@@ -379,6 +385,12 @@ export default function Sections({ section, theme, valid, set }: Props) {
                 description={t('editor.homePhoneOrderDescription', {})}
                 checked={theme.homePhoneOrder === 'smart'}
                 onChange={(e) => set({ homePhoneOrder: e.currentTarget.checked ? 'smart' : 'saved' })}
+              />
+              <Switch
+                label={t('editor.homeHideRepeats', {})}
+                description={t('editor.homeHideRepeatsDescription', {})}
+                checked={theme.homeHideRepeats}
+                onChange={(e) => set({ homeHideRepeats: e.currentTarget.checked })}
               />
             </Stack>
             <Stack gap='md'>

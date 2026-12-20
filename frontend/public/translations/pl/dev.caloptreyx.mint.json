@@ -533,6 +533,8 @@
       "layoutDescription": "Przeciągnij, aby zmienić kolejność, przenieś kartę do drugiej kolumny lub ją ukryj.",
       "homePhoneOrder": "Karty na żywo najpierw na telefonach",
       "homePhoneOrderDescription": "Tam, gdzie dwie kolumny układają się jedna pod drugą (telefony i wąskie okna), konsola i użycie są pokazywane zaraz po banerze, potem informacje, sieć, więcej statystyk, instalacja i linki. Po wyłączeniu karty zachowują kolejność powyżej, najpierw lewa kolumna.",
+      "homeHideRepeats": "Ukryj powtarzające się szczegóły",
+      "homeHideRepeatsDescription": "Karta nagłówka już pokazuje stan i adres serwera. Po włączeniu Informacje pomijają wiersze adresu i stanu, a Sieć wiersze adresu i węzła (węzeł zostaje w Informacjach). Przyciski zasilania zawsze pojawiają się raz: blok serwera na pasku bocznym ukrywa własne, gdy pokazuje je karta nagłówka.",
       "columnEmpty": "Brak kart.",
       "moveColumn": "Przenieś do drugiej kolumny",
       "reorderCard": "Zmień kolejność: {name}",
@@ -559,6 +561,8 @@
         "dim": "Przyciemnienie",
         "logo": "URL logo",
         "logoDescription": "Zastępuje logo panelu na tych stronach. Pozostaw puste, aby je zachować.",
+        "logoLight": "URL logo w trybie jasnym",
+        "logoLightDescription": "Wyświetlane zamiast logo powyżej, gdy strona jest jasna — dla logo czytelnego tylko na ciemnym tle. Pozostaw puste, aby w obu trybach używać jednego logo.",
         "previewPages": "Podgląd pokazuje te strony tak, jak widzą je niezalogowani odwiedzający. Jego menu stron przełącza między stronami logowania, rejestracji i przypomnienia hasła."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Pływający pasek"
         }
       },
+      "logo": {
+        "height": "Wysokość logo",
+        "heightDescription": "Wysokość logo na pasku bocznym, na górnym pasku (tam do 64px) i na wąskiej szynie (do 48px). Zachowuje proporcje i nigdy nie jest szersze niż pasek boczny. Rozmiar panelu zostawia rozmiar panelu: logo-baner wypełnia szerokość paska bocznego.",
+        "auto": "Rozmiar panelu",
+        "lightNote": "Własna ikona i baner panelu dla trybu jasnego (Admin → Ustawienia → Aplikacja) pojawiają się na pasku bocznym i w menu telefonu, gdy strona jest jasna."
+      },
       "mobileMenu": {
         "logoHeight": "Wysokość logo w menu telefonu",
-        "logoHeightDescription": "Wysokość logo w menu wysuwanym na telefonach i tabletach. Zachowuje proporcje i nigdy nie jest szersze niż menu. Rozmiar panelu zostawia rozmiar panelu: logo-baner wypełnia szerokość menu, przez co może zostać mało miejsca na linki.",
+        "logoHeightDescription": "Wysokość logo w menu wysuwanym na telefonach i tabletach. Zachowuje proporcje i nigdy nie jest szersze niż menu. Jak na komputerze używa wysokości logo ustawionej powyżej; jeśli to Rozmiar panelu, logo-baner wypełnia szerokość menu, przez co może zostać mało miejsca na linki.",
         "logoAuto": "Rozmiar panelu",
+        "logoDesktop": "Jak na komputerze",
+        "header": "Nagłówek menu telefonu",
+        "headerDescription": "Stały trzyma logo, wyszukiwarkę i blok serwera w miejscu, a przewijają się tylko linki. Przewija się z linkami oddaje linkom całe menu: nagłówek odjeżdża, a konto zostaje na dole.",
+        "headers": {
+          "fixed": "Stały",
+          "scroll": "Przewija się z linkami"
+        },
         "width": "Szerokość menu telefonu",
         "widthDescription": "Jaką część ekranu zajmuje menu telefonu. Domyślna to szerokość panelu (cały ekran); Szerokie i Wąskie zostawiają stronę widoczną obok, a dotknięcie strony zamyka menu.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Branding i stopka",
         "logo": "URL logo e-maila",
         "logoDescription": "Opcjonalne logo PNG, JPEG lub WebP wyświetlane nad nazwą panelu. Ścieżki zaczynające się od / korzystają z adresu URL panelu.",
+        "logoLight": "URL logo dla jasnej palety",
+        "logoLightDescription": "Używane zamiast logo e-maila, gdy e-maile używają jasnej palety. Pozostaw puste, aby używać jednego logo z każdą paletą.",
         "footer": "Notatka w stopce",
         "footerDescription": "Opcjonalna krótka linia pod kartą e-maila (do {max} znaków).",
         "adminHint": "Treść, tłumaczenia lub kod HTML szablonów edytuj w Admin → Ustawienia → Szablony e-maili. Mint nigdy nie nadpisuje ręcznie edytowanych szablonów, chyba że wybierzesz „Użyj układu Mint”.",

@@ -1,3 +1,4 @@
+import { useComputedColorScheme } from '@mantine/core';
 import { createContext, type ReactElement, useContext, useLayoutEffect, useSyncExternalStore } from 'react';
 import { holdSiteTheme, useNebulaTheme } from '../../lib/apply.ts';
 import { useGlobalStore } from '../../lib/core.ts';
@@ -51,20 +52,26 @@ export function AuthScope() {
 /** True around the logo AuthLayout draws in its top bar; core's copy above the form gives way to it. */
 export const HeaderLogo = createContext(false);
 
-/** Wraps every AppIcon; swaps in the theme's login logo only while an auth page is mounted. */
+/**
+ * Wraps every AppIcon; swaps in the theme's login logo only while an auth page is mounted, its light mode one
+ * (`loginLogoLight`) while the scheme is light. Without a login logo core's AppIcon shows, which already follows the
+ * panel's own light mode icon and banner.
+ */
 export function AuthLogo({ fallback, className }: { fallback: ReactElement; className?: string }) {
   const onAuthPage = useSyncExternalStore(subscribe, () => mounted > 0);
-  const { loginLogo, authLogoPosition } = useNebulaTheme();
+  const { loginLogo, loginLogoLight, authLogoPosition } = useNebulaTheme();
   const inHeader = useContext(HeaderLogo);
   const appName = useGlobalStore((state) => state.settings.app.name);
+  const isLight = useComputedColorScheme('dark') === 'light';
 
   if (!onAuthPage) return fallback;
   if (authLogoPosition === 'header' && !inHeader) return null;
-  if (!loginLogo) return fallback;
+  const logo = (isLight && loginLogoLight) || loginLogo;
+  if (!logo) return fallback;
 
   return (
     <div className={`flex justify-center select-none ${className ?? ''}`}>
-      <img src={loginLogo} alt={appName} className='block h-auto max-h-24 w-auto max-w-full object-contain' />
+      <img src={logo} alt={appName} className='block h-auto max-h-24 w-auto max-w-full object-contain' />
     </div>
   );
 }

@@ -533,6 +533,8 @@
       "layoutDescription": "Træk for at ændre rækkefølgen, flyt et kort til den anden kolonne, eller skjul det.",
       "homePhoneOrder": "Live-kort først på telefoner",
       "homePhoneOrderDescription": "Hvor de to kolonner stables (telefoner og smalle vinduer), vises konsol og forbrug lige efter banneret, derefter information, netværk, flere statistikker, installeret og links. Slået fra beholder kortene rækkefølgen ovenfor, venstre kolonne først.",
+      "homeHideRepeats": "Skjul gentagne detaljer",
+      "homeHideRepeatsDescription": "Headerkortet viser allerede serverens status og adresse. Når det er slået til, udelader Information sine rækker for adresse og status, og Netværk sine rækker for adresse og node (noden bliver i Information). Strømknapperne vises altid én gang: serverblokken i sidebjælken skjuler sine egne, mens headerkortet viser dem.",
       "columnEmpty": "Ingen kort her endnu.",
       "moveColumn": "Flyt til den anden kolonne",
       "reorderCard": "Omarranger {name}",
@@ -559,6 +561,8 @@
         "dim": "Nedtoning",
         "logo": "Logo-URL",
         "logoDescription": "Erstatter panelets logo på disse sider. Lad feltet stå tomt for at beholde det.",
+        "logoLight": "Logo-URL i lys tilstand",
+        "logoLightDescription": "Vises i stedet for logoet ovenfor, når siden er lys, til et logo, der kun kan ses på mørk baggrund. Lad feltet stå tomt for at bruge ét logo i begge tilstande.",
         "previewPages": "Forhåndsvisningen viser disse sider, som besøgende der ikke er logget ind, ser dem. Dens sidemenu skifter mellem login-, registrerings- og glemt adgangskode-siden."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Svævende bjælke"
         }
       },
+      "logo": {
+        "height": "Logohøjde",
+        "heightDescription": "Logoets højde i sidebjælken, i bjælken øverst (op til 64px der) og i den smalle skinne (op til 48px). Det bevarer sine proportioner og bliver aldrig bredere end sidebjælken. Panelets størrelse beholder panelets egen: et bannerlogo fylder sidebjælkens bredde.",
+        "auto": "Panelets størrelse",
+        "lightNote": "Panelets eget ikon og banner til lys tilstand (Admin → Indstillinger → Applikation) vises i sidebjælken og telefonmenuen, når siden er lys."
+      },
       "mobileMenu": {
         "logoHeight": "Logohøjde i telefonmenuen",
-        "logoHeightDescription": "Logoets højde i menuen, der glider ind på telefoner og tablets. Det bevarer sine proportioner og bliver aldrig bredere end menuen. Panelets størrelse beholder panelets egen: et bannerlogo fylder menuens bredde, hvilket kan efterlade lidt plads til linkene.",
+        "logoHeightDescription": "Logoets højde i menuen, der glider ind på telefoner og tablets. Det bevarer sine proportioner og bliver aldrig bredere end menuen. Samme som på computer følger logohøjden ovenfor; står den på Panelets størrelse, fylder et bannerlogo menuens bredde, hvilket kan efterlade lidt plads til linkene.",
         "logoAuto": "Panelets størrelse",
+        "logoDesktop": "Samme som på computer",
+        "header": "Telefonmenuens top",
+        "headerDescription": "Fast holder logoet, søgningen og serverblokken på plads, mens kun linkene ruller. Ruller med linkene giver linkene hele menuen: toppen ruller væk, og kontoen bliver i bunden.",
+        "headers": {
+          "fixed": "Fast",
+          "scroll": "Ruller med linkene"
+        },
         "width": "Telefonmenuens bredde",
         "widthDescription": "Hvor meget af skærmen telefonmenuen dækker. Standard er panelets egen (hele skærmen); Bred og Smal holder siden synlig ved siden af, og et tryk på siden lukker menuen.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Branding og sidefod",
         "logo": "E-mail-logo-URL",
         "logoDescription": "Valgfrit PNG-, JPEG- eller WebP-logo vist over panelnavnet. Rodrelative /-stier løses mod panelets URL.",
+        "logoLight": "Logo-URL til lys palet",
+        "logoLightDescription": "Bruges i stedet for e-mail-logoet, når e-mails bruger en lys palet. Lad feltet stå tomt for at bruge ét logo med alle paletter.",
         "footer": "Sidefodsnote",
         "footerDescription": "Valgfri kort linje vist under e-mailkortet (op til {max} tegn).",
         "adminHint": "Rediger tekst, oversættelser eller HTML pr. skabelon under Admin → Indstillinger → Mail-skabeloner. Mint overskriver aldrig manuelt redigerede skabeloner, medmindre du vælger \"Brug Mint-layout\".",

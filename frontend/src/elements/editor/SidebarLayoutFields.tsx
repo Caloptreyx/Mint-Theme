@@ -3,11 +3,14 @@ import { Group, Stack, Text } from '../../lib/core.ts';
 import {
   DOCK_POSITIONS,
   type DockPosition,
+  LOGO_HEIGHT,
   MOBILE_LOGO_HEIGHT,
   MOBILE_MENU_DENSITIES,
+  MOBILE_MENU_HEADERS,
   MOBILE_MENU_WIDTHS,
   MOBILE_NAVS,
   type MobileMenuDensity,
+  type MobileMenuHeader,
   type MobileMenuWidth,
   type MobileNav,
   type NebulaTheme,
@@ -203,7 +206,74 @@ function PhoneMenuMock({ width, density }: { width: MobileMenuWidth; density: Mo
   );
 }
 
-/** Sidebar & dock section: the dashboard layout, where the dock sits, the phone navigation and the phone menu. */
+/**
+ * A phone menu's header and the links: 'fixed' keeps the logo and search on top with the links scrolled under a rule;
+ * 'scroll' shows them scrolled away (the header's last row at the top edge), the account pinned at the bottom.
+ */
+function PhoneHeaderMock({ header }: { header: MobileMenuHeader }) {
+  const scroll = header === 'scroll';
+  const link = 'h-0.5 w-3/4 shrink-0 rounded-full bg-(--mantine-color-dimmed)';
+  return (
+    <div className='relative flex h-full w-8 flex-col overflow-hidden rounded-[6px] border-2 border-(--mantine-color-default-border) bg-(--nebula-card) p-1'>
+      <div className={`flex shrink-0 flex-col gap-0.5 ${scroll ? '-mt-2.5' : ''}`}>
+        <span className='h-1.5 w-3 rounded-[2px] bg-(--mantine-color-blue-filled)' />
+        <span className='h-1 w-full rounded-[2px] border border-(--mantine-color-default-border)' />
+      </div>
+      <div
+        className={`mt-1 flex min-h-0 flex-1 flex-col gap-1 overflow-hidden ${scroll ? '' : 'border-t border-(--mantine-color-default-border) pt-1'}`}
+      >
+        {[0, 1, 2, 3, 4, 5].map((index) => (
+          <span key={index} className={link} />
+        ))}
+      </div>
+      <span className='mt-1 h-1.5 w-full shrink-0 rounded-[2px] bg-(--mantine-color-default-hover)' />
+    </div>
+  );
+}
+
+/** A logo height slider: 0 shows `zero` (the panel's size, or following another slider). */
+function LogoHeightField({
+  label,
+  description,
+  zero,
+  range,
+  value,
+  onChange,
+}: {
+  label: string;
+  description: string;
+  zero: string;
+  range: { min: number; max: number; step: number };
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <div>
+      <Group justify='space-between' mb={6}>
+        <Text size='sm' fw={500}>
+          {label}
+        </Text>
+        <Text size='xs' c='dimmed'>
+          {value ? `${value}px` : zero}
+        </Text>
+      </Group>
+      <Slider
+        min={range.min}
+        max={range.max}
+        step={range.step}
+        thumbLabel={label}
+        label={(height) => (height ? `${height}px` : zero)}
+        value={value}
+        onChange={onChange}
+      />
+      <Text size='xs' c='dimmed' mt={6}>
+        {description}
+      </Text>
+    </div>
+  );
+}
+
+/** Sidebar & dock section: the dashboard layout, where the dock sits, the logo, the phone navigation and phone menu. */
 export default function SidebarLayoutFields({ theme, set }: Props) {
   const { t } = useExtTranslations();
   const label = t('editor.navLayout.mockConsole', {});
@@ -240,6 +310,19 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
           onChange={(dockPosition) => set({ dockPosition })}
         />
       </div>
+      <div>
+        <LogoHeightField
+          label={t('editor.logo.height', {})}
+          description={t('editor.logo.heightDescription', {})}
+          zero={t('editor.logo.auto', {})}
+          range={LOGO_HEIGHT}
+          value={theme.logoHeight}
+          onChange={(logoHeight) => set({ logoHeight })}
+        />
+        <Text size='xs' c='dimmed' mt={6}>
+          {t('editor.logo.lightNote', {})}
+        </Text>
+      </div>
       <ChoiceCards
         label={t('editor.mobileNav.label', {})}
         description={t('editor.mobileNav.description', {})}
@@ -252,28 +335,30 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
         }))}
         onChange={(mobileNav) => set({ mobileNav })}
       />
-      <div>
-        <Group justify='space-between' mb={6}>
-          <Text size='sm' fw={500}>
-            {t('editor.mobileMenu.logoHeight', {})}
-          </Text>
-          <Text size='xs' c='dimmed'>
-            {theme.mobileLogoHeight ? `${theme.mobileLogoHeight}px` : t('editor.mobileMenu.logoAuto', {})}
-          </Text>
-        </Group>
-        <Slider
-          min={MOBILE_LOGO_HEIGHT.min}
-          max={MOBILE_LOGO_HEIGHT.max}
-          step={MOBILE_LOGO_HEIGHT.step}
-          thumbLabel={t('editor.mobileMenu.logoHeight', {})}
-          label={(value) => (value ? `${value}px` : t('editor.mobileMenu.logoAuto', {}))}
-          value={theme.mobileLogoHeight}
-          onChange={(mobileLogoHeight) => set({ mobileLogoHeight })}
-        />
-        <Text size='xs' c='dimmed' mt={6}>
-          {t('editor.mobileMenu.logoHeightDescription', {})}
-        </Text>
-      </div>
+      <LogoHeightField
+        label={t('editor.mobileMenu.logoHeight', {})}
+        description={t('editor.mobileMenu.logoHeightDescription', {})}
+        zero={
+          theme.logoHeight
+            ? `${t('editor.mobileMenu.logoDesktop', {})} (${theme.logoHeight}px)`
+            : t('editor.mobileMenu.logoAuto', {})
+        }
+        range={MOBILE_LOGO_HEIGHT}
+        value={theme.mobileLogoHeight}
+        onChange={(mobileLogoHeight) => set({ mobileLogoHeight })}
+      />
+      <ChoiceCards
+        label={t('editor.mobileMenu.header', {})}
+        description={t('editor.mobileMenu.headerDescription', {})}
+        value={theme.mobileMenuHeader}
+        columns={3}
+        choices={MOBILE_MENU_HEADERS.map((header) => ({
+          value: header,
+          label: t(`editor.mobileMenu.headers.${header}`, {}),
+          preview: <PhoneHeaderMock header={header} />,
+        }))}
+        onChange={(mobileMenuHeader) => set({ mobileMenuHeader })}
+      />
       <ChoiceCards
         label={t('editor.mobileMenu.width', {})}
         description={t('editor.mobileMenu.widthDescription', {})}

@@ -53,7 +53,7 @@ const ANCHORS: Anchor[] = [
     in: `${SRC}/routers/DashboardRouter.tsx`,
     uses: "SchemeToggle.tsx (after the header's logo link), app.css (a:has(+ .nebula-scheme-toggle))",
   },
-  // the phone menu (mobileLogoHeight, mobileMenuWidth, mobileMenuDensity)
+  // the logo heights and the phone menu (logoHeight, mobileLogoHeight, mobileMenuWidth, mobileMenuDensity, mobileMenuHeader)
   {
     pattern: /<Drawer\b[\s\S]*?<div id='sidebar-content'/,
     in: `${SRC}/elements/navigation/Sidebar.tsx`,
@@ -62,12 +62,12 @@ const ANCHORS: Anchor[] = [
   {
     pattern: /classNames\('w-full mt-1 select-none', className\)}>\s*<img\b/,
     in: `${SRC}/elements/AppIcon.tsx`,
-    uses: 'css/nav.ts (mobileLogoHeight: the banner, a > div.select-none:has(> img))',
+    uses: 'css/nav.ts (logoHeight, mobileLogoHeight: the banner, a > div.select-none:has(> img))',
   },
   {
     pattern: /'h-16 w-full flex flex-row items-center justify-between mt-1 select-none'[\s\S]*?<h1\b/,
     in: `${SRC}/elements/AppIcon.tsx`,
-    uses: "css/nav.ts (mobileLogoHeight: the icon beside the panel's name, :has(> h1) > img)",
+    uses: "css/nav.ts (logoHeight, mobileLogoHeight: the icon beside the panel's name, :has(> h1) > img)",
   },
   {
     pattern: /<QuickActionsTrigger \/>\s*<div className='mt-2' \/>/,
@@ -82,7 +82,7 @@ const ANCHORS: Anchor[] = [
   {
     pattern: /\{footer && <div className='shrink-0 pt-2'>\{footer\}<\/div>\}/,
     in: `${SRC}/elements/navigation/Sidebar.tsx`,
-    uses: "css/nav.ts (mobileMenuDensity: the footer's gap)",
+    uses: "css/nav.ts (mobileMenuDensity: the footer's gap; mobileMenuHeader: the sticky footer)",
   },
   {
     pattern: /<NavLink[^>]*>\s*<Tabs\.Tab\b/,

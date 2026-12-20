@@ -171,7 +171,8 @@ export function resolveEmailPalette(theme: NebulaTheme): EmailPalette {
     successText,
     radius: `${theme.radius}px`,
     buttonRadius: `${theme.elementRadius}px`,
-    logo: theme.emailLogo,
+    // a light palette takes the light mode logo when one is set, as mail.rs does
+    logo: (colorScheme === 'light' && theme.emailLogoLight) || theme.emailLogo,
     footer: theme.emailFooter.trim(),
   };
 }

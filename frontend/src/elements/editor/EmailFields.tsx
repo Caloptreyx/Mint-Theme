@@ -245,6 +245,12 @@ export default function EmailFields({ theme, valid, set }: Props) {
             value={theme.emailLogo}
             onChange={(emailLogo) => set({ emailLogo })}
           />
+          <UrlInput
+            label={t('editor.email.logoLight', {})}
+            description={t('editor.email.logoLightDescription', {})}
+            value={theme.emailLogoLight}
+            onChange={(emailLogoLight) => set({ emailLogoLight })}
+          />
           <TextInput
             label={t('editor.email.footer', {})}
             description={t('editor.email.footerDescription', { max: MAX_EMAIL_FOOTER })}

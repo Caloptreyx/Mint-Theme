@@ -533,6 +533,8 @@
       "layoutDescription": "Kéo để sắp xếp lại, chuyển thẻ sang cột kia hoặc ẩn thẻ.",
       "homePhoneOrder": "Thẻ trực tiếp lên đầu trên điện thoại",
       "homePhoneOrderDescription": "Ở nơi hai cột xếp chồng (điện thoại và cửa sổ hẹp), hiển thị bảng điều khiển console và mức sử dụng ngay sau banner, rồi đến thông tin, mạng, thêm thống kê, đã cài đặt và các liên kết. Khi tắt, các thẻ giữ thứ tự ở trên, cột trái trước.",
+      "homeHideRepeats": "Ẩn thông tin trùng lặp",
+      "homeHideRepeatsDescription": "Thẻ đầu trang đã hiển thị trạng thái và địa chỉ của máy chủ. Khi bật, thẻ Thông tin bỏ các dòng địa chỉ và trạng thái, còn thẻ Mạng bỏ các dòng địa chỉ và node (node vẫn nằm trong Thông tin). Các nút nguồn luôn chỉ hiện một lần: khối máy chủ ở thanh bên ẩn nút của nó khi thẻ đầu trang đang hiển thị chúng.",
       "columnEmpty": "Chưa có thẻ nào ở đây.",
       "moveColumn": "Chuyển sang cột kia",
       "reorderCard": "Sắp xếp lại {name}",
@@ -559,6 +561,8 @@
         "dim": "Làm tối",
         "logo": "URL logo",
         "logoDescription": "Thay logo của bảng điều khiển trên các trang này. Để trống để giữ nguyên.",
+        "logoLight": "URL logo ở chế độ sáng",
+        "logoLightDescription": "Hiển thị thay cho logo phía trên khi trang ở chế độ sáng, dành cho logo chỉ nhìn rõ trên nền tối. Để trống để dùng một logo cho cả hai chế độ.",
         "previewPages": "Bản xem trước hiển thị các trang này như khách chưa đăng nhập nhìn thấy. Menu trang của nó chuyển giữa trang đăng nhập, đăng ký và quên mật khẩu."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Thanh nổi"
         }
       },
+      "logo": {
+        "height": "Chiều cao logo",
+        "heightDescription": "Chiều cao của logo ở thanh bên, ở thanh trên cùng (tối đa 64px) và ở thanh hẹp (tối đa 48px). Logo giữ nguyên tỉ lệ và không bao giờ rộng hơn thanh bên. Kích thước của bảng điều khiển giữ nguyên kích thước gốc: logo dạng banner lấp đầy chiều rộng thanh bên.",
+        "auto": "Kích thước của bảng điều khiển",
+        "lightNote": "Biểu tượng và banner chế độ sáng của chính bảng điều khiển (Quản trị → Cài đặt → Ứng dụng) hiển thị ở thanh bên và menu điện thoại khi trang ở chế độ sáng."
+      },
       "mobileMenu": {
         "logoHeight": "Chiều cao logo trong menu điện thoại",
-        "logoHeightDescription": "Chiều cao của logo trong menu trượt ra trên điện thoại và máy tính bảng. Logo giữ nguyên tỉ lệ và không bao giờ rộng hơn menu. Kích thước của bảng điều khiển giữ nguyên kích thước gốc: logo dạng banner lấp đầy chiều rộng menu, có thể khiến các liên kết còn ít chỗ.",
+        "logoHeightDescription": "Chiều cao của logo trong menu trượt ra trên điện thoại và máy tính bảng. Logo giữ nguyên tỉ lệ và không bao giờ rộng hơn menu. Giống máy tính sẽ theo chiều cao logo ở trên; nếu đặt là Kích thước của bảng điều khiển, logo dạng banner lấp đầy chiều rộng menu, có thể khiến các liên kết còn ít chỗ.",
         "logoAuto": "Kích thước của bảng điều khiển",
+        "logoDesktop": "Giống máy tính",
+        "header": "Phần đầu menu điện thoại",
+        "headerDescription": "Cố định giữ logo, ô tìm kiếm và khối máy chủ tại chỗ, chỉ các liên kết cuộn. Cuộn cùng liên kết dành cả menu cho các liên kết: phần đầu cuộn đi mất, tài khoản vẫn ở dưới cùng.",
+        "headers": {
+          "fixed": "Cố định",
+          "scroll": "Cuộn cùng liên kết"
+        },
         "width": "Chiều rộng menu điện thoại",
         "widthDescription": "Menu điện thoại che bao nhiêu phần màn hình. Mặc định là của bảng điều khiển (toàn màn hình); Rộng và Hẹp giữ trang hiển thị bên cạnh, chạm vào trang sẽ đóng menu.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Thương hiệu & chân trang",
         "logo": "URL logo email",
         "logoDescription": "Logo PNG, JPEG hoặc WebP tùy chọn hiển thị trên tên bảng điều khiển. Đường dẫn bắt đầu bằng / sẽ ghép với URL bảng điều khiển.",
+        "logoLight": "URL logo cho bảng màu sáng",
+        "logoLightDescription": "Dùng thay cho logo email khi email dùng bảng màu sáng. Để trống để dùng một logo cho mọi bảng màu.",
         "footer": "Ghi chú chân trang",
         "footerDescription": "Dòng ngắn tùy chọn hiển thị dưới thẻ email (tối đa {max} ký tự).",
         "adminHint": "Chỉnh nội dung, bản dịch hoặc HTML từng mẫu tại Quản trị → Cài đặt → Mẫu email. Mint không bao giờ ghi đè các mẫu đã chỉnh sửa thủ công trừ khi bạn chọn \"Dùng bố cục Mint\".",

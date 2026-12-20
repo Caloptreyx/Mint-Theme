@@ -533,6 +533,8 @@
       "layoutDescription": "Faites glisser pour réorganiser, déplacez une carte vers l'autre colonne ou masquez-la.",
       "homePhoneOrder": "Cartes en direct d'abord sur téléphone",
       "homePhoneOrderDescription": "Là où les deux colonnes s'empilent (téléphones et fenêtres étroites), affiche la console et l'utilisation juste après la bannière, puis les informations, le réseau, les statistiques supplémentaires, l'installation et les liens. Désactivé, les cartes gardent l'ordre ci-dessus, colonne de gauche d'abord.",
+      "homeHideRepeats": "Masquer les détails répétés",
+      "homeHideRepeatsDescription": "La carte d'en-tête affiche déjà le statut et l'adresse du serveur. Activé, Informations retire ses lignes d'adresse et de statut, et Réseau ses lignes d'adresse et de nœud (le nœud reste dans Informations). Les boutons d'alimentation n'apparaissent toujours qu'une fois : le bloc serveur de la barre latérale masque les siens tant que la carte d'en-tête les affiche.",
       "columnEmpty": "Aucune carte ici pour l'instant.",
       "moveColumn": "Déplacer vers l'autre colonne",
       "reorderCard": "Réorganiser {name}",
@@ -559,6 +561,8 @@
         "dim": "Atténuation",
         "logo": "URL du logo",
         "logoDescription": "Remplace le logo du panel sur ces pages. Laissez vide pour le conserver.",
+        "logoLight": "URL du logo en mode clair",
+        "logoLightDescription": "Affiché à la place du logo ci-dessus quand la page est claire, pour un logo lisible seulement sur fond sombre. Laissez vide pour utiliser un seul logo dans les deux modes.",
         "previewPages": "L'aperçu montre ces pages telles que les voient les visiteurs déconnectés. Son menu de pages passe de la page de connexion à celles d'inscription et de mot de passe oublié."
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "Barre flottante"
         }
       },
+      "logo": {
+        "height": "Hauteur du logo",
+        "heightDescription": "La hauteur du logo dans la barre latérale, dans la barre du haut (jusqu'à 64px) et dans le rail fin (jusqu'à 48px). Il garde ses proportions et ne dépasse jamais la largeur de la barre latérale. Taille du panel garde celle du panel : un logo bannière remplit la largeur de la barre latérale.",
+        "auto": "Taille du panel",
+        "lightNote": "L'icône et la bannière du panel pour le mode clair (Admin → Paramètres → Application) s'affichent dans la barre latérale et le menu mobile quand la page est claire."
+      },
       "mobileMenu": {
         "logoHeight": "Hauteur du logo dans le menu mobile",
-        "logoHeightDescription": "La hauteur du logo dans le menu qui glisse sur les téléphones et tablettes. Il garde ses proportions et ne dépasse jamais la largeur du menu. Taille du panel garde celle du panel : un logo bannière remplit la largeur du menu, ce qui peut laisser peu de place aux liens.",
+        "logoHeightDescription": "La hauteur du logo dans le menu qui glisse sur les téléphones et tablettes. Il garde ses proportions et ne dépasse jamais la largeur du menu. Comme sur ordinateur suit la hauteur du logo ci-dessus ; si elle est sur Taille du panel, un logo bannière remplit la largeur du menu, ce qui peut laisser peu de place aux liens.",
         "logoAuto": "Taille du panel",
+        "logoDesktop": "Comme sur ordinateur",
+        "header": "En-tête du menu mobile",
+        "headerDescription": "Fixe garde le logo, la recherche et le bloc serveur en place pendant que seuls les liens défilent. Défile avec les liens donne tout le menu aux liens : l'en-tête défile hors de vue, le compte reste en bas.",
+        "headers": {
+          "fixed": "Fixe",
+          "scroll": "Défile avec les liens"
+        },
         "width": "Largeur du menu mobile",
         "widthDescription": "La part de l'écran que couvre le menu mobile. Par défaut, celle du panel (tout l'écran) ; Large et Étroit laissent la page visible à côté, et toucher la page ferme le menu.",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "Image de marque et pied de page",
         "logo": "URL du logo e-mail",
         "logoDescription": "Logo PNG, JPEG ou WebP facultatif affiché au-dessus du nom du panneau. Les chemins commençant par / utilisent l'URL du panneau.",
+        "logoLight": "URL du logo pour palette claire",
+        "logoLightDescription": "Utilisé à la place du logo e-mail quand les e-mails utilisent une palette claire. Laissez vide pour utiliser un seul logo avec toutes les palettes.",
         "footer": "Note de pied de page",
         "footerDescription": "Courte ligne facultative affichée sous la carte d'e-mail (jusqu'à {max} caractères).",
         "adminHint": "Modifiez le texte, les traductions ou le HTML de chaque modèle dans Admin → Paramètres → Modèles d'e-mails. Mint n'écrase jamais les modèles modifiés à la main, sauf si vous choisissez « Utiliser la mise en page Mint ».",

@@ -61,8 +61,19 @@ export type MobileMenuWidth = (typeof MOBILE_MENU_WIDTHS)[number];
 /** The phone menu's spacing: 'compact' has shorter link rows and less padding around the header and the cards. */
 export const MOBILE_MENU_DENSITIES = ['default', 'compact'] as const;
 export type MobileMenuDensity = (typeof MOBILE_MENU_DENSITIES)[number];
-/** The logo's height in the phone menu in px; 0 keeps the panel's own size (a banner logo fills the menu's width). */
+/**
+ * The logo's height in the phone menu in px; 0 follows `logoHeight` (the desktop one), and with that at 0 too keeps
+ * the panel's own size (a banner logo fills the menu's width).
+ */
 export const MOBILE_LOGO_HEIGHT = { min: 0, max: 160, step: 4 } as const;
+/** The logo's height in the desktop sidebar and the bars across the content in px; 0 keeps the panel's own size. */
+export const LOGO_HEIGHT = { min: 0, max: 160, step: 4 } as const;
+/**
+ * The phone menu's header (logo, search, server block): 'fixed' is core's, staying put while the links scroll;
+ * 'scroll' lets it scroll away with the links (the footer with the account stays at the bottom).
+ */
+export const MOBILE_MENU_HEADERS = ['fixed', 'scroll'] as const;
+export type MobileMenuHeader = (typeof MOBILE_MENU_HEADERS)[number];
 /** Outbound emails: match the dark palette, the light palette, or custom email colours. */
 export const EMAIL_THEMES = ['dark', 'light', 'custom'] as const;
 export type EmailTheme = (typeof EMAIL_THEMES)[number];
@@ -269,10 +280,17 @@ export interface NebulaTheme {
   serverHome: boolean;
   layout: HomeCard[];
   homePhoneOrder: HomePhoneOrder;
+  /**
+   * Leaves out what Home's header card already shows: the address and status rows of Information, the address and
+   * node rows of Network (the node stays in Information).
+   */
+  homeHideRepeats: boolean;
   /** Auth pages only; '' keeps the normal background and the panel's own logo. */
   loginBackground: string;
   loginDim: number;
   loginLogo: string;
+  /** The auth pages' logo in light mode; '' uses `loginLogo` in both schemes. */
+  loginLogoLight: string;
   monoFont: MonoFont;
   /** Light mode only; '' derives them from the five main colours. */
   lightBackground: string;
@@ -361,10 +379,13 @@ export interface NebulaTheme {
   /** The browser bar colour (meta theme-color) at runtime; 'panel' keeps the panel's Metadata setting. */
   browserBarColor: BrowserBarColor;
   mobileNav: MobileNav;
-  /** The logo's height in the phone menu (px, aspect kept, never wider than the menu); 0 is the panel's own. */
+  /** The logo's height in the desktop sidebar, the bars across the content and the rail (px, aspect kept); 0 is the panel's own. */
+  logoHeight: number;
+  /** The logo's height in the phone menu (px, aspect kept, never wider than the menu); 0 follows `logoHeight`. */
   mobileLogoHeight: number;
   mobileMenuWidth: MobileMenuWidth;
   mobileMenuDensity: MobileMenuDensity;
+  mobileMenuHeader: MobileMenuHeader;
   /** Phones (touch, editor under 768px wide): Monaco gets phone settings and the file editor a key row. */
   mobileEditor: boolean;
   /** Calagopus 1.2.11+: lets users pick the panel's Pure Black dark variant in the sidebar theme menu. */
@@ -385,6 +406,8 @@ export interface NebulaTheme {
   emailAccentText: string;
   /** Optional logo image URL shown in the email header; '' shows the panel name alone. */
   emailLogo: string;
+  /** The email logo while the email palette is light; '' uses `emailLogo` with every palette. */
+  emailLogoLight: string;
   /** Optional plain-text line shown below the email card (max 200 chars). */
   emailFooter: string;
 }
@@ -427,9 +450,11 @@ export const DEFAULT_THEME: NebulaTheme = {
   serverHome: true,
   layout: DEFAULT_LAYOUT,
   homePhoneOrder: 'smart',
+  homeHideRepeats: false,
   loginBackground: '',
   loginDim: 75,
   loginLogo: '',
+  loginLogoLight: '',
   monoFont: 'panel',
   lightBackground: '',
   lightSurface: '',
@@ -484,9 +509,11 @@ export const DEFAULT_THEME: NebulaTheme = {
   favicon: '',
   browserBarColor: 'panel',
   mobileNav: 'drawer',
+  logoHeight: 0,
   mobileLogoHeight: 0,
   mobileMenuWidth: 'default',
   mobileMenuDensity: 'default',
+  mobileMenuHeader: 'fixed',
   mobileEditor: true,
   allowPureBlack: false,
   adminNavOrder: EMPTY_NAV_ORDER,
@@ -499,6 +526,7 @@ export const DEFAULT_THEME: NebulaTheme = {
   emailAccent: '',
   emailAccentText: '',
   emailLogo: '',
+  emailLogoLight: '',
   emailFooter: '',
 };
 

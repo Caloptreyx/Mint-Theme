@@ -1039,6 +1039,42 @@ html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) 
 display:none;
 }
 
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-rail-logo{
+width:min(40px,3rem);
+height:min(40px,3rem);
+}
+
+html:root .nebula-dock > a > div{
+height:min(40px,4rem);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img){
+height:auto;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img) > img{
+display:block;
+flex:none;
+height:40px;
+width:auto;
+max-width:100%;
+object-fit:contain;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img):has(> h1) > img{
+width:40px;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a:has(+ .nebula-scheme-toggle) > div.select-none{
+display:flex;
+align-items:center;
+min-height:2.75rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle{
+height:max(40px,2.75rem);
+}
+
 html:root .mantine-Tabs-list:has(> a > .mantine-Tabs-tab){
 gap:0.375rem;
 }
@@ -1442,6 +1478,37 @@ html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) 
 display:none;
 }
 
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img){
+height:auto;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img) > img{
+display:block;
+flex:none;
+height:72px;
+width:auto;
+max-width:100%;
+object-fit:contain;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img):has(> h1) > img{
+width:72px;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a:has(+ .nebula-scheme-toggle) > div.select-none{
+display:flex;
+align-items:center;
+min-height:2.75rem;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle{
+height:max(72px,2.75rem);
+}
+
+html:root .nebula-dock > a > div{
+height:min(72px,4rem);
+}
+
 html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img){
 height:auto;
 }
@@ -1471,6 +1538,23 @@ height:max(56px,2.75rem);
 
 html:root .mantine-Drawer-content:has(#sidebar-content){
 --drawer-size:min(17rem,75%);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content{
+overflow-y:auto;
+overscroll-behavior:contain;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto{
+flex:1 0 auto;
+overflow:visible;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:last-child:not(:first-child){
+position:sticky;
+bottom:0;
+z-index:1;
+background-color:var(--mantine-color-body);
 }
 
 html:root .mantine-Drawer-content:has(#sidebar-content){
@@ -1880,8 +1964,83 @@ border:0;
 visibility:hidden;
 }
 
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img){
+height:auto;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img) > img{
+display:block;
+flex:none;
+height:48px;
+width:auto;
+max-width:100%;
+object-fit:contain;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img):has(> h1) > img{
+width:48px;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child a:has(+ .nebula-scheme-toggle) > div.select-none{
+display:flex;
+align-items:center;
+min-height:2.75rem;
+}
+
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle{
+height:max(48px,2.75rem);
+}
+
+html:root .nebula-dock > a > div{
+height:min(48px,4rem);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img){
+height:auto;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img) > img{
+display:block;
+flex:none;
+height:48px;
+width:auto;
+max-width:100%;
+object-fit:contain;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img):has(> h1) > img{
+width:48px;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a:has(+ .nebula-scheme-toggle) > div.select-none{
+display:flex;
+align-items:center;
+min-height:2.75rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle{
+height:max(48px,2.75rem);
+}
+
 html:root .mantine-Drawer-content:has(#sidebar-content){
 --drawer-size:min(24rem,85%);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content{
+overflow-y:auto;
+overscroll-behavior:contain;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto{
+flex:1 0 auto;
+overflow:visible;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:last-child:not(:first-child){
+position:sticky;
+bottom:0;
+z-index:1;
+background-color:var(--mantine-color-body);
 }
 
 html:root[data-mantine-color-scheme="dark"] .mantine-Tabs-list:has(> a > .mantine-Tabs-tab){

@@ -533,6 +533,8 @@
       "layoutDescription": "拖曳以重新排序、將卡片移到另一欄，或將其隱藏。",
       "homePhoneOrder": "手機上即時卡片優先",
       "homePhoneOrderDescription": "當兩欄堆疊時（手機與窄視窗），在橫幅之後立即顯示主控台與用量，接著是資訊、網路、更多統計、已安裝與連結。關閉時，卡片保持上方順序，左欄優先。",
+      "homeHideRepeats": "隐藏重复信息",
+      "homeHideRepeatsDescription": "页头卡片已显示服务器的状态和地址。开启后，“信息”卡片不再显示地址和状态行，“网络”卡片不再显示地址和节点行（节点保留在“信息”中）。电源按钮始终只显示一次：页头卡片显示它们时，侧边栏的服务器区块会隐藏自己的按钮。",
       "columnEmpty": "這裡還沒有卡片。",
       "moveColumn": "移到另一欄",
       "reorderCard": "重新排序 {name}",
@@ -559,6 +561,8 @@
         "dim": "暗化",
         "logo": "標誌 URL",
         "logoDescription": "取代這些頁面上的面板標誌。留空則保留原標誌。",
+        "logoLight": "浅色模式 Logo URL",
+        "logoLightDescription": "页面为浅色时改为显示此 Logo，适用于只在深色背景上清晰的 Logo。留空则两种模式使用同一个 Logo。",
         "previewPages": "预览按未登录访客看到的样子显示这些页面。其页面菜单可在登录、注册和忘记密码页面之间切换。"
       },
       "authLayout": {
@@ -911,10 +915,23 @@
           "floatingBar": "懸浮列"
         }
       },
+      "logo": {
+        "height": "Logo 高度",
+        "heightDescription": "Logo 在侧边栏、顶部栏（最高 64px）和窄边栏（最高 48px）中的高度。保持原有比例，且不会宽于侧边栏。面板尺寸保持面板自身的尺寸：横幅 Logo 会占满侧边栏宽度。",
+        "auto": "面板尺寸",
+        "lightNote": "页面为浅色时，面板自带的浅色模式图标和横幅（管理 → 设置 → 应用）会显示在侧边栏和手机菜单中。"
+      },
       "mobileMenu": {
         "logoHeight": "手机菜单中的 Logo 高度",
-        "logoHeightDescription": "在手机和平板上滑出的菜单中 Logo 的高度。保持原有比例，且不会宽于菜单。面板尺寸保持面板自身的尺寸：横幅 Logo 会占满菜单宽度，可能使链接的空间变少。",
+        "logoHeightDescription": "在手机和平板上滑出的菜单中 Logo 的高度。保持原有比例，且不会宽于菜单。“与桌面端相同”沿用上方的 Logo 高度；若其为“面板尺寸”，横幅 Logo 会占满菜单宽度，可能使链接的空间变少。",
         "logoAuto": "面板尺寸",
+        "logoDesktop": "与桌面端相同",
+        "header": "手机菜单页头",
+        "headerDescription": "固定：Logo、搜索和服务器区块保持不动，只有链接滚动。随链接滚动：整个菜单都留给链接，页头随滚动移出，账户保留在底部。",
+        "headers": {
+          "fixed": "固定",
+          "scroll": "随链接滚动"
+        },
         "width": "手机菜单宽度",
         "widthDescription": "手机菜单覆盖屏幕的比例。默认为面板自身的宽度（整个屏幕）；宽和窄会在旁边保留页面可见，点击页面即可关闭菜单。",
         "widths": {
@@ -970,6 +987,8 @@
         "brandingTitle": "品牌与页脚",
         "logo": "邮件 Logo URL",
         "logoDescription": "显示在面板名称上方的可选 PNG、JPEG 或 WebP Logo。以 / 开头的相对路径会自动拼接面板 URL。",
+        "logoLight": "浅色配色邮件 Logo URL",
+        "logoLightDescription": "邮件使用浅色配色时改用此 Logo。留空则所有配色使用同一个 Logo。",
         "footer": "页脚备注",
         "footerDescription": "显示在邮件卡片下方的可选简短说明（最多 {max} 个字符）。",
         "adminHint": "可在管理 → 设置 → 邮件模板中修改文案、翻译或单个模板 HTML。除非你选择“使用 Mint 布局”，Mint 不会覆盖手动编辑过的模板。",
