@@ -163,6 +163,10 @@
       "navigation": "Huvudmeny",
       "more": "Mer"
     },
+    "sidebarFold": {
+      "fold": "Fäll ihop sidofältet",
+      "unfold": "Fäll ut sidofältet"
+    },
     "menuSupport": {
       "label": "Support"
     },
@@ -254,6 +258,11 @@
           "background": "Sidbakgrund",
           "accent": "Accent"
         },
+        "sync": "Spara den även i panelens inställningar",
+        "syncDescription": "Skriver den här färgen till panelens Metadata-inställningar när temat sparas: som temafärg och, på paneler som har en, som bakgrundsfärg för den installerade appen. Sidor laddas då i den, och länkförhandsvisningar och den installerade appen matchar. Panelen sparar en färg för alla färgscheman, så det är den mörka; besökare i ljust läge och Pure Black byter fortfarande när sidan laddas. Stängs detta av kommer panelens egna färger tillbaka.",
+        "syncNoPermission": "Att slå på eller av detta ändrar panelens Metadata-inställningar, så det kräver adminbehörigheten settings.update.",
+        "syncPanel": "Inget skrivs medan Panelinställning är vald; att spara återställer panelens egna färger.",
+        "syncHeld": "Någon ändrade temafärgen i Metadata-inställningarna efter att Mint skrev den. Deras färg ligger kvar tills temat sparas igen.",
         "linkPreview": "Länkförhandsvisning",
         "linkPreviewDescription": "Hur chattappar och sociala sajter visar en länk till panelen. De läser panelens Metadata-inställningar (namn, beskrivning, bild, temafärg), aldrig temat, så redigera dem där.",
         "editMetadata": "Redigera i Metadata-inställningar",
@@ -264,6 +273,7 @@
         "noImage": "Ingen bild",
         "from": "Från {host}",
         "colorsHint": "Inbäddningens kant är panelens temafärg. För att matcha Mint, kopiera en färg nedan till Metadata-inställningarna.",
+        "colorsHintSynced": "Inbäddningens kant är Mints färg, sparad i panelens Metadata-inställningar. Panelens egen temafärg nedan kommer tillbaka när sparandet där stängs av.",
         "panelColor": "Panelens temafärg",
         "mintAccent": "Mint-accent",
         "mintBackground": "Mint-bakgrund",
@@ -273,7 +283,9 @@
         "appDescription": "Panelen kan installeras som en app. Namn, ikon och startskärm kommer från panelens Metadata-inställningar; webbläsarfältets färg ovan färgar även appens fält.",
         "appOff": "Att installera panelen som app är avstängt i panelens Metadata-inställningar.",
         "splashColor": "Startskärmsfärg",
-        "splashHint": "Startskärmen visas medan appen öppnas. Dess färg är panelens PWA-bakgrundsfärg; ställ in den på Mints bakgrund för att matcha."
+        "panelSplashColor": "Panelens startskärmsfärg",
+        "splashHint": "Startskärmen visas medan appen öppnas. Dess färg är panelens PWA-bakgrundsfärg; ställ in den på Mints bakgrund för att matcha.",
+        "splashHintSynced": "Startskärmen visas medan appen öppnas. Mint sparar dess bakgrund som panelens PWA-bakgrundsfärg; panelens egen kommer tillbaka när sparandet där stängs av."
       },
       "close": "Stäng redigeraren",
       "support": "Support och önskemål om funktioner på Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Förinställningar",
         "presetsDescription": "Utgå från ett färdigt utseende, spara dina egna och välj vilka användarna kan välja mellan.",
+        "schedules": "Schemalagda teman",
+        "schedulesDescription": "Byt till en förinställning eller ett sparat tema under en period, som en högtid, och tillbaka efteråt; en gång eller varje år.",
         "colours": "Färger",
         "coloursDescription": "Allt annat blandas fram från dessa fem.",
         "style": "Typografi & form",
@@ -392,6 +406,8 @@
         "backgroundDescription": "En bild bakom hela panelen, nedtonad med sidans färg, samt ikonen för webbläsarfliken.",
         "sharing": "Webbläsare och delning",
         "sharingDescription": "Webbläsarfältets färg, och hur länkar till panelen och den installerade appen ser ut. Deras texter och bilder är panelens Metadata-inställningar.",
+        "layouts": "Layoutförinställningar",
+        "layoutsDescription": "Ställ in menyn, telefonnavigeringen, avstånden och serversidorna med ett klick, och låt användare välja sin egen layout.",
         "sidebar": "Sidofält & docka",
         "sidebarDescription": "Var menyn sitter på datorn, var logotyp och sökning placeras och hur mobiler navigerar.",
         "menu": "Menystil & sökning",
@@ -643,6 +659,12 @@
           "medium": "Mellan",
           "wide": "Bred"
         },
+        "density": "Täthet",
+        "densityDescription": "Kompakt får plats med mer på datorskärmar: 30px knappar, fält och menylänkar i stället för 36px, lägre tabellrader och mindre utfyllnad i kort och runt sidor. Text behåller sin storlek, pekskärmar behåller sina 44px-mål och telefoner förblir som de är (telefonmenyn har egna avstånd under Sidofält & docka).",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        },
         "tabStyle": "Sidflikar",
         "tabStyleDescription": "Raderna med flikar på adminsidor, serverinställningar och andra sidor med undersidor.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Kort"
         }
       },
+      "layoutPresets": {
+        "label": "Layoutförinställningar",
+        "description": "Var och en ställer in menylayout, docka, hopfällning av sidofältet, toppfält, telefonnavigering, sök, menyavsnitt, täthet, Hem och konsolsidan. Den ändrar bara utkastet; färger och typsnitt behålls.",
+        "names": {
+          "classic": "Klassiskt sidofält",
+          "topBar": "Toppfält",
+          "consoleFirst": "Konsolen först",
+          "compactAdmin": "Kompakt admin",
+          "rail": "Skena & docka"
+        },
+        "details": {
+          "classic": "Sidofältet, Hem och konsolen som Mint ställer in dem.",
+          "topBar": "Logotypen och sök längs toppen med menyn som flikar under dem, ett bottenfält på telefoner.",
+          "consoleFirst": "Ingen Hem-sida: servrar öppnas i konsolen med sin statistik och sina diagram.",
+          "compactAdmin": "Kompakta avstånd, ett sidofält som fälls ihop till ikoner och en terminal i full höjd.",
+          "rail": "En ikonskena, logotypen och sök längs toppen, diagram bredvid konsolen."
+        },
+        "usersTitle": "Användare",
+        "userNavigation": "Användare kan välja sin navigeringslayout",
+        "userNavigationDescription": "Deras kontosida erbjuder de här förinställningarnas navigering: menylayout, docka, hopfällning, toppfält, telefonnavigering, sök och menyavsnitt. Utseendet och serversidorna förblir panelens.",
+        "userDensity": "Användare kan välja sin täthet",
+        "userDensityDescription": "Deras kontosida erbjuder standard eller kompakta avstånd."
+      },
       "navLayout": {
         "layout": "Layout för instrumentpanelen",
         "layoutDescription": "Hur menyn placeras bredvid sidorna på datorn. Smal är en fast ikonlist som visar länkarnas namn vid hovring. Mobiler använder mobilnavigeringen nedan.",
@@ -903,6 +948,23 @@
           "sidebar": "Sidopanel",
           "header": "Sidhuvud",
           "top": "Topp"
+        },
+        "collapse": "Hopfällning av sidofältet",
+        "collapseDescription": "Fäller ihop datorns sidofält till den smala ikonskenan. Hopfällningsknapp lägger till en knapp längst ned i sidofältet; varje webbläsare minns sitt val. Vid hovring håller det hopfällt och öppnar det över sidan medan pekaren eller tangentbordet är i det. Telefoner visar alltid hela menyn.",
+        "collapseUnavailable": "Endast layouterna Standard och Flytande kan fällas ihop.",
+        "collapses": {
+          "off": "Av",
+          "toggle": "Hopfällningsknapp",
+          "hover": "Vid hovring"
+        },
+        "topBar": "Toppfältets stil",
+        "topBarDescription": "Hur den horisontella layoutens fält ser ut. Staplad placerar logotyp, sök och konto ovanför menyn, En rad lägger allt på en enda rad, Flytande är ett indraget kort med menyn i mitten, Flikar stryker under den aktuella sidan.",
+        "topBarUnavailable": "Endast den horisontella layouten har ett toppfält.",
+        "topBarStyles": {
+          "stacked": "Staplad",
+          "row": "En rad",
+          "floating": "Flytande",
+          "tabs": "Flikar"
         },
         "mockConsole": "Konsol"
       },
@@ -1068,7 +1130,69 @@
         "label": "Ditt tema",
         "description": "Hur panelen ser ut för dig. Bara du ser det, på alla enheter du loggar in på.",
         "default": "Panelens standard"
+      },
+      "layoutChoice": {
+        "title": "Layout",
+        "navigation": "Navigering",
+        "navigationDescription": "Var menyn och sök sitter, och hur telefoner navigerar.",
+        "density": "Täthet",
+        "densityDescription": "Kompakt får plats med mer på skärmen.",
+        "default": "Panelens standard",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        }
       }
+    },
+    "schedule": {
+      "description": "Ett schemalagt temas utseende (färger, typsnitt, stilar) läggs över det sparade temat under dess datum, för alla besökare och även på inloggningssidan; innehåll och layout förblir det sparade temats. Serverns klocka avgör. När två överlappar visas det som startade senast. Användarnas egna val går fortfarande före.",
+      "add": "Lägg till schema",
+      "addTitle": "Schemalägg ett tema",
+      "editTitle": "Redigera schema",
+      "empty": "Inga schemalagda teman än.",
+      "limit": "Högst {max} schemalagda teman; ta bort ett för att lägga till ett annat.",
+      "source": "Tema",
+      "sourceDescription": "En förinställning eller ett sparat tema. Utseendet kopieras nu; senare ändringar i en av dina förinställningar kan hämtas från schemats meny.",
+      "sourceKeep": "Behåll: {name}",
+      "sourceGroups": {
+        "builtin": "Inbyggda förinställningar",
+        "custom": "Dina förinställningar",
+        "history": "Sparade teman"
+      },
+      "sourceBuiltin": "Inbyggd förinställning: {name}",
+      "sourceCustom": "Din förinställning: {name}",
+      "sourceDeleted": "Från en förinställning som har tagits bort",
+      "sourceHistory": "Sparat tema från {time}",
+      "sourceHistoryUnknown": "Ett sparat tema",
+      "sourceChanged": "Förinställningen har ändrats sedan dess. Använd Uppdatera från förinställning för att visa det nya utseendet.",
+      "name": "Namn",
+      "start": "Börjar",
+      "end": "Slutar",
+      "timeZone": "Tidszon",
+      "timeZoneDescription": "Start och slut läses i den här tidszonen, oavsett serverns eller en besökares.",
+      "yearly": "Varje år",
+      "yearlyDescription": "Upprepas på dessa datum varje år; åren ignoreras. Ett slut före starten löper över nyår.",
+      "problem": {
+        "time": "Ange datum och tid.",
+        "order": "Slutet måste komma efter starten.",
+        "offset": "Välj en tidszon."
+      },
+      "range": "{start} till {end} ({zone})",
+      "activeNow": "Visas nu",
+      "showingUntil": "Visas till {until}",
+      "ended": "Avslutat",
+      "enabledFor": "Schemalägg {name}",
+      "actionsFor": "Åtgärder för {name}",
+      "edit": "Redigera",
+      "refresh": "Uppdatera från förinställning",
+      "refreshed": "Schemat uppdaterades från sin förinställning.",
+      "delete": "Ta bort",
+      "deleteTitle": "Ta bort schema",
+      "deleteConfirm": "Ta bort {name}? Om det visas nu kommer det sparade temat tillbaka.",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "saved": "Schemat sparades.",
+      "editorNotice": "{name} är schemalagt till {until}: besökare ser dess utseende över det sparade temat. Redigeraren och dess förhandsvisning visar det sparade temat."
     },
     "share": {
       "copyCode": "Kopiera delningskod",

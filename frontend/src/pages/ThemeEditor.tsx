@@ -866,9 +866,11 @@ export default function ThemeEditor() {
             </div>
           )}
           {!canSaveTheme && (
-            <Text size='xs' c='dimmed' className='px-5 pt-3'>
-              {t('editor.noPermission', {})}
-            </Text>
+            <div className='px-5 pt-3'>
+              <Text size='xs' c='dimmed'>
+                {t('editor.noPermission', {})}
+              </Text>
+            </div>
           )}
           <ScheduleNotice />
 

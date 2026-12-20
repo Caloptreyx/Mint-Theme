@@ -97,7 +97,9 @@ export const LAYOUT_PRESETS: readonly LayoutPreset[] = [
     sidebarLayout: 'horizontal',
     dockPosition: 'sidebar',
     sidebarCollapse: 'off',
-    topBarStyle: 'row',
+    // tabs keep every link of a server page in view at 1440px; 'row' shares its one row with the dock and moves most
+    // of them into More there
+    topBarStyle: 'tabs',
     mobileNav: 'bottomBar',
     searchComponent: 'searchBar',
     sidebarGroups: true,

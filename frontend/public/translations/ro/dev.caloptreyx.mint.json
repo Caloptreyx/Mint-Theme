@@ -163,6 +163,10 @@
       "navigation": "Meniu principal",
       "more": "Mai mult"
     },
+    "sidebarFold": {
+      "fold": "Restrânge bara laterală",
+      "unfold": "Extinde bara laterală"
+    },
     "menuSupport": {
       "label": "Asistență"
     },
@@ -254,6 +258,11 @@
           "background": "Fundalul paginii",
           "accent": "Accent"
         },
+        "sync": "Salvează-o și în setările panoului",
+        "syncDescription": "Scrie această culoare în setările Metadate ale panoului când tema este salvată: ca culoare a temei și, pe panourile care o au, ca culoare de fundal a aplicației instalate. Paginile se încarcă atunci direct în ea, iar previzualizările linkurilor și aplicația instalată se potrivesc. Panoul păstrează o singură culoare pentru toate schemele, deci este cea întunecată; vizitatorii în modul luminos și Pure Black tot comută la încărcarea paginii. Dezactivarea aduce înapoi culorile proprii ale panoului.",
+        "syncNoPermission": "Activarea sau dezactivarea modifică setările Metadate ale panoului, deci necesită permisiunea de administrator settings.update.",
+        "syncPanel": "Nu se scrie nimic cât timp este aleasă Setarea panoului; salvarea aduce înapoi culorile proprii ale panoului.",
+        "syncHeld": "Cineva a schimbat culoarea temei în setările Metadate după ce Mint a scris-o. Culoarea sa rămâne până când tema este salvată din nou.",
         "linkPreview": "Previzualizare link",
         "linkPreviewDescription": "Cum afișează aplicațiile de chat și rețelele sociale un link către panou. Ele citesc setările Metadate ale panoului (nume, descriere, imagine, culoarea temei), niciodată tema, așa că editează-le acolo.",
         "editMetadata": "Editează în setările Metadate",
@@ -264,6 +273,7 @@
         "noImage": "Nicio imagine",
         "from": "De la {host}",
         "colorsHint": "Marginea previzualizării este culoarea temei panoului. Pentru a se potrivi cu Mint, copiază o culoare de mai jos în setările Metadate.",
+        "colorsHintSynced": "Marginea încorporării este culoarea lui Mint, salvată în setările Metadate ale panoului. Culoarea temei proprie panoului, mai jos, revine când salvarea acolo este dezactivată.",
         "panelColor": "Culoarea temei panoului",
         "mintAccent": "Accent Mint",
         "mintBackground": "Fundal Mint",
@@ -273,7 +283,9 @@
         "appDescription": "Panoul poate fi instalat ca aplicație. Numele, pictograma și ecranul de pornire vin din setările Metadate ale panoului; culoarea barei browserului de mai sus colorează și bara aplicației.",
         "appOff": "Instalarea panoului ca aplicație este dezactivată în setările Metadate ale panoului.",
         "splashColor": "Culoarea ecranului de pornire",
-        "splashHint": "Ecranul de pornire apare cât timp se deschide aplicația. Culoarea sa este culoarea de fundal PWA a panoului; setează-o la fundalul Mint pentru a se potrivi."
+        "panelSplashColor": "Culoarea ecranului de pornire al panoului",
+        "splashHint": "Ecranul de pornire apare cât timp se deschide aplicația. Culoarea sa este culoarea de fundal PWA a panoului; setează-o la fundalul Mint pentru a se potrivi.",
+        "splashHintSynced": "Ecranul de pornire apare cât timp aplicația se deschide. Mint salvează fundalul său ca culoare de fundal PWA a panoului; cea proprie panoului revine când salvarea acolo este dezactivată."
       },
       "close": "Închide editorul",
       "support": "Asistență și cereri de funcții pe Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Presetări",
         "presetsDescription": "Pornește de la un aspect gata făcut, salvează-le pe ale tale și alege pe care le pot selecta utilizatorii.",
+        "schedules": "Teme programate",
+        "schedulesDescription": "Treci la o presetare sau la o temă salvată pentru un interval de date, cum ar fi o sărbătoare, și înapoi după aceea; o dată sau în fiecare an.",
         "colours": "Culori",
         "coloursDescription": "Toate celelalte culori sunt amestecate din aceste cinci.",
         "style": "Tipografie și formă",
@@ -392,6 +406,8 @@
         "backgroundDescription": "O imagine în spatele întregului panou, estompată cu culoarea paginii, și pictograma filei browserului.",
         "sharing": "Browser și partajare",
         "sharingDescription": "Culoarea barei browserului și cum arată linkurile către panou și aplicația instalată. Textele și imaginile lor sunt setările Metadate ale panoului.",
+        "layouts": "Presetări de aspect",
+        "layoutsDescription": "Setează meniul, navigarea pe telefon, spațierea și paginile serverului dintr-un clic și lasă utilizatorii să-și aleagă propriul aspect.",
         "sidebar": "Bară laterală și dock",
         "sidebarDescription": "Unde stă meniul pe desktop, unde sunt logo-ul și căutarea și cum se navighează pe telefoane.",
         "menu": "Stil meniu și căutare",
@@ -643,6 +659,12 @@
           "medium": "Medie",
           "wide": "Lată"
         },
+        "density": "Densitate",
+        "densityDescription": "Compact încape mai mult pe ecranele desktop: butoane, câmpuri și linkuri de meniu de 30px în loc de 36px, rânduri de tabel mai scunde și mai puțin spațiu în carduri și în jurul paginilor. Textul își păstrează dimensiunea, ecranele tactile își păstrează țintele de 44px, iar telefoanele rămân la fel (meniul de telefon are propria spațiere la Bară laterală și dock).",
+        "densities": {
+          "default": "Implicit",
+          "compact": "Compact"
+        },
         "tabStyle": "File de pagină",
         "tabStyleDescription": "Rândurile de file din paginile de administrare, setările serverului și alte pagini cu subpagini.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Carduri"
         }
       },
+      "layoutPresets": {
+        "label": "Presetări de aspect",
+        "description": "Fiecare setează aspectul meniului, dock-ul, restrângerea barei laterale, bara de sus, navigarea pe telefon, căutarea, secțiunile meniului, densitatea, Acasă și pagina consolei. Modifică doar ciorna; culorile și fonturile rămân.",
+        "names": {
+          "classic": "Bară laterală clasică",
+          "topBar": "Bară de sus",
+          "consoleFirst": "Consola întâi",
+          "compactAdmin": "Admin compact",
+          "rail": "Șină și dock"
+        },
+        "details": {
+          "classic": "Bara laterală, Acasă și consola așa cum le configurează Mint.",
+          "topBar": "Logo-ul și căutarea sus, cu meniul ca file sub ele, o bară jos pe telefoane.",
+          "consoleFirst": "Fără pagina Acasă: serverele se deschid în consolă cu statisticile și graficele lor.",
+          "compactAdmin": "Spațiere compactă, o bară laterală care se restrânge la pictograme și un terminal pe toată înălțimea.",
+          "rail": "O șină de pictograme, logo-ul și căutarea sus, grafice lângă consolă."
+        },
+        "usersTitle": "Utilizatori",
+        "userNavigation": "Utilizatorii își pot alege aspectul navigării",
+        "userNavigationDescription": "Pagina contului lor oferă navigarea acestor presetări: aspectul meniului, dock-ul, restrângerea, bara de sus, navigarea pe telefon, căutarea și secțiunile meniului. Aspectul vizual și paginile serverului rămân ale panoului.",
+        "userDensity": "Utilizatorii își pot alege densitatea",
+        "userDensityDescription": "Pagina contului lor oferă spațiere implicită sau compactă."
+      },
       "navLayout": {
         "layout": "Aranjament tablou de bord",
         "layoutDescription": "Cum stă meniul lângă pagini pe desktop. Îngust este o bară fixă de pictograme care își afișează numele linkurilor la trecerea cursorului. Telefoanele folosesc navigarea pe telefon de mai jos.",
@@ -903,6 +948,23 @@
           "sidebar": "Bară laterală",
           "header": "Antet",
           "top": "Sus"
+        },
+        "collapse": "Restrângerea barei laterale",
+        "collapseDescription": "Restrânge bara laterală de pe desktop la șina îngustă de pictograme. Butonul de restrângere adaugă un buton la baza barei laterale; fiecare browser își amintește alegerea. La trecerea cursorului o ține restrânsă și o deschide peste pagină cât timp cursorul sau tastatura sunt în ea. Telefoanele arată mereu meniul complet.",
+        "collapseUnavailable": "Doar aspectele Implicit și Flotant se restrâng.",
+        "collapses": {
+          "off": "Dezactivat",
+          "toggle": "Buton de restrângere",
+          "hover": "La trecerea cursorului"
+        },
+        "topBar": "Stilul barei de sus",
+        "topBarDescription": "Cum arată bara aspectului orizontal. Suprapusă pune logo-ul, căutarea și contul deasupra meniului, Un rând pune totul pe un singur rând, Flotantă este un card retras cu meniul în mijloc, File subliniază pagina curentă.",
+        "topBarUnavailable": "Doar aspectul orizontal are bară de sus.",
+        "topBarStyles": {
+          "stacked": "Suprapusă",
+          "row": "Un rând",
+          "floating": "Flotantă",
+          "tabs": "File"
         },
         "mockConsole": "Consolă"
       },
@@ -1068,7 +1130,69 @@
         "label": "Tema ta",
         "description": "Cum arată panoul pentru tine. Doar tu o vezi, pe fiecare dispozitiv pe care te autentifici.",
         "default": "Implicitul panoului"
+      },
+      "layoutChoice": {
+        "title": "Aspect",
+        "navigation": "Navigare",
+        "navigationDescription": "Unde stau meniul și căutarea și cum se navighează pe telefoane.",
+        "density": "Densitate",
+        "densityDescription": "Compact încape mai mult pe ecran.",
+        "default": "Implicitul panoului",
+        "densities": {
+          "default": "Implicit",
+          "compact": "Compact"
+        }
       }
+    },
+    "schedule": {
+      "description": "Aspectul unei teme programate (culori, fonturi, stiluri) este pus peste tema salvată în datele sale, pentru toți vizitatorii și și pe pagina de autentificare; conținutul și aspectul paginilor rămân ale temei salvate. Decide ceasul serverului. Când două se suprapun, se afișează cea care a început ultima. Alegerile proprii ale utilizatorilor au în continuare prioritate.",
+      "add": "Adaugă programare",
+      "addTitle": "Programează o temă",
+      "editTitle": "Editează programarea",
+      "empty": "Nicio temă programată încă.",
+      "limit": "Cel mult {max} teme programate; șterge una pentru a adăuga alta.",
+      "source": "Temă",
+      "sourceDescription": "O presetare sau o temă salvată. Aspectul ei este copiat acum; modificările ulterioare ale unei presetări proprii pot fi preluate din meniul programării.",
+      "sourceKeep": "Păstrează: {name}",
+      "sourceGroups": {
+        "builtin": "Presetări integrate",
+        "custom": "Presetările tale",
+        "history": "Teme salvate"
+      },
+      "sourceBuiltin": "Presetare integrată: {name}",
+      "sourceCustom": "Presetarea ta: {name}",
+      "sourceDeleted": "Dintr-o presetare care a fost ștearsă",
+      "sourceHistory": "Temă salvată din {time}",
+      "sourceHistoryUnknown": "O temă salvată",
+      "sourceChanged": "Presetarea s-a schimbat între timp. Folosește Actualizează din presetare pentru a afișa noul aspect.",
+      "name": "Nume",
+      "start": "Începe",
+      "end": "Se termină",
+      "timeZone": "Fus orar",
+      "timeZoneDescription": "Începutul și sfârșitul sunt citite în acest fus orar, indiferent de cel al serverului sau al unui vizitator.",
+      "yearly": "În fiecare an",
+      "yearlyDescription": "Se repetă la aceste date în fiecare an; anii sunt ignorați. Un sfârșit înaintea începutului trece peste Anul Nou.",
+      "problem": {
+        "time": "Introdu o dată și o oră.",
+        "order": "Sfârșitul trebuie să fie după început.",
+        "offset": "Alege un fus orar."
+      },
+      "range": "{start} – {end} ({zone})",
+      "activeNow": "Afișată acum",
+      "showingUntil": "Afișată până la {until}",
+      "ended": "Încheiată",
+      "enabledFor": "Programează {name}",
+      "actionsFor": "Acțiuni pentru {name}",
+      "edit": "Editează",
+      "refresh": "Actualizează din presetare",
+      "refreshed": "Programare actualizată din presetarea ei.",
+      "delete": "Șterge",
+      "deleteTitle": "Șterge programarea",
+      "deleteConfirm": "Ștergi {name}? Dacă este afișată acum, tema salvată revine.",
+      "save": "Salvează",
+      "cancel": "Anulează",
+      "saved": "Programare salvată.",
+      "editorNotice": "{name} este programată până la {until}: vizitatorii văd aspectul ei peste tema salvată. Editorul și previzualizarea sa arată tema salvată."
     },
     "share": {
       "copyCode": "Copiază codul de partajare",

@@ -55,6 +55,8 @@ let activeSchedule: Omit<ActiveSchedule, 'theme'> | null = null;
 /** Open tabs re-check the schedule this often while shown, and on coming back after at least `RECHECK_MIN_MS`. */
 const RECHECK_MS = 15 * 60_000;
 const RECHECK_MIN_MS = 60_000;
+/** How soon to ask again when the server still shows a run this browser's (fast) clock says has ended. */
+const SCHEDULE_RETRY_MS = 15_000;
 let checkedAt = 0;
 /** The run end a timer waits for, so one end is only fetched once even when this browser's clock runs ahead. */
 let timedUntil = 0;
@@ -80,6 +82,20 @@ export const savedTheme = () => saved;
 
 /** The site theme as this browser shows it: the applied local theme, else the saved one with the active schedule. */
 export const siteTheme = () => local ?? scheduledSite(saved, scheduledLook);
+
+// siteTheme() builds a new object while a schedule shows, so the hook's snapshot is kept until one of its parts moves
+let siteParts: [NebulaTheme | null, NebulaTheme, Partial<NebulaTheme> | null] | null = null;
+let siteSnapshot: NebulaTheme = saved;
+function siteThemeSnapshot(): NebulaTheme {
+  if (!siteParts || siteParts[0] !== local || siteParts[1] !== saved || siteParts[2] !== scheduledLook) {
+    siteParts = [local, saved, scheduledLook];
+    siteSnapshot = siteTheme();
+  }
+  return siteSnapshot;
+}
+
+/** siteTheme(), re-rendering when the saved theme, this browser's local one or the schedule showing changes. */
+export const useSiteTheme = () => useSyncExternalStore(subscribeTheme, siteThemeSnapshot);
 
 /** The scheduled theme showing now, as the last loadTheme() heard; re-renders when it changes. */
 export const useActiveSchedule = () => useSyncExternalStore(subscribeTheme, () => activeSchedule);
@@ -206,9 +222,14 @@ function setSchedule(next: ActiveSchedule | null) {
     notify();
   }
   const wait = next ? next.until - Date.now() : Infinity;
-  if (next && wait < RECHECK_MS && next.until !== timedUntil) {
+  if (!next || wait >= RECHECK_MS) return;
+  if (next.until !== timedUntil) {
     timedUntil = next.until;
     window.setTimeout(() => void loadTheme(), Math.max(0, wait) + 1000);
+  } else if (wait <= 0) {
+    // the run already ended by this browser's clock, but the server still shows it: the browser's clock runs fast,
+    // so ask again shortly rather than at the next periodic check
+    window.setTimeout(() => void loadTheme(), SCHEDULE_RETRY_MS);
   }
 }
 

@@ -163,6 +163,10 @@
       "navigation": "Menú principal",
       "more": "Más"
     },
+    "sidebarFold": {
+      "fold": "Contraer barra lateral",
+      "unfold": "Expandir barra lateral"
+    },
     "menuSupport": {
       "label": "Soporte"
     },
@@ -254,6 +258,11 @@
           "background": "Fondo de página",
           "accent": "Acento"
         },
+        "sync": "Guardarlo también en los ajustes del panel",
+        "syncDescription": "Escribe este color en los ajustes de Metadatos del panel al guardar el tema: como su color del tema y, en los paneles que lo tienen, como color de fondo de la app instalada. Así las páginas cargan ya con él, y las vistas previas de enlaces y la app instalada coinciden. El panel guarda un solo color para todos los esquemas, así que es el oscuro; los visitantes en modo claro y Pure Black siguen cambiando al cargar la página. Desactivarlo restaura los colores propios del panel.",
+        "syncNoPermission": "Activarlo o desactivarlo cambia los ajustes de Metadatos del panel, así que requiere el permiso de administrador settings.update.",
+        "syncPanel": "No se escribe nada mientras esté elegido Ajuste del panel; al guardar se restauran los colores propios del panel.",
+        "syncHeld": "Alguien cambió el color del tema en los ajustes de Metadatos después de que Mint lo escribiera. Su color se mantiene hasta que el tema se vuelva a guardar.",
         "linkPreview": "Vista previa del enlace",
         "linkPreviewDescription": "Cómo muestran las apps de chat y las redes sociales un enlace al panel. Leen los ajustes de Metadatos del panel (nombre, descripción, imagen, color del tema), nunca el tema, así que edítalos allí.",
         "editMetadata": "Editar en ajustes de Metadatos",
@@ -264,6 +273,7 @@
         "noImage": "Sin imagen",
         "from": "De {host}",
         "colorsHint": "El borde de la incrustación es el color del tema del panel. Para que combine con Mint, copia un color de abajo en los ajustes de Metadatos.",
+        "colorsHintSynced": "El borde de la inserción es el color de Mint, guardado en los ajustes de Metadatos del panel. El color del tema propio del panel, abajo, vuelve cuando se desactiva guardarlo allí.",
         "panelColor": "Color del tema del panel",
         "mintAccent": "Acento de Mint",
         "mintBackground": "Fondo de Mint",
@@ -273,7 +283,9 @@
         "appDescription": "El panel se puede instalar como app. Su nombre, icono y pantalla de bienvenida vienen de los ajustes de Metadatos del panel; el color de la barra del navegador de arriba también colorea la barra de la app.",
         "appOff": "La instalación del panel como app está desactivada en los ajustes de Metadatos del panel.",
         "splashColor": "Color de la pantalla de bienvenida",
-        "splashHint": "La pantalla de bienvenida se muestra mientras se abre la app. Su color es el color de fondo PWA del panel; ajústalo al fondo de Mint para que combine."
+        "panelSplashColor": "Color de la pantalla de inicio del panel",
+        "splashHint": "La pantalla de bienvenida se muestra mientras se abre la app. Su color es el color de fondo PWA del panel; ajústalo al fondo de Mint para que combine.",
+        "splashHintSynced": "La pantalla de inicio se muestra mientras la app se abre. Mint guarda su fondo como color de fondo PWA del panel; el propio del panel vuelve cuando se desactiva guardarlo allí."
       },
       "close": "Cerrar editor",
       "support": "Soporte y solicitudes de funciones en Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Preajustes",
         "presetsDescription": "Parte de un aspecto ya preparado, guarda los tuyos y elige cuáles pueden escoger los usuarios.",
+        "schedules": "Temas programados",
+        "schedulesDescription": "Cambia a un preajuste o a un tema guardado durante un rango de fechas, como unas fiestas, y vuelve después; una vez o cada año.",
         "colours": "Colores",
         "coloursDescription": "Todo lo demás se mezcla a partir de estos cinco.",
         "style": "Tipografía y forma",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Una imagen detrás de todo el panel, atenuada con el color de la página, y el icono de la pestaña del navegador.",
         "sharing": "Navegador y compartir",
         "sharingDescription": "El color de la barra del navegador y cómo se ven los enlaces al panel y la app instalada. Sus textos e imágenes son los ajustes de Metadatos del panel.",
+        "layouts": "Preajustes de diseño",
+        "layoutsDescription": "Configura el menú, la navegación en el teléfono, el espaciado y las páginas del servidor con un clic, y deja que los usuarios elijan su propio diseño.",
         "sidebar": "Barra lateral y dock",
         "sidebarDescription": "Dónde se sitúa el menú en escritorio, dónde van su logo y búsqueda, y cómo se navega en móviles.",
         "menu": "Estilo de menú y búsqueda",
@@ -643,6 +659,12 @@
           "medium": "Medio",
           "wide": "Ancho"
         },
+        "density": "Densidad",
+        "densityDescription": "Compacto muestra más en pantallas de escritorio: botones, campos y enlaces del menú de 30px en lugar de 36px, filas de tabla más bajas y menos relleno en tarjetas y alrededor de las páginas. El texto conserva su tamaño, las pantallas táctiles mantienen sus objetivos de 44px y los teléfonos quedan igual (el menú del teléfono tiene su propio espaciado en Barra lateral y dock).",
+        "densities": {
+          "default": "Predeterminado",
+          "compact": "Compacto"
+        },
         "tabStyle": "Pestañas de página",
         "tabStyleDescription": "Las filas de pestañas en las páginas de administración, los ajustes del servidor y otras páginas con subpáginas.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Tarjetas"
         }
       },
+      "layoutPresets": {
+        "label": "Preajustes de diseño",
+        "description": "Cada uno configura el diseño del menú, el dock, el plegado de la barra lateral, la barra superior, la navegación en el teléfono, la búsqueda, las secciones del menú, la densidad, Inicio y la página de consola. Solo cambia el borrador; los colores y las fuentes se mantienen.",
+        "names": {
+          "classic": "Barra lateral clásica",
+          "topBar": "Barra superior",
+          "consoleFirst": "Consola primero",
+          "compactAdmin": "Admin compacto",
+          "rail": "Riel y dock"
+        },
+        "details": {
+          "classic": "La barra lateral, Inicio y la consola tal como los configura Mint.",
+          "topBar": "El logo y la búsqueda arriba con el menú como pestañas debajo, y una barra inferior en los teléfonos.",
+          "consoleFirst": "Sin página de Inicio: los servidores se abren en la consola con sus estadísticas y gráficos.",
+          "compactAdmin": "Espaciado compacto, una barra lateral que se pliega a iconos y una terminal a altura completa.",
+          "rail": "Un riel de iconos, el logo y la búsqueda arriba, y gráficos junto a la consola."
+        },
+        "usersTitle": "Usuarios",
+        "userNavigation": "Los usuarios pueden elegir su diseño de navegación",
+        "userNavigationDescription": "Su página de cuenta ofrece la navegación de estos preajustes: el diseño del menú, el dock, el plegado, la barra superior, la navegación en el teléfono, la búsqueda y las secciones del menú. El aspecto y las páginas del servidor siguen siendo los del panel.",
+        "userDensity": "Los usuarios pueden elegir su densidad",
+        "userDensityDescription": "Su página de cuenta ofrece espaciado predeterminado o compacto."
+      },
       "navLayout": {
         "layout": "Diseño del panel",
         "layoutDescription": "Cómo se sitúa el menú junto a las páginas en escritorio. Estrecho es una barra fija de iconos que muestra el nombre de sus enlaces al pasar el cursor. Los móviles usan la navegación móvil de abajo.",
@@ -903,6 +948,23 @@
           "sidebar": "Barra lateral",
           "header": "Encabezado",
           "top": "Arriba"
+        },
+        "collapse": "Plegado de la barra lateral",
+        "collapseDescription": "Pliega la barra lateral de escritorio al riel estrecho de iconos. Botón de plegado añade un botón al pie de la barra lateral; cada navegador recuerda su elección. Al pasar el cursor la mantiene plegada y la abre sobre la página mientras el puntero o el teclado están en ella. Los teléfonos siempre muestran el menú completo.",
+        "collapseUnavailable": "Solo se pliegan los diseños Predeterminado y Flotante.",
+        "collapses": {
+          "off": "Desactivado",
+          "toggle": "Botón de plegado",
+          "hover": "Al pasar el cursor"
+        },
+        "topBar": "Estilo de la barra superior",
+        "topBarDescription": "Cómo se ve la barra del diseño horizontal. Apilada pone el logo, la búsqueda y la cuenta sobre el menú, Una fila pone todo en una sola fila, Flotante es una tarjeta separada del borde con el menú en el centro, Pestañas subraya la página actual.",
+        "topBarUnavailable": "Solo el diseño horizontal tiene barra superior.",
+        "topBarStyles": {
+          "stacked": "Apilada",
+          "row": "Una fila",
+          "floating": "Flotante",
+          "tabs": "Pestañas"
         },
         "mockConsole": "Consola"
       },
@@ -1068,7 +1130,69 @@
         "label": "Tu tema",
         "description": "Cómo se ve el panel para ti. Solo tú lo ves, en todos los dispositivos donde inicies sesión.",
         "default": "Predeterminado del panel"
+      },
+      "layoutChoice": {
+        "title": "Diseño",
+        "navigation": "Navegación",
+        "navigationDescription": "Dónde están el menú y la búsqueda, y cómo se navega en los teléfonos.",
+        "density": "Densidad",
+        "densityDescription": "Compacto muestra más en la pantalla.",
+        "default": "Predeterminado del panel",
+        "densities": {
+          "default": "Predeterminado",
+          "compact": "Compacto"
+        }
       }
+    },
+    "schedule": {
+      "description": "El aspecto de un tema programado (colores, fuentes, estilos) se superpone al tema guardado durante sus fechas, para todos los visitantes y también en la página de inicio de sesión; el contenido y el diseño siguen siendo los del tema guardado. Decide el reloj del servidor. Si dos se solapan, se muestra el que empezó más tarde. Las elecciones propias de los usuarios siguen teniendo prioridad.",
+      "add": "Añadir programación",
+      "addTitle": "Programar un tema",
+      "editTitle": "Editar programación",
+      "empty": "Aún no hay temas programados.",
+      "limit": "Como máximo {max} temas programados; elimina uno para añadir otro.",
+      "source": "Tema",
+      "sourceDescription": "Un preajuste o un tema guardado. Su aspecto se copia ahora; los cambios posteriores en un preajuste tuyo se pueden aplicar desde el menú de la programación.",
+      "sourceKeep": "Mantener: {name}",
+      "sourceGroups": {
+        "builtin": "Preajustes integrados",
+        "custom": "Tus preajustes",
+        "history": "Temas guardados"
+      },
+      "sourceBuiltin": "Preajuste integrado: {name}",
+      "sourceCustom": "Tu preajuste: {name}",
+      "sourceDeleted": "De un preajuste que se eliminó",
+      "sourceHistory": "Tema guardado del {time}",
+      "sourceHistoryUnknown": "Un tema guardado",
+      "sourceChanged": "Su preajuste ha cambiado desde entonces. Usa Actualizar desde el preajuste para mostrar el nuevo aspecto.",
+      "name": "Nombre",
+      "start": "Empieza",
+      "end": "Termina",
+      "timeZone": "Zona horaria",
+      "timeZoneDescription": "El inicio y el fin se leen en esta zona horaria, sea cual sea la del servidor o la de un visitante.",
+      "yearly": "Cada año",
+      "yearlyDescription": "Se repite en estas fechas cada año; los años se ignoran. Un fin anterior al inicio pasa por Año Nuevo.",
+      "problem": {
+        "time": "Introduce una fecha y una hora.",
+        "order": "El fin debe ser posterior al inicio.",
+        "offset": "Elige una zona horaria."
+      },
+      "range": "{start} a {end} ({zone})",
+      "activeNow": "Se muestra ahora",
+      "showingUntil": "Se muestra hasta {until}",
+      "ended": "Terminado",
+      "enabledFor": "Programar {name}",
+      "actionsFor": "Acciones para {name}",
+      "edit": "Editar",
+      "refresh": "Actualizar desde el preajuste",
+      "refreshed": "Programación actualizada desde su preajuste.",
+      "delete": "Eliminar",
+      "deleteTitle": "Eliminar programación",
+      "deleteConfirm": "¿Eliminar {name}? Si se está mostrando ahora, vuelve el tema guardado.",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "saved": "Programación guardada.",
+      "editorNotice": "{name} está programado hasta {until}: los visitantes ven su aspecto sobre el tema guardado. El editor y su vista previa muestran el tema guardado."
     },
     "share": {
       "copyCode": "Copiar código para compartir",

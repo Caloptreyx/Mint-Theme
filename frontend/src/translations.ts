@@ -981,7 +981,7 @@ const translations = defineTranslations({
         },
         details: {
           classic: 'The sidebar, Home and console as Mint sets them up.',
-          topBar: 'The menu and search in one bar along the top, a bottom bar on phones.',
+          topBar: 'The logo and search along the top with the menu as tabs under them, a bottom bar on phones.',
           consoleFirst: 'No Home page: servers open on the console with their stats and charts.',
           compactAdmin: 'Compact spacing, a sidebar that folds to icons and a full height terminal.',
           rail: 'An icon rail, the logo and search across the top, charts beside the console.',

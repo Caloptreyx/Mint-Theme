@@ -163,6 +163,10 @@
       "navigation": "Menu principale",
       "more": "Altro"
     },
+    "sidebarFold": {
+      "fold": "Comprimi barra laterale",
+      "unfold": "Espandi barra laterale"
+    },
     "menuSupport": {
       "label": "Supporto"
     },
@@ -254,6 +258,11 @@
           "background": "Sfondo della pagina",
           "accent": "Accento"
         },
+        "sync": "Salvalo anche nelle impostazioni del pannello",
+        "syncDescription": "Scrive questo colore nelle impostazioni Metadati del pannello quando il tema viene salvato: come colore del tema e, nei pannelli che lo prevedono, come colore di sfondo dell'app installata. Le pagine si caricano così già in questo colore, e le anteprime dei link e l'app installata corrispondono. Il pannello tiene un solo colore per tutti gli schemi, quindi è quello scuro; i visitatori in modalità chiara e Pure Black cambiano comunque al caricamento della pagina. Disattivarlo ripristina i colori propri del pannello.",
+        "syncNoPermission": "Attivarlo o disattivarlo modifica le impostazioni Metadati del pannello, quindi richiede il permesso di amministratore settings.update.",
+        "syncPanel": "Non viene scritto nulla finché è scelto Impostazione del pannello; salvare ripristina i colori propri del pannello.",
+        "syncHeld": "Qualcuno ha cambiato il colore del tema nelle impostazioni Metadati dopo che Mint lo aveva scritto. Il suo colore resta finché il tema non viene salvato di nuovo.",
         "linkPreview": "Anteprima del link",
         "linkPreviewDescription": "Come le app di chat e i social mostrano un link al pannello. Leggono le impostazioni Metadati del pannello (nome, descrizione, immagine, colore del tema), mai il tema, quindi modificale lì.",
         "editMetadata": "Modifica nelle impostazioni Metadati",
@@ -264,6 +273,7 @@
         "noImage": "Nessuna immagine",
         "from": "Da {host}",
         "colorsHint": "Il bordo dell'anteprima incorporata è il colore del tema del pannello. Per abbinarlo a Mint, copia un colore qui sotto nelle impostazioni Metadati.",
+        "colorsHintSynced": "Il bordo dell'anteprima è il colore di Mint, salvato nelle impostazioni Metadati del pannello. Il colore del tema proprio del pannello, qui sotto, torna quando il salvataggio lì viene disattivato.",
         "panelColor": "Colore del tema del pannello",
         "mintAccent": "Accento Mint",
         "mintBackground": "Sfondo Mint",
@@ -273,7 +283,9 @@
         "appDescription": "Il pannello può essere installato come app. Nome, icona e schermata iniziale provengono dalle impostazioni Metadati del pannello; il colore della barra del browser qui sopra colora anche la barra dell'app.",
         "appOff": "L'installazione del pannello come app è disattivata nelle impostazioni Metadati del pannello.",
         "splashColor": "Colore della schermata iniziale",
-        "splashHint": "La schermata iniziale appare mentre l'app si apre. Il suo colore è il colore di sfondo PWA del pannello; impostalo sullo sfondo di Mint per abbinarlo."
+        "panelSplashColor": "Colore della schermata iniziale del pannello",
+        "splashHint": "La schermata iniziale appare mentre l'app si apre. Il suo colore è il colore di sfondo PWA del pannello; impostalo sullo sfondo di Mint per abbinarlo.",
+        "splashHintSynced": "La schermata iniziale appare mentre l'app si apre. Mint salva il suo sfondo come colore di sfondo PWA del pannello; quello del pannello torna quando il salvataggio lì viene disattivato."
       },
       "close": "Chiudi editor",
       "support": "Supporto e richieste di funzionalità su Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Preset",
         "presetsDescription": "Parti da uno stile pronto, salva i tuoi e scegli quali possono usare gli utenti.",
+        "schedules": "Temi programmati",
+        "schedulesDescription": "Passa a un preset o a un tema salvato per un intervallo di date, come una festività, e poi torna indietro; una volta o ogni anno.",
         "colours": "Colori",
         "coloursDescription": "Tutto il resto deriva da questi cinque.",
         "style": "Tipografia e forma",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Un'immagine dietro tutto il pannello, attenuata con il colore della pagina, e l'icona della scheda del browser.",
         "sharing": "Browser e condivisione",
         "sharingDescription": "Il colore della barra del browser e l'aspetto dei link al pannello e dell'app installata. Testi e immagini sono le impostazioni Metadati del pannello.",
+        "layouts": "Preset di layout",
+        "layoutsDescription": "Imposta menu, navigazione su telefono, spaziatura e pagine del server con un clic, e lascia che gli utenti scelgano il proprio layout.",
         "sidebar": "Barra laterale e dock",
         "sidebarDescription": "Dove si trova il menu su desktop, dove vanno logo e ricerca e come si naviga sui telefoni.",
         "menu": "Stile del menu e ricerca",
@@ -643,6 +659,12 @@
           "medium": "Media",
           "wide": "Ampia"
         },
+        "density": "Densità",
+        "densityDescription": "Compatta mostra di più sugli schermi desktop: pulsanti, campi e link del menu da 30px invece di 36px, righe di tabella più basse e meno spaziatura interna nelle schede e intorno alle pagine. Il testo mantiene la sua dimensione, i touchscreen mantengono i target da 44px e i telefoni restano come sono (il menu del telefono ha la sua spaziatura in Barra laterale e dock).",
+        "densities": {
+          "default": "Predefinita",
+          "compact": "Compatta"
+        },
         "tabStyle": "Schede di pagina",
         "tabStyleDescription": "Le file di schede nelle pagine di amministrazione, nelle impostazioni del server e nelle altre pagine con sottopagine.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Schede"
         }
       },
+      "layoutPresets": {
+        "label": "Preset di layout",
+        "description": "Ognuno imposta layout del menu, dock, compressione della barra laterale, barra superiore, navigazione su telefono, ricerca, sezioni del menu, densità, Home e pagina della console. Modifica solo la bozza; colori e font restano.",
+        "names": {
+          "classic": "Barra laterale classica",
+          "topBar": "Barra superiore",
+          "consoleFirst": "Prima la console",
+          "compactAdmin": "Admin compatto",
+          "rail": "Binario e dock"
+        },
+        "details": {
+          "classic": "La barra laterale, la Home e la console come le imposta Mint.",
+          "topBar": "Logo e ricerca in alto con il menu come schede sotto, una barra inferiore sui telefoni.",
+          "consoleFirst": "Nessuna Home: i server si aprono sulla console con statistiche e grafici.",
+          "compactAdmin": "Spaziatura compatta, una barra laterale che si comprime a icone e un terminale a tutta altezza.",
+          "rail": "Un binario di icone, logo e ricerca in alto, grafici accanto alla console."
+        },
+        "usersTitle": "Utenti",
+        "userNavigation": "Gli utenti possono scegliere il layout di navigazione",
+        "userNavigationDescription": "La loro pagina account offre la navigazione di questi preset: layout del menu, dock, compressione, barra superiore, navigazione su telefono, ricerca e sezioni del menu. L'aspetto e le pagine del server restano quelli del pannello.",
+        "userDensity": "Gli utenti possono scegliere la densità",
+        "userDensityDescription": "La loro pagina account offre spaziatura predefinita o compatta."
+      },
       "navLayout": {
         "layout": "Layout della dashboard",
         "layoutDescription": "Come si dispone il menu accanto alle pagine su desktop. Sottile è una barra di icone fissa che mostra i nomi dei link al passaggio. I telefoni usano la navigazione su telefono qui sotto.",
@@ -903,6 +948,23 @@
           "sidebar": "Barra laterale",
           "header": "Intestazione",
           "top": "In alto"
+        },
+        "collapse": "Compressione della barra laterale",
+        "collapseDescription": "Comprime la barra laterale desktop nel sottile binario di icone. Pulsante di compressione aggiunge un pulsante in fondo alla barra laterale; ogni browser ricorda la sua scelta. Al passaggio del mouse la tiene compressa e la apre sopra la pagina finché il puntatore o la tastiera vi si trovano. I telefoni mostrano sempre il menu completo.",
+        "collapseUnavailable": "Solo i layout Predefinito e Fluttuante si comprimono.",
+        "collapses": {
+          "off": "Disattivato",
+          "toggle": "Pulsante di compressione",
+          "hover": "Al passaggio del mouse"
+        },
+        "topBar": "Stile della barra superiore",
+        "topBarDescription": "L'aspetto della barra del layout orizzontale. Impilata mette logo, ricerca e account sopra il menu, Una riga mette tutto su una sola riga, Fluttuante è una scheda rientrata con il menu al centro, Schede sottolinea la pagina corrente.",
+        "topBarUnavailable": "Solo il layout orizzontale ha una barra superiore.",
+        "topBarStyles": {
+          "stacked": "Impilata",
+          "row": "Una riga",
+          "floating": "Fluttuante",
+          "tabs": "Schede"
         },
         "mockConsole": "Console"
       },
@@ -1068,7 +1130,69 @@
         "label": "Il tuo tema",
         "description": "L'aspetto del pannello per te. Solo tu lo vedi, su ogni dispositivo con cui accedi.",
         "default": "Predefinito del pannello"
+      },
+      "layoutChoice": {
+        "title": "Layout",
+        "navigation": "Navigazione",
+        "navigationDescription": "Dove si trovano menu e ricerca, e come si naviga sui telefoni.",
+        "density": "Densità",
+        "densityDescription": "Compatta mostra di più sullo schermo.",
+        "default": "Predefinito del pannello",
+        "densities": {
+          "default": "Predefinita",
+          "compact": "Compatta"
+        }
       }
+    },
+    "schedule": {
+      "description": "L'aspetto di un tema programmato (colori, font, stili) viene sovrapposto al tema salvato nelle sue date, per ogni visitatore e anche nella pagina di accesso; contenuti e layout restano quelli del tema salvato. Decide l'orologio del server. Quando due si sovrappongono, viene mostrato quello iniziato per ultimo. Le scelte degli utenti hanno comunque la precedenza.",
+      "add": "Aggiungi programmazione",
+      "addTitle": "Programma un tema",
+      "editTitle": "Modifica programmazione",
+      "empty": "Ancora nessun tema programmato.",
+      "limit": "Al massimo {max} temi programmati; eliminane uno per aggiungerne un altro.",
+      "source": "Tema",
+      "sourceDescription": "Un preset o un tema salvato. Il suo aspetto viene copiato ora; le modifiche successive a un tuo preset si possono applicare dal menu della programmazione.",
+      "sourceKeep": "Mantieni: {name}",
+      "sourceGroups": {
+        "builtin": "Preset integrati",
+        "custom": "I tuoi preset",
+        "history": "Temi salvati"
+      },
+      "sourceBuiltin": "Preset integrato: {name}",
+      "sourceCustom": "Il tuo preset: {name}",
+      "sourceDeleted": "Da un preset eliminato",
+      "sourceHistory": "Tema salvato del {time}",
+      "sourceHistoryUnknown": "Un tema salvato",
+      "sourceChanged": "Il suo preset è cambiato da allora. Usa Aggiorna dal preset per mostrare il nuovo aspetto.",
+      "name": "Nome",
+      "start": "Inizio",
+      "end": "Fine",
+      "timeZone": "Fuso orario",
+      "timeZoneDescription": "Inizio e fine sono letti in questo fuso orario, indipendentemente da quello del server o di un visitatore.",
+      "yearly": "Ogni anno",
+      "yearlyDescription": "Si ripete in queste date ogni anno; gli anni vengono ignorati. Una fine prima dell'inizio scavalca il Capodanno.",
+      "problem": {
+        "time": "Inserisci data e ora.",
+        "order": "La fine deve venire dopo l'inizio.",
+        "offset": "Scegli un fuso orario."
+      },
+      "range": "Da {start} a {end} ({zone})",
+      "activeNow": "Visibile ora",
+      "showingUntil": "Visibile fino a {until}",
+      "ended": "Terminato",
+      "enabledFor": "Programma {name}",
+      "actionsFor": "Azioni per {name}",
+      "edit": "Modifica",
+      "refresh": "Aggiorna dal preset",
+      "refreshed": "Programmazione aggiornata dal suo preset.",
+      "delete": "Elimina",
+      "deleteTitle": "Elimina programmazione",
+      "deleteConfirm": "Eliminare {name}? Se è visibile ora, torna il tema salvato.",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "saved": "Programmazione salvata.",
+      "editorNotice": "{name} è programmato fino a {until}: i visitatori vedono il suo aspetto sopra il tema salvato. L'editor e la sua anteprima mostrano il tema salvato."
     },
     "share": {
       "copyCode": "Copia codice di condivisione",

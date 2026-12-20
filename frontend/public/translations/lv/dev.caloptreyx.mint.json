@@ -163,6 +163,10 @@
       "navigation": "Galvenā izvēlne",
       "more": "Vairāk"
     },
+    "sidebarFold": {
+      "fold": "Sakļaut sānjoslu",
+      "unfold": "Izvērst sānjoslu"
+    },
     "menuSupport": {
       "label": "Atbalsts"
     },
@@ -254,6 +258,11 @@
           "background": "Lapas fons",
           "accent": "Akcents"
         },
+        "sync": "Saglabāt arī paneļa iestatījumos",
+        "syncDescription": "Saglabājot motīvu, ieraksta šo krāsu paneļa Metadatu iestatījumos: kā motīva krāsu un, paneļos, kuros tāda ir, kā instalētās lietotnes fona krāsu. Tad lapas ielādējas jau tajā, un saišu priekšskatījumi un instalētā lietotne tai atbilst. Panelis glabā vienu krāsu visām shēmām, tāpēc tā ir tumšā; gaišā režīma un Pure Black apmeklētāji joprojām pārslēdzas, kad lapa ielādējas. Izslēdzot tiek atjaunotas paneļa paša krāsas.",
+        "syncNoPermission": "Ieslēgšana vai izslēgšana maina paneļa Metadatu iestatījumus, tāpēc nepieciešama administratora atļauja settings.update.",
+        "syncPanel": "Kamēr izvēlēts Paneļa iestatījums, nekas netiek ierakstīts; saglabāšana atjauno paneļa paša krāsas.",
+        "syncHeld": "Kāds mainīja motīva krāsu Metadatu iestatījumos pēc tam, kad Mint to ierakstīja. Viņa krāsa paliek, līdz motīvs tiek saglabāts vēlreiz.",
         "linkPreview": "Saites priekšskatījums",
         "linkPreviewDescription": "Kā tērzēšanas lietotnes un sociālie tīkli rāda saiti uz paneli. Tās nolasa paneļa Metadatu iestatījumus (nosaukumu, aprakstu, attēlu, motīva krāsu), nekad motīvu, tāpēc rediģējiet tos tur.",
         "editMetadata": "Rediģēt Metadatu iestatījumos",
@@ -264,6 +273,7 @@
         "noImage": "Nav attēla",
         "from": "No {host}",
         "colorsHint": "Iegultā priekšskatījuma mala ir paneļa motīva krāsa. Lai saskaņotu ar Mint, iekopējiet zemāk esošu krāsu Metadatu iestatījumos.",
+        "colorsHintSynced": "Iegultā priekšskatījuma mala ir Mint krāsa, saglabāta paneļa Metadatu iestatījumos. Paneļa paša motīva krāsa zemāk atgriežas, kad saglabāšana tur tiek izslēgta.",
         "panelColor": "Paneļa motīva krāsa",
         "mintAccent": "Mint akcents",
         "mintBackground": "Mint fons",
@@ -273,7 +283,9 @@
         "appDescription": "Paneli var instalēt kā lietotni. Tās nosaukums, ikona un sākuma ekrāns nāk no paneļa Metadatu iestatījumiem; augstāk norādītā pārlūka joslas krāsa iekrāso arī lietotnes joslu.",
         "appOff": "Paneļa instalēšana kā lietotnei ir izslēgta paneļa Metadatu iestatījumos.",
         "splashColor": "Sākuma ekrāna krāsa",
-        "splashHint": "Sākuma ekrāns tiek rādīts, kamēr lietotne atveras. Tā krāsa ir paneļa PWA fona krāsa; iestatiet to uz Mint fonu, lai saskaņotu."
+        "panelSplashColor": "Paneļa sākuma ekrāna krāsa",
+        "splashHint": "Sākuma ekrāns tiek rādīts, kamēr lietotne atveras. Tā krāsa ir paneļa PWA fona krāsa; iestatiet to uz Mint fonu, lai saskaņotu.",
+        "splashHintSynced": "Sākuma ekrāns redzams, kamēr lietotne atveras. Mint saglabā tā fonu kā paneļa PWA fona krāsu; paneļa paša krāsa atgriežas, kad saglabāšana tur tiek izslēgta."
       },
       "close": "Aizvērt redaktoru",
       "support": "Atbalsts un funkciju pieprasījumi Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Sagataves",
         "presetsDescription": "Sāciet ar gatavu izskatu, saglabājiet savus un izvēlieties, kurus lietotāji var izvēlēties.",
+        "schedules": "Ieplānotie motīvi",
+        "schedulesDescription": "Pārslēdzieties uz sagatavi vai saglabātu motīvu uz datumu periodu, piemēram, svētkiem, un pēc tam atpakaļ; vienreiz vai katru gadu.",
         "colours": "Krāsas",
         "coloursDescription": "Viss pārējais tiek jaukts no šīm piecām.",
         "style": "Tipogrāfija un forma",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Attēls aiz visa paneļa, aptumšots ar lapas krāsu, un pārlūka cilnes ikona.",
         "sharing": "Pārlūks un kopīgošana",
         "sharingDescription": "Pārlūka joslas krāsa un tas, kā izskatās saites uz paneli un instalētā lietotne. To teksti un attēli ir paneļa Metadatu iestatījumi.",
+        "layouts": "Izkārtojuma sagataves",
+        "layoutsDescription": "Iestatiet izvēlni, tālruņa navigāciju, atstarpes un servera lapas ar vienu klikšķi un ļaujiet lietotājiem izvēlēties savu izkārtojumu.",
         "sidebar": "Sānjosla un doks",
         "sidebarDescription": "Kur izvēlne atrodas datorā, kur novietots tās logo un meklēšana un kā navigēt tālruņos.",
         "menu": "Izvēlnes stils un meklēšana",
@@ -643,6 +659,12 @@
           "medium": "Vidējs",
           "wide": "Plats"
         },
+        "density": "Blīvums",
+        "densityDescription": "Kompakts ietilpina vairāk datora ekrānos: 30px pogas, ievades lauki un izvēlnes saites 36px vietā, zemākas tabulu rindas un mazāk atkāpju kartītēs un ap lapām. Teksts saglabā izmēru, skārienekrāni saglabā 44px mērķus, un tālruņi paliek kā bija (tālruņa izvēlnei ir savas atstarpes sadaļā Sānjosla un doks).",
+        "densities": {
+          "default": "Noklusējums",
+          "compact": "Kompakts"
+        },
         "tabStyle": "Lapas cilnes",
         "tabStyleDescription": "Ciļņu rindas administrēšanas lapās, servera iestatījumos un citās lapās ar apakšlapām.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Kartītes"
         }
       },
+      "layoutPresets": {
+        "label": "Izkārtojuma sagataves",
+        "description": "Katra iestata izvēlnes izkārtojumu, doku, sānjoslas sakļaušanu, augšējo joslu, tālruņa navigāciju, meklēšanu, izvēlnes sadaļas, blīvumu, Sākumu un konsoles lapu. Tā maina tikai melnrakstu; krāsas un fonti paliek.",
+        "names": {
+          "classic": "Klasiskā sānjosla",
+          "topBar": "Augšējā josla",
+          "consoleFirst": "Vispirms konsole",
+          "compactAdmin": "Kompakts administrators",
+          "rail": "Ikonu sliede un doks"
+        },
+        "details": {
+          "classic": "Sānjosla, Sākums un konsole tā, kā Mint tos iestata.",
+          "topBar": "Logotips un meklēšana augšā, zem tiem izvēlne kā cilnes, apakšējā josla tālruņos.",
+          "consoleFirst": "Bez Sākuma lapas: serveri atveras konsolē ar savu statistiku un diagrammām.",
+          "compactAdmin": "Kompaktas atstarpes, sānjosla, kas sakļaujas līdz ikonām, un pilna augstuma terminālis.",
+          "rail": "Ikonu sliede, logotips un meklēšana augšā, diagrammas blakus konsolei."
+        },
+        "usersTitle": "Lietotāji",
+        "userNavigation": "Lietotāji var izvēlēties navigācijas izkārtojumu",
+        "userNavigationDescription": "Viņu konta lapa piedāvā šo sagatavju navigāciju: izvēlnes izkārtojumu, doku, sakļaušanu, augšējo joslu, tālruņa navigāciju, meklēšanu un izvēlnes sadaļas. Izskats un servera lapas paliek paneļa noteiktās.",
+        "userDensity": "Lietotāji var izvēlēties blīvumu",
+        "userDensityDescription": "Viņu konta lapa piedāvā noklusējuma vai kompaktas atstarpes."
+      },
       "navLayout": {
         "layout": "Vadības paneļa izkārtojums",
         "layoutDescription": "Kā izvēlne novietota blakus lapām datorā. Šaurais ir fiksēta ikonu josla, kas parāda saišu nosaukumus, novietojot kursoru. Tālruņos tiek izmantota tālruņa navigācija zemāk.",
@@ -903,6 +948,23 @@
           "sidebar": "Sānjosla",
           "header": "Galvene",
           "top": "Augšā"
+        },
+        "collapse": "Sānjoslas sakļaušana",
+        "collapseDescription": "Sakļauj datora sānjoslu līdz šaurai ikonu sliedei. Sakļaušanas poga pievieno pogu sānjoslas apakšā; katrs pārlūks atceras savu izvēli. Uzvirzot tur to sakļautu un atver virs lapas, kamēr tajā ir rādītājs vai tastatūra. Tālruņi vienmēr rāda pilnu izvēlni.",
+        "collapseUnavailable": "Sakļauties var tikai izkārtojumi Noklusējums un Peldošs.",
+        "collapses": {
+          "off": "Izslēgts",
+          "toggle": "Sakļaušanas poga",
+          "hover": "Uzvirzot"
+        },
+        "topBar": "Augšējās joslas stils",
+        "topBarDescription": "Kā izskatās horizontālā izkārtojuma josla. Stāvos novieto logotipu, meklēšanu un kontu virs izvēlnes, Viena rinda visu ievieto vienā rindā, Peldoša ir ievilkta kartīte ar izvēlni vidū, Cilnes pasvītro pašreizējo lapu.",
+        "topBarUnavailable": "Augšējā josla ir tikai horizontālajam izkārtojumam.",
+        "topBarStyles": {
+          "stacked": "Stāvos",
+          "row": "Viena rinda",
+          "floating": "Peldoša",
+          "tabs": "Cilnes"
         },
         "mockConsole": "Konsole"
       },
@@ -1068,7 +1130,69 @@
         "label": "Jūsu motīvs",
         "description": "Kā panelis izskatās jums. To redzat tikai jūs, katrā ierīcē, kurā piesakāties.",
         "default": "Paneļa noklusējums"
+      },
+      "layoutChoice": {
+        "title": "Izkārtojums",
+        "navigation": "Navigācija",
+        "navigationDescription": "Kur atrodas izvēlne un meklēšana un kā navigē tālruņos.",
+        "density": "Blīvums",
+        "densityDescription": "Kompakts ietilpina ekrānā vairāk.",
+        "default": "Paneļa noklusējums",
+        "densities": {
+          "default": "Noklusējums",
+          "compact": "Kompakts"
+        }
       }
+    },
+    "schedule": {
+      "description": "Ieplānota motīva izskats (krāsas, fonti, stili) tā datumos tiek uzlikts virs saglabātā motīva visiem apmeklētājiem un arī pieteikšanās lapā; saturs un izkārtojums paliek no saglabātā motīva. Izšķir servera pulkstenis. Ja divi pārklājas, rāda to, kas sācies vēlāk. Lietotāju pašu izvēle joprojām ir pārāka.",
+      "add": "Pievienot grafiku",
+      "addTitle": "Ieplānot motīvu",
+      "editTitle": "Rediģēt grafiku",
+      "empty": "Vēl nav ieplānotu motīvu.",
+      "limit": "Ne vairāk kā {max} ieplānoti motīvi; izdzēsiet vienu, lai pievienotu citu.",
+      "source": "Motīvs",
+      "sourceDescription": "Sagatave vai saglabāts motīvs. Tā izskats tiek nokopēts tagad; vēlākas izmaiņas jūsu sagatavē var pārņemt no grafika izvēlnes.",
+      "sourceKeep": "Paturēt: {name}",
+      "sourceGroups": {
+        "builtin": "Iebūvētās sagataves",
+        "custom": "Jūsu sagataves",
+        "history": "Saglabātie motīvi"
+      },
+      "sourceBuiltin": "Iebūvētā sagatave: {name}",
+      "sourceCustom": "Jūsu sagatave: {name}",
+      "sourceDeleted": "No izdzēstas sagataves",
+      "sourceHistory": "Saglabāts motīvs no {time}",
+      "sourceHistoryUnknown": "Saglabāts motīvs",
+      "sourceChanged": "Sagatave kopš tā laika ir mainījusies. Izmantojiet Atjaunināt no sagataves, lai parādītu jauno izskatu.",
+      "name": "Nosaukums",
+      "start": "Sākas",
+      "end": "Beidzas",
+      "timeZone": "Laika josla",
+      "timeZoneDescription": "Sākums un beigas tiek lasīti šajā laika joslā neatkarīgi no servera vai apmeklētāja laika joslas.",
+      "yearly": "Katru gadu",
+      "yearlyDescription": "Atkārtojas šajos datumos katru gadu; gadi tiek ignorēti. Beigas pirms sākuma pāriet pāri Jaunajam gadam.",
+      "problem": {
+        "time": "Ievadiet datumu un laiku.",
+        "order": "Beigām jābūt pēc sākuma.",
+        "offset": "Izvēlieties laika joslu."
+      },
+      "range": "{start} – {end} ({zone})",
+      "activeNow": "Rāda tagad",
+      "showingUntil": "Rāda līdz {until}",
+      "ended": "Beidzies",
+      "enabledFor": "Ieplānot {name}",
+      "actionsFor": "Darbības: {name}",
+      "edit": "Rediģēt",
+      "refresh": "Atjaunināt no sagataves",
+      "refreshed": "Grafiks atjaunināts no sagataves.",
+      "delete": "Dzēst",
+      "deleteTitle": "Dzēst grafiku",
+      "deleteConfirm": "Dzēst {name}? Ja tas tiek rādīts tagad, atgriežas saglabātais motīvs.",
+      "save": "Saglabāt",
+      "cancel": "Atcelt",
+      "saved": "Grafiks saglabāts.",
+      "editorNotice": "{name} ir ieplānots līdz {until}: apmeklētāji redz tā izskatu virs saglabātā motīva. Redaktors un tā priekšskatījums rāda saglabāto motīvu."
     },
     "share": {
       "copyCode": "Kopēt kopīgošanas kodu",

@@ -163,6 +163,10 @@
       "navigation": "Hovedmenu",
       "more": "Mere"
     },
+    "sidebarFold": {
+      "fold": "Fold sidebjælken sammen",
+      "unfold": "Fold sidebjælken ud"
+    },
     "menuSupport": {
       "label": "Support"
     },
@@ -254,6 +258,11 @@
           "background": "Sidebaggrund",
           "accent": "Accent"
         },
+        "sync": "Gem den også i panelets indstillinger",
+        "syncDescription": "Skriver denne farve ind i panelets Metadata-indstillinger, når temaet gemmes: som temafarve og, på paneler der har den, som baggrundsfarve for den installerede app. Siderne indlæses så i den, og linkforhåndsvisninger og den installerede app passer til. Panelet gemmer én farve for alle farveskemaer, så det er den mørke; besøgende i lys tilstand og Pure Black skifter stadig, når siden indlæses. Slås dette fra, kommer panelets egne farver tilbage.",
+        "syncNoPermission": "At slå dette til eller fra ændrer panelets Metadata-indstillinger, så det kræver admin-tilladelsen settings.update.",
+        "syncPanel": "Intet skrives, så længe Panelindstilling er valgt; gem bringer panelets egne farver tilbage.",
+        "syncHeld": "Nogen ændrede temafarven i Metadata-indstillingerne, efter Mint skrev den. Deres farve bliver, indtil temaet gemmes igen.",
         "linkPreview": "Linkforhåndsvisning",
         "linkPreviewDescription": "Hvordan chatapps og sociale sider viser et link til panelet. De læser panelets Metadata-indstillinger (navn, beskrivelse, billede, temafarve), aldrig temaet, så rediger dem der.",
         "editMetadata": "Rediger i Metadata-indstillinger",
@@ -264,6 +273,7 @@
         "noImage": "Intet billede",
         "from": "Fra {host}",
         "colorsHint": "Indlejringens kant er panelets temafarve. For at matche Mint skal du kopiere en farve nedenfor ind i Metadata-indstillingerne.",
+        "colorsHintSynced": "Indlejringens kant er Mints farve, gemt i panelets Metadata-indstillinger. Panelets egen temafarve nedenfor kommer tilbage, når lagring der slås fra.",
         "panelColor": "Panelets temafarve",
         "mintAccent": "Mint-accent",
         "mintBackground": "Mint-baggrund",
@@ -273,7 +283,9 @@
         "appDescription": "Panelet kan installeres som en app. Navn, ikon og startskærm kommer fra panelets Metadata-indstillinger; browserlinjens farve ovenfor farver også appens linje.",
         "appOff": "Installation af panelet som app er slået fra i panelets Metadata-indstillinger.",
         "splashColor": "Startskærmsfarve",
-        "splashHint": "Startskærmen vises, mens appen åbner. Dens farve er panelets PWA-baggrundsfarve; sæt den til Mints baggrund for at matche."
+        "panelSplashColor": "Panelets splash-farve",
+        "splashHint": "Startskærmen vises, mens appen åbner. Dens farve er panelets PWA-baggrundsfarve; sæt den til Mints baggrund for at matche.",
+        "splashHintSynced": "Splash-skærmen vises, mens appen åbner. Mint gemmer dens baggrund som panelets PWA-baggrundsfarve; panelets egen kommer tilbage, når lagring der slås fra."
       },
       "close": "Luk editor",
       "support": "Support og ønsker til funktioner på Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Forudindstillinger",
         "presetsDescription": "Start fra et færdigt look, gem dine egne, og vælg hvilke brugerne kan vælge imellem.",
+        "schedules": "Planlagte temaer",
+        "schedulesDescription": "Skift til en forudindstilling eller et gemt tema i en periode, fx en helligdag, og tilbage bagefter; én gang eller hvert år.",
         "colours": "Farver",
         "coloursDescription": "Alt andet blandes ud fra disse fem.",
         "style": "Typografi & form",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Et billede bag hele panelet, nedtonet med sidens farve, samt ikonet i browserfanen.",
         "sharing": "Browser og deling",
         "sharingDescription": "Browserlinjens farve, og hvordan links til panelet og den installerede app ser ud. Deres tekster og billeder er panelets Metadata-indstillinger.",
+        "layouts": "Layout-forudindstillinger",
+        "layoutsDescription": "Indstil menu, telefonnavigation, afstande og serversider med ét klik, og lad brugerne vælge deres eget layout.",
         "sidebar": "Sidebjælke & dock",
         "sidebarDescription": "Hvor menuen sidder på computer, hvor logo og søgning placeres, og hvordan telefoner navigerer.",
         "menu": "Menustil & søgning",
@@ -643,6 +659,12 @@
           "medium": "Mellem",
           "wide": "Bred"
         },
+        "density": "Tæthed",
+        "densityDescription": "Kompakt viser mere på computerskærme: 30px knapper, felter og menulinks i stedet for 36px, lavere tabelrækker og mindre luft i kort og omkring sider. Tekst beholder sin størrelse, touchskærme beholder deres 44px-mål, og telefoner forbliver som de er (telefonmenuen har sine egne afstande under Sidebjælke & dock).",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        },
         "tabStyle": "Sidefaner",
         "tabStyleDescription": "Rækkerne af faner på adminsider, serverindstillinger og andre sider med undersider.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Kort"
         }
       },
+      "layoutPresets": {
+        "label": "Layout-forudindstillinger",
+        "description": "Hver indstiller menulayout, dock, sammenfoldning af sidebjælken, topbjælke, telefonnavigation, søgning, menusektioner, tæthed, Hjem og konsolsiden. Den ændrer kun kladden; farver og skrifttyper bliver.",
+        "names": {
+          "classic": "Klassisk sidebjælke",
+          "topBar": "Topbjælke",
+          "consoleFirst": "Konsol først",
+          "compactAdmin": "Kompakt admin",
+          "rail": "Skinne & dock"
+        },
+        "details": {
+          "classic": "Sidebjælken, Hjem og konsollen, som Mint sætter dem op.",
+          "topBar": "Logoet og søgningen øverst med menuen som faner under dem, en bundbjælke på telefoner.",
+          "consoleFirst": "Ingen Hjem-side: servere åbner på konsollen med deres statistik og grafer.",
+          "compactAdmin": "Kompakte afstande, en sidebjælke der foldes til ikoner, og en terminal i fuld højde.",
+          "rail": "En ikonskinne, logoet og søgningen øverst, grafer ved siden af konsollen."
+        },
+        "usersTitle": "Brugere",
+        "userNavigation": "Brugere kan vælge deres navigationslayout",
+        "userNavigationDescription": "Deres kontoside tilbyder disse forudindstillingers navigation: menulayout, dock, sammenfoldning, topbjælke, telefonnavigation, søgning og menusektioner. Udseendet og serversiderne forbliver panelets.",
+        "userDensity": "Brugere kan vælge deres tæthed",
+        "userDensityDescription": "Deres kontoside tilbyder standard eller kompakte afstande."
+      },
       "navLayout": {
         "layout": "Dashboard-layout",
         "layoutDescription": "Hvordan menuen står ved siden af siderne på computer. Slim er en fast ikonskinne, der viser linkenes navne ved hover. Telefoner bruger mobilnavigationen nedenfor.",
@@ -903,6 +948,23 @@
           "sidebar": "Sidebjælke",
           "header": "Header",
           "top": "Top"
+        },
+        "collapse": "Sammenfoldning af sidebjælken",
+        "collapseDescription": "Folder computerens sidebjælke sammen til den smalle ikonskinne. Fold-knap tilføjer en knap nederst i sidebjælken; hver browser husker sit valg. Ved hover holder den sammenfoldet og åbner den over siden, mens markøren eller tastaturet er i den. Telefoner viser altid hele menuen.",
+        "collapseUnavailable": "Kun layoutene Standard og Svævende kan foldes.",
+        "collapses": {
+          "off": "Fra",
+          "toggle": "Fold-knap",
+          "hover": "Ved hover"
+        },
+        "topBar": "Topbjælkens stil",
+        "topBarDescription": "Hvordan det vandrette layouts bjælke ser ud. Stablet placerer logo, søgning og konto over menuen, Én række samler alt i en enkelt række, Svævende er et indrykket kort med menuen i midten, Faner understreger den aktuelle side.",
+        "topBarUnavailable": "Kun det vandrette layout har en topbjælke.",
+        "topBarStyles": {
+          "stacked": "Stablet",
+          "row": "Én række",
+          "floating": "Svævende",
+          "tabs": "Faner"
         },
         "mockConsole": "Konsol"
       },
@@ -1068,7 +1130,69 @@
         "label": "Dit tema",
         "description": "Sådan ser panelet ud for dig. Kun du kan se det, på alle enheder, du logger ind på.",
         "default": "Panelets standard"
+      },
+      "layoutChoice": {
+        "title": "Layout",
+        "navigation": "Navigation",
+        "navigationDescription": "Hvor menuen og søgningen sidder, og hvordan telefoner navigerer.",
+        "density": "Tæthed",
+        "densityDescription": "Kompakt viser mere på skærmen.",
+        "default": "Panelets standard",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        }
       }
+    },
+    "schedule": {
+      "description": "Et planlagt temas udseende (farver, skrifttyper, stilarter) lægges over det gemte tema i dets periode, for alle besøgende og også på login-siden; indhold og layout forbliver det gemte temas. Serverens ur bestemmer. Når to overlapper, vises det, der startede sidst. Brugernes egne valg går stadig forud.",
+      "add": "Tilføj planlægning",
+      "addTitle": "Planlæg et tema",
+      "editTitle": "Rediger planlægning",
+      "empty": "Ingen planlagte temaer endnu.",
+      "limit": "Højst {max} planlagte temaer; slet et for at tilføje et nyt.",
+      "source": "Tema",
+      "sourceDescription": "En forudindstilling eller et gemt tema. Udseendet kopieres nu; senere ændringer i en af dine forudindstillinger kan hentes fra planlægningens menu.",
+      "sourceKeep": "Behold: {name}",
+      "sourceGroups": {
+        "builtin": "Indbyggede forudindstillinger",
+        "custom": "Dine forudindstillinger",
+        "history": "Gemte temaer"
+      },
+      "sourceBuiltin": "Indbygget forudindstilling: {name}",
+      "sourceCustom": "Din forudindstilling: {name}",
+      "sourceDeleted": "Fra en forudindstilling, der blev slettet",
+      "sourceHistory": "Gemt tema fra {time}",
+      "sourceHistoryUnknown": "Et gemt tema",
+      "sourceChanged": "Forudindstillingen er ændret siden. Brug Opdater fra forudindstilling for at vise det nye udseende.",
+      "name": "Navn",
+      "start": "Starter",
+      "end": "Slutter",
+      "timeZone": "Tidszone",
+      "timeZoneDescription": "Start og slut læses i denne tidszone, uanset serverens eller en besøgendes.",
+      "yearly": "Hvert år",
+      "yearlyDescription": "Gentages på disse datoer hvert år; årstallene ignoreres. En slutning før starten løber hen over nytår.",
+      "problem": {
+        "time": "Angiv en dato og et tidspunkt.",
+        "order": "Slutningen skal komme efter starten.",
+        "offset": "Vælg en tidszone."
+      },
+      "range": "{start} til {end} ({zone})",
+      "activeNow": "Vises nu",
+      "showingUntil": "Vises indtil {until}",
+      "ended": "Afsluttet",
+      "enabledFor": "Planlæg {name}",
+      "actionsFor": "Handlinger for {name}",
+      "edit": "Rediger",
+      "refresh": "Opdater fra forudindstilling",
+      "refreshed": "Planlægning opdateret fra sin forudindstilling.",
+      "delete": "Slet",
+      "deleteTitle": "Slet planlægning",
+      "deleteConfirm": "Slet {name}? Hvis den vises nu, kommer det gemte tema tilbage.",
+      "save": "Gem",
+      "cancel": "Annuller",
+      "saved": "Planlægning gemt.",
+      "editorNotice": "{name} er planlagt indtil {until}: besøgende ser dens udseende over det gemte tema. Editoren og dens forhåndsvisning viser det gemte tema."
     },
     "share": {
       "copyCode": "Kopiér delingskode",

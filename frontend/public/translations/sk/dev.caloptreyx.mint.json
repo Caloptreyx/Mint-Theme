@@ -163,6 +163,10 @@
       "navigation": "Hlavná ponuka",
       "more": "Viac"
     },
+    "sidebarFold": {
+      "fold": "Zbaliť bočný panel",
+      "unfold": "Rozbaliť bočný panel"
+    },
     "menuSupport": {
       "label": "Podpora"
     },
@@ -254,6 +258,11 @@
           "background": "Pozadie stránky",
           "accent": "Akcent"
         },
+        "sync": "Uložiť ju aj v nastaveniach panela",
+        "syncDescription": "Pri uložení témy zapíše túto farbu do nastavení Metadát panela: ako farbu témy a na paneloch, ktoré ju majú, ako farbu pozadia nainštalovanej aplikácie. Stránky sa potom načítajú priamo v nej a náhľady odkazov aj nainštalovaná aplikácia sa zhodujú. Panel uchováva jednu farbu pre všetky schémy, takže je to tmavá; návštevníci vo svetlom režime a Pure Black sa stále prepnú pri načítaní stránky. Vypnutie vráti vlastné farby panela.",
+        "syncNoPermission": "Zapnutie alebo vypnutie mení nastavenia Metadát panela, preto vyžaduje oprávnenie správcu settings.update.",
+        "syncPanel": "Kým je zvolené Nastavenie panela, nič sa nezapisuje; uloženie vráti vlastné farby panela.",
+        "syncHeld": "Niekto zmenil farbu témy v nastaveniach Metadát po tom, čo ju Mint zapísal. Jeho farba zostane, kým sa téma znova neuloží.",
         "linkPreview": "Náhľad odkazu",
         "linkPreviewDescription": "Ako chatovacie aplikácie a sociálne siete zobrazujú odkaz na panel. Čítajú nastavenia Metadát panela (názov, popis, obrázok, farbu témy), nikdy nie tému, takže ich upravte tam.",
         "editMetadata": "Upraviť v nastaveniach Metadát",
@@ -264,6 +273,7 @@
         "noImage": "Bez obrázka",
         "from": "Z {host}",
         "colorsHint": "Okraj vloženého náhľadu je farba témy panela. Ak ho chcete zladiť s Mint, skopírujte farbu nižšie do nastavení Metadát.",
+        "colorsHintSynced": "Okraj vloženého náhľadu je farba Mintu uložená v nastaveniach Metadát panela. Vlastná farba témy panela nižšie sa vráti, keď sa ukladanie tam vypne.",
         "panelColor": "Farba témy panela",
         "mintAccent": "Akcent Mint",
         "mintBackground": "Pozadie Mint",
@@ -273,7 +283,9 @@
         "appDescription": "Panel je možné nainštalovať ako aplikáciu. Jej názov, ikona a úvodná obrazovka pochádzajú z nastavení Metadát panela; farba lišty prehliadača vyššie farbí aj lištu aplikácie.",
         "appOff": "Inštalácia panela ako aplikácie je vypnutá v nastaveniach Metadát panela.",
         "splashColor": "Farba úvodnej obrazovky",
-        "splashHint": "Úvodná obrazovka sa zobrazuje počas otvárania aplikácie. Jej farba je farba pozadia PWA panela; nastavte ju na pozadie Mint, aby ladila."
+        "panelSplashColor": "Farba úvodnej obrazovky panela",
+        "splashHint": "Úvodná obrazovka sa zobrazuje počas otvárania aplikácie. Jej farba je farba pozadia PWA panela; nastavte ju na pozadie Mint, aby ladila.",
+        "splashHintSynced": "Úvodná obrazovka sa zobrazuje počas otvárania aplikácie. Mint ukladá jej pozadie ako farbu pozadia PWA panela; vlastná farba panela sa vráti, keď sa ukladanie tam vypne."
       },
       "close": "Zavrieť editor",
       "support": "Podpora a návrhy funkcií na Discorde",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Predvoľby",
         "presetsDescription": "Začnite od hotového vzhľadu, uložte si vlastný a vyberte, z ktorých si môžu vyberať používatelia.",
+        "schedules": "Naplánované témy",
+        "schedulesDescription": "Prepnite na predvoľbu alebo uloženú tému na určité obdobie, napríklad sviatok, a potom späť; raz alebo každý rok.",
         "colours": "Farby",
         "coloursDescription": "Všetko ostatné sa mieša z týchto piatich.",
         "style": "Typografia a tvar",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Obrázok za celým panelom stmavený farbou stránky a ikona karty prehliadača.",
         "sharing": "Prehliadač a zdieľanie",
         "sharingDescription": "Farba lišty prehliadača a vzhľad odkazov na panel a nainštalovanej aplikácie. Ich texty a obrázky sú nastavenia Metadát panela.",
+        "layouts": "Predvoľby rozloženia",
+        "layoutsDescription": "Nastavte ponuku, navigáciu na telefóne, rozostupy a stránky servera jedným kliknutím a nechajte používateľov vybrať si vlastné rozloženie.",
         "sidebar": "Bočný panel a dok",
         "sidebarDescription": "Kde je menu na počítači, kde sú jeho logo a vyhľadávanie a ako sa naviguje na telefónoch.",
         "menu": "Štýl menu a vyhľadávanie",
@@ -643,6 +659,12 @@
           "medium": "Stredná",
           "wide": "Široká"
         },
+        "density": "Hustota",
+        "densityDescription": "Kompaktná zobrazí viac na obrazovkách počítačov: tlačidlá, polia a odkazy ponuky s výškou 30px namiesto 36px, nižšie riadky tabuliek a menej vnútorných okrajov v kartách a okolo stránok. Text si zachová veľkosť, dotykové obrazovky si zachovajú ciele 44px a telefóny zostanú, ako sú (ponuka telefónu má vlastné rozostupy v časti Bočný panel a dok).",
+        "densities": {
+          "default": "Predvolená",
+          "compact": "Kompaktná"
+        },
         "tabStyle": "Karty stránok",
         "tabStyleDescription": "Rady kariet na stránkach administrácie, v nastaveniach servera a na ďalších stránkach s podstránkami.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Karty"
         }
       },
+      "layoutPresets": {
+        "label": "Predvoľby rozloženia",
+        "description": "Každá nastaví rozloženie ponuky, dok, zbaľovanie bočného panela, hornú lištu, navigáciu na telefóne, vyhľadávanie, sekcie ponuky, hustotu, Domov a stránku konzoly. Mení iba koncept; farby a písma zostávajú.",
+        "names": {
+          "classic": "Klasický bočný panel",
+          "topBar": "Horná lišta",
+          "consoleFirst": "Najprv konzola",
+          "compactAdmin": "Kompaktný správca",
+          "rail": "Lišta ikon a dok"
+        },
+        "details": {
+          "classic": "Bočný panel, Domov a konzola tak, ako ich nastaví Mint.",
+          "topBar": "Logo a vyhľadávanie hore, pod nimi ponuka ako karty, spodná lišta na telefónoch.",
+          "consoleFirst": "Bez stránky Domov: servery sa otvárajú v konzole so štatistikami a grafmi.",
+          "compactAdmin": "Kompaktné rozostupy, bočný panel zbaľujúci sa na ikony a terminál na celú výšku.",
+          "rail": "Lišta ikon, logo a vyhľadávanie hore, grafy vedľa konzoly."
+        },
+        "usersTitle": "Používatelia",
+        "userNavigation": "Používatelia si môžu vybrať rozloženie navigácie",
+        "userNavigationDescription": "Ich stránka účtu ponúka navigáciu týchto predvolieb: rozloženie ponuky, dok, zbaľovanie, hornú lištu, navigáciu na telefóne, vyhľadávanie a sekcie ponuky. Vzhľad a stránky servera zostávajú podľa panela.",
+        "userDensity": "Používatelia si môžu vybrať hustotu",
+        "userDensityDescription": "Ich stránka účtu ponúka predvolené alebo kompaktné rozostupy."
+      },
       "navLayout": {
         "layout": "Rozloženie ovládacieho panela",
         "layoutDescription": "Ako je ponuka umiestnená vedľa stránok na počítači. Úzke je pevný pás ikon, ktorý po prejdení myšou zobrazí názvy odkazov. Telefóny používajú navigáciu na telefóne nižšie.",
@@ -903,6 +948,23 @@
           "sidebar": "Bočný panel",
           "header": "Hlavička",
           "top": "Hore"
+        },
+        "collapse": "Zbaľovanie bočného panela",
+        "collapseDescription": "Zbalí bočný panel na počítači do úzkej lišty ikon. Tlačidlo zbalenia pridá tlačidlo na spodok bočného panela; každý prehliadač si zapamätá voľbu. Pri prejdení myšou ho nechá zbalený a otvorí ho nad stránkou, kým je v ňom ukazovateľ alebo klávesnica. Telefóny vždy zobrazujú celú ponuku.",
+        "collapseUnavailable": "Zbaliť sa dajú iba rozloženia Predvolené a Plávajúce.",
+        "collapses": {
+          "off": "Vypnuté",
+          "toggle": "Tlačidlo zbalenia",
+          "hover": "Pri prejdení myšou"
+        },
+        "topBar": "Štýl hornej lišty",
+        "topBarDescription": "Ako vyzerá lišta vodorovného rozloženia. Poschodová dá logo, vyhľadávanie a účet nad ponuku, Jeden riadok dá všetko do jedného riadka, Plávajúca je odsadená karta s ponukou v strede, Karty podčiarknu aktuálnu stránku.",
+        "topBarUnavailable": "Hornú lištu má iba vodorovné rozloženie.",
+        "topBarStyles": {
+          "stacked": "Poschodová",
+          "row": "Jeden riadok",
+          "floating": "Plávajúca",
+          "tabs": "Karty"
         },
         "mockConsole": "Konzola"
       },
@@ -1068,7 +1130,69 @@
         "label": "Vaša téma",
         "description": "Ako panel vyzerá pre vás. Vidíte ju iba vy, na každom zariadení, na ktorom sa prihlásite.",
         "default": "Predvolená téma panela"
+      },
+      "layoutChoice": {
+        "title": "Rozloženie",
+        "navigation": "Navigácia",
+        "navigationDescription": "Kde je ponuka a vyhľadávanie a ako sa naviguje na telefónoch.",
+        "density": "Hustota",
+        "densityDescription": "Kompaktná zobrazí viac na obrazovke.",
+        "default": "Predvolené panela",
+        "densities": {
+          "default": "Predvolená",
+          "compact": "Kompaktná"
+        }
       }
+    },
+    "schedule": {
+      "description": "Vzhľad naplánovanej témy (farby, písma, štýly) sa počas jej dátumov položí na uloženú tému, pre všetkých návštevníkov aj na prihlasovacej stránke; obsah a rozloženie zostávajú z uloženej témy. Rozhodujú hodiny servera. Keď sa dve prekrývajú, zobrazí sa tá, ktorá začala neskôr. Vlastné voľby používateľov majú stále prednosť.",
+      "add": "Pridať plán",
+      "addTitle": "Naplánovať tému",
+      "editTitle": "Upraviť plán",
+      "empty": "Zatiaľ žiadne naplánované témy.",
+      "limit": "Najviac {max} naplánovaných tém; odstráňte jednu, aby ste mohli pridať ďalšiu.",
+      "source": "Téma",
+      "sourceDescription": "Predvoľba alebo uložená téma. Jej vzhľad sa skopíruje teraz; neskoršie zmeny vašej predvoľby sa dajú prevziať z ponuky plánu.",
+      "sourceKeep": "Ponechať: {name}",
+      "sourceGroups": {
+        "builtin": "Vstavané predvoľby",
+        "custom": "Vaše predvoľby",
+        "history": "Uložené témy"
+      },
+      "sourceBuiltin": "Vstavaná predvoľba: {name}",
+      "sourceCustom": "Vaša predvoľba: {name}",
+      "sourceDeleted": "Z odstránenej predvoľby",
+      "sourceHistory": "Uložená téma z {time}",
+      "sourceHistoryUnknown": "Uložená téma",
+      "sourceChanged": "Predvoľba sa odvtedy zmenila. Použite Aktualizovať z predvoľby na zobrazenie nového vzhľadu.",
+      "name": "Názov",
+      "start": "Začiatok",
+      "end": "Koniec",
+      "timeZone": "Časové pásmo",
+      "timeZoneDescription": "Začiatok a koniec sa čítajú v tomto časovom pásme bez ohľadu na pásmo servera či návštevníka.",
+      "yearly": "Každý rok",
+      "yearlyDescription": "Opakuje sa v tieto dátumy každý rok; roky sa ignorujú. Koniec pred začiatkom prechádza cez Nový rok.",
+      "problem": {
+        "time": "Zadajte dátum a čas.",
+        "order": "Koniec musí byť po začiatku.",
+        "offset": "Vyberte časové pásmo."
+      },
+      "range": "{start} – {end} ({zone})",
+      "activeNow": "Zobrazuje sa teraz",
+      "showingUntil": "Zobrazuje sa do {until}",
+      "ended": "Skončené",
+      "enabledFor": "Naplánovať {name}",
+      "actionsFor": "Akcie pre {name}",
+      "edit": "Upraviť",
+      "refresh": "Aktualizovať z predvoľby",
+      "refreshed": "Plán aktualizovaný z predvoľby.",
+      "delete": "Odstrániť",
+      "deleteTitle": "Odstrániť plán",
+      "deleteConfirm": "Odstrániť {name}? Ak sa práve zobrazuje, vráti sa uložená téma.",
+      "save": "Uložiť",
+      "cancel": "Zrušiť",
+      "saved": "Plán uložený.",
+      "editorNotice": "{name} je naplánovaná do {until}: návštevníci vidia jej vzhľad nad uloženou témou. Editor a jeho náhľad zobrazujú uloženú tému."
     },
     "share": {
       "copyCode": "Kopírovať kód na zdieľanie",

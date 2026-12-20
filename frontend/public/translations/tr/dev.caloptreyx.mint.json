@@ -163,6 +163,10 @@
       "navigation": "Ana menü",
       "more": "Daha fazla"
     },
+    "sidebarFold": {
+      "fold": "Kenar çubuğunu daralt",
+      "unfold": "Kenar çubuğunu genişlet"
+    },
     "menuSupport": {
       "label": "Destek"
     },
@@ -254,6 +258,11 @@
           "background": "Sayfa arka planı",
           "accent": "Vurgu"
         },
+        "sync": "Panel ayarlarına da kaydet",
+        "syncDescription": "Tema kaydedildiğinde bu rengi panelin Meta Veri ayarlarına yazar: tema rengi olarak ve, sahip olan panellerde, yüklü uygulamanın arka plan rengi olarak. Sayfalar böylece doğrudan bu renkte yüklenir, bağlantı önizlemeleri ve yüklü uygulama da uyumlu olur. Panel tüm şemalar için tek bir renk tutar, bu yüzden bu koyu renktir; açık mod ve Pure Black ziyaretçileri sayfa yüklendiğinde yine geçiş yapar. Bunu kapatmak panelin kendi renklerini geri getirir.",
+        "syncNoPermission": "Bunu açmak veya kapatmak panelin Meta Veri ayarlarını değiştirir, bu yüzden settings.update yönetici izni gerekir.",
+        "syncPanel": "Panel ayarı seçiliyken hiçbir şey yazılmaz; kaydetmek panelin kendi renklerini geri getirir.",
+        "syncHeld": "Biri, Mint yazdıktan sonra Meta Veri ayarlarındaki tema rengini değiştirdi. Tema yeniden kaydedilene kadar onun rengi kalır.",
         "linkPreview": "Bağlantı önizlemesi",
         "linkPreviewDescription": "Sohbet uygulamalarının ve sosyal sitelerin panele giden bir bağlantıyı nasıl gösterdiği. Panelin Meta Veri ayarlarını (ad, açıklama, görsel, tema rengi) okurlar, temayı asla okumazlar; bu yüzden onları orada düzenleyin.",
         "editMetadata": "Meta Veri ayarlarında düzenle",
@@ -264,6 +273,7 @@
         "noImage": "Görsel yok",
         "from": "{host} kaynağından",
         "colorsHint": "Yerleştirmenin kenarı panelin tema rengidir. Mint ile eşleştirmek için aşağıdaki bir rengi Meta Veri ayarlarına kopyalayın.",
+        "colorsHintSynced": "Yerleştirmenin kenarı, panelin Meta Veri ayarlarına kaydedilmiş Mint rengidir. Panelin aşağıdaki kendi tema rengi, oraya kaydetme kapatıldığında geri gelir.",
         "panelColor": "Panel tema rengi",
         "mintAccent": "Mint vurgusu",
         "mintBackground": "Mint arka planı",
@@ -273,7 +283,9 @@
         "appDescription": "Panel bir uygulama olarak yüklenebilir. Adı, simgesi ve açılış ekranı panelin Meta Veri ayarlarından gelir; yukarıdaki tarayıcı çubuğu rengi uygulamanın çubuğunu da renklendirir.",
         "appOff": "Paneli uygulama olarak yükleme, panelin Meta Veri ayarlarında kapalı.",
         "splashColor": "Açılış ekranı rengi",
-        "splashHint": "Açılış ekranı uygulama açılırken görünür. Rengi, panelin PWA arka plan rengidir; eşleşmesi için Mint'in arka planına ayarlayın."
+        "panelSplashColor": "Panel açılış ekranı rengi",
+        "splashHint": "Açılış ekranı uygulama açılırken görünür. Rengi, panelin PWA arka plan rengidir; eşleşmesi için Mint'in arka planına ayarlayın.",
+        "splashHintSynced": "Açılış ekranı uygulama açılırken görünür. Mint arka planını panelin PWA arka plan rengi olarak kaydeder; panelin kendi rengi, oraya kaydetme kapatıldığında geri gelir."
       },
       "close": "Düzenleyiciyi kapat",
       "support": "Discord'da destek ve özellik istekleri",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Hazır Ayarlar",
         "presetsDescription": "Hazır bir görünümle başlayın, kendinizinkini kaydedin ve kullanıcıların hangilerini seçebileceğini belirleyin.",
+        "schedules": "Zamanlanmış temalar",
+        "schedulesDescription": "Bir tarih aralığı için, örneğin bir bayramda, hazır ayara veya kayıtlı bir temaya geçin ve sonra geri dönün; bir kez veya her yıl.",
         "colours": "Renkler",
         "coloursDescription": "Diğer her şey bu beş renkten türetilir.",
         "style": "Tipografi ve şekil",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Tüm panelin arkasında, sayfa rengiyle karartılan bir görsel ve tarayıcı sekmesi simgesi.",
         "sharing": "Tarayıcı ve paylaşım",
         "sharingDescription": "Tarayıcı çubuğu rengi ve panele giden bağlantılarla yüklü uygulamanın görünümü. Metinleri ve görselleri panelin Meta Veri ayarlarından gelir.",
+        "layouts": "Düzen hazır ayarları",
+        "layoutsDescription": "Menüyü, telefon gezinmesini, boşlukları ve sunucu sayfalarını tek tıkla ayarlayın ve kullanıcıların kendi düzenlerini seçmesine izin verin.",
         "sidebar": "Kenar çubuğu ve dock",
         "sidebarDescription": "Menünün masaüstünde nerede durduğu, logosunun ve aramasının nereye gittiği ve telefonlarda nasıl gezinileceği.",
         "menu": "Menü stili ve arama",
@@ -643,6 +659,12 @@
           "medium": "Orta",
           "wide": "Geniş"
         },
+        "density": "Yoğunluk",
+        "densityDescription": "Sıkı, masaüstü ekranlara daha fazlasını sığdırır: 36px yerine 30px düğmeler, giriş alanları ve menü bağlantıları, daha alçak tablo satırları ve kartlarda ve sayfaların çevresinde daha az iç boşluk. Metin boyutunu korur, dokunmatik ekranlar 44px hedeflerini korur ve telefonlar olduğu gibi kalır (telefon menüsünün kendi boşlukları Kenar çubuğu ve dock altındadır).",
+        "densities": {
+          "default": "Varsayılan",
+          "compact": "Sıkı"
+        },
         "tabStyle": "Sayfa sekmeleri",
         "tabStyleDescription": "Yönetim sayfalarındaki, sunucu ayarlarındaki ve alt sayfaları olan diğer sayfalardaki sekme satırları.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Kartlar"
         }
       },
+      "layoutPresets": {
+        "label": "Düzen hazır ayarları",
+        "description": "Her biri menü düzenini, dock'u, kenar çubuğu daraltmayı, üst çubuğu, telefon gezinmesini, aramayı, menü bölümlerini, yoğunluğu, Ana Sayfa'yı ve konsol sayfasını ayarlar. Yalnızca taslağı değiştirir; renkler ve yazı tipleri kalır.",
+        "names": {
+          "classic": "Klasik kenar çubuğu",
+          "topBar": "Üst çubuk",
+          "consoleFirst": "Önce konsol",
+          "compactAdmin": "Sıkı yönetici",
+          "rail": "Şerit ve dock"
+        },
+        "details": {
+          "classic": "Kenar çubuğu, Ana Sayfa ve konsol, Mint'in kurduğu şekilde.",
+          "topBar": "Üstte logo ve arama, altlarında sekmeler halinde menü, telefonlarda alt çubuk.",
+          "consoleFirst": "Ana Sayfa yok: sunucular istatistikleri ve grafikleriyle konsolda açılır.",
+          "compactAdmin": "Sıkı boşluklar, simgelere daralan bir kenar çubuğu ve tam yükseklikte bir terminal.",
+          "rail": "Bir simge şeridi, üstte logo ve arama, konsolun yanında grafikler."
+        },
+        "usersTitle": "Kullanıcılar",
+        "userNavigation": "Kullanıcılar gezinme düzenlerini seçebilir",
+        "userNavigationDescription": "Hesap sayfaları bu hazır ayarların gezinmesini sunar: menü düzeni, dock, daraltma, üst çubuk, telefon gezinmesi, arama ve menü bölümleri. Görünüm ve sunucu sayfaları panelinki olarak kalır.",
+        "userDensity": "Kullanıcılar yoğunluklarını seçebilir",
+        "userDensityDescription": "Hesap sayfaları varsayılan veya sıkı boşluk sunar."
+      },
       "navLayout": {
         "layout": "Panel düzeni",
         "layoutDescription": "Menünün masaüstünde sayfaların yanında nasıl durduğu. İnce, bağlantılarının adını üzerine gelindiğinde gösteren sabit bir simge şerididir. Telefonlar aşağıdaki telefon gezinmesini kullanır.",
@@ -903,6 +948,23 @@
           "sidebar": "Kenar çubuğu",
           "header": "Başlık",
           "top": "Üst"
+        },
+        "collapse": "Kenar çubuğu daraltma",
+        "collapseDescription": "Masaüstü kenar çubuğunu ince simge şeridine daraltır. Daraltma düğmesi kenar çubuğunun altına bir düğme ekler; her tarayıcı seçimini hatırlar. Üzerine gelince onu daraltılmış tutar ve işaretçi ya da klavye içindeyken sayfanın üzerinde açar. Telefonlar her zaman tam menüyü gösterir.",
+        "collapseUnavailable": "Yalnızca Varsayılan ve Yüzen düzenler daralır.",
+        "collapses": {
+          "off": "Kapalı",
+          "toggle": "Daraltma düğmesi",
+          "hover": "Üzerine gelince"
+        },
+        "topBar": "Üst çubuk stili",
+        "topBarDescription": "Yatay düzenin çubuğunun görünümü. Katmanlı logoyu, aramayı ve hesabı menünün üstüne koyar, Tek satır her şeyi tek satıra koyar, Yüzen ortasında menü olan içe çekilmiş bir karttır, Sekmeler geçerli sayfanın altını çizer.",
+        "topBarUnavailable": "Yalnızca yatay düzende üst çubuk vardır.",
+        "topBarStyles": {
+          "stacked": "Katmanlı",
+          "row": "Tek satır",
+          "floating": "Yüzen",
+          "tabs": "Sekmeler"
         },
         "mockConsole": "Konsol"
       },
@@ -1068,7 +1130,69 @@
         "label": "Temanız",
         "description": "Panelin size nasıl göründüğü. Yalnızca siz görürsünüz, oturum açtığınız her cihazda.",
         "default": "Panel varsayılanı"
+      },
+      "layoutChoice": {
+        "title": "Düzen",
+        "navigation": "Gezinme",
+        "navigationDescription": "Menü ve aramanın nerede durduğu ve telefonlarda nasıl gezinildiği.",
+        "density": "Yoğunluk",
+        "densityDescription": "Sıkı, ekrana daha fazlasını sığdırır.",
+        "default": "Panel varsayılanı",
+        "densities": {
+          "default": "Varsayılan",
+          "compact": "Sıkı"
+        }
       }
+    },
+    "schedule": {
+      "description": "Zamanlanmış bir temanın görünümü (renkler, yazı tipleri, stiller) tarihleri boyunca kayıtlı temanın üzerine uygulanır; tüm ziyaretçiler ve giriş sayfası için de. İçerik ve düzen kayıtlı temanınki olarak kalır. Sunucunun saati karar verir. İkisi çakışırsa en son başlayan gösterilir. Kullanıcıların kendi seçimleri yine de önceliklidir.",
+      "add": "Zamanlama ekle",
+      "addTitle": "Tema zamanla",
+      "editTitle": "Zamanlamayı düzenle",
+      "empty": "Henüz zamanlanmış tema yok.",
+      "limit": "En fazla {max} zamanlanmış tema; başka bir tane eklemek için birini silin.",
+      "source": "Tema",
+      "sourceDescription": "Bir hazır ayar veya kayıtlı bir tema. Görünümü şimdi kopyalanır; kendi hazır ayarınızdaki sonraki değişiklikler zamanlamanın menüsünden alınabilir.",
+      "sourceKeep": "Koru: {name}",
+      "sourceGroups": {
+        "builtin": "Yerleşik hazır ayarlar",
+        "custom": "Hazır ayarlarınız",
+        "history": "Kayıtlı temalar"
+      },
+      "sourceBuiltin": "Yerleşik hazır ayar: {name}",
+      "sourceCustom": "Hazır ayarınız: {name}",
+      "sourceDeleted": "Silinmiş bir hazır ayardan",
+      "sourceHistory": "{time} tarihli kayıtlı tema",
+      "sourceHistoryUnknown": "Kayıtlı bir tema",
+      "sourceChanged": "Hazır ayarı o zamandan beri değişti. Yeni görünümü göstermek için Hazır ayardan güncelle'yi kullanın.",
+      "name": "Ad",
+      "start": "Başlangıç",
+      "end": "Bitiş",
+      "timeZone": "Saat dilimi",
+      "timeZoneDescription": "Başlangıç ve bitiş, sunucunun veya ziyaretçinin saat dilimi ne olursa olsun bu saat diliminde okunur.",
+      "yearly": "Her yıl",
+      "yearlyDescription": "Her yıl bu tarihlerde tekrarlanır; yıllar yok sayılır. Başlangıçtan önceki bir bitiş yılbaşını aşar.",
+      "problem": {
+        "time": "Bir tarih ve saat girin.",
+        "order": "Bitiş, başlangıçtan sonra olmalıdır.",
+        "offset": "Bir saat dilimi seçin."
+      },
+      "range": "{start} – {end} ({zone})",
+      "activeNow": "Şu an gösteriliyor",
+      "showingUntil": "{until} tarihine kadar gösteriliyor",
+      "ended": "Sona erdi",
+      "enabledFor": "{name} zamanlaması",
+      "actionsFor": "{name} için işlemler",
+      "edit": "Düzenle",
+      "refresh": "Hazır ayardan güncelle",
+      "refreshed": "Zamanlama hazır ayarından güncellendi.",
+      "delete": "Sil",
+      "deleteTitle": "Zamanlamayı sil",
+      "deleteConfirm": "{name} silinsin mi? Şu an gösteriliyorsa kayıtlı tema geri gelir.",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "saved": "Zamanlama kaydedildi.",
+      "editorNotice": "{name}, {until} tarihine kadar zamanlandı: ziyaretçiler onun görünümünü kayıtlı temanın üzerinde görür. Düzenleyici ve önizlemesi kayıtlı temayı gösterir."
     },
     "share": {
       "copyCode": "Paylaşım kodunu kopyala",

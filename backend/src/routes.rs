@@ -339,8 +339,9 @@ mod put {
         let mut settings = state.settings.get_mut().await?;
         let stored =
             settings.find_mut_extension_settings::<crate::settings::ExtensionSettingsData>()?;
-        // turning `browserBarSync` on or off writes or restores core's Metadata colours, which takes core's
-        // settings permission; later syncs from saves by `mint-theme.update` holders are fine
+        // starting or stopping the Metadata writes (`browserBarSync`, or the colour to or from 'panel' while it is on)
+        // writes or restores core's colours, which takes core's settings permission; later syncs from saves by
+        // `mint-theme.update` holders are fine
         if crate::browser_bar::sync_on(super::parse(&stored.theme).as_ref())
             != crate::browser_bar::sync_on(theme.as_ref())
         {

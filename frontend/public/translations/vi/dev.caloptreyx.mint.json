@@ -163,6 +163,10 @@
       "navigation": "Menu chính",
       "more": "Thêm"
     },
+    "sidebarFold": {
+      "fold": "Thu gọn thanh bên",
+      "unfold": "Mở rộng thanh bên"
+    },
     "menuSupport": {
       "label": "Hỗ trợ"
     },
@@ -254,6 +258,11 @@
           "background": "Nền trang",
           "accent": "Màu nhấn"
         },
+        "sync": "Cũng lưu vào cài đặt bảng điều khiển",
+        "syncDescription": "Ghi màu này vào cài đặt Siêu dữ liệu của bảng điều khiển khi lưu chủ đề: làm màu chủ đề và, trên các bảng điều khiển có mục này, làm màu nền của ứng dụng đã cài. Khi đó các trang tải ngay bằng màu này, bản xem trước liên kết và ứng dụng đã cài cũng khớp. Bảng điều khiển chỉ giữ một màu cho mọi bảng màu, nên đó là màu tối; khách ở chế độ sáng và Pure Black vẫn chuyển khi trang tải. Tắt mục này sẽ khôi phục màu riêng của bảng điều khiển.",
+        "syncNoPermission": "Bật hoặc tắt mục này sẽ thay đổi cài đặt Siêu dữ liệu của bảng điều khiển, nên cần quyền quản trị settings.update.",
+        "syncPanel": "Không ghi gì khi đang chọn Cài đặt bảng điều khiển; lưu sẽ khôi phục màu riêng của bảng điều khiển.",
+        "syncHeld": "Ai đó đã đổi màu chủ đề trong cài đặt Siêu dữ liệu sau khi Mint ghi nó. Màu của họ được giữ cho đến khi chủ đề được lưu lại.",
         "linkPreview": "Xem trước liên kết",
         "linkPreviewDescription": "Cách ứng dụng trò chuyện và mạng xã hội hiển thị liên kết đến bảng điều khiển. Chúng đọc cài đặt Siêu dữ liệu của bảng điều khiển (tên, mô tả, hình ảnh, màu chủ đề), không bao giờ đọc giao diện, nên hãy chỉnh sửa ở đó.",
         "editMetadata": "Chỉnh sửa trong cài đặt Siêu dữ liệu",
@@ -264,6 +273,7 @@
         "noImage": "Không có hình ảnh",
         "from": "Từ {host}",
         "colorsHint": "Viền của khung nhúng là màu chủ đề của bảng điều khiển. Để khớp với Mint, hãy sao chép một màu bên dưới vào cài đặt Siêu dữ liệu.",
+        "colorsHintSynced": "Viền của bản nhúng là màu của Mint, được lưu trong cài đặt Siêu dữ liệu của bảng điều khiển. Màu chủ đề riêng của bảng điều khiển bên dưới sẽ trở lại khi tắt việc lưu vào đó.",
         "panelColor": "Màu chủ đề của bảng điều khiển",
         "mintAccent": "Màu nhấn Mint",
         "mintBackground": "Nền Mint",
@@ -273,7 +283,9 @@
         "appDescription": "Bảng điều khiển có thể được cài như một ứng dụng. Tên, biểu tượng và màn hình chờ lấy từ cài đặt Siêu dữ liệu của bảng điều khiển; màu thanh trình duyệt ở trên cũng tô màu thanh của ứng dụng.",
         "appOff": "Việc cài bảng điều khiển như ứng dụng đang tắt trong cài đặt Siêu dữ liệu của bảng điều khiển.",
         "splashColor": "Màu màn hình chờ",
-        "splashHint": "Màn hình chờ hiển thị trong khi ứng dụng mở. Màu của nó là màu nền PWA của bảng điều khiển; hãy đặt thành nền của Mint để khớp."
+        "panelSplashColor": "Màu màn hình chờ của bảng điều khiển",
+        "splashHint": "Màn hình chờ hiển thị trong khi ứng dụng mở. Màu của nó là màu nền PWA của bảng điều khiển; hãy đặt thành nền của Mint để khớp.",
+        "splashHintSynced": "Màn hình chờ hiển thị trong lúc ứng dụng mở. Mint lưu nền của nó làm màu nền PWA của bảng điều khiển; màu riêng của bảng điều khiển sẽ trở lại khi tắt việc lưu vào đó."
       },
       "close": "Đóng trình chỉnh sửa",
       "support": "Hỗ trợ và đề xuất tính năng trên Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Mẫu có sẵn",
         "presetsDescription": "Bắt đầu từ một giao diện có sẵn, lưu mẫu của riêng bạn và chọn những mẫu người dùng được phép chọn.",
+        "schedules": "Chủ đề theo lịch",
+        "schedulesDescription": "Chuyển sang một mẫu có sẵn hoặc chủ đề đã lưu trong một khoảng ngày, như dịp lễ, rồi chuyển lại sau đó; một lần hoặc hằng năm.",
         "colours": "Màu sắc",
         "coloursDescription": "Mọi màu khác đều được pha từ năm màu này.",
         "style": "Chữ & hình dạng",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Hình ảnh phía sau toàn bộ bảng điều khiển, được làm mờ theo màu trang, cùng biểu tượng tab trình duyệt.",
         "sharing": "Trình duyệt & chia sẻ",
         "sharingDescription": "Màu thanh trình duyệt, và cách hiển thị liên kết đến bảng điều khiển cùng ứng dụng đã cài. Văn bản và hình ảnh của chúng là cài đặt Siêu dữ liệu của bảng điều khiển.",
+        "layouts": "Mẫu bố cục",
+        "layoutsDescription": "Thiết lập menu, điều hướng trên điện thoại, khoảng cách và trang máy chủ chỉ với một cú nhấp, và cho người dùng tự chọn bố cục.",
         "sidebar": "Thanh bên & dock",
         "sidebarDescription": "Vị trí menu trên máy tính, nơi đặt logo và tìm kiếm, và cách điều hướng trên điện thoại.",
         "menu": "Kiểu menu & tìm kiếm",
@@ -643,6 +659,12 @@
           "medium": "Vừa",
           "wide": "Rộng"
         },
+        "density": "Mật độ",
+        "densityDescription": "Gọn hiển thị nhiều hơn trên màn hình máy tính: nút, ô nhập và liên kết menu cao 30px thay vì 36px, hàng bảng thấp hơn và ít khoảng đệm hơn trong thẻ và quanh trang. Chữ giữ nguyên cỡ, màn hình cảm ứng giữ vùng chạm 44px và điện thoại giữ nguyên (menu điện thoại có khoảng cách riêng trong Thanh bên & dock).",
+        "densities": {
+          "default": "Mặc định",
+          "compact": "Gọn"
+        },
         "tabStyle": "Tab của trang",
         "tabStyleDescription": "Các hàng tab trên trang quản trị, cài đặt máy chủ và những trang khác có trang con.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Thẻ"
         }
       },
+      "layoutPresets": {
+        "label": "Mẫu bố cục",
+        "description": "Mỗi mẫu thiết lập bố cục menu, dock, thu gọn thanh bên, thanh trên cùng, điều hướng trên điện thoại, tìm kiếm, các mục menu, mật độ, Trang chủ và trang bảng điều khiển máy chủ. Chỉ thay đổi bản nháp; màu và phông chữ giữ nguyên.",
+        "names": {
+          "classic": "Thanh bên cổ điển",
+          "topBar": "Thanh trên cùng",
+          "consoleFirst": "Console trước",
+          "compactAdmin": "Quản trị gọn",
+          "rail": "Dải biểu tượng & dock"
+        },
+        "details": {
+          "classic": "Thanh bên, Trang chủ và console như Mint thiết lập.",
+          "topBar": "Logo và tìm kiếm ở trên cùng, menu dạng tab bên dưới, thanh dưới cùng trên điện thoại.",
+          "consoleFirst": "Không có Trang chủ: máy chủ mở thẳng vào console cùng thống kê và biểu đồ.",
+          "compactAdmin": "Khoảng cách gọn, thanh bên thu về biểu tượng và terminal cao toàn màn hình.",
+          "rail": "Dải biểu tượng, logo và tìm kiếm ở trên cùng, biểu đồ cạnh console."
+        },
+        "usersTitle": "Người dùng",
+        "userNavigation": "Người dùng có thể chọn bố cục điều hướng",
+        "userNavigationDescription": "Trang tài khoản của họ cung cấp điều hướng của các mẫu này: bố cục menu, dock, thu gọn, thanh trên cùng, điều hướng trên điện thoại, tìm kiếm và các mục menu. Giao diện và trang máy chủ vẫn theo bảng điều khiển.",
+        "userDensity": "Người dùng có thể chọn mật độ",
+        "userDensityDescription": "Trang tài khoản của họ cung cấp khoảng cách mặc định hoặc gọn."
+      },
       "navLayout": {
         "layout": "Bố cục bảng điều khiển",
         "layoutDescription": "Cách menu nằm cạnh các trang trên máy tính. Thu gọn là một dải biểu tượng cố định, hiện tên liên kết khi di chuột. Điện thoại dùng điều hướng trên điện thoại bên dưới.",
@@ -903,6 +948,23 @@
           "sidebar": "Thanh bên",
           "header": "Đầu trang",
           "top": "Trên cùng"
+        },
+        "collapse": "Thu gọn thanh bên",
+        "collapseDescription": "Thu gọn thanh bên trên máy tính thành dải biểu tượng hẹp. Nút thu gọn thêm một nút ở cuối thanh bên; mỗi trình duyệt nhớ lựa chọn của mình. Khi rê chuột giữ thanh bên thu gọn và mở nó đè lên trang khi con trỏ hoặc bàn phím ở trong đó. Điện thoại luôn hiện menu đầy đủ.",
+        "collapseUnavailable": "Chỉ bố cục Mặc định và Nổi mới thu gọn được.",
+        "collapses": {
+          "off": "Tắt",
+          "toggle": "Nút thu gọn",
+          "hover": "Khi rê chuột"
+        },
+        "topBar": "Kiểu thanh trên cùng",
+        "topBarDescription": "Giao diện thanh của bố cục ngang. Xếp chồng đặt logo, tìm kiếm và tài khoản phía trên menu, Một hàng đặt mọi thứ trên một hàng, Nổi là thẻ thụt vào với menu ở giữa, Tab gạch chân trang hiện tại.",
+        "topBarUnavailable": "Chỉ bố cục ngang có thanh trên cùng.",
+        "topBarStyles": {
+          "stacked": "Xếp chồng",
+          "row": "Một hàng",
+          "floating": "Nổi",
+          "tabs": "Tab"
         },
         "mockConsole": "Console"
       },
@@ -1068,7 +1130,69 @@
         "label": "Giao diện của bạn",
         "description": "Bảng điều khiển trông như thế nào đối với bạn. Chỉ bạn nhìn thấy, trên mọi thiết bị bạn đăng nhập.",
         "default": "Mặc định của bảng điều khiển"
+      },
+      "layoutChoice": {
+        "title": "Bố cục",
+        "navigation": "Điều hướng",
+        "navigationDescription": "Vị trí của menu và tìm kiếm, và cách điều hướng trên điện thoại.",
+        "density": "Mật độ",
+        "densityDescription": "Gọn hiển thị nhiều hơn trên màn hình.",
+        "default": "Mặc định của bảng điều khiển",
+        "densities": {
+          "default": "Mặc định",
+          "compact": "Gọn"
+        }
       }
+    },
+    "schedule": {
+      "description": "Giao diện của chủ đề theo lịch (màu, phông chữ, kiểu) được phủ lên chủ đề đã lưu trong các ngày của nó, cho mọi khách và cả trang đăng nhập; nội dung và bố cục vẫn theo chủ đề đã lưu. Đồng hồ của máy chủ quyết định. Khi hai lịch chồng nhau, lịch bắt đầu sau cùng được hiển thị. Lựa chọn riêng của người dùng vẫn được ưu tiên.",
+      "add": "Thêm lịch",
+      "addTitle": "Lên lịch chủ đề",
+      "editTitle": "Sửa lịch",
+      "empty": "Chưa có chủ đề theo lịch nào.",
+      "limit": "Tối đa {max} chủ đề theo lịch; hãy xóa một lịch để thêm lịch khác.",
+      "source": "Chủ đề",
+      "sourceDescription": "Một mẫu có sẵn hoặc chủ đề đã lưu. Giao diện của nó được sao chép ngay; các thay đổi sau này với mẫu của bạn có thể được áp dụng từ menu của lịch.",
+      "sourceKeep": "Giữ: {name}",
+      "sourceGroups": {
+        "builtin": "Mẫu tích hợp",
+        "custom": "Mẫu của bạn",
+        "history": "Chủ đề đã lưu"
+      },
+      "sourceBuiltin": "Mẫu tích hợp: {name}",
+      "sourceCustom": "Mẫu của bạn: {name}",
+      "sourceDeleted": "Từ một mẫu đã bị xóa",
+      "sourceHistory": "Chủ đề đã lưu lúc {time}",
+      "sourceHistoryUnknown": "Một chủ đề đã lưu",
+      "sourceChanged": "Mẫu của nó đã thay đổi kể từ đó. Dùng Cập nhật từ mẫu để hiển thị giao diện mới.",
+      "name": "Tên",
+      "start": "Bắt đầu",
+      "end": "Kết thúc",
+      "timeZone": "Múi giờ",
+      "timeZoneDescription": "Thời điểm bắt đầu và kết thúc được tính theo múi giờ này, bất kể múi giờ của máy chủ hay của khách.",
+      "yearly": "Hằng năm",
+      "yearlyDescription": "Lặp lại vào các ngày này mỗi năm; năm được bỏ qua. Ngày kết thúc trước ngày bắt đầu sẽ kéo qua năm mới.",
+      "problem": {
+        "time": "Nhập ngày và giờ.",
+        "order": "Thời điểm kết thúc phải sau thời điểm bắt đầu.",
+        "offset": "Chọn múi giờ."
+      },
+      "range": "{start} đến {end} ({zone})",
+      "activeNow": "Đang hiển thị",
+      "showingUntil": "Hiển thị đến {until}",
+      "ended": "Đã kết thúc",
+      "enabledFor": "Lịch {name}",
+      "actionsFor": "Thao tác cho {name}",
+      "edit": "Sửa",
+      "refresh": "Cập nhật từ mẫu",
+      "refreshed": "Đã cập nhật lịch từ mẫu của nó.",
+      "delete": "Xóa",
+      "deleteTitle": "Xóa lịch",
+      "deleteConfirm": "Xóa {name}? Nếu nó đang hiển thị, chủ đề đã lưu sẽ trở lại.",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "saved": "Đã lưu lịch.",
+      "editorNotice": "{name} được lên lịch đến {until}: khách thấy giao diện của nó phủ lên chủ đề đã lưu. Trình chỉnh sửa và bản xem trước hiển thị chủ đề đã lưu."
     },
     "share": {
       "copyCode": "Sao chép mã chia sẻ",

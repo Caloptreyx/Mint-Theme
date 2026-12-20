@@ -155,7 +155,7 @@ describe('resolveLayoutChoice', () => {
     const navigationOnly = resolveLayoutChoice(allowed(true, false), choice);
     assert.equal(navigationOnly.density, 'default');
     assert.equal(navigationOnly.sidebarLayout, 'horizontal');
-    assert.equal(navigationOnly.topBarStyle, 'row');
+    assert.equal(navigationOnly.topBarStyle, 'tabs');
   });
 
   test('a stale or unknown choice is the site layout', () => {

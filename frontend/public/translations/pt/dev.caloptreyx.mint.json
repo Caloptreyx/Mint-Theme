@@ -163,6 +163,10 @@
       "navigation": "Menu principal",
       "more": "Mais"
     },
+    "sidebarFold": {
+      "fold": "Recolher barra lateral",
+      "unfold": "Expandir barra lateral"
+    },
     "menuSupport": {
       "label": "Suporte"
     },
@@ -254,6 +258,11 @@
           "background": "Fundo da página",
           "accent": "Destaque"
         },
+        "sync": "Salvar também nas configurações do painel",
+        "syncDescription": "Grava esta cor nas configurações de Metadados do painel quando o tema é salvo: como cor do tema e, nos painéis que têm, como cor de fundo do app instalado. As páginas já carregam nela, e as prévias de links e o app instalado combinam. O painel guarda uma única cor para todos os esquemas, então é a escura; visitantes no modo claro e Pure Black ainda mudam quando a página carrega. Desativar isto restaura as cores próprias do painel.",
+        "syncNoPermission": "Ativar ou desativar isto altera as configurações de Metadados do painel, então exige a permissão de administrador settings.update.",
+        "syncPanel": "Nada é gravado enquanto Configuração do painel estiver escolhida; salvar restaura as cores próprias do painel.",
+        "syncHeld": "Alguém alterou a cor do tema nas configurações de Metadados depois que o Mint a gravou. A cor dessa pessoa fica até o tema ser salvo novamente.",
         "linkPreview": "Prévia do link",
         "linkPreviewDescription": "Como apps de chat e redes sociais mostram um link para o painel. Eles leem as configurações de Metadados do painel (nome, descrição, imagem, cor do tema), nunca o tema, então edite-as lá.",
         "editMetadata": "Editar nas configurações de Metadados",
@@ -264,6 +273,7 @@
         "noImage": "Sem imagem",
         "from": "De {host}",
         "colorsHint": "A borda da incorporação é a cor do tema do painel. Para combinar com o Mint, copie uma cor abaixo para as configurações de Metadados.",
+        "colorsHintSynced": "A borda da incorporação é a cor do Mint, salva nas configurações de Metadados do painel. A cor do tema própria do painel, abaixo, volta quando salvar lá é desativado.",
         "panelColor": "Cor do tema do painel",
         "mintAccent": "Destaque do Mint",
         "mintBackground": "Fundo do Mint",
@@ -273,7 +283,9 @@
         "appDescription": "O painel pode ser instalado como app. Nome, ícone e tela de abertura vêm das configurações de Metadados do painel; a cor da barra do navegador acima também colore a barra do app.",
         "appOff": "A instalação do painel como app está desativada nas configurações de Metadados do painel.",
         "splashColor": "Cor da tela de abertura",
-        "splashHint": "A tela de abertura aparece enquanto o app abre. Sua cor é a cor de fundo PWA do painel; defina-a como o fundo do Mint para combinar."
+        "panelSplashColor": "Cor da tela de abertura do painel",
+        "splashHint": "A tela de abertura aparece enquanto o app abre. Sua cor é a cor de fundo PWA do painel; defina-a como o fundo do Mint para combinar.",
+        "splashHintSynced": "A tela de abertura aparece enquanto o app abre. O Mint salva o fundo dela como cor de fundo PWA do painel; a do próprio painel volta quando salvar lá é desativado."
       },
       "close": "Fechar editor",
       "support": "Suporte e pedidos de recursos no Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Predefinições",
         "presetsDescription": "Comece com um visual pronto, salve os seus e escolha quais os usuários podem selecionar.",
+        "schedules": "Temas agendados",
+        "schedulesDescription": "Mude para uma predefinição ou um tema salvo durante um período, como um feriado, e volte depois; uma vez ou todo ano.",
         "colours": "Cores",
         "coloursDescription": "Todo o resto é derivado destas cinco.",
         "style": "Tipografia e forma",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Uma imagem atrás de todo o painel, escurecida com a cor da página, e o ícone da aba do navegador.",
         "sharing": "Navegador e compartilhamento",
         "sharingDescription": "A cor da barra do navegador e a aparência dos links para o painel e do app instalado. Seus textos e imagens são as configurações de Metadados do painel.",
+        "layouts": "Predefinições de layout",
+        "layoutsDescription": "Defina o menu, a navegação no celular, o espaçamento e as páginas do servidor com um clique, e deixe os usuários escolherem o próprio layout.",
         "sidebar": "Barra lateral e dock",
         "sidebarDescription": "Onde o menu fica no computador, onde vão o logótipo e a pesquisa, e como se navega nos telemóveis.",
         "menu": "Estilo do menu e pesquisa",
@@ -643,6 +659,12 @@
           "medium": "Média",
           "wide": "Larga"
         },
+        "density": "Densidade",
+        "densityDescription": "Compacto mostra mais em telas de desktop: botões, campos e links do menu de 30px em vez de 36px, linhas de tabela mais baixas e menos espaço interno em cartões e ao redor das páginas. O texto mantém o tamanho, telas de toque mantêm seus alvos de 44px e celulares continuam como estão (o menu do celular tem o próprio espaçamento em Barra lateral e dock).",
+        "densities": {
+          "default": "Padrão",
+          "compact": "Compacto"
+        },
         "tabStyle": "Abas da página",
         "tabStyleDescription": "As fileiras de abas nas páginas de administração, nas configurações do servidor e em outras páginas com subpáginas.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Cards"
         }
       },
+      "layoutPresets": {
+        "label": "Predefinições de layout",
+        "description": "Cada uma define o layout do menu, o dock, o recolhimento da barra lateral, a barra superior, a navegação no celular, a busca, as seções do menu, a densidade, o Início e a página do console. Só altera o rascunho; cores e fontes ficam.",
+        "names": {
+          "classic": "Barra lateral clássica",
+          "topBar": "Barra superior",
+          "consoleFirst": "Console primeiro",
+          "compactAdmin": "Admin compacto",
+          "rail": "Trilho e dock"
+        },
+        "details": {
+          "classic": "A barra lateral, o Início e o console como o Mint os configura.",
+          "topBar": "O logo e a busca no topo com o menu em abas abaixo deles, uma barra inferior nos celulares.",
+          "consoleFirst": "Sem página Início: os servidores abrem no console com suas estatísticas e gráficos.",
+          "compactAdmin": "Espaçamento compacto, uma barra lateral que recolhe para ícones e um terminal de altura total.",
+          "rail": "Um trilho de ícones, o logo e a busca no topo, gráficos ao lado do console."
+        },
+        "usersTitle": "Usuários",
+        "userNavigation": "Usuários podem escolher o layout de navegação",
+        "userNavigationDescription": "A página da conta oferece a navegação destas predefinições: layout do menu, dock, recolhimento, barra superior, navegação no celular, busca e seções do menu. A aparência e as páginas do servidor continuam as do painel.",
+        "userDensity": "Usuários podem escolher a densidade",
+        "userDensityDescription": "A página da conta oferece espaçamento padrão ou compacto."
+      },
       "navLayout": {
         "layout": "Layout do painel",
         "layoutDescription": "Como o menu fica ao lado das páginas no desktop. Compacto é uma barra fixa de ícones que mostra o nome dos links ao passar o mouse. Nos celulares, é usada a navegação no celular abaixo.",
@@ -903,6 +948,23 @@
           "sidebar": "Barra lateral",
           "header": "Cabeçalho",
           "top": "Topo"
+        },
+        "collapse": "Recolhimento da barra lateral",
+        "collapseDescription": "Recolhe a barra lateral do desktop para o trilho fino de ícones. Botão de recolher adiciona um botão no pé da barra lateral; cada navegador lembra a escolha. Ao passar o mouse a mantém recolhida e a abre sobre a página enquanto o ponteiro ou o teclado está nela. Celulares sempre mostram o menu completo.",
+        "collapseUnavailable": "Só os layouts Padrão e Flutuante recolhem.",
+        "collapses": {
+          "off": "Desligado",
+          "toggle": "Botão de recolher",
+          "hover": "Ao passar o mouse"
+        },
+        "topBar": "Estilo da barra superior",
+        "topBarDescription": "Como fica a barra do layout horizontal. Empilhada coloca o logo, a busca e a conta acima do menu, Uma linha coloca tudo em uma só linha, Flutuante é um cartão recuado com o menu no meio, Abas sublinha a página atual.",
+        "topBarUnavailable": "Só o layout horizontal tem barra superior.",
+        "topBarStyles": {
+          "stacked": "Empilhada",
+          "row": "Uma linha",
+          "floating": "Flutuante",
+          "tabs": "Abas"
         },
         "mockConsole": "Console"
       },
@@ -1068,7 +1130,69 @@
         "label": "Seu tema",
         "description": "Como o painel aparece para você. Só você vê, em todos os dispositivos em que fizer login.",
         "default": "Padrão do painel"
+      },
+      "layoutChoice": {
+        "title": "Layout",
+        "navigation": "Navegação",
+        "navigationDescription": "Onde ficam o menu e a busca, e como se navega no celular.",
+        "density": "Densidade",
+        "densityDescription": "Compacto mostra mais na tela.",
+        "default": "Padrão do painel",
+        "densities": {
+          "default": "Padrão",
+          "compact": "Compacto"
+        }
       }
+    },
+    "schedule": {
+      "description": "A aparência de um tema agendado (cores, fontes, estilos) é aplicada sobre o tema salvo nas suas datas, para todos os visitantes e também na página de login; o conteúdo e o layout continuam os do tema salvo. Quem decide é o relógio do servidor. Quando dois se sobrepõem, aparece o que começou por último. As escolhas dos próprios usuários ainda ficam por cima.",
+      "add": "Adicionar agendamento",
+      "addTitle": "Agendar um tema",
+      "editTitle": "Editar agendamento",
+      "empty": "Nenhum tema agendado ainda.",
+      "limit": "No máximo {max} temas agendados; exclua um para adicionar outro.",
+      "source": "Tema",
+      "sourceDescription": "Uma predefinição ou um tema salvo. A aparência é copiada agora; alterações posteriores em uma predefinição sua podem ser aplicadas pelo menu do agendamento.",
+      "sourceKeep": "Manter: {name}",
+      "sourceGroups": {
+        "builtin": "Predefinições integradas",
+        "custom": "Suas predefinições",
+        "history": "Temas salvos"
+      },
+      "sourceBuiltin": "Predefinição integrada: {name}",
+      "sourceCustom": "Sua predefinição: {name}",
+      "sourceDeleted": "De uma predefinição excluída",
+      "sourceHistory": "Tema salvo de {time}",
+      "sourceHistoryUnknown": "Um tema salvo",
+      "sourceChanged": "A predefinição mudou desde então. Use Atualizar da predefinição para mostrar a nova aparência.",
+      "name": "Nome",
+      "start": "Início",
+      "end": "Fim",
+      "timeZone": "Fuso horário",
+      "timeZoneDescription": "O início e o fim são lidos neste fuso horário, seja qual for o do servidor ou de um visitante.",
+      "yearly": "Todo ano",
+      "yearlyDescription": "Repete nestas datas todo ano; os anos são ignorados. Um fim antes do início passa pelo Ano-Novo.",
+      "problem": {
+        "time": "Informe uma data e um horário.",
+        "order": "O fim deve vir depois do início.",
+        "offset": "Escolha um fuso horário."
+      },
+      "range": "{start} a {end} ({zone})",
+      "activeNow": "Em exibição agora",
+      "showingUntil": "Em exibição até {until}",
+      "ended": "Encerrado",
+      "enabledFor": "Agendar {name}",
+      "actionsFor": "Ações para {name}",
+      "edit": "Editar",
+      "refresh": "Atualizar da predefinição",
+      "refreshed": "Agendamento atualizado a partir da predefinição.",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir agendamento",
+      "deleteConfirm": "Excluir {name}? Se estiver em exibição agora, o tema salvo volta.",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "saved": "Agendamento salvo.",
+      "editorNotice": "{name} está agendado até {until}: os visitantes veem a aparência dele sobre o tema salvo. O editor e a prévia mostram o tema salvo."
     },
     "share": {
       "copyCode": "Copiar código de compartilhamento",

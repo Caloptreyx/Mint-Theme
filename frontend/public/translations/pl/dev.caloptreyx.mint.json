@@ -163,6 +163,10 @@
       "navigation": "Menu główne",
       "more": "Więcej"
     },
+    "sidebarFold": {
+      "fold": "Zwiń pasek boczny",
+      "unfold": "Rozwiń pasek boczny"
+    },
     "menuSupport": {
       "label": "Pomoc"
     },
@@ -254,6 +258,11 @@
           "background": "Tło strony",
           "accent": "Akcent"
         },
+        "sync": "Zapisz go też w ustawieniach panelu",
+        "syncDescription": "Przy zapisie motywu zapisuje ten kolor w ustawieniach Metadanych panelu: jako kolor motywu oraz, w panelach, które go mają, jako kolor tła zainstalowanej aplikacji. Strony ładują się wtedy od razu w tym kolorze, a podglądy linków i zainstalowana aplikacja pasują do niego. Panel przechowuje jeden kolor dla wszystkich schematów, więc jest to ciemny; odwiedzający w trybie jasnym i Pure Black nadal przełączają się po załadowaniu strony. Wyłączenie tej opcji przywraca własne kolory panelu.",
+        "syncNoPermission": "Włączenie lub wyłączenie tej opcji zmienia ustawienia Metadanych panelu, więc wymaga uprawnienia administratora settings.update.",
+        "syncPanel": "Gdy wybrane jest Ustawienie panelu, nic nie jest zapisywane; zapis przywraca własne kolory panelu.",
+        "syncHeld": "Ktoś zmienił kolor motywu w ustawieniach Metadanych po tym, jak Mint go zapisał. Jego kolor zostaje do ponownego zapisania motywu.",
         "linkPreview": "Podgląd linku",
         "linkPreviewDescription": "Jak komunikatory i serwisy społecznościowe pokazują link do panelu. Odczytują ustawienia Metadanych panelu (nazwę, opis, obraz, kolor motywu), nigdy motyw, więc edytuj je tam.",
         "editMetadata": "Edytuj w ustawieniach Metadanych",
@@ -264,6 +273,7 @@
         "noImage": "Brak obrazu",
         "from": "Z {host}",
         "colorsHint": "Krawędź osadzenia to kolor motywu panelu. Aby pasował do Mint, skopiuj kolor poniżej do ustawień Metadanych.",
+        "colorsHintSynced": "Krawędź osadzenia ma kolor Minta, zapisany w ustawieniach Metadanych panelu. Własny kolor motywu panelu poniżej wraca po wyłączeniu zapisywania tam.",
         "panelColor": "Kolor motywu panelu",
         "mintAccent": "Akcent Mint",
         "mintBackground": "Tło Mint",
@@ -273,7 +283,9 @@
         "appDescription": "Panel można zainstalować jako aplikację. Jej nazwa, ikona i ekran powitalny pochodzą z ustawień Metadanych panelu; powyższy kolor paska przeglądarki koloruje też pasek aplikacji.",
         "appOff": "Instalowanie panelu jako aplikacji jest wyłączone w ustawieniach Metadanych panelu.",
         "splashColor": "Kolor ekranu powitalnego",
-        "splashHint": "Ekran powitalny jest widoczny podczas otwierania aplikacji. Jego kolor to kolor tła PWA panelu; ustaw go na tło Mint, aby pasował."
+        "panelSplashColor": "Kolor ekranu powitalnego panelu",
+        "splashHint": "Ekran powitalny jest widoczny podczas otwierania aplikacji. Jego kolor to kolor tła PWA panelu; ustaw go na tło Mint, aby pasował.",
+        "splashHintSynced": "Ekran powitalny jest widoczny podczas otwierania aplikacji. Mint zapisuje jego tło jako kolor tła PWA panelu; własny kolor panelu wraca po wyłączeniu zapisywania tam."
       },
       "close": "Zamknij edytor",
       "support": "Pomoc i propozycje funkcji na Discordzie",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Presety",
         "presetsDescription": "Zacznij od gotowego wyglądu, zapisz własne i wybierz, które z nich mogą wybierać użytkownicy.",
+        "schedules": "Zaplanowane motywy",
+        "schedulesDescription": "Przełącz na preset lub zapisany motyw na okres, np. święta, a potem z powrotem; jednorazowo lub co roku.",
         "colours": "Kolory",
         "coloursDescription": "Wszystkie pozostałe kolory powstają z tych pięciu.",
         "style": "Typografia i kształt",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Obraz za całym panelem, przyciemniony kolorem strony, oraz ikona karty przeglądarki.",
         "sharing": "Przeglądarka i udostępnianie",
         "sharingDescription": "Kolor paska przeglądarki oraz wygląd linków do panelu i zainstalowanej aplikacji. Ich teksty i obrazy pochodzą z ustawień Metadanych panelu.",
+        "layouts": "Presety układu",
+        "layoutsDescription": "Ustaw menu, nawigację w telefonie, odstępy i strony serwera jednym kliknięciem i pozwól użytkownikom wybrać własny układ.",
         "sidebar": "Pasek boczny i dok",
         "sidebarDescription": "Gdzie znajduje się menu na komputerze, gdzie trafiają logo i wyszukiwarka oraz jak nawigować na telefonach.",
         "menu": "Styl menu i wyszukiwanie",
@@ -643,6 +659,12 @@
           "medium": "Średnia",
           "wide": "Szeroka"
         },
+        "density": "Gęstość",
+        "densityDescription": "Kompaktowa mieści więcej na ekranach komputerów: przyciski, pola i linki menu 30px zamiast 36px, niższe wiersze tabel i mniej odstępów w kartach i wokół stron. Tekst zachowuje rozmiar, ekrany dotykowe zachowują cele 44px, a telefony pozostają bez zmian (menu telefonu ma własne odstępy w sekcji Pasek boczny i dok).",
+        "densities": {
+          "default": "Domyślna",
+          "compact": "Kompaktowa"
+        },
         "tabStyle": "Karty stron",
         "tabStyleDescription": "Rzędy kart na stronach administracji, w ustawieniach serwera i na innych stronach z podstronami.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Karty"
         }
       },
+      "layoutPresets": {
+        "label": "Presety układu",
+        "description": "Każdy ustawia układ menu, dok, zwijanie paska bocznego, górny pasek, nawigację w telefonie, wyszukiwanie, sekcje menu, gęstość, Stronę główną i stronę konsoli. Zmienia tylko szkic; kolory i czcionki zostają.",
+        "names": {
+          "classic": "Klasyczny pasek boczny",
+          "topBar": "Górny pasek",
+          "consoleFirst": "Najpierw konsola",
+          "compactAdmin": "Kompaktowy admin",
+          "rail": "Szyna i dok"
+        },
+        "details": {
+          "classic": "Pasek boczny, Strona główna i konsola tak, jak ustawia je Mint.",
+          "topBar": "Logo i wyszukiwanie u góry, pod nimi menu jako karty, dolny pasek w telefonach.",
+          "consoleFirst": "Bez Strony głównej: serwery otwierają się w konsoli ze statystykami i wykresami.",
+          "compactAdmin": "Kompaktowe odstępy, pasek boczny zwijany do ikon i terminal na pełną wysokość.",
+          "rail": "Szyna ikon, logo i wyszukiwanie u góry, wykresy obok konsoli."
+        },
+        "usersTitle": "Użytkownicy",
+        "userNavigation": "Użytkownicy mogą wybrać układ nawigacji",
+        "userNavigationDescription": "Ich strona konta oferuje nawigację tych presetów: układ menu, dok, zwijanie, górny pasek, nawigację w telefonie, wyszukiwanie i sekcje menu. Wygląd i strony serwera pozostają takie jak w panelu.",
+        "userDensity": "Użytkownicy mogą wybrać gęstość",
+        "userDensityDescription": "Ich strona konta oferuje domyślne lub kompaktowe odstępy."
+      },
       "navLayout": {
         "layout": "Układ pulpitu",
         "layoutDescription": "Jak menu jest ułożone obok stron na komputerze. Wąski to stały pasek ikon, który pokazuje nazwy linków po najechaniu. Telefony używają nawigacji na telefonie opisanej poniżej.",
@@ -903,6 +948,23 @@
           "sidebar": "Panel boczny",
           "header": "Nagłówek",
           "top": "Góra"
+        },
+        "collapse": "Zwijanie paska bocznego",
+        "collapseDescription": "Zwija pasek boczny na komputerze do wąskiej szyny ikon. Przycisk zwijania dodaje przycisk na dole paska bocznego; każda przeglądarka pamięta swój wybór. Po najechaniu utrzymuje go zwiniętym i otwiera nad stroną, gdy jest w nim wskaźnik lub klawiatura. Telefony zawsze pokazują pełne menu.",
+        "collapseUnavailable": "Zwijać można tylko układy Domyślny i Pływający.",
+        "collapses": {
+          "off": "Wyłączone",
+          "toggle": "Przycisk zwijania",
+          "hover": "Po najechaniu"
+        },
+        "topBar": "Styl górnego paska",
+        "topBarDescription": "Jak wygląda pasek układu poziomego. Piętrowy umieszcza logo, wyszukiwanie i konto nad menu, Jeden wiersz mieści wszystko w jednym wierszu, Pływający to wcięta karta z menu pośrodku, Karty podkreśla bieżącą stronę.",
+        "topBarUnavailable": "Tylko układ poziomy ma górny pasek.",
+        "topBarStyles": {
+          "stacked": "Piętrowy",
+          "row": "Jeden wiersz",
+          "floating": "Pływający",
+          "tabs": "Karty"
         },
         "mockConsole": "Konsola"
       },
@@ -1068,7 +1130,69 @@
         "label": "Twój motyw",
         "description": "Jak wygląda panel dla Ciebie. Widzisz go tylko Ty, na każdym urządzeniu, na którym się logujesz.",
         "default": "Domyślny panelu"
+      },
+      "layoutChoice": {
+        "title": "Układ",
+        "navigation": "Nawigacja",
+        "navigationDescription": "Gdzie są menu i wyszukiwanie oraz jak nawiguje się w telefonie.",
+        "density": "Gęstość",
+        "densityDescription": "Kompaktowa mieści więcej na ekranie.",
+        "default": "Domyślne panelu",
+        "densities": {
+          "default": "Domyślna",
+          "compact": "Kompaktowa"
+        }
       }
+    },
+    "schedule": {
+      "description": "Wygląd zaplanowanego motywu (kolory, czcionki, style) jest nakładany na zapisany motyw w jego terminach, dla każdego odwiedzającego, także na stronie logowania; treść i układ pozostają z zapisanego motywu. Decyduje zegar serwera. Gdy dwa się nakładają, widoczny jest ten, który zaczął się później. Własne wybory użytkowników nadal mają pierwszeństwo.",
+      "add": "Dodaj harmonogram",
+      "addTitle": "Zaplanuj motyw",
+      "editTitle": "Edytuj harmonogram",
+      "empty": "Brak zaplanowanych motywów.",
+      "limit": "Maksymalnie {max} zaplanowanych motywów; usuń jeden, aby dodać kolejny.",
+      "source": "Motyw",
+      "sourceDescription": "Preset lub zapisany motyw. Jego wygląd jest kopiowany teraz; późniejsze zmiany w Twoim presecie można przejąć z menu harmonogramu.",
+      "sourceKeep": "Zachowaj: {name}",
+      "sourceGroups": {
+        "builtin": "Wbudowane presety",
+        "custom": "Twoje presety",
+        "history": "Zapisane motywy"
+      },
+      "sourceBuiltin": "Wbudowany preset: {name}",
+      "sourceCustom": "Twój preset: {name}",
+      "sourceDeleted": "Z usuniętego presetu",
+      "sourceHistory": "Zapisany motyw z {time}",
+      "sourceHistoryUnknown": "Zapisany motyw",
+      "sourceChanged": "Preset zmienił się od tego czasu. Użyj Aktualizuj z presetu, aby pokazać nowy wygląd.",
+      "name": "Nazwa",
+      "start": "Początek",
+      "end": "Koniec",
+      "timeZone": "Strefa czasowa",
+      "timeZoneDescription": "Początek i koniec są odczytywane w tej strefie czasowej, niezależnie od strefy serwera czy odwiedzającego.",
+      "yearly": "Co roku",
+      "yearlyDescription": "Powtarza się w te daty co roku; lata są ignorowane. Koniec przed początkiem przechodzi przez Nowy Rok.",
+      "problem": {
+        "time": "Podaj datę i godzinę.",
+        "order": "Koniec musi być po początku.",
+        "offset": "Wybierz strefę czasową."
+      },
+      "range": "{start} – {end} ({zone})",
+      "activeNow": "Widoczny teraz",
+      "showingUntil": "Widoczny do {until}",
+      "ended": "Zakończony",
+      "enabledFor": "Zaplanuj {name}",
+      "actionsFor": "Akcje dla {name}",
+      "edit": "Edytuj",
+      "refresh": "Aktualizuj z presetu",
+      "refreshed": "Harmonogram zaktualizowany z presetu.",
+      "delete": "Usuń",
+      "deleteTitle": "Usuń harmonogram",
+      "deleteConfirm": "Usunąć {name}? Jeśli jest teraz widoczny, wraca zapisany motyw.",
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "saved": "Harmonogram zapisany.",
+      "editorNotice": "{name} jest zaplanowany do {until}: odwiedzający widzą jego wygląd na zapisanym motywie. Edytor i jego podgląd pokazują zapisany motyw."
     },
     "share": {
       "copyCode": "Kopiuj kod udostępniania",

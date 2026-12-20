@@ -163,6 +163,10 @@
       "navigation": "Hauptmenü",
       "more": "Mehr"
     },
+    "sidebarFold": {
+      "fold": "Seitenleiste einklappen",
+      "unfold": "Seitenleiste ausklappen"
+    },
     "menuSupport": {
       "label": "Support"
     },
@@ -254,6 +258,11 @@
           "background": "Seitenhintergrund",
           "accent": "Akzent"
         },
+        "sync": "Auch in den Panel-Einstellungen speichern",
+        "syncDescription": "Schreibt diese Farbe beim Speichern des Themes in die Metadaten-Einstellungen des Panels: als Theme-Farbe und, bei Panels, die sie haben, als Hintergrundfarbe der installierten App. Seiten laden dann bereits in dieser Farbe, und Linkvorschauen sowie die installierte App passen dazu. Das Panel speichert eine Farbe für alle Farbschemata, daher ist es die dunkle; Besucher im hellen Modus und mit Reinem Schwarz wechseln weiterhin beim Laden der Seite. Ausschalten stellt die eigenen Farben des Panels wieder her.",
+        "syncNoPermission": "Das Ein- oder Ausschalten ändert die Metadaten-Einstellungen des Panels und erfordert daher die Admin-Berechtigung settings.update.",
+        "syncPanel": "Solange „Panel-Einstellung“ gewählt ist, wird nichts geschrieben; Speichern stellt die eigenen Farben des Panels wieder her.",
+        "syncHeld": "Jemand hat die Theme-Farbe in den Metadaten-Einstellungen geändert, nachdem Mint sie geschrieben hat. Diese Farbe bleibt, bis das Theme erneut gespeichert wird.",
         "linkPreview": "Linkvorschau",
         "linkPreviewDescription": "Wie Chat-Apps und soziale Netzwerke einen Link zum Panel anzeigen. Sie lesen die Metadaten-Einstellungen des Panels (Name, Beschreibung, Bild, Theme-Farbe), nie das Theme – bearbeite sie also dort.",
         "editMetadata": "In Metadaten-Einstellungen bearbeiten",
@@ -264,6 +273,7 @@
         "noImage": "Kein Bild",
         "from": "Von {host}",
         "colorsHint": "Der Rand der Einbettung ist die Theme-Farbe des Panels. Um zu Mint zu passen, kopiere eine Farbe unten in die Metadaten-Einstellungen.",
+        "colorsHintSynced": "Der Rand der Einbettung ist Mints Farbe, gespeichert in den Metadaten-Einstellungen des Panels. Die eigene Theme-Farbe des Panels unten kommt zurück, wenn das Speichern dort ausgeschaltet wird.",
         "panelColor": "Theme-Farbe des Panels",
         "mintAccent": "Mint-Akzent",
         "mintBackground": "Mint-Hintergrund",
@@ -273,7 +283,9 @@
         "appDescription": "Das Panel kann als App installiert werden. Name, Symbol und Startbildschirm stammen aus den Metadaten-Einstellungen des Panels; die Farbe der Browserleiste oben färbt auch die Leiste der App.",
         "appOff": "Die Installation des Panels als App ist in den Metadaten-Einstellungen des Panels deaktiviert.",
         "splashColor": "Startbildschirmfarbe",
-        "splashHint": "Der Startbildschirm wird angezeigt, während die App öffnet. Seine Farbe ist die PWA-Hintergrundfarbe des Panels; setze sie auf den Mint-Hintergrund, damit sie passt."
+        "panelSplashColor": "Splash-Farbe des Panels",
+        "splashHint": "Der Startbildschirm wird angezeigt, während die App öffnet. Seine Farbe ist die PWA-Hintergrundfarbe des Panels; setze sie auf den Mint-Hintergrund, damit sie passt.",
+        "splashHintSynced": "Der Splash-Screen erscheint, während die App startet. Mint speichert seinen Hintergrund als PWA-Hintergrundfarbe des Panels; die eigene des Panels kommt zurück, wenn das Speichern dort ausgeschaltet wird."
       },
       "close": "Editor schließen",
       "support": "Support und Funktionswünsche auf Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Vorlagen",
         "presetsDescription": "Starte mit einem fertigen Look, speichere eigene Vorlagen und lege fest, welche Benutzer auswählen können.",
+        "schedules": "Geplante Themes",
+        "schedulesDescription": "Wechsle für einen Zeitraum, etwa einen Feiertag, zu einer Vorlage oder einem gespeicherten Theme und danach zurück; einmalig oder jedes Jahr.",
         "colours": "Farben",
         "coloursDescription": "Alles andere wird aus diesen fünf gemischt.",
         "style": "Schrift & Form",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Ein Bild hinter dem gesamten Panel, mit der Seitenfarbe abgedunkelt, sowie das Browser-Tab-Symbol.",
         "sharing": "Browser & Teilen",
         "sharingDescription": "Die Farbe der Browserleiste und wie Links zum Panel und die installierte App aussehen. Texte und Bilder stammen aus den Metadaten-Einstellungen des Panels.",
+        "layouts": "Layout-Vorlagen",
+        "layoutsDescription": "Lege Menü, Handy-Navigation, Abstände und Serverseiten mit einem Klick fest und lass Benutzer ihr eigenes Layout wählen.",
         "sidebar": "Seitenleiste & Dock",
         "sidebarDescription": "Wo das Menü auf dem Desktop sitzt, wo Logo und Suche platziert sind und wie auf Handys navigiert wird.",
         "menu": "Menüstil & Suche",
@@ -643,6 +659,12 @@
           "medium": "Mittel",
           "wide": "Breit"
         },
+        "density": "Dichte",
+        "densityDescription": "Kompakt zeigt mehr auf Desktop-Bildschirmen: 30px statt 36px hohe Buttons, Eingabefelder und Menülinks, niedrigere Tabellenzeilen und weniger Innenabstand in Karten und um Seiten. Text behält seine Größe, Touchscreens behalten ihre 44px-Ziele und Handys bleiben unverändert (das Handy-Menü hat eigene Abstände unter Seitenleiste & Dock).",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        },
         "tabStyle": "Seiten-Tabs",
         "tabStyleDescription": "Die Tab-Leisten auf Admin-Seiten, in den Servereinstellungen und auf anderen Seiten mit Unterseiten.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Karten"
         }
       },
+      "layoutPresets": {
+        "label": "Layout-Vorlagen",
+        "description": "Jede legt Menü-Layout, Dock, Einklappen der Seitenleiste, obere Leiste, Handy-Navigation, Suche, Menübereiche, Dichte, Startseite und Konsolenseite fest. Sie ändert nur den Entwurf; Farben und Schriften bleiben.",
+        "names": {
+          "classic": "Klassische Seitenleiste",
+          "topBar": "Obere Leiste",
+          "consoleFirst": "Konsole zuerst",
+          "compactAdmin": "Kompakter Admin",
+          "rail": "Leiste & Dock"
+        },
+        "details": {
+          "classic": "Die Seitenleiste, Startseite und Konsole, wie Mint sie einrichtet.",
+          "topBar": "Logo und Suche oben, das Menü als Tabs darunter, eine untere Leiste auf Handys.",
+          "consoleFirst": "Keine Startseite: Server öffnen in der Konsole mit ihren Statistiken und Diagrammen.",
+          "compactAdmin": "Kompakte Abstände, eine Seitenleiste, die sich zu Symbolen einklappt, und ein Terminal in voller Höhe.",
+          "rail": "Eine Symbolleiste, Logo und Suche oben, Diagramme neben der Konsole."
+        },
+        "usersTitle": "Benutzer",
+        "userNavigation": "Benutzer können ihr Navigationslayout wählen",
+        "userNavigationDescription": "Ihre Kontoseite bietet die Navigation dieser Vorlagen an: Menü-Layout, Dock, Einklappen, obere Leiste, Handy-Navigation, Suche und Menübereiche. Aussehen und Serverseiten bleiben die des Panels.",
+        "userDensity": "Benutzer können ihre Dichte wählen",
+        "userDensityDescription": "Ihre Kontoseite bietet Standard- oder kompakte Abstände an."
+      },
       "navLayout": {
         "layout": "Dashboard-Layout",
         "layoutDescription": "Wie das Menü auf dem Desktop neben den Seiten sitzt. Schmal ist eine feste Symbolleiste, die ihre Links beim Überfahren benennt. Smartphones verwenden die Smartphone-Navigation unten.",
@@ -903,6 +948,23 @@
           "sidebar": "Seitenleiste",
           "header": "Kopfzeile",
           "top": "Oben"
+        },
+        "collapse": "Einklappen der Seitenleiste",
+        "collapseDescription": "Klappt die Desktop-Seitenleiste zur schmalen Symbolleiste ein. „Einklapp-Button“ fügt unten in der Seitenleiste einen Button hinzu; jeder Browser merkt sich die Wahl. „Beim Überfahren“ hält sie eingeklappt und öffnet sie über der Seite, solange Mauszeiger oder Tastatur darin sind. Handys zeigen immer das volle Menü.",
+        "collapseUnavailable": "Nur die Layouts Standard und Schwebend lassen sich einklappen.",
+        "collapses": {
+          "off": "Aus",
+          "toggle": "Einklapp-Button",
+          "hover": "Beim Überfahren"
+        },
+        "topBar": "Stil der oberen Leiste",
+        "topBarDescription": "Wie die Leiste des horizontalen Layouts aussieht. „Gestapelt“ setzt Logo, Suche und Konto über das Menü, „Eine Zeile“ setzt alles in eine Zeile, „Schwebend“ ist eine eingerückte Karte mit dem Menü in der Mitte, „Tabs“ unterstreicht die aktuelle Seite.",
+        "topBarUnavailable": "Nur das horizontale Layout hat eine obere Leiste.",
+        "topBarStyles": {
+          "stacked": "Gestapelt",
+          "row": "Eine Zeile",
+          "floating": "Schwebend",
+          "tabs": "Tabs"
         },
         "mockConsole": "Konsole"
       },
@@ -1068,7 +1130,69 @@
         "label": "Dein Design",
         "description": "So sieht das Panel für dich aus. Nur du siehst es, auf jedem Gerät, auf dem du dich anmeldest.",
         "default": "Panel-Standard"
+      },
+      "layoutChoice": {
+        "title": "Layout",
+        "navigation": "Navigation",
+        "navigationDescription": "Wo Menü und Suche sitzen und wie Handys navigieren.",
+        "density": "Dichte",
+        "densityDescription": "Kompakt zeigt mehr auf dem Bildschirm.",
+        "default": "Panel-Standard",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        }
       }
+    },
+    "schedule": {
+      "description": "Das Aussehen eines geplanten Themes (Farben, Schriften, Stile) wird für seinen Zeitraum über das gespeicherte Theme gelegt, für alle Besucher und auch auf der Anmeldeseite; Inhalt und Layout bleiben die des gespeicherten Themes. Die Uhr des Servers entscheidet. Überschneiden sich zwei, wird das zuletzt gestartete gezeigt. Die eigene Wahl der Benutzer geht weiterhin darüber.",
+      "add": "Planung hinzufügen",
+      "addTitle": "Theme planen",
+      "editTitle": "Planung bearbeiten",
+      "empty": "Noch keine geplanten Themes.",
+      "limit": "Höchstens {max} geplante Themes; lösche eines, um ein weiteres hinzuzufügen.",
+      "source": "Theme",
+      "sourceDescription": "Eine Vorlage oder ein gespeichertes Theme. Das Aussehen wird jetzt kopiert; spätere Änderungen an einer eigenen Vorlage lassen sich über das Menü der Planung übernehmen.",
+      "sourceKeep": "Beibehalten: {name}",
+      "sourceGroups": {
+        "builtin": "Integrierte Vorlagen",
+        "custom": "Deine Vorlagen",
+        "history": "Gespeicherte Themes"
+      },
+      "sourceBuiltin": "Integrierte Vorlage: {name}",
+      "sourceCustom": "Deine Vorlage: {name}",
+      "sourceDeleted": "Aus einer gelöschten Vorlage",
+      "sourceHistory": "Gespeichertes Theme vom {time}",
+      "sourceHistoryUnknown": "Ein gespeichertes Theme",
+      "sourceChanged": "Die Vorlage hat sich seitdem geändert. Nutze „Aus Vorlage aktualisieren“, um das neue Aussehen zu zeigen.",
+      "name": "Name",
+      "start": "Beginn",
+      "end": "Ende",
+      "timeZone": "Zeitzone",
+      "timeZoneDescription": "Beginn und Ende gelten in dieser Zeitzone, unabhängig von der des Servers oder eines Besuchers.",
+      "yearly": "Jedes Jahr",
+      "yearlyDescription": "Wiederholt sich jedes Jahr an diesen Daten; die Jahre werden ignoriert. Ein Ende vor dem Beginn läuft über Neujahr.",
+      "problem": {
+        "time": "Gib Datum und Uhrzeit ein.",
+        "order": "Das Ende muss nach dem Beginn liegen.",
+        "offset": "Wähle eine Zeitzone."
+      },
+      "range": "{start} bis {end} ({zone})",
+      "activeNow": "Wird jetzt gezeigt",
+      "showingUntil": "Wird bis {until} gezeigt",
+      "ended": "Beendet",
+      "enabledFor": "{name} planen",
+      "actionsFor": "Aktionen für {name}",
+      "edit": "Bearbeiten",
+      "refresh": "Aus Vorlage aktualisieren",
+      "refreshed": "Planung aus ihrer Vorlage aktualisiert.",
+      "delete": "Löschen",
+      "deleteTitle": "Planung löschen",
+      "deleteConfirm": "{name} löschen? Wird sie gerade gezeigt, kehrt das gespeicherte Theme zurück.",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "saved": "Planung gespeichert.",
+      "editorNotice": "{name} ist bis {until} geplant: Besucher sehen ihr Aussehen über dem gespeicherten Theme. Der Editor und seine Vorschau zeigen das gespeicherte Theme."
     },
     "share": {
       "copyCode": "Teilen-Code kopieren",

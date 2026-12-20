@@ -217,9 +217,11 @@ pub(crate) fn sync(
     })
 }
 
-/// Whether a stored or sent theme has `browserBarSync` on (normalizeTheme(): only `true` is on).
+/// Whether a stored or sent theme has Mint manage core's Metadata colours: `browserBarSync` on (normalizeTheme(): only
+/// `true` is on) with a colour other than 'panel'. Switching the colour to or from 'panel' starts or stops the writes
+/// as much as the switch does, so the theme PUT's `settings.update` check compares this.
 pub(crate) fn sync_on(theme: Option<&Value>) -> bool {
-    theme.is_some_and(|t| t.get("browserBarSync") == Some(&Value::Bool(true)))
+    desired(theme).is_some()
 }
 
 /// Runs once at startup: applies the stored theme's colours after a Mint update and adopts Metadata edits made
@@ -322,7 +324,7 @@ pub fn admin(state: &State) -> OpenApiRouter<State> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Fields, Mode, Plan, Record, current_fields, desired, plan, read_record};
+    use super::{Fields, Mode, Plan, Record, current_fields, desired, plan, read_record, sync_on};
     use serde_json::json;
 
     fn fields(pairs: &[(&str, &str)]) -> Fields {
@@ -334,6 +336,17 @@ mod tests {
 
     fn want(bar: &str, background: &str) -> Fields {
         fields(&[("theme_color", bar), ("pwa_background_color", background)])
+    }
+
+    #[test]
+    fn sync_on_counts_the_colour_too() {
+        // the theme PUT asks for settings.update when this flips: a 'panel' colour writes nothing, so leaving it
+        // starts the writes as much as the switch does
+        let panel = json!({ "browserBarSync": true, "browserBarColor": "panel" });
+        let accent = json!({ "browserBarSync": true, "browserBarColor": "accent" });
+        assert!(!sync_on(Some(&panel)));
+        assert!(sync_on(Some(&accent)));
+        assert!(!sync_on(None));
     }
 
     #[test]

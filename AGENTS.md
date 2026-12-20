@@ -216,8 +216,9 @@ editor can repaint the panel live without a reload.
   Core's Metadata form re-sends the unchanged colour on every save, which equals `wrote` and is no edit.
   `pwa_background_color` does not exist before 1.2.10, so the metadata is edited through a serde round-trip
   (`to_value`, change the fields present, `from_value`) that never names it; the 1.2.1 floor compiles and only the
-  Theme colour syncs there (the manifest is a static file). Turning `browserBarSync` on or off changes a core setting,
-  so the theme PUT takes `settings.update` for a save that flips it (403 with core's error, as `can_update()` does);
+  Theme colour syncs there (the manifest is a static file). Starting or stopping the writes changes a core setting,
+  so the theme PUT takes `settings.update` for a save that flips `sync_on()` (`browserBarSync` on with a colour other
+  than 'panel': the switch, or the colour to or from 'panel' while it is on; 403 with core's error, as `can_update()` does);
   later syncs from saves by `mint-theme.update` holders are fine. `GET .../browser-bar` (`can_read()`) returns
   `{ managed, panel, held }` for the editor. Disabling or uninstalling Mint leaves Mint's colours in core's settings
   (there is no hook); turn the sync off first. Other replicas of a 1.2.1 panel keep a stale index.html until their own
@@ -855,8 +856,8 @@ and break silently when core moves a file. Everything here is runtime:
   THEME with the palette icon from `enterPermissionIcons`). `can_update()` (theme PUT, preset POST/PATCH/DELETE)
   takes `settings.update` or `mint-theme.update`, `can_read()` (presets and history GET) `settings.read` or
   `mint-theme.update`; both refuse with the first one's core error (`... this action: settings.update`), so a role
-  can save the theme without being able to change panel settings. One exception: a theme save that turns
-  `browserBarSync` on or off also needs `settings.update` (it changes core's Metadata settings, see browser_bar.rs).
+  can save the theme without being able to change panel settings. One exception: a theme save that starts or stops
+  the Metadata writes (`browserBarSync`, or its colour to or from 'panel') also needs `settings.update` (see browser_bar.rs).
   The editor asks `useCanSaveTheme()` (core's
   `useAdminCan`, true for admins): without it Save (Mod+S too), the conflict's Overwrite and every preset change
   ('Save as preset', save into, rename, delete, offering to users) are off with `editor.noPermission` as their
@@ -889,6 +890,7 @@ and break silently when core moves a file. Everything here is runtime:
   preview frame) drops it, so the editor and its draft only ever see the saved theme, and `ScheduleNotice` above the
   settings says which schedule visitors see until when (`useActiveSchedule()`). Open tabs ask `/mint/theme` again
   every 15 minutes while shown, when shown again after a minute or more, and a second after the run showing ends
+  (again every 15 s while the server still shows a run this browser's clock says has ended: a fast clock)
   (`startTheme()`, `setSchedule()`; 304 while nothing moved; boot.css carries only the look, so a page that booted
   into a schedule asks once at start for its end); a change in the section refetches at once.
 - 'Apply in this browser' (`localTheme.*`). The editor's top bar button stores `normalizeTheme(draft, saved)` in

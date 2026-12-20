@@ -316,10 +316,13 @@ export function ScheduleNotice() {
   const schedule = useActiveSchedule();
   if (!schedule) return null;
   return (
-    <Text size='xs' c='dimmed' className='px-5 pt-3'>
-      <FontAwesomeIcon icon={faCalendarDays} className='me-1' />
-      {t('schedule.editorNotice', { name: schedule.name, until: formatDateTime(schedule.until) })}
-    </Text>
+    // Mantine's Text resets its padding, which outranks a Tailwind utility
+    <div className='px-5 pt-3'>
+      <Text size='xs' c='dimmed'>
+        <FontAwesomeIcon icon={faCalendarDays} className='me-1' />
+        {t('schedule.editorNotice', { name: schedule.name, until: formatDateTime(schedule.until) })}
+      </Text>
+    </div>
   );
 }
 

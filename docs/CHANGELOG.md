@@ -26,9 +26,35 @@ so saved themes look the same:
   phone menu already use the panel's own light mode icon and banner (Admin → Settings → Application).
 - **Hide repeated details** (Pages → Server home): the header card already shows the status and the address, so
   Information leaves out its address and status rows and Network its address and node rows.
+- **Density** (Interface → Behaviour): **Compact** tightens the whole panel on desktop: shorter table rows, 30 px
+  buttons and inputs, smaller card padding and page edges. Text sizes stay; touch screens keep their 44 px targets.
+- **Layout presets** (Navigation → Layout presets): one click sets the menu layout, dock, sidebar folding, top bar,
+  phone navigation, search, density and the server pages together: Classic sidebar, Top bar, Console first, Compact
+  admin, Rail & dock. Colours and fonts stay; Undo in the toast puts the draft back.
+- **Users choose their own layout**: two switches under the layout presets let users pick a preset's navigation and/or
+  the density for themselves on their account page. Off by default.
+- **Fold the sidebar** (Sidebar & dock, default and floating layouts): **Fold button** folds it to an icon rail with a
+  button remembered per browser; **On hover** rests as the rail and opens over the page on hover or keyboard focus.
+- **Top bar style** (horizontal layout): **One row** (logo, search, links and account in one bar), **Floating** (an
+  inset rounded bar) and **Tabs** (links as tabs with an accent underline), besides the two-row bar from before. Links
+  that do not fit still go into **More**.
+- **Scheduled themes** (Look → Scheduled themes): show a built-in preset, a custom preset or a saved theme for a date
+  range, once or every year (holidays), by the server's clock, then switch back. The look is laid over the saved theme
+  for every visitor and the sign-in pages from the first frame; users' own picks still go over it.
+- **Browser bar colour in the panel settings** (Look → Browser & sharing, opt-in): with **Also save it in the panel
+  settings** on, Mint writes the browser bar colour into the panel's Metadata settings (theme colour, and the installed
+  app's background colour on panels that have it), so the first frame, link previews and the installed app match, and
+  puts the panel's own colours back when it is turned off. Turning it on or off needs the `settings.update`
+  permission. It is one colour for every scheme (the dark one).
 
-Fixed: with the **Light and dark** button on, the phone menu showed it under the menu's close button; it now sits
-just before it.
+Fixed:
+
+- With the **Light and dark** button on, the phone menu showed it under the menu's close button; it now sits just
+  before it.
+- On panel 1.2.1 the bars across the content (pill and horizontal layouts, a dock moved out of the sidebar) were
+  never laid out beside the menu, because 1.2.1 has no page container; Mint now declares the same one newer panels do.
+- The top bar's **More** menu no longer leaves a divider at the end of the row, keeps section names when collapsible
+  sections are off, and drops sections with no links the user may open.
 
 ## 2.5.0 (2026-12-01)
 

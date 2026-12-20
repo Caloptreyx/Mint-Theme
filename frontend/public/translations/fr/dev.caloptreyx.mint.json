@@ -163,6 +163,10 @@
       "navigation": "Menu principal",
       "more": "Plus"
     },
+    "sidebarFold": {
+      "fold": "Replier la barre latérale",
+      "unfold": "Déplier la barre latérale"
+    },
     "menuSupport": {
       "label": "Assistance"
     },
@@ -254,6 +258,11 @@
           "background": "Fond de page",
           "accent": "Accent"
         },
+        "sync": "L'enregistrer aussi dans les paramètres du panel",
+        "syncDescription": "Écrit cette couleur dans les paramètres Métadonnées du panel lors de l'enregistrement du thème : comme couleur du thème et, sur les panels qui en ont une, comme couleur de fond de l'app installée. Les pages se chargent alors directement dans cette couleur, et les aperçus de liens et l'app installée s'accordent. Le panel garde une seule couleur pour tous les modes, c'est donc la sombre ; les visiteurs en mode clair et en Pure Black basculent toujours au chargement de la page. Désactiver cette option rétablit les couleurs propres du panel.",
+        "syncNoPermission": "L'activer ou la désactiver modifie les paramètres Métadonnées du panel, il faut donc la permission administrateur settings.update.",
+        "syncPanel": "Rien n'est écrit tant que Réglage du panel est choisi ; l'enregistrement rétablit les couleurs propres du panel.",
+        "syncHeld": "Quelqu'un a modifié la couleur du thème dans les paramètres Métadonnées après que Mint l'a écrite. Sa couleur reste jusqu'au prochain enregistrement du thème.",
         "linkPreview": "Aperçu du lien",
         "linkPreviewDescription": "Comment les apps de discussion et les réseaux sociaux affichent un lien vers le panel. Ils lisent les paramètres Métadonnées du panel (nom, description, image, couleur du thème), jamais le thème : modifiez-les donc là-bas.",
         "editMetadata": "Modifier dans les paramètres Métadonnées",
@@ -264,6 +273,7 @@
         "noImage": "Aucune image",
         "from": "Depuis {host}",
         "colorsHint": "Le bord de l’intégration est la couleur du thème du panel. Pour l’accorder à Mint, copiez une couleur ci-dessous dans les paramètres Métadonnées.",
+        "colorsHintSynced": "Le bord de l'intégration est la couleur de Mint, enregistrée dans les paramètres Métadonnées du panel. La couleur du thème propre au panel, ci-dessous, revient quand cet enregistrement est désactivé.",
         "panelColor": "Couleur du thème du panel",
         "mintAccent": "Accent Mint",
         "mintBackground": "Fond Mint",
@@ -273,7 +283,9 @@
         "appDescription": "Le panel peut être installé comme une app. Son nom, son icône et son écran de démarrage proviennent des paramètres Métadonnées du panel ; la couleur de la barre du navigateur ci-dessus colore aussi la barre de l’app.",
         "appOff": "L’installation du panel comme app est désactivée dans les paramètres Métadonnées du panel.",
         "splashColor": "Couleur de l’écran de démarrage",
-        "splashHint": "L’écran de démarrage s’affiche pendant l’ouverture de l’app. Sa couleur est la couleur de fond PWA du panel ; réglez-la sur le fond de Mint pour l’accorder."
+        "panelSplashColor": "Couleur de l'écran de démarrage du panel",
+        "splashHint": "L’écran de démarrage s’affiche pendant l’ouverture de l’app. Sa couleur est la couleur de fond PWA du panel ; réglez-la sur le fond de Mint pour l’accorder.",
+        "splashHintSynced": "L'écran de démarrage s'affiche pendant l'ouverture de l'app. Mint enregistre son fond comme couleur de fond PWA du panel ; celle du panel revient quand cet enregistrement est désactivé."
       },
       "close": "Fermer l'éditeur",
       "support": "Assistance et demandes de fonctionnalités sur Discord",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "Préréglages",
         "presetsDescription": "Partez d'un style prêt à l'emploi, enregistrez les vôtres et choisissez ceux que les utilisateurs peuvent sélectionner.",
+        "schedules": "Thèmes programmés",
+        "schedulesDescription": "Passez à un préréglage ou à un thème enregistré pendant une période, comme des fêtes, puis revenez ensuite ; une fois ou chaque année.",
         "colours": "Couleurs",
         "coloursDescription": "Tout le reste est dérivé de ces cinq couleurs.",
         "style": "Typographie et forme",
@@ -392,6 +406,8 @@
         "backgroundDescription": "Une image derrière tout le panel, atténuée avec la couleur de la page, et l'icône de l'onglet du navigateur.",
         "sharing": "Navigateur et partage",
         "sharingDescription": "La couleur de la barre du navigateur, et l’apparence des liens vers le panel et de l’app installée. Leurs textes et images sont les paramètres Métadonnées du panel.",
+        "layouts": "Préréglages de disposition",
+        "layoutsDescription": "Réglez le menu, la navigation sur téléphone, l'espacement et les pages serveur en un clic, et laissez les utilisateurs choisir leur propre disposition.",
         "sidebar": "Barre latérale et dock",
         "sidebarDescription": "Où se place le menu sur ordinateur, où vont son logo et sa recherche, et comment naviguer sur mobile.",
         "menu": "Style du menu et recherche",
@@ -643,6 +659,12 @@
           "medium": "Moyenne",
           "wide": "Large"
         },
+        "density": "Densité",
+        "densityDescription": "Compact affiche plus sur les écrans d'ordinateur : boutons, champs et liens du menu de 30px au lieu de 36px, lignes de tableau plus basses et moins de marge dans les cartes et autour des pages. Le texte garde sa taille, les écrans tactiles gardent leurs cibles de 44px et les téléphones restent inchangés (le menu téléphone a son propre espacement sous Barre latérale et dock).",
+        "densities": {
+          "default": "Par défaut",
+          "compact": "Compact"
+        },
         "tabStyle": "Onglets de page",
         "tabStyleDescription": "Les rangées d'onglets des pages d'administration, des paramètres du serveur et des autres pages à sous-pages.",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "Cartes"
         }
       },
+      "layoutPresets": {
+        "label": "Préréglages de disposition",
+        "description": "Chacun règle la disposition du menu, le dock, le repli de la barre latérale, la barre supérieure, la navigation sur téléphone, la recherche, les sections du menu, la densité, l'Accueil et la page console. Il ne modifie que le brouillon ; les couleurs et les polices restent.",
+        "names": {
+          "classic": "Barre latérale classique",
+          "topBar": "Barre supérieure",
+          "consoleFirst": "Console d'abord",
+          "compactAdmin": "Admin compact",
+          "rail": "Rail et dock"
+        },
+        "details": {
+          "classic": "La barre latérale, l'Accueil et la console tels que Mint les configure.",
+          "topBar": "Le logo et la recherche en haut avec le menu en onglets en dessous, une barre inférieure sur téléphone.",
+          "consoleFirst": "Pas de page d'Accueil : les serveurs s'ouvrent sur la console avec leurs statistiques et graphiques.",
+          "compactAdmin": "Espacement compact, une barre latérale qui se replie en icônes et un terminal pleine hauteur.",
+          "rail": "Un rail d'icônes, le logo et la recherche en haut, les graphiques à côté de la console."
+        },
+        "usersTitle": "Utilisateurs",
+        "userNavigation": "Les utilisateurs peuvent choisir leur disposition de navigation",
+        "userNavigationDescription": "Leur page de compte propose la navigation de ces préréglages : disposition du menu, dock, repli, barre supérieure, navigation sur téléphone, recherche et sections du menu. L'apparence et les pages serveur restent celles du panel.",
+        "userDensity": "Les utilisateurs peuvent choisir leur densité",
+        "userDensityDescription": "Leur page de compte propose un espacement par défaut ou compact."
+      },
       "navLayout": {
         "layout": "Disposition du tableau de bord",
         "layoutDescription": "La position du menu à côté des pages sur ordinateur. Compact est une barre d'icônes fixe qui affiche le nom des liens au survol. Les téléphones utilisent la navigation mobile ci-dessous.",
@@ -903,6 +948,23 @@
           "sidebar": "Barre latérale",
           "header": "En-tête",
           "top": "Haut"
+        },
+        "collapse": "Repli de la barre latérale",
+        "collapseDescription": "Replie la barre latérale de bureau en un fin rail d'icônes. Bouton de repli ajoute un bouton en bas de la barre latérale ; chaque navigateur retient son choix. Au survol la garde repliée et l'ouvre par-dessus la page tant que le pointeur ou le clavier s'y trouve. Les téléphones affichent toujours le menu complet.",
+        "collapseUnavailable": "Seules les dispositions Par défaut et Flottant se replient.",
+        "collapses": {
+          "off": "Désactivé",
+          "toggle": "Bouton de repli",
+          "hover": "Au survol"
+        },
+        "topBar": "Style de la barre supérieure",
+        "topBarDescription": "L'apparence de la barre de la disposition horizontale. Empilée place le logo, la recherche et le compte au-dessus du menu, Une ligne met tout sur une seule ligne, Flottante est une carte en retrait avec le menu au centre, Onglets souligne la page actuelle.",
+        "topBarUnavailable": "Seule la disposition horizontale a une barre supérieure.",
+        "topBarStyles": {
+          "stacked": "Empilée",
+          "row": "Une ligne",
+          "floating": "Flottante",
+          "tabs": "Onglets"
         },
         "mockConsole": "Console"
       },
@@ -1068,7 +1130,69 @@
         "label": "Votre thème",
         "description": "L'apparence du panel pour vous. Vous seul la voyez, sur chaque appareil où vous vous connectez.",
         "default": "Par défaut du panel"
+      },
+      "layoutChoice": {
+        "title": "Disposition",
+        "navigation": "Navigation",
+        "navigationDescription": "Où se trouvent le menu et la recherche, et comment naviguent les téléphones.",
+        "density": "Densité",
+        "densityDescription": "Compact affiche plus à l'écran.",
+        "default": "Par défaut du panel",
+        "densities": {
+          "default": "Par défaut",
+          "compact": "Compact"
+        }
       }
+    },
+    "schedule": {
+      "description": "L'apparence d'un thème programmé (couleurs, polices, styles) se superpose au thème enregistré pendant ses dates, pour tous les visiteurs et aussi sur la page de connexion ; le contenu et la disposition restent ceux du thème enregistré. C'est l'horloge du serveur qui décide. Quand deux se chevauchent, celui qui a commencé en dernier s'affiche. Les choix propres des utilisateurs passent toujours par-dessus.",
+      "add": "Ajouter une programmation",
+      "addTitle": "Programmer un thème",
+      "editTitle": "Modifier la programmation",
+      "empty": "Aucun thème programmé pour l'instant.",
+      "limit": "Au plus {max} thèmes programmés ; supprimez-en un pour en ajouter un autre.",
+      "source": "Thème",
+      "sourceDescription": "Un préréglage ou un thème enregistré. Son apparence est copiée maintenant ; les modifications ultérieures d'un de vos préréglages peuvent être reprises depuis le menu de la programmation.",
+      "sourceKeep": "Conserver : {name}",
+      "sourceGroups": {
+        "builtin": "Préréglages intégrés",
+        "custom": "Vos préréglages",
+        "history": "Thèmes enregistrés"
+      },
+      "sourceBuiltin": "Préréglage intégré : {name}",
+      "sourceCustom": "Votre préréglage : {name}",
+      "sourceDeleted": "D'un préréglage supprimé",
+      "sourceHistory": "Thème enregistré du {time}",
+      "sourceHistoryUnknown": "Un thème enregistré",
+      "sourceChanged": "Son préréglage a changé depuis. Utilisez Mettre à jour depuis le préréglage pour afficher la nouvelle apparence.",
+      "name": "Nom",
+      "start": "Début",
+      "end": "Fin",
+      "timeZone": "Fuseau horaire",
+      "timeZoneDescription": "Le début et la fin sont lus dans ce fuseau horaire, quel que soit celui du serveur ou d'un visiteur.",
+      "yearly": "Chaque année",
+      "yearlyDescription": "Se répète à ces dates chaque année ; les années sont ignorées. Une fin avant le début passe le Nouvel An.",
+      "problem": {
+        "time": "Saisissez une date et une heure.",
+        "order": "La fin doit venir après le début.",
+        "offset": "Choisissez un fuseau horaire."
+      },
+      "range": "{start} au {end} ({zone})",
+      "activeNow": "Affiché maintenant",
+      "showingUntil": "Affiché jusqu'au {until}",
+      "ended": "Terminé",
+      "enabledFor": "Programmer {name}",
+      "actionsFor": "Actions pour {name}",
+      "edit": "Modifier",
+      "refresh": "Mettre à jour depuis le préréglage",
+      "refreshed": "Programmation mise à jour depuis son préréglage.",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer la programmation",
+      "deleteConfirm": "Supprimer {name} ? S'il est affiché maintenant, le thème enregistré revient.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "saved": "Programmation enregistrée.",
+      "editorNotice": "{name} est programmé jusqu'au {until} : les visiteurs voient son apparence par-dessus le thème enregistré. L'éditeur et son aperçu affichent le thème enregistré."
     },
     "share": {
       "copyCode": "Copier le code de partage",

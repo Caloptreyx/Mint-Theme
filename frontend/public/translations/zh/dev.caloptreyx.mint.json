@@ -163,6 +163,10 @@
       "navigation": "主選單",
       "more": "更多"
     },
+    "sidebarFold": {
+      "fold": "收合側邊欄",
+      "unfold": "展開側邊欄"
+    },
     "menuSupport": {
       "label": "支援"
     },
@@ -254,6 +258,11 @@
           "background": "页面背景",
           "accent": "强调色"
         },
+        "sync": "同時儲存到面板設定",
+        "syncDescription": "儲存主題時，將此顏色寫入面板的元資料設定：作為主題顏色，並在有此項的面板上作為已安裝應用的背景顏色。頁面隨後會直接以此顏色載入，連結預覽和已安裝應用也會一致。面板對所有配色只保留一種顏色，因此是深色的那個；淺色模式和 Pure Black 的訪客仍會在頁面載入時切換。關閉後會恢復面板自己的顏色。",
+        "syncNoPermission": "開啟或關閉此項會變更面板的元資料設定，因此需要管理員權限 settings.update。",
+        "syncPanel": "選擇「面板設定」時不會寫入任何內容；儲存會恢復面板自己的顏色。",
+        "syncHeld": "有人在 Mint 寫入後修改了元資料設定中的主題顏色。在主題再次儲存前，會保留他們的顏色。",
         "linkPreview": "链接预览",
         "linkPreviewDescription": "聊天应用和社交网站如何显示面板链接。它们读取面板的元数据设置（名称、描述、图片、主题颜色），从不读取主题，因此请在那里编辑。",
         "editMetadata": "在元数据设置中编辑",
@@ -264,6 +273,7 @@
         "noImage": "无图片",
         "from": "来自 {host}",
         "colorsHint": "嵌入卡片的边缘是面板的主题颜色。若要与 Mint 匹配，请将下方的颜色复制到元数据设置中。",
+        "colorsHintSynced": "嵌入的邊緣是 Mint 的顏色，儲存在面板的元資料設定中。關閉儲存到那裡後，下方面板自己的主題顏色會恢復。",
         "panelColor": "面板主题颜色",
         "mintAccent": "Mint 强调色",
         "mintBackground": "Mint 背景",
@@ -273,7 +283,9 @@
         "appDescription": "面板可以作为应用安装。其名称、图标和启动画面来自面板的元数据设置；上方的浏览器栏颜色也会为应用的顶栏着色。",
         "appOff": "面板的元数据设置中已关闭将面板作为应用安装。",
         "splashColor": "启动画面颜色",
-        "splashHint": "启动画面在应用打开时显示。其颜色是面板的 PWA 背景颜色；将其设为 Mint 的背景即可匹配。"
+        "panelSplashColor": "面板啟動畫面顏色",
+        "splashHint": "启动画面在应用打开时显示。其颜色是面板的 PWA 背景颜色；将其设为 Mint 的背景即可匹配。",
+        "splashHintSynced": "應用開啟時會顯示啟動畫面。Mint 將其背景儲存為面板的 PWA 背景顏色；關閉儲存到那裡後，面板自己的顏色會恢復。"
       },
       "close": "關閉編輯器",
       "support": "在 Discord 获取支持和提交功能请求",
@@ -384,6 +396,8 @@
       "section": {
         "presets": "預設集",
         "presetsDescription": "從現成的外觀開始、儲存你自己的外觀，並選擇使用者可以挑選哪些。",
+        "schedules": "排程主題",
+        "schedulesDescription": "在某個日期範圍（例如節日）切換到預設集或已儲存的主題，之後再切回；一次或每年。",
         "colours": "顏色",
         "coloursDescription": "其他所有顏色都由這五種調配而成。",
         "style": "字體與形狀",
@@ -392,6 +406,8 @@
         "backgroundDescription": "整個面板背後的圖片（以頁面顏色淡化），以及瀏覽器分頁圖示。",
         "sharing": "浏览器与分享",
         "sharingDescription": "浏览器栏颜色，以及面板链接和已安装应用的外观。其文字和图片来自面板的元数据设置。",
+        "layouts": "版面預設集",
+        "layoutsDescription": "一鍵設定選單、手機導覽、間距和伺服器頁面，並讓使用者選擇自己的版面。",
         "sidebar": "側邊欄與 Dock",
         "sidebarDescription": "選單在桌面上的位置、標誌與搜尋的位置，以及手機上的導覽方式。",
         "menu": "選單樣式與搜尋",
@@ -643,6 +659,12 @@
           "medium": "中",
           "wide": "寬"
         },
+        "density": "密度",
+        "densityDescription": "緊湊在桌面螢幕上顯示更多內容：按鈕、輸入框和選單連結為 30px 而非 36px，表格列更矮，卡片內和頁面周圍的留白更少。文字大小不變，觸控螢幕保留 44px 的點擊區域，手機保持原樣（手機選單的間距在「側邊欄與 Dock」中）。",
+        "densities": {
+          "default": "預設",
+          "compact": "緊湊"
+        },
         "tabStyle": "頁面分頁",
         "tabStyleDescription": "管理頁面、伺服器設定以及其他含有子頁面的頁面上的分頁列。",
         "tabStyles": {
@@ -886,6 +908,29 @@
           "cards": "卡片"
         }
       },
+      "layoutPresets": {
+        "label": "版面預設集",
+        "description": "每個預設集都會設定選單版面、Dock、側邊欄收合、頂部列、手機導覽、搜尋、選單區段、密度、首頁和主控台頁面。只會變更草稿；顏色和字型保持不變。",
+        "names": {
+          "classic": "經典側邊欄",
+          "topBar": "頂部列",
+          "consoleFirst": "主控台優先",
+          "compactAdmin": "緊湊管理",
+          "rail": "圖示列與 Dock"
+        },
+        "details": {
+          "classic": "按 Mint 預設設定的側邊欄、首頁和主控台。",
+          "topBar": "Logo 和搜尋位於頂部，下方以分頁形式顯示選單，手機上使用底部列。",
+          "consoleFirst": "沒有首頁：伺服器直接在主控台開啟，並附帶統計和圖表。",
+          "compactAdmin": "緊湊間距、可收合為圖示的側邊欄和全高終端機。",
+          "rail": "圖示列，頂部是 Logo 和搜尋，圖表位於主控台旁邊。"
+        },
+        "usersTitle": "使用者",
+        "userNavigation": "使用者可以選擇導覽版面",
+        "userNavigationDescription": "他們的帳戶頁面提供這些預設集的導覽：選單版面、Dock、收合、頂部列、手機導覽、搜尋和選單區段。外觀和伺服器頁面保持面板的設定。",
+        "userDensity": "使用者可以選擇密度",
+        "userDensityDescription": "他們的帳戶頁面提供預設或緊湊間距。"
+      },
       "navLayout": {
         "layout": "儀表板版面配置",
         "layoutDescription": "桌面版中選單如何位於頁面旁。「窄版」是固定的圖示欄，懸停時會顯示連結名稱。手機使用下方的手機導覽。",
@@ -903,6 +948,23 @@
           "sidebar": "側邊欄",
           "header": "頁首",
           "top": "頂部"
+        },
+        "collapse": "側邊欄收合",
+        "collapseDescription": "將桌面側邊欄收合為窄圖示列。「收合按鈕」會在側邊欄底部新增按鈕；每個瀏覽器會記住自己的選擇。「懸停時」會保持收合，並在指標或鍵盤位於其中時在頁面上方展開。手機始終顯示完整選單。",
+        "collapseUnavailable": "只有「預設」和「浮動」版面可以收合。",
+        "collapses": {
+          "off": "關閉",
+          "toggle": "收合按鈕",
+          "hover": "懸停時"
+        },
+        "topBar": "頂部列樣式",
+        "topBarDescription": "水平版面頂部列的外觀。「堆疊」將 Logo、搜尋和帳戶放在選單上方，「單列」將所有內容放在一列，「浮動」是選單置中的內縮卡片，「分頁」會為目前頁面加底線。",
+        "topBarUnavailable": "只有水平版面有頂部列。",
+        "topBarStyles": {
+          "stacked": "堆疊",
+          "row": "單列",
+          "floating": "浮動",
+          "tabs": "分頁"
         },
         "mockConsole": "主控台"
       },
@@ -1068,7 +1130,69 @@
         "label": "你的主題",
         "description": "面板在你眼中的外觀。僅你自己看得到，並套用於你登入的每部裝置。",
         "default": "面板預設"
+      },
+      "layoutChoice": {
+        "title": "版面",
+        "navigation": "導覽",
+        "navigationDescription": "選單和搜尋的位置，以及手機上的導覽方式。",
+        "density": "密度",
+        "densityDescription": "緊湊可在螢幕上顯示更多內容。",
+        "default": "面板預設",
+        "densities": {
+          "default": "預設",
+          "compact": "緊湊"
+        }
       }
+    },
+    "schedule": {
+      "description": "排程主題的外觀（顏色、字型、樣式）會在其日期內疊加在已儲存的主題上，適用於所有訪客及登入頁面；內容和版面仍為已儲存主題的。以伺服器時鐘為準。兩個重疊時，顯示較晚開始的那個。使用者自己的選擇仍優先於它。",
+      "add": "新增排程",
+      "addTitle": "排程主題",
+      "editTitle": "編輯排程",
+      "empty": "尚無排程主題。",
+      "limit": "最多 {max} 個排程主題；請刪除一個以新增另一個。",
+      "source": "主題",
+      "sourceDescription": "預設集或已儲存的主題。其外觀會在此時複製；之後對你自己預設集的變更可從排程的選單中套用。",
+      "sourceKeep": "保留：{name}",
+      "sourceGroups": {
+        "builtin": "內建預設集",
+        "custom": "你的預設集",
+        "history": "已儲存的主題"
+      },
+      "sourceBuiltin": "內建預設集：{name}",
+      "sourceCustom": "你的預設集：{name}",
+      "sourceDeleted": "來自已刪除的預設集",
+      "sourceHistory": "{time} 儲存的主題",
+      "sourceHistoryUnknown": "已儲存的主題",
+      "sourceChanged": "其預設集之後已變更。使用「從預設集更新」以顯示新外觀。",
+      "name": "名稱",
+      "start": "開始",
+      "end": "結束",
+      "timeZone": "時區",
+      "timeZoneDescription": "開始和結束時間按此時區解讀，不論伺服器或訪客的時區為何。",
+      "yearly": "每年",
+      "yearlyDescription": "每年在這些日期重複；年份會被忽略。結束早於開始時會跨越新年。",
+      "problem": {
+        "time": "請輸入日期和時間。",
+        "order": "結束必須晚於開始。",
+        "offset": "請選擇時區。"
+      },
+      "range": "{start} 至 {end}（{zone}）",
+      "activeNow": "正在顯示",
+      "showingUntil": "顯示至 {until}",
+      "ended": "已結束",
+      "enabledFor": "排程 {name}",
+      "actionsFor": "{name} 的操作",
+      "edit": "編輯",
+      "refresh": "從預設集更新",
+      "refreshed": "已從其預設集更新排程。",
+      "delete": "刪除",
+      "deleteTitle": "刪除排程",
+      "deleteConfirm": "刪除 {name}？如果它正在顯示，將恢復已儲存的主題。",
+      "save": "儲存",
+      "cancel": "取消",
+      "saved": "排程已儲存。",
+      "editorNotice": "{name} 已排程至 {until}：訪客會看到其外觀疊加在已儲存的主題上。編輯器及其預覽顯示已儲存的主題。"
     },
     "share": {
       "copyCode": "複製分享代碼",

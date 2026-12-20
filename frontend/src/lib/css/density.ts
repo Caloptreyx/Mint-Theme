@@ -45,7 +45,7 @@ export function densityCss(t: NebulaTheme): string[] {
     `${ROOTS} .px-4.lg\\:px-6{padding-inline:1rem;}`,
     `${ROOTS} .mx-4.lg\\:mx-6{margin-inline:1rem;}`,
     `${ROOTS} .mr-4.lg\\:mr-6{margin-right:1rem;}`,
-    // core's lg is a container query on the page from 1.2.2 (1.2.1 keeps its 24px top margin)
+    // core's lg: a container query on the page (app.css declares that container on 1.2.1 too)
     `@container page (width >= 64rem){${content}{margin-top:0.75rem;}}`,
     // TitleCard's body (`p-4`, a utility, when the page passes no wrapperClassName of its own)
     `${ROOTS} #title-card-header + div[class='p-4 h-full']{padding:0.75rem;}`,
