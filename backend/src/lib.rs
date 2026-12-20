@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 mod banner;
 mod boot;
+mod browser_bar;
 mod cta;
 mod history;
 mod mail;
@@ -23,7 +24,7 @@ pub struct ExtensionStruct;
 
 #[async_trait::async_trait]
 impl Extension for ExtensionStruct {
-    async fn initialize(&mut self, _state: State) {
+    async fn initialize(&mut self, state: State) {
         use shared::models::{DeletableModel, ListenerPriority, user::User};
 
         // a deleted user's banners go with the account; spawned and only logged on failure, so
@@ -35,6 +36,9 @@ impl Extension for ExtensionStruct {
                 Box::pin(async { Ok::<(), anyhow::Error>(()) })
             },
         );
+
+        // core's Metadata colours under `browserBarSync`: a Mint update's colours, admins' edits meanwhile
+        browser_bar::spawn_boot_sync(state);
 
         tracing::info!("mint theme loaded");
     }
@@ -65,6 +69,10 @@ impl Extension for ExtensionStruct {
                     .nest(
                         "/extensions/dev.caloptreyx.mint/email-templates",
                         mail::admin(&state),
+                    )
+                    .nest(
+                        "/extensions/dev.caloptreyx.mint/browser-bar",
+                        browser_bar::admin(&state),
                     )
             })
             .add_client_api_router(|routes| {

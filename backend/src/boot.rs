@@ -12,8 +12,8 @@
 use serde_json::Value;
 
 /// DEFAULT_THEME's look (lib/theme.ts, the Mint preset), what normalizeTheme() falls back to field by field.
-const DEFAULT_ACCENT: &str = "#2fbf8f";
-const DEFAULT_BACKGROUND: &str = "#101a1b";
+pub(crate) const DEFAULT_ACCENT: &str = "#2fbf8f";
+pub(crate) const DEFAULT_BACKGROUND: &str = "#101a1b";
 const DEFAULT_BACKGROUND_DIM: i64 = 75;
 
 const SCOPE: &str = ":not([data-nebula-layout])";
@@ -27,7 +27,7 @@ fn is_hex(v: &str) -> bool {
 }
 
 /// normalizeTheme()'s `color()`.
-fn color(theme: &Value, key: &str, fallback: &str) -> String {
+pub(crate) fn color(theme: &Value, key: &str, fallback: &str) -> String {
     match theme.get(key).and_then(Value::as_str) {
         Some(v) if is_hex(v) => v.to_ascii_lowercase(),
         _ => fallback.to_owned(),

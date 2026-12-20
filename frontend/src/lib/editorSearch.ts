@@ -149,6 +149,12 @@ export const SETTINGS: Setting[] = [
   },
   {
     section: 'sharing',
+    label: 'editor.sharing.sync',
+    also: ['editor.sharing.syncDescription'],
+    fields: ['browserBarSync'],
+  },
+  {
+    section: 'sharing',
     label: 'editor.sharing.linkPreview',
     also: [
       'editor.sharing.linkPreviewDescription',

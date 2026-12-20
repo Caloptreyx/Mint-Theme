@@ -4,7 +4,13 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { lightBase } from '../frontend/src/lib/color.ts';
 import { normalizeTheme } from '../frontend/src/lib/normalize.ts';
-import { browserBarColor, readLinkPreview, readManifest } from '../frontend/src/lib/sharing.ts';
+import {
+  browserBarColor,
+  panelOwnThemeColor,
+  readBrowserBarStatus,
+  readLinkPreview,
+  readManifest,
+} from '../frontend/src/lib/sharing.ts';
 import { DEFAULT_THEME, type NebulaTheme, USER_THEME_FIELDS } from '../frontend/src/lib/theme.ts';
 
 const theme = (patch: Partial<NebulaTheme>) => normalizeTheme({ ...DEFAULT_THEME, ...patch });
@@ -48,6 +54,58 @@ describe('browserBarColor', () => {
     assert.equal(normalizeTheme({ browserBarColor: 'nope' }, theme({ browserBarColor: 'accent' })).browserBarColor, 'accent');
     // users' picks and share codes carry the look only: a user's preset never changes the site's browser bar
     assert.ok(!USER_THEME_FIELDS.includes('browserBarColor'));
+  });
+});
+
+describe('browserBarSync', () => {
+  test('is off by default, only `true` turns it on, and it is site wide', () => {
+    assert.equal(DEFAULT_THEME.browserBarSync, false);
+    assert.equal(theme({ browserBarSync: true }).browserBarSync, true);
+    for (const bad of ['true', 1, null, {}]) {
+      assert.equal(normalizeTheme({ browserBarSync: bad }).browserBarSync, false);
+    }
+    assert.ok(!USER_THEME_FIELDS.includes('browserBarSync'));
+  });
+
+  test('readBrowserBarStatus reads the remembered panel colours only while managed', () => {
+    const status = readBrowserBarStatus({
+      managed: true,
+      panel: { theme_color: '#6c5ce7', pwa_background_color: '#222222' },
+      held: ['theme_color'],
+    });
+    assert.deepEqual(status, {
+      managed: true,
+      panelThemeColor: '#6c5ce7',
+      panelSplashColor: '#222222',
+      held: true,
+    });
+    // panel 1.2.1: no PWA field; nothing held
+    assert.deepEqual(readBrowserBarStatus({ managed: true, panel: { theme_color: '#6c5ce7' }, held: [] }), {
+      managed: true,
+      panelThemeColor: '#6c5ce7',
+      panelSplashColor: '',
+      held: false,
+    });
+    const off = { managed: false, panelThemeColor: '', panelSplashColor: '', held: false };
+    const notManaged = [
+      null,
+      'x',
+      [],
+      { managed: 'true', panel: { theme_color: '#6c5ce7' } },
+      { managed: false, held: ['theme_color'] },
+    ];
+    for (const bad of notManaged) {
+      assert.deepEqual(readBrowserBarStatus(bad), off);
+    }
+    assert.equal(readBrowserBarStatus({ managed: true, panel: { theme_color: 'red' } }).panelThemeColor, '');
+  });
+
+  test("the panel's own Theme colour is the remembered one while Mint manages it", () => {
+    const managed = readBrowserBarStatus({ managed: true, panel: { theme_color: '#6c5ce7' } });
+    // the served page carries Mint's colour then
+    assert.equal(panelOwnThemeColor(managed, '#2fbf8f', '#2fbf8f'), '#6c5ce7');
+    assert.equal(panelOwnThemeColor(readBrowserBarStatus({ managed: false }), '#6c5ce7', '#000000'), '#6c5ce7');
+    assert.equal(panelOwnThemeColor(null, '', '#6c5ce7'), '#6c5ce7', 'unread page: this page’s tag');
   });
 });
 

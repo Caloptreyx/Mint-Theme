@@ -2,13 +2,27 @@ import { faArrowUpRightFromSquare, faRotateRight } from '@fortawesome/free-solid
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Anchor } from '@mantine/core';
 import { useEffect, useState } from 'react';
+import { getBrowserBarStatus } from '../../api/browserBar.ts';
 import { panelThemeColor } from '../../lib/apply.ts';
 import { inkFor, lightBase } from '../../lib/color.ts';
-import { Button, Card, CopyOnClick, Group, Spinner, Stack, Text, useAdminCan } from '../../lib/core.ts';
+import {
+  Button,
+  Card,
+  ConditionalTooltip,
+  CopyOnClick,
+  Group,
+  Spinner,
+  Stack,
+  Switch,
+  Text,
+  useAdminCan,
+} from '../../lib/core.ts';
 import {
   type AppManifest,
+  type BrowserBarStatus,
   browserBarColor,
   type LinkPreview,
+  panelOwnThemeColor,
   readLinkPreview,
   readManifest,
 } from '../../lib/sharing.ts';
@@ -29,16 +43,20 @@ interface PanelMetadata {
   link: LinkPreview;
   /** null: the panel serves no manifest (installing is off there). */
   app: AppManifest | null;
+  /** `browserBarSync`'s state on the server; null when it could not be read. */
+  status: BrowserBarStatus | null;
 }
 
 /**
  * What the panel tells crawlers and browsers: its index.html as served to a visitor (the tags rendered from the
- * Metadata settings, exactly what a link unfurler reads) and its web app manifest. Mint keeps no copy of either.
+ * Metadata settings, exactly what a link unfurler reads) and its web app manifest, plus the panel's own colours Mint
+ * remembers while `browserBarSync` writes its own there.
  */
 async function loadPanelMetadata(): Promise<PanelMetadata> {
-  const [page, manifest] = await Promise.all([
+  const [page, manifest, status] = await Promise.all([
     fetch('/', { headers: { Accept: 'text/html' }, cache: 'no-store', credentials: 'omit' }),
     fetch('/site.webmanifest', { cache: 'no-store', credentials: 'omit' }),
+    getBrowserBarStatus().catch(() => null),
   ]);
   if (!page.ok) throw new Error(`index.html: ${page.status}`);
   const doc = new DOMParser().parseFromString(await page.text(), 'text/html');
@@ -52,7 +70,7 @@ async function loadPanelMetadata(): Promise<PanelMetadata> {
       // not JSON: no manifest to show
     }
   }
-  return { link: readLinkPreview(meta, doc.title), app };
+  return { link: readLinkPreview(meta, doc.title), app, status };
 }
 
 function Swatch({ color, label }: { color: string; label: string }) {
@@ -110,6 +128,43 @@ function BrowserBarField({ theme, valid, set, panel }: Props & { panel: string }
       }))}
       onChange={(browserBarColor) => set({ browserBarColor })}
     />
+  );
+}
+
+/**
+ * `browserBarSync`: part of the draft like any field, but turning it on or off changes the panel's Metadata settings,
+ * so the backend takes `settings.update` for a save that flips it.
+ */
+function BrowserBarSyncField({
+  theme,
+  set,
+  status,
+}: Pick<Props, 'theme' | 'set'> & { status: BrowserBarStatus | null }) {
+  const { t } = useExtTranslations();
+  const canSync = useAdminCan('settings.update');
+
+  return (
+    <Stack gap='xs'>
+      <ConditionalTooltip enabled={!canSync} label={t('editor.sharing.syncNoPermission', {})}>
+        <Switch
+          label={t('editor.sharing.sync', {})}
+          description={t('editor.sharing.syncDescription', {})}
+          checked={theme.browserBarSync}
+          disabled={!canSync}
+          onChange={(e) => set({ browserBarSync: e.currentTarget.checked })}
+        />
+      </ConditionalTooltip>
+      {theme.browserBarSync && theme.browserBarColor === 'panel' && (
+        <Text size='xs' c='dimmed'>
+          {t('editor.sharing.syncPanel', {})}
+        </Text>
+      )}
+      {theme.browserBarSync && status?.held && (
+        <Text size='xs' c='yellow'>
+          {t('editor.sharing.syncHeld', {})}
+        </Text>
+      )}
+    </Stack>
   );
 }
 
@@ -229,8 +284,8 @@ function Heading({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * The Browser & sharing section: `browserBarColor`, then what links to the panel and the installed app show, read
- * from the panel (Metadata settings) and only linked to from here.
+ * The Browser & sharing section: `browserBarColor` and `browserBarSync`, then what links to the panel and the
+ * installed app show, read from the panel (Metadata settings) and only linked to from here.
  */
 export default function SharingFields({ theme, valid, set }: Props) {
   const { t } = useExtTranslations();
@@ -254,8 +309,11 @@ export default function SharingFields({ theme, valid, set }: Props) {
     };
   }, [reloads]);
 
-  // the served page's colour is the setting as saved; the tag in this page may be Mint's already
-  const panel = data?.link.themeColor || panelThemeColor();
+  // the served page's colour is the setting as saved (Mint's own while it manages it); the tag in this page may be
+  // Mint's already
+  const status = data?.status ?? null;
+  const panel = panelOwnThemeColor(status, data?.link.themeColor ?? '', panelThemeColor());
+  const managed = status?.managed ?? false;
   const reload = (
     <Button
       variant='default'
@@ -269,7 +327,10 @@ export default function SharingFields({ theme, valid, set }: Props) {
 
   return (
     <Stack gap='xl'>
-      <BrowserBarField theme={theme} valid={valid} set={set} panel={panel} />
+      <Stack gap='md'>
+        <BrowserBarField theme={theme} valid={valid} set={set} panel={panel} />
+        <BrowserBarSyncField theme={theme} set={set} status={status} />
+      </Stack>
 
       <Stack gap='md'>
         <div>
@@ -311,7 +372,7 @@ export default function SharingFields({ theme, valid, set }: Props) {
             <Card p='sm'>
               <Stack gap={6}>
                 <Text size='xs' c='dimmed'>
-                  {t('editor.sharing.colorsHint', {})}
+                  {t(managed ? 'editor.sharing.colorsHintSynced' : 'editor.sharing.colorsHint', {})}
                 </Text>
                 {panel && <Swatch color={panel} label={t('editor.sharing.panelColor', {})} />}
                 <Swatch color={valid.accent} label={t('editor.sharing.mintAccent', {})} />
@@ -345,8 +406,11 @@ export default function SharingFields({ theme, valid, set }: Props) {
                 {data.app.backgroundColor && (
                   <Swatch color={data.app.backgroundColor} label={t('editor.sharing.splashColor', {})} />
                 )}
+                {managed && status?.panelSplashColor && (
+                  <Swatch color={status.panelSplashColor} label={t('editor.sharing.panelSplashColor', {})} />
+                )}
                 <Text size='xs' c='dimmed'>
-                  {t('editor.sharing.splashHint', {})}
+                  {t(managed ? 'editor.sharing.splashHintSynced' : 'editor.sharing.splashHint', {})}
                 </Text>
               </Stack>
             </Group>

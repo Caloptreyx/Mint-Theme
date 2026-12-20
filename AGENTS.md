@@ -15,9 +15,10 @@ An extension is a Rust crate plus a TypeScript frontend that the panel compiles 
 ```
 Metadata.toml              package name, display name, panel version range
 backend/src/lib.rs         Extension impl: mounts the routers, hands over the settings deserializer
-backend/src/settings.rs    five opaque settings: `theme` (the editor's JSON), `announcement_ctas`, `presets`, `theme_history`, `email_templates` (bool, off unless "true")
+backend/src/settings.rs    six opaque settings: `theme` (the editor's JSON), `announcement_ctas`, `presets`, `theme_history`, `email_templates` (bool, off unless "true"), `browser_bar` (browser_bar.rs's record)
 backend/src/routes.rs      GET /mint/theme (public, `{ theme, version }` with an ETag), GET /mint/boot.css (public, the first frame) and PUT /api/admin/.../theme (settings.update or mint-theme.update)
 backend/src/boot.rs        the stored theme's first-frame stylesheet served as /mint/boot.css; boot-cases.json beside it is its expected output
+backend/src/browser_bar.rs opt-in `browserBarSync`: writes the browser bar colour into core's Metadata settings (theme PUT, boot sync), puts the panel's own back; GET .../browser-bar (admin API)
 backend/src/permissions.rs the `mint-theme.update` admin permission and the checks every theme, preset and history route uses
 backend/src/banner.rs      per user account banner GET/upload/remove (client API), removal on user deletion
 backend/src/cta.rs         announcement call to action buttons: GET (client API) and PUT (admin API)
@@ -58,10 +59,10 @@ frontend/src/lib/editorSections.ts  SECTION_FIELDS (from SETTINGS' fields), sect
 frontend/src/lib/editorDraft.ts   checks on the editor's raw draft: urlValid, invalidUrls, isThemeFile, toHexColor
 frontend/src/lib/email.ts  resolveEmailPalette() (matches backend/src/mail.rs), renderEmailPreviewHtml() for the editor's live email preview, parseEmailTemplatesStatus()/templatesWithoutMint()
 frontend/src/lib/redact.ts  core's 'Hide server addresses' setting: useRedactAddresses(), shownAddress(), maskAddress()
-frontend/src/lib/sharing.ts  browserBarColor() (meta theme-color per scheme), readLinkPreview() and readManifest(): what the editor's Browser & sharing section reads from the panel
+frontend/src/lib/sharing.ts  browserBarColor() (meta theme-color per scheme), readLinkPreview(), readManifest() and readBrowserBarStatus(): what the editor's Browser & sharing section reads from the panel and from browser_bar.rs
 frontend/src/lib/initials.ts  initials(): a server name's letters (game icon fallback); railInitials(): the same as a CSS string for the slim rail's tile
 frontend/src/lib/gameIcons.ts  gameGlyph(): an egg name's glyph family; serverEmblem(): uploaded icon, glyph or initials
-frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), emailTemplates, updateAnnouncementCta
+frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), emailTemplates, browserBar, updateAnnouncementCta
 frontend/src/pages/        ServerHome, ServerConsole, ServerList and GroupedServerList (dashboard), ThemeEditor
 frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, theme choice), sidebar/, page/ pieces
 frontend/src/elements/sidebar/navTree.ts  the side menu's node logic (flatten, groupNav, arrangeMenu, isNavActive…) over injected React and Sidebar parts; nav.ts binds it to the real ones
@@ -178,9 +179,10 @@ editor can repaint the panel live without a reload.
   them. Panel 1.2.11+ renders the home screen icon from its Metadata settings (PWA icons) without the class; Mint never
   touches that one. The public theme route covers logged out pages.
 - The panel's Metadata settings (Admin → Settings → Metadata: description, Theme colour, OG image, Twitter card,
-  indexing, and from 1.2.10 the PWA's name, display, background colour and icons) belong to the panel: Mint stores no
-  copy and never writes the description, `og:`/`twitter:` tags, `robots` or the manifest. Core renders them into
-  index.html; nothing in core writes them at runtime. `browserBarColor` (site wide, not in `USER_THEME_FIELDS`, so share
+  indexing, and from 1.2.10 the PWA's name, display, background colour and icons) belong to the panel: Mint never
+  writes the description, `og:`/`twitter:` tags, `robots`, the name or the icons, and writes the Theme colour and the
+  PWA background colour only under the opt-in `browserBarSync` (below). Core renders them into index.html; nothing in
+  core writes them at runtime. `browserBarColor` (site wide, not in `USER_THEME_FIELDS`, so share
   codes are unchanged; 'panel' by default) is the one thing laid over them: `applyBrowserBar()` (apply.ts, from
   `applyTheme()`, so bootTheme's first paint, users' picks, Apply in this browser and the preview frame all follow)
   writes `browserBarColor()` (`lib/sharing.ts`: 'background' is the page colour buildCss paints per scheme, black for
@@ -189,13 +191,40 @@ editor can repaint the panel live without a reload.
   `data-mantine-color-scheme` and `data-theme-variant` follows scheme changes while set. Crawlers run no script, so link
   previews (Discord's embed edge) and the installed app's splash (manifest `theme_color`/`background_color`) keep the
   panel's colours; the HTML's first bytes too, until Mint's module runs (CSS cannot set a meta tag, so boot.css carries
-  nothing for it). Changing those needs a panel hook. The editor's Browser & sharing section
+  nothing for it), unless `browserBarSync` is on.
+- `browserBarSync` (site wide, not in `USER_THEME_FIELDS`, off by default: core's settings are then never read or
+  written, so a 2.5.1 theme behaves as before) writes the colour into core's Metadata settings themselves
+  (`backend/src/browser_bar.rs`), so index.html's first bytes, crawlers and `/site.webmanifest` (1.2.10+) carry it.
+  Core renders one `theme-color` meta with no `media`, so it is one colour for every scheme: the dark one (boot.rs's
+  `color()` and defaults: the dark background for 'background', the accent for 'accent'), and the PWA background
+  colour (the splash) is the dark background; light mode and Pure Black still switch at runtime. Nothing is written
+  for 'panel'. `sync()` runs inside the theme PUT's settings write guard, before its `save()`, and from a boot task
+  (`spawn_boot_sync()`, from `initialize`; it saves only when something changed, since core's `save()` invalidates
+  permissions on every node, and skips the write lock when nothing syncs). It remembers the panel's values in Mint's
+  `browser_bar` setting (`{ panel, wrote }`, JSON): turning the sync off (the switch, 'panel', a theme reset or a
+  history load without it) puts each `panel` value back only where core still holds Mint's `wrote` one. A value that
+  differs from `wrote` is an admin's Metadata edit: it becomes the remembered `panel` value; a theme save writes Mint's
+  colour over it, the boot sync never does (the field is dropped from `wrote`, "held", until the next theme save).
+  Core's Metadata form re-sends the unchanged colour on every save, which equals `wrote` and is no edit.
+  `pwa_background_color` does not exist before 1.2.10, so the metadata is edited through a serde round-trip
+  (`to_value`, change the fields present, `from_value`) that never names it; the 1.2.1 floor compiles and only the
+  Theme colour syncs there (the manifest is a static file). Turning `browserBarSync` on or off changes a core setting,
+  so the theme PUT takes `settings.update` for a save that flips it (403 with core's error, as `can_update()` does);
+  later syncs from saves by `mint-theme.update` holders are fine. `GET .../browser-bar` (`can_read()`) returns
+  `{ managed, panel, held }` for the editor. Disabling or uninstalling Mint leaves Mint's colours in core's settings
+  (there is no hook); turn the sync off first. Other replicas of a 1.2.1 panel keep a stale index.html until their own
+  save or restart. Tested by browser_bar.rs's unit tests and `tests/sharing.test.ts`.
+- The editor's Browser & sharing section
   (`elements/editor/SharingFields.tsx`) shows the option over phone-top mocks, then a link preview read from the panel
   itself: it fetches `/` (index.html as served, parsed with DOMParser through `readLinkPreview()`) and
   `/site.webmanifest` (`readManifest()`; 404 when the PWA is off on 1.2.10+, a static file before), draws a chat embed
   and a social card in the twitter:card layout, the indexing state, the installed app's splash, copyable colour swatches
   (panel Theme colour, Mint accent and background) and a new-tab link to `/admin/settings/metadata` (with
-  `settings.read`); Reload fetches again after the admin saved there. Tested in `tests/sharing.test.ts`.
+  `settings.read`); Reload fetches again after the admin saved there. Under the colour choice, the `browserBarSync`
+  switch (disabled with a tooltip without `settings.update`; a note while 'panel' is chosen and while a field is held).
+  While Mint manages the colours, the panel Theme colour swatch and the 'panel' previews show the remembered value
+  (`panelOwnThemeColor()`, `readBrowserBarStatus()` in `lib/sharing.ts`) and the app shows the panel's splash colour
+  too. Tested in `tests/sharing.test.ts`.
 - Button styles (solid, tinted, outline, glass) are CSS rules keyed off `--button-bg`, the per-colour
   value Mantine sets inline. That keeps red and green buttons their own colour. Their fill and label shares are
   `BUTTON_MIX` (`lib/color.ts`), which the contrast checks read too. Tinted (the default) is a 34% fill with a
@@ -732,7 +761,9 @@ and break silently when core moves a file. Everything here is runtime:
   THEME with the palette icon from `enterPermissionIcons`). `can_update()` (theme PUT, preset POST/PATCH/DELETE)
   takes `settings.update` or `mint-theme.update`, `can_read()` (presets and history GET) `settings.read` or
   `mint-theme.update`; both refuse with the first one's core error (`... this action: settings.update`), so a role
-  can save the theme without being able to change panel settings. The editor asks `useCanSaveTheme()` (core's
+  can save the theme without being able to change panel settings. One exception: a theme save that turns
+  `browserBarSync` on or off also needs `settings.update` (it changes core's Metadata settings, see browser_bar.rs).
+  The editor asks `useCanSaveTheme()` (core's
   `useAdminCan`, true for admins): without it Save (Mod+S too), the conflict's Overwrite and every preset change
   ('Save as preset', save into, rename, delete, offering to users) are off with `editor.noPermission` as their
   tooltip and as a line in the Presets section and above the settings panel; drafts, presets applied to the draft,

@@ -11,6 +11,8 @@ use utoipa::ToSchema;
 /// `presets` the custom presets and user choices, see `presets.rs`; `theme_history`
 /// the previously saved themes, see `history.rs`. All are empty on older installs.
 /// `email_templates` turns Mint's email templates on, see `mail.rs`; off unless saved as "true".
+/// `browser_bar` remembers the panel's own Metadata colours while `browserBarSync` writes Mint's, see
+/// `browser_bar.rs`; empty while Mint manages nothing.
 #[derive(ToSchema, Serialize, Deserialize, Clone, Default)]
 pub struct ExtensionSettingsData {
     pub theme: compact_str::CompactString,
@@ -18,6 +20,7 @@ pub struct ExtensionSettingsData {
     pub presets: compact_str::CompactString,
     pub theme_history: compact_str::CompactString,
     pub email_templates: bool,
+    pub browser_bar: compact_str::CompactString,
 }
 
 /// Reads a stored flag: only "true" is on, so a missing or unknown value is off.
@@ -39,7 +42,8 @@ impl SettingsSerializeExt for ExtensionSettingsData {
             .write_raw_setting(
                 "email_templates",
                 if self.email_templates { "true" } else { "false" },
-            ))
+            )
+            .write_raw_setting("browser_bar", self.browser_bar.clone()))
     }
 }
 
@@ -61,6 +65,9 @@ impl SettingsDeserializeExt for ExtensionSettingsDataDeserializer {
                 .take_raw_setting("theme_history")
                 .unwrap_or_default(),
             email_templates: flag(deserializer.take_raw_setting("email_templates")),
+            browser_bar: deserializer
+                .take_raw_setting("browser_bar")
+                .unwrap_or_default(),
         }))
     }
 }
