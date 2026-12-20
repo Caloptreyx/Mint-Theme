@@ -44,6 +44,11 @@ const ANCHORS: Anchor[] = [
   { pattern: /id='dashboard-root'/, in: `${SRC}/routers/DashboardRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   { pattern: /id='admin-root'/, in: `${SRC}/routers/AdminRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   {
+    pattern: /'px-4 lg:px-6 mb-4 lg:mt-6 mt-2'/,
+    in: `${SRC}/elements/containers`,
+    uses: "css/density.ts (the content containers' edges and top margin, .px-4.lg\\:px-6.lg\\:mt-6)",
+  },
+  {
     pattern: /isNormal\s*\?\s*'flex flex-col justify-between min-w-full h-full'/,
     in: `${SRC}/elements/layout/Container.tsx`,
     uses: 'css/page.ts (contentWidth: the content root > .min-w-full)',
@@ -91,6 +96,16 @@ const ANCHORS: Anchor[] = [
   },
   // cards, charts, stat cards and tables
   { pattern: /id='title-card-header'/, in: `${SRC}/elements/data-display/TitleCard.tsx`, uses: 'css/blocks.ts (boxStyle)' },
+  {
+    pattern: /<div className=\{classNames\('p-4 h-full', wrapperClassName\)\}>/,
+    in: `${SRC}/elements/data-display/TitleCard.tsx`,
+    uses: "css/density.ts (TitleCard's body, #title-card-header + div[class='p-4 h-full'])",
+  },
+  {
+    pattern: /verticalSpacing=\{verticalSpacing\}/,
+    in: `${SRC}/elements/data-display/Table.tsx`,
+    uses: "css/density.ts (Mantine's inline --table-vertical-spacing on core's Table)",
+  },
   {
     pattern: /className='@container border-b [^']*'>\s*<div[^>]*>\s*<h3\b/,
     in: `${SRC}/elements/charts/ChartBlock.tsx`,

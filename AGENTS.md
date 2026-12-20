@@ -34,7 +34,7 @@ frontend/src/lib/presets.ts  the built-in presets
 frontend/src/lib/color.ts  colour maths (mix, shades, luminance, readable()) and derivedColors()
 frontend/src/lib/contrast.ts  contrastIssues(), fixContrast(), fixAllContrast(): the WCAG checks behind the editor's contrast warnings and their fixes
 frontend/src/lib/shareCode.ts  share codes (`mint1.`): encodeShareCode(), decodeShareCode()
-frontend/src/lib/css/     buildCss() (index.ts) from one module per area: colors, blocks, interface, motion, nav, page, console
+frontend/src/lib/css/     buildCss() (index.ts) from one module per area: colors, blocks, interface, motion, nav, page, density, console
 frontend/src/lib/apply.ts  applies CSS (the site theme or the user's pick), caches it, preview bridge, useNebulaTheme(), the local theme
 frontend/src/lib/paint.ts  apply.ts's DOM-free decisions: schemeFor() (the boot scheme), needsPendingGuard(), pickKey()
 frontend/src/lib/boot.ts   readBootTheme(): the site theme /mint/boot.css carries in `--nebula-boot-theme`
@@ -91,6 +91,7 @@ tests/sharing.test.ts      node:test cases for lib/sharing.ts and the browserBar
 tests/themeVariant.test.ts, previewViewport.test.ts, serverListView.test.ts, editorReturn.test.ts  node:test cases for those lib/ modules (not shipped)
 tests/page.test.ts         node:test cases for tabStyle, contentWidth and the navigation switches (skipLink, schemeToggle, menuSupportLinks) (not shipped)
 tests/phoneMenu.test.ts    node:test cases for the logo heights (logoHeight, mobileLogoHeight) and the phone menu options (mobileMenuWidth, mobileMenuDensity, mobileMenuHeader) (not shipped)
+tests/density.test.ts      node:test cases for the whole panel's density (lib/css/density.ts) (not shipped)
 tests/translations.test.ts every language file has exactly translations.ts's English keys; lists what is missing or extra (not shipped)
 tests/coreAnchors.test.ts  the core DOM anchors and strings Mint's CSS and code rely on, grepped in a panel checkout (`PANEL_SRC`, else `../panel`; skipped without one)
 docs/                      README images and CHANGELOG.md (not shipped)
@@ -251,6 +252,23 @@ editor can repaint the panel live without a reload.
   caps core's `Container` (the root's `.min-w-full` child, normal layout only, not core's windows) at
   `CONTENT_MAX_WIDTH` (narrow 70rem, medium 85rem, wide 100rem) with `min-width:0` and `margin-inline:auto`, page and
   copyright together. Breakpoints still follow core's `page` container (body), not the capped width.
+- `density` (`lib/css/density.ts`, `tests/density.test.ts`; site wide, not in `USER_THEME_FIELDS`; 'default' emits
+  nothing). 'compact' is Mantine's own scales, redefined on the content columns (`#dashboard-root`, `#server-root`,
+  `#admin-root`) and the desktop side menu card: `--mantine-spacing-xs..xl` at 8/10/12/16/24px (Mantine's 10/12/16/20/32)
+  reach every card's `--card-padding`, Group and Stack gaps, tabs, the table's side padding and the inline `p`/`px`/`py`
+  props core passes (TitleCard's header, the side menu card, its server block and account card), since those resolve
+  `var(--mantine-spacing-*)` where they are used. Beside them: core's page edges (`.px-4.lg:px-6`, `.mx-4.lg:mx-6`,
+  `.mr-4.lg:mr-6`) take their below-lg 16px, the content containers' 24px top margin 12px (inside `@container page`, so
+  1.2.1, whose `lg` is a media query, keeps it), TitleCard's `p-4` body 12px (only `[class='p-4 h-full']`, a page's own
+  `wrapperClassName` wins), the menu's dividers and rail rules tighter. Those go under `@media (pointer:fine),
+  (min-width:64rem)`: touch tablets at desktop widths get the paddings too, since no hit area shrinks, and phones keep
+  theirs (the phone menu has `mobileMenuDensity`). What is clicked shrinks under `@media (pointer:fine)` only, so
+  app.css's coarse touch layer keeps its 44px: `--button-height-sm`, `--input-height-sm` and `--ai-size-input-sm` to
+  30px (also in SidebarShell's `.nebula-bar`; the menu's links are small buttons), GroupedNav's section toggles to 30px,
+  and core's table rows to 4px of vertical padding (Mantine writes `--table-vertical-spacing` inline, hence
+  `!important`). Text sizes never change. Modals, menus, the phone drawer and Mint's editor are portaled to body, outside
+  every scope, so they keep their sizes; the preview frame shows the draft's density. The editor's Behaviour section
+  (`InterfaceField.tsx`) shows it after Content width.
 - Light mode has its own palette (`lightBase()`): the dark background becomes the ink, the surfaces are
   near white with a hint of accent, and Mantine's `gray` scale plus `white`/`black` are repainted,
   because that is what Mantine's light styles draw cards, inputs, borders and hovers from. The dark only

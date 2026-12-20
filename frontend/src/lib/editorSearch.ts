@@ -526,6 +526,12 @@ export const SETTINGS: Setting[] = [
   },
   {
     section: 'interface',
+    label: 'editor.interface.density',
+    also: ['editor.interface.densityDescription', 'editor.interface.densities.'],
+    fields: ['density'],
+  },
+  {
+    section: 'interface',
     label: 'editor.interface.skipLink',
     also: ['editor.interface.skipLinkDescription'],
     fields: ['skipLink'],

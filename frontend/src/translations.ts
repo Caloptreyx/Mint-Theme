@@ -678,6 +678,13 @@ const translations = defineTranslations({
           medium: 'Medium',
           wide: 'Wide',
         },
+        density: 'Density',
+        densityDescription:
+          'Compact fits more on desktop screens: 30px buttons, inputs and menu links instead of 36px, shorter table rows and less padding in cards and around pages. Text keeps its size, touch screens keep their 44px targets and phones stay as they are (the phone menu has its own spacing under Sidebar & dock).',
+        densities: {
+          default: 'Default',
+          compact: 'Compact',
+        },
         tabStyle: 'Page tabs',
         tabStyleDescription: 'The rows of tabs on admin pages, server settings and other pages with sub pages.',
         tabStyles: {

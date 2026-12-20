@@ -1621,6 +1621,57 @@ max-width:85rem;
 margin-inline:auto;
 }
 
+@media (pointer:fine),(min-width:64rem){
+html:root :is(#dashboard-root,#server-root,#admin-root),html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
+--mantine-spacing-xs:calc(0.5rem * var(--mantine-scale));
+--mantine-spacing-sm:calc(0.625rem * var(--mantine-scale));
+--mantine-spacing-md:calc(0.75rem * var(--mantine-scale));
+--mantine-spacing-lg:calc(1rem * var(--mantine-scale));
+--mantine-spacing-xl:calc(1.5rem * var(--mantine-scale));
+}
+html:root :is(#dashboard-root,#server-root,#admin-root) .px-4.lg\\:px-6{
+padding-inline:1rem;
+}
+html:root :is(#dashboard-root,#server-root,#admin-root) .mx-4.lg\\:mx-6{
+margin-inline:1rem;
+}
+html:root :is(#dashboard-root,#server-root,#admin-root) .mr-4.lg\\:mr-6{
+margin-right:1rem;
+}
+@container page (width >= 64rem){
+html:root :is(#dashboard-root,#server-root,#admin-root) .px-4.lg\\:px-6.lg\\:mt-6{
+margin-top:0.75rem;
+}
+}
+html:root :is(#dashboard-root,#server-root,#admin-root) #title-card-header + div[class='p-4 h-full']{
+padding:0.75rem;
+}
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-Divider-root{
+margin-block:0.25rem;
+}
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-rule{
+margin-block:0.375rem;
+}
+}
+
+@media (pointer:fine){
+html:root :is(#dashboard-root,#server-root,#admin-root) .mantine-Button-root,html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-Button-root,html:root .nebula-bar .mantine-Button-root{
+--button-height-sm:calc(1.875rem * var(--mantine-scale));
+}
+html:root :is(#dashboard-root,#server-root,#admin-root) .mantine-Input-wrapper,html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-Input-wrapper,html:root .nebula-bar .mantine-Input-wrapper{
+--input-height-sm:calc(1.875rem * var(--mantine-scale));
+}
+html:root :is(#dashboard-root,#server-root,#admin-root) .mantine-ActionIcon-root,html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .mantine-ActionIcon-root,html:root .nebula-bar .mantine-ActionIcon-root{
+--ai-size-input-sm:calc(1.875rem * var(--mantine-scale));
+}
+html:root :is(#dashboard-root,#server-root,#admin-root) .mantine-Table-table{
+--table-vertical-spacing:calc(0.25rem * var(--mantine-scale))!important;
+}
+html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-sb-toggle{
+height:1.875rem;
+}
+}
+
 html:root .xterm.nebula-terminal .xterm-rows .xterm-cursor.xterm-cursor-underline:not(.xterm-cursor-blink){
 border-bottom-color:var(--mantine-color-text)!important;
 }

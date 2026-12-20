@@ -4,6 +4,8 @@ import { Stack, Switch } from '../../lib/core.ts';
 import {
   CONTENT_WIDTHS,
   type ContentWidth,
+  DENSITIES,
+  type Density,
   type NebulaTheme,
   TAB_STYLES,
   type TabStyle,
@@ -148,7 +150,35 @@ function WidthMock({ width }: { width: ContentWidth }) {
   );
 }
 
-/** Content width, page titles, the phone file editor, Pure Black and the skip link. */
+/** The side menu's links and a card of table rows; compact fits more of both with less padding around them. */
+function DensityMock({ density }: { density: Density }) {
+  const compact = density === 'compact';
+  const bar = 'h-0.5 shrink-0 rounded-full';
+  return (
+    <div className={`flex size-full ${compact ? 'gap-1' : 'gap-1.5'}`}>
+      <div
+        className={`flex w-4 shrink-0 flex-col rounded-sm bg-(--nebula-card) ${compact ? 'gap-1 p-0.5' : 'gap-1.5 p-1'}`}
+      >
+        {[0, 1, 2, 3, ...(compact ? [4, 5] : [])].map((index) => (
+          <span
+            key={index}
+            className={`${bar} ${index === 0 ? 'bg-(--mantine-color-blue-filled)' : 'bg-(--mantine-color-dimmed)'}`}
+          />
+        ))}
+      </div>
+      <div
+        className={`flex flex-1 flex-col rounded-sm border border-(--mantine-color-default-border) bg-(--nebula-card) ${compact ? 'gap-1 p-1' : 'gap-2 p-1.5'}`}
+      >
+        <span className='h-1 w-1/3 shrink-0 rounded-full bg-(--mantine-color-text)' />
+        {[0, 1, 2, ...(compact ? [3, 4] : [])].map((index) => (
+          <span key={index} className={`${bar} w-full bg-(--mantine-color-dimmed)`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Content width, density, page titles, the phone file editor, Pure Black and the skip link. */
 export default function InterfaceField({ theme, set }: Props) {
   const { t } = useExtTranslations();
 
@@ -164,6 +194,17 @@ export default function InterfaceField({ theme, set }: Props) {
           preview: <WidthMock width={width} />,
         }))}
         onChange={(contentWidth) => set({ contentWidth })}
+      />
+      <ChoiceCards
+        label={t('editor.interface.density', {})}
+        description={t('editor.interface.densityDescription', {})}
+        value={theme.density}
+        choices={DENSITIES.map((density) => ({
+          value: density,
+          label: t(`editor.interface.densities.${density}`, {}),
+          preview: <DensityMock density={density} />,
+        }))}
+        onChange={(density) => set({ density })}
       />
       <Switch
         label={t('editor.interface.pageTitles', {})}
