@@ -911,6 +911,24 @@
           "floatingBar": "Barra flotante"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Altura del logo en el menú del móvil",
+        "logoHeightDescription": "La altura del logo en el menú que se desliza en móviles y tabletas. Mantiene sus proporciones y nunca es más ancho que el menú. Tamaño del panel mantiene el del panel: un logo de banner ocupa todo el ancho del menú, lo que puede dejar poco espacio para los enlaces.",
+        "logoAuto": "Tamaño del panel",
+        "width": "Ancho del menú del móvil",
+        "widthDescription": "Cuánto de la pantalla cubre el menú del móvil. Por defecto es el del panel (toda la pantalla); Ancho y Estrecho dejan la página visible al lado, y tocar la página cierra el menú.",
+        "widths": {
+          "default": "Predeterminado",
+          "wide": "Ancho",
+          "narrow": "Estrecho"
+        },
+        "density": "Espaciado del menú del móvil",
+        "densityDescription": "Compacto muestra más enlaces en pantalla: filas de enlaces de 36px en lugar de 44px y menos relleno alrededor del logo, la búsqueda, el bloque del servidor y la tarjeta de cuenta.",
+        "densities": {
+          "default": "Predeterminado",
+          "compact": "Compacto"
+        }
+      },
       "navOrder": {
         "userArrange": "Los usuarios pueden ordenar",
         "userArrangeDescription": "Qué menús tienen «Ordenar menú», administradores incluidos. Desactivado, el menú muestra el orden del panel para todos y se ignoran los órdenes guardados por los usuarios; vuelven si lo activas de nuevo.",

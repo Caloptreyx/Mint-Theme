@@ -90,6 +90,7 @@ tests/email.test.ts        node:test cases for the email fields, palette parity 
 tests/sharing.test.ts      node:test cases for lib/sharing.ts and the browserBarColor field (not shipped)
 tests/themeVariant.test.ts, previewViewport.test.ts, serverListView.test.ts, editorReturn.test.ts  node:test cases for those lib/ modules (not shipped)
 tests/page.test.ts         node:test cases for tabStyle, contentWidth and the navigation switches (skipLink, schemeToggle, menuSupportLinks) (not shipped)
+tests/phoneMenu.test.ts    node:test cases for the phone menu options (mobileLogoHeight, mobileMenuWidth, mobileMenuDensity) (not shipped)
 tests/translations.test.ts every language file has exactly translations.ts's English keys; lists what is missing or extra (not shipped)
 tests/coreAnchors.test.ts  the core DOM anchors and strings Mint's CSS and code rely on, grepped in a panel checkout (`PANEL_SRC`, else `../panel`; skipped without one)
 docs/                      README images and CHANGELOG.md (not shipped)
@@ -426,6 +427,18 @@ and break silently when core moves a file. Everything here is runtime:
   icons themselves, so they resolve the route icon an admin picked (panel 1.2.7+, `customIcon` on `Sidebar.Link`) with
   `lib/customIcon.ts`, a copy of core's `useCustomIcon` that reads the link prop and the global store's `icons` only
   where they exist.
+  The phone menu itself (core's drawer, whichever of the three opens it) has three site wide options, not in
+  `USER_THEME_FIELDS` (`phoneMenuCss`, lib/css/nav.ts, `tests/phoneMenu.test.ts`; every rule is scoped to
+  `.mantine-Drawer-content:has(#sidebar-content)`, the only drawer holding a side menu, and the defaults emit nothing).
+  Core keeps the header (logo, Quick actions, server block) and footer fixed and scrolls only the links between them,
+  and core's AppIcon draws a banner logo at the drawer's full width (`w-full h-auto`), so a tall banner left the links
+  a strip. `mobileLogoHeight` (px, 0 = core's) sets the AppIcon's image (`a > div.select-none:has(> img)`) to that
+  height, `width:auto`, `max-width:100%`, `object-fit:contain`; the icon beside the name stays square as core draws it,
+  and with `schemeToggle` its row keeps 44px for the button. `mobileMenuWidth` sets Mantine's `--drawer-size`
+  (`PHONE_MENU_WIDTH`; core's is 100% from 1.2.4, an inline 16rem cap before, which still wins below it).
+  `mobileMenuDensity: 'compact'` drops `--button-height-sm` to 36px there (over the touch layer's 44px), the drawer's
+  `--mb-padding`, divider margins, the routers' empty `.mt-2` spacers, the footer's gap and the cards' inline `p`
+  (`!important`). The editor shows them under the phone navigation tiles.
 - `routes.addServerRouteInterceptor` puts Home at `/` and replaces the console route with a copy
   (`{ ...route, path: '/console', element: ServerConsole }`), never changing it in place: core runs server route
   interceptors on its shared route objects in ServerRouter, the quick actions palette and the egg configuration

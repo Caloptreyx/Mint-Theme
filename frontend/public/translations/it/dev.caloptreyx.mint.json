@@ -911,6 +911,24 @@
           "floatingBar": "Barra fluttuante"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Altezza del logo nel menu mobile",
+        "logoHeightDescription": "L'altezza del logo nel menu che scorre su telefoni e tablet. Mantiene le proporzioni e non supera mai la larghezza del menu. Dimensione del pannello mantiene quella del pannello: un logo banner riempie la larghezza del menu, lasciando poco spazio ai link.",
+        "logoAuto": "Dimensione del pannello",
+        "width": "Larghezza del menu mobile",
+        "widthDescription": "Quanta parte dello schermo copre il menu mobile. Predefinito è quella del pannello (tutto lo schermo); Ampio e Stretto lasciano la pagina visibile accanto, e toccare la pagina chiude il menu.",
+        "widths": {
+          "default": "Predefinito",
+          "wide": "Ampio",
+          "narrow": "Stretto"
+        },
+        "density": "Spaziatura del menu mobile",
+        "densityDescription": "Compatto mostra più link sullo schermo: righe dei link da 36px invece di 44px e meno spazio attorno a logo, ricerca, blocco del server e scheda dell'account.",
+        "densities": {
+          "default": "Predefinito",
+          "compact": "Compatto"
+        }
+      },
       "navOrder": {
         "userArrange": "Gli utenti possono ordinare",
         "userArrangeDescription": "Quali menu hanno «Ordina menu», amministratori inclusi. Disattivato, il menu mostra a tutti l'ordine del pannello e gli ordini salvati dagli utenti vengono ignorati; tornano se lo riattivi.",

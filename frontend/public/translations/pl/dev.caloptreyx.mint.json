@@ -911,6 +911,24 @@
           "floatingBar": "Pływający pasek"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Wysokość logo w menu telefonu",
+        "logoHeightDescription": "Wysokość logo w menu wysuwanym na telefonach i tabletach. Zachowuje proporcje i nigdy nie jest szersze niż menu. Rozmiar panelu zostawia rozmiar panelu: logo-baner wypełnia szerokość menu, przez co może zostać mało miejsca na linki.",
+        "logoAuto": "Rozmiar panelu",
+        "width": "Szerokość menu telefonu",
+        "widthDescription": "Jaką część ekranu zajmuje menu telefonu. Domyślna to szerokość panelu (cały ekran); Szerokie i Wąskie zostawiają stronę widoczną obok, a dotknięcie strony zamyka menu.",
+        "widths": {
+          "default": "Domyślny",
+          "wide": "Szerokie",
+          "narrow": "Wąskie"
+        },
+        "density": "Odstępy w menu telefonu",
+        "densityDescription": "Kompaktowe mieści więcej linków na ekranie: wiersze linków o wysokości 36px zamiast 44px i mniejsze odstępy wokół logo, wyszukiwania, bloku serwera i karty konta.",
+        "densities": {
+          "default": "Domyślny",
+          "compact": "Kompaktowe"
+        }
+      },
       "navOrder": {
         "userArrange": "Użytkownicy mogą porządkować",
         "userArrangeDescription": "Które menu mają „Uporządkuj menu”, także dla administratorów. Po wyłączeniu menu pokazuje wszystkim kolejność panelu, a zapisane kolejności użytkowników są ignorowane; wracają po ponownym włączeniu.",

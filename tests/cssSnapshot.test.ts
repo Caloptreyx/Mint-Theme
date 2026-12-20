@@ -88,6 +88,7 @@ const FIXTURES: Record<string, Partial<NebulaTheme>> = {
     terminalFrame: 'window',
     tabStyle: 'segmented',
     contentWidth: 'wide',
+    mobileMenuWidth: 'wide',
   },
   'filled, floating, fast': {
     buttonStyle: 'filled',
@@ -104,6 +105,9 @@ const FIXTURES: Record<string, Partial<NebulaTheme>> = {
     terminalCursor: 'underline',
     tabStyle: 'underline',
     contentWidth: 'medium',
+    mobileLogoHeight: 56,
+    mobileMenuWidth: 'narrow',
+    mobileMenuDensity: 'compact',
   },
   'pill layout': { blockOpacity: 85, navHover: 'pill', sidebarLayout: 'pill' },
   'secondary fill menu': { navHover: 'filledSecondary', overlayMotion: 'default', pageTransition: 'blur' },

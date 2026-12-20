@@ -1,8 +1,14 @@
-import { Stack } from '../../lib/core.ts';
+import { Slider } from '@mantine/core';
+import { Group, Stack, Text } from '../../lib/core.ts';
 import {
   DOCK_POSITIONS,
   type DockPosition,
+  MOBILE_LOGO_HEIGHT,
+  MOBILE_MENU_DENSITIES,
+  MOBILE_MENU_WIDTHS,
   MOBILE_NAVS,
+  type MobileMenuDensity,
+  type MobileMenuWidth,
   type MobileNav,
   type NebulaTheme,
   SIDEBAR_LAYOUTS,
@@ -170,7 +176,34 @@ function PhoneMock({ nav }: { nav: MobileNav }) {
   );
 }
 
-/** Sidebar & dock section: the dashboard layout, where the dock sits and the phone navigation. */
+/** The phone menu's width in a tile: the share of the phone it covers, over the dimmed page. */
+const MENU_MOCK_WIDTH: Record<MobileMenuWidth, string> = { default: 'w-full', wide: 'w-[85%]', narrow: 'w-[68%]' };
+
+/** A phone with its menu open: the logo, then link rows, spaced as the density spaces them. */
+function PhoneMenuMock({ width, density }: { width: MobileMenuWidth; density: MobileMenuDensity }) {
+  const compact = density === 'compact';
+  return (
+    <div className='relative flex h-full w-8 overflow-hidden rounded-[6px] border-2 border-(--mantine-color-default-border)'>
+      <div className='absolute inset-0 flex flex-col gap-0.5 p-0.5 opacity-40'>
+        <span className='h-0.5 w-1/2 shrink-0 rounded-full bg-(--mantine-color-text)' />
+        <ConsoleBox label='' />
+      </div>
+      <div
+        className={`relative flex h-full flex-col bg-(--nebula-card) ${MENU_MOCK_WIDTH[width]} ${width === 'default' ? '' : 'border-e border-(--mantine-color-default-border)'} ${compact ? 'gap-0.5 p-0.5' : 'gap-1 p-1'}`}
+      >
+        <span className='h-1.5 w-3 shrink-0 rounded-[2px] bg-(--mantine-color-blue-filled)' />
+        {[0, 1, 2, 3, 4, ...(compact ? [5, 6] : [])].map((index) => (
+          <span
+            key={index}
+            className={`h-0.5 shrink-0 rounded-full ${index === 0 ? 'w-full bg-(--mantine-color-blue-filled)' : 'w-3/4 bg-(--mantine-color-dimmed)'}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Sidebar & dock section: the dashboard layout, where the dock sits, the phone navigation and the phone menu. */
 export default function SidebarLayoutFields({ theme, set }: Props) {
   const { t } = useExtTranslations();
   const label = t('editor.navLayout.mockConsole', {});
@@ -218,6 +251,52 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
           preview: <PhoneMock nav={nav} />,
         }))}
         onChange={(mobileNav) => set({ mobileNav })}
+      />
+      <div>
+        <Group justify='space-between' mb={6}>
+          <Text size='sm' fw={500}>
+            {t('editor.mobileMenu.logoHeight', {})}
+          </Text>
+          <Text size='xs' c='dimmed'>
+            {theme.mobileLogoHeight ? `${theme.mobileLogoHeight}px` : t('editor.mobileMenu.logoAuto', {})}
+          </Text>
+        </Group>
+        <Slider
+          min={MOBILE_LOGO_HEIGHT.min}
+          max={MOBILE_LOGO_HEIGHT.max}
+          step={MOBILE_LOGO_HEIGHT.step}
+          thumbLabel={t('editor.mobileMenu.logoHeight', {})}
+          label={(value) => (value ? `${value}px` : t('editor.mobileMenu.logoAuto', {}))}
+          value={theme.mobileLogoHeight}
+          onChange={(mobileLogoHeight) => set({ mobileLogoHeight })}
+        />
+        <Text size='xs' c='dimmed' mt={6}>
+          {t('editor.mobileMenu.logoHeightDescription', {})}
+        </Text>
+      </div>
+      <ChoiceCards
+        label={t('editor.mobileMenu.width', {})}
+        description={t('editor.mobileMenu.widthDescription', {})}
+        value={theme.mobileMenuWidth}
+        columns={3}
+        choices={MOBILE_MENU_WIDTHS.map((width) => ({
+          value: width,
+          label: t(`editor.mobileMenu.widths.${width}`, {}),
+          preview: <PhoneMenuMock width={width} density={theme.mobileMenuDensity} />,
+        }))}
+        onChange={(mobileMenuWidth) => set({ mobileMenuWidth })}
+      />
+      <ChoiceCards
+        label={t('editor.mobileMenu.density', {})}
+        description={t('editor.mobileMenu.densityDescription', {})}
+        value={theme.mobileMenuDensity}
+        columns={3}
+        choices={MOBILE_MENU_DENSITIES.map((density) => ({
+          value: density,
+          label: t(`editor.mobileMenu.densities.${density}`, {}),
+          preview: <PhoneMenuMock width={theme.mobileMenuWidth} density={density} />,
+        }))}
+        onChange={(mobileMenuDensity) => set({ mobileMenuDensity })}
       />
     </Stack>
   );

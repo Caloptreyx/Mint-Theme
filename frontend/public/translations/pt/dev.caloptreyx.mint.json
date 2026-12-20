@@ -911,6 +911,24 @@
           "floatingBar": "Barra flutuante"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Altura do logo no menu do celular",
+        "logoHeightDescription": "A altura do logo no menu que desliza em celulares e tablets. Mantém as proporções e nunca fica mais largo que o menu. Tamanho do painel mantém o do próprio painel: um logo em banner ocupa a largura do menu, o que pode deixar pouco espaço para os links.",
+        "logoAuto": "Tamanho do painel",
+        "width": "Largura do menu do celular",
+        "widthDescription": "Quanto da tela o menu do celular cobre. Padrão é o do próprio painel (a tela inteira); Largo e Estreito mantêm a página visível ao lado, e tocar na página fecha o menu.",
+        "widths": {
+          "default": "Padrão",
+          "wide": "Largo",
+          "narrow": "Estreito"
+        },
+        "density": "Espaçamento do menu do celular",
+        "densityDescription": "Compacto mostra mais links na tela: linhas de links de 36px em vez de 44px e menos espaço em volta do logo, da busca, do bloco do servidor e do cartão da conta.",
+        "densities": {
+          "default": "Padrão",
+          "compact": "Compacto"
+        }
+      },
       "navOrder": {
         "userArrange": "Os usuários podem organizar",
         "userArrangeDescription": "Quais menus têm «Organizar menu», incluindo administradores. Desativado, o menu mostra a ordem do painel para todos e as ordens salvas pelos usuários são ignoradas; elas voltam se você ativar de novo.",

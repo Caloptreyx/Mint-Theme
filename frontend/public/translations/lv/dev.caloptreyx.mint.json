@@ -911,6 +911,24 @@
           "floatingBar": "Peldoša josla"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Logotipa augstums tālruņa izvēlnē",
+        "logoHeightDescription": "Logotipa augstums izvēlnē, kas tālruņos un planšetēs iebīdās no malas. Tas saglabā proporcijas un nekad nav platāks par izvēlni. Paneļa izmērs saglabā paneļa paša izmēru: reklāmkaroga logotips aizpilda visu izvēlnes platumu, un saitēm var palikt maz vietas.",
+        "logoAuto": "Paneļa izmērs",
+        "width": "Tālruņa izvēlnes platums",
+        "widthDescription": "Cik daudz ekrāna aizņem tālruņa izvēlne. Noklusējums ir paneļa paša (viss ekrāns); Plaša un Šaura atstāj lapu redzamu blakus, un pieskāriens lapai aizver izvēlni.",
+        "widths": {
+          "default": "Noklusējums",
+          "wide": "Plaša",
+          "narrow": "Šaura"
+        },
+        "density": "Tālruņa izvēlnes atstarpes",
+        "densityDescription": "Kompakts ekrānā parāda vairāk saišu: 36px saišu rindas 44px vietā un mazāk atstarpju ap logotipu, meklēšanu, servera bloku un konta karti.",
+        "densities": {
+          "default": "Noklusējums",
+          "compact": "Kompakts"
+        }
+      },
       "navOrder": {
         "userArrange": "Lietotāji var kārtot",
         "userArrangeDescription": "Kurām izvēlnēm ir “Kārtot izvēlni”, arī administratoriem. Izslēgts — izvēlne visiem rāda paneļa secību, un lietotāju saglabātās secības tiek ignorētas; tās atgriežas, ja to atkal ieslēdz.",

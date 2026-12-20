@@ -182,6 +182,24 @@ export const SETTINGS: Setting[] = [
     also: ['editor.mobileNav.description', 'editor.mobileNav.options.'],
     fields: ['mobileNav'],
   },
+  {
+    section: 'sidebar',
+    label: 'editor.mobileMenu.logoHeight',
+    also: ['editor.mobileMenu.logoHeightDescription', 'editor.mobileMenu.logoAuto'],
+    fields: ['mobileLogoHeight'],
+  },
+  {
+    section: 'sidebar',
+    label: 'editor.mobileMenu.width',
+    also: ['editor.mobileMenu.widthDescription', 'editor.mobileMenu.widths.'],
+    fields: ['mobileMenuWidth'],
+  },
+  {
+    section: 'sidebar',
+    label: 'editor.mobileMenu.density',
+    also: ['editor.mobileMenu.densityDescription', 'editor.mobileMenu.densities.'],
+    fields: ['mobileMenuDensity'],
+  },
 
   {
     section: 'menu',
@@ -591,6 +609,10 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   cellphone: ['phone'],
   touch: ['phone'],
   phone: ['mobile'],
+  drawer: ['phone menu'],
+  banner: ['logo'],
+  size: ['height', 'width'],
+  density: ['spacing', 'compact'],
   color: ['colour'],
   colors: ['colours'],
   gray: ['grey'],

@@ -911,6 +911,24 @@
           "floatingBar": "Plávajúca lišta"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Výška loga v mobilnej ponuke",
+        "logoHeightDescription": "Výška loga v ponuke, ktorá sa vysúva na telefónoch a tabletoch. Zachováva si pomer strán a nikdy nie je širšie ako ponuka. Veľkosť panela ponechá veľkosť panela: logo vo forme bannera vyplní šírku ponuky, čo môže nechať málo miesta pre odkazy.",
+        "logoAuto": "Veľkosť panela",
+        "width": "Šírka mobilnej ponuky",
+        "widthDescription": "Akú časť obrazovky mobilná ponuka zakrýva. Predvolená je šírka panela (celá obrazovka); Široká a Úzka nechajú stránku viditeľnú vedľa a ťuknutie na stránku ponuku zavrie.",
+        "widths": {
+          "default": "Predvolené",
+          "wide": "Široká",
+          "narrow": "Úzka"
+        },
+        "density": "Rozostupy mobilnej ponuky",
+        "densityDescription": "Kompaktné zobrazí na obrazovke viac odkazov: riadky odkazov s výškou 36px namiesto 44px a menej priestoru okolo loga, vyhľadávania, bloku servera a karty účtu.",
+        "densities": {
+          "default": "Predvolené",
+          "compact": "Kompaktné"
+        }
+      },
       "navOrder": {
         "userArrange": "Používatelia môžu usporiadať",
         "userArrangeDescription": "Ktoré menu majú „Usporiadať menu“, aj pre administrátorov. Po vypnutí menu ukazuje všetkým poradie panela a uložené poradia používateľov sa ignorujú; vrátia sa, keď ho znova zapnete.",

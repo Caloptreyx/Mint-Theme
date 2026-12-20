@@ -911,6 +911,24 @@
           "floatingBar": "Thanh nổi"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Chiều cao logo trong menu điện thoại",
+        "logoHeightDescription": "Chiều cao của logo trong menu trượt ra trên điện thoại và máy tính bảng. Logo giữ nguyên tỉ lệ và không bao giờ rộng hơn menu. Kích thước của bảng điều khiển giữ nguyên kích thước gốc: logo dạng banner lấp đầy chiều rộng menu, có thể khiến các liên kết còn ít chỗ.",
+        "logoAuto": "Kích thước của bảng điều khiển",
+        "width": "Chiều rộng menu điện thoại",
+        "widthDescription": "Menu điện thoại che bao nhiêu phần màn hình. Mặc định là của bảng điều khiển (toàn màn hình); Rộng và Hẹp giữ trang hiển thị bên cạnh, chạm vào trang sẽ đóng menu.",
+        "widths": {
+          "default": "Mặc định",
+          "wide": "Rộng",
+          "narrow": "Hẹp"
+        },
+        "density": "Khoảng cách trong menu điện thoại",
+        "densityDescription": "Gọn hiển thị nhiều liên kết hơn trên màn hình: hàng liên kết cao 36px thay vì 44px và ít khoảng đệm hơn quanh logo, ô tìm kiếm, khối máy chủ và thẻ tài khoản.",
+        "densities": {
+          "default": "Mặc định",
+          "compact": "Gọn"
+        }
+      },
       "navOrder": {
         "userArrange": "Người dùng có thể sắp xếp",
         "userArrangeDescription": "Những menu nào có “Sắp xếp menu”, kể cả quản trị viên. Khi tắt, menu hiển thị thứ tự của panel cho mọi người và thứ tự người dùng đã lưu bị bỏ qua; chúng sẽ quay lại nếu bạn bật lại.",

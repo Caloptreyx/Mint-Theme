@@ -911,6 +911,24 @@
           "floatingBar": "Svævende bjælke"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Logohøjde i telefonmenuen",
+        "logoHeightDescription": "Logoets højde i menuen, der glider ind på telefoner og tablets. Det bevarer sine proportioner og bliver aldrig bredere end menuen. Panelets størrelse beholder panelets egen: et bannerlogo fylder menuens bredde, hvilket kan efterlade lidt plads til linkene.",
+        "logoAuto": "Panelets størrelse",
+        "width": "Telefonmenuens bredde",
+        "widthDescription": "Hvor meget af skærmen telefonmenuen dækker. Standard er panelets egen (hele skærmen); Bred og Smal holder siden synlig ved siden af, og et tryk på siden lukker menuen.",
+        "widths": {
+          "default": "Standard",
+          "wide": "Bred",
+          "narrow": "Smal"
+        },
+        "density": "Telefonmenuens afstand",
+        "densityDescription": "Kompakt får flere links på skærmen: 36px linkrækker i stedet for 44px og mindre luft omkring logoet, søgningen, serverblokken og kontokortet.",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        }
+      },
       "navOrder": {
         "userArrange": "Brugere kan arrangere",
         "userArrangeDescription": "Hvilke menuer får »Arranger menu«, også for admins. Slået fra viser menuen panelets rækkefølge for alle, og brugernes gemte rækkefølger ignoreres; de kommer tilbage, hvis du slår det til igen.",

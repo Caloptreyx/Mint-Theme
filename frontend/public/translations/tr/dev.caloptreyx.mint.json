@@ -911,6 +911,24 @@
           "floatingBar": "Yüzen çubuk"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Telefon menüsünde logo yüksekliği",
+        "logoHeightDescription": "Telefon ve tabletlerde kayarak açılan menüdeki logonun yüksekliği. Oranlarını korur ve hiçbir zaman menüden geniş olmaz. Panel boyutu, panelin kendi boyutunu korur: banner logo menünün genişliğini doldurur ve bağlantılara az yer kalabilir.",
+        "logoAuto": "Panel boyutu",
+        "width": "Telefon menüsü genişliği",
+        "widthDescription": "Telefon menüsünün ekranın ne kadarını kapladığı. Varsayılan panelin kendisidir (tüm ekran); Geniş ve Dar sayfayı yanında görünür bırakır, sayfaya dokunmak menüyü kapatır.",
+        "widths": {
+          "default": "Varsayılan",
+          "wide": "Geniş",
+          "narrow": "Dar"
+        },
+        "density": "Telefon menüsü aralığı",
+        "densityDescription": "Kompakt, ekrana daha fazla bağlantı sığdırır: 44px yerine 36px bağlantı satırları ve logo, arama, sunucu bloğu ile hesap kartı çevresinde daha az boşluk.",
+        "densities": {
+          "default": "Varsayılan",
+          "compact": "Kompakt"
+        }
+      },
       "navOrder": {
         "userArrange": "Kullanıcılar düzenleyebilir",
         "userArrangeDescription": "Hangi menülerde “Menüyü düzenle” olacağı, yöneticiler dahil. Kapalıyken menü herkese panelin sırasını gösterir ve kullanıcıların kaydettiği sıralar yok sayılır; tekrar açarsanız geri gelirler.",

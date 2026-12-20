@@ -911,6 +911,24 @@
           "floatingBar": "Barre flottante"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Hauteur du logo dans le menu mobile",
+        "logoHeightDescription": "La hauteur du logo dans le menu qui glisse sur les téléphones et tablettes. Il garde ses proportions et ne dépasse jamais la largeur du menu. Taille du panel garde celle du panel : un logo bannière remplit la largeur du menu, ce qui peut laisser peu de place aux liens.",
+        "logoAuto": "Taille du panel",
+        "width": "Largeur du menu mobile",
+        "widthDescription": "La part de l'écran que couvre le menu mobile. Par défaut, celle du panel (tout l'écran) ; Large et Étroit laissent la page visible à côté, et toucher la page ferme le menu.",
+        "widths": {
+          "default": "Par défaut",
+          "wide": "Large",
+          "narrow": "Étroit"
+        },
+        "density": "Espacement du menu mobile",
+        "densityDescription": "Compact affiche plus de liens à l'écran : des lignes de liens de 36px au lieu de 44px et moins de marge autour du logo, de la recherche, du bloc serveur et de la carte du compte.",
+        "densities": {
+          "default": "Par défaut",
+          "compact": "Compact"
+        }
+      },
       "navOrder": {
         "userArrange": "Les utilisateurs peuvent organiser",
         "userArrangeDescription": "Quels menus reçoivent « Organiser le menu », administrateurs compris. Désactivé, le menu suit l'ordre du panel pour tout le monde et les ordres enregistrés par les utilisateurs sont ignorés ; ils reviennent si vous le réactivez.",

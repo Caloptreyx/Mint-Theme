@@ -911,6 +911,24 @@
           "floatingBar": "Schwebende Leiste"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Logohöhe im Smartphone-Menü",
+        "logoHeightDescription": "Die Höhe des Logos im Menü, das auf Smartphones und Tablets hereingleitet. Es behält seine Proportionen und wird nie breiter als das Menü. Panel-Größe behält die des Panels: Ein Banner-Logo füllt die Breite des Menüs, was wenig Platz für die Links lassen kann.",
+        "logoAuto": "Panel-Größe",
+        "width": "Breite des Smartphone-Menüs",
+        "widthDescription": "Wie viel des Bildschirms das Smartphone-Menü bedeckt. Standard ist die des Panels (der ganze Bildschirm); Breit und Schmal lassen die Seite daneben sichtbar, ein Tippen auf die Seite schließt das Menü.",
+        "widths": {
+          "default": "Standard",
+          "wide": "Breit",
+          "narrow": "Schmal"
+        },
+        "density": "Abstände im Smartphone-Menü",
+        "densityDescription": "Kompakt zeigt mehr Links auf dem Bildschirm: 36px hohe Linkzeilen statt 44px und weniger Innenabstand um Logo, Suche, Serverblock und Kontokarte.",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        }
+      },
       "navOrder": {
         "userArrange": "Benutzer können anordnen",
         "userArrangeDescription": "Welche Menüs „Menü anordnen“ bekommen, auch für Admins. Ausgeschaltet zeigt das Menü für alle die Reihenfolge des Panels, und gespeicherte Reihenfolgen der Benutzer werden ignoriert; sie kehren zurück, wenn du es wieder einschaltest.",

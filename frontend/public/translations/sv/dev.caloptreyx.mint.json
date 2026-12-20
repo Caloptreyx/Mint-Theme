@@ -911,6 +911,24 @@
           "floatingBar": "Flytande fält"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Logohöjd i mobilmenyn",
+        "logoHeightDescription": "Logotypens höjd i menyn som glider in på telefoner och surfplattor. Den behåller sina proportioner och blir aldrig bredare än menyn. Panelens storlek behåller panelens egen: en bannerlogotyp fyller menyns bredd, vilket kan lämna lite plats åt länkarna.",
+        "logoAuto": "Panelens storlek",
+        "width": "Mobilmenyns bredd",
+        "widthDescription": "Hur mycket av skärmen mobilmenyn täcker. Standard är panelens egen (hela skärmen); Bred och Smal låter sidan synas bredvid, och ett tryck på sidan stänger menyn.",
+        "widths": {
+          "default": "Standard",
+          "wide": "Bred",
+          "narrow": "Smal"
+        },
+        "density": "Mobilmenyns avstånd",
+        "densityDescription": "Kompakt får plats med fler länkar på skärmen: 36px länkrader i stället för 44px och mindre luft runt logotypen, sökningen, serverblocket och kontokortet.",
+        "densities": {
+          "default": "Standard",
+          "compact": "Kompakt"
+        }
+      },
       "navOrder": {
         "userArrange": "Användare kan ordna",
         "userArrangeDescription": "Vilka menyer som får ”Ordna menyn”, även för admins. Avstängt visar menyn panelens ordning för alla och användarnas sparade ordningar ignoreras; de kommer tillbaka om du slår på det igen.",

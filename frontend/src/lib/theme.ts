@@ -51,6 +51,18 @@ export type DockPosition = (typeof DOCK_POSITIONS)[number];
  */
 export const MOBILE_NAVS = ['drawer', 'bottomBar', 'floatingBar'] as const;
 export type MobileNav = (typeof MOBILE_NAVS)[number];
+/**
+ * The phone menu (core's drawer below lg, which the bottom bar's Menu button opens too): 'default' is core's width,
+ * the whole screen from panel 1.2.4 (16rem before); the others leave the page in view beside it (`PHONE_MENU_WIDTH`
+ * in lib/css/nav.ts).
+ */
+export const MOBILE_MENU_WIDTHS = ['default', 'wide', 'narrow'] as const;
+export type MobileMenuWidth = (typeof MOBILE_MENU_WIDTHS)[number];
+/** The phone menu's spacing: 'compact' has shorter link rows and less padding around the header and the cards. */
+export const MOBILE_MENU_DENSITIES = ['default', 'compact'] as const;
+export type MobileMenuDensity = (typeof MOBILE_MENU_DENSITIES)[number];
+/** The logo's height in the phone menu in px; 0 keeps the panel's own size (a banner logo fills the menu's width). */
+export const MOBILE_LOGO_HEIGHT = { min: 0, max: 160, step: 4 } as const;
 /** Outbound emails: match the dark palette, the light palette, or custom email colours. */
 export const EMAIL_THEMES = ['dark', 'light', 'custom'] as const;
 export type EmailTheme = (typeof EMAIL_THEMES)[number];
@@ -349,6 +361,10 @@ export interface NebulaTheme {
   /** The browser bar colour (meta theme-color) at runtime; 'panel' keeps the panel's Metadata setting. */
   browserBarColor: BrowserBarColor;
   mobileNav: MobileNav;
+  /** The logo's height in the phone menu (px, aspect kept, never wider than the menu); 0 is the panel's own. */
+  mobileLogoHeight: number;
+  mobileMenuWidth: MobileMenuWidth;
+  mobileMenuDensity: MobileMenuDensity;
   /** Phones (touch, editor under 768px wide): Monaco gets phone settings and the file editor a key row. */
   mobileEditor: boolean;
   /** Calagopus 1.2.11+: lets users pick the panel's Pure Black dark variant in the sidebar theme menu. */
@@ -468,6 +484,9 @@ export const DEFAULT_THEME: NebulaTheme = {
   favicon: '',
   browserBarColor: 'panel',
   mobileNav: 'drawer',
+  mobileLogoHeight: 0,
+  mobileMenuWidth: 'default',
+  mobileMenuDensity: 'default',
   mobileEditor: true,
   allowPureBlack: false,
   adminNavOrder: EMPTY_NAV_ORDER,

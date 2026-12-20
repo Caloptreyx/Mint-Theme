@@ -964,6 +964,27 @@ const translations = defineTranslations({
           floatingBar: 'Floating bar',
         },
       },
+      mobileMenu: {
+        logoHeight: 'Phone menu logo height',
+        logoHeightDescription:
+          "The logo's height in the menu that slides in on phones and tablets. It keeps its proportions and never gets wider than the menu. Panel size keeps the panel's own: a banner logo fills the menu's width, which can leave little room for the links.",
+        logoAuto: 'Panel size',
+        width: 'Phone menu width',
+        widthDescription:
+          "How much of the screen the phone menu covers. Default is the panel's own (the whole screen); Wide and Narrow keep the page in view beside it, and tapping the page closes the menu.",
+        widths: {
+          default: 'Default',
+          wide: 'Wide',
+          narrow: 'Narrow',
+        },
+        density: 'Phone menu spacing',
+        densityDescription:
+          'Compact fits more links on the screen: 36px link rows instead of 44px and less padding around the logo, the search, the server block and the account card.',
+        densities: {
+          default: 'Default',
+          compact: 'Compact',
+        },
+      },
       navOrder: {
         userArrange: 'Users can arrange',
         userArrangeDescription:

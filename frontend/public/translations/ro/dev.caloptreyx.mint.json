@@ -911,6 +911,24 @@
           "floatingBar": "Bară flotantă"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "Înălțimea logoului în meniul de telefon",
+        "logoHeightDescription": "Înălțimea logoului în meniul care glisează pe telefoane și tablete. Își păstrează proporțiile și nu devine niciodată mai lat decât meniul. Dimensiunea panoului păstrează dimensiunea panoului: un logo de tip banner umple lățimea meniului, ceea ce poate lăsa puțin loc pentru linkuri.",
+        "logoAuto": "Dimensiunea panoului",
+        "width": "Lățimea meniului de telefon",
+        "widthDescription": "Cât din ecran acoperă meniul de telefon. Implicit este cea a panoului (tot ecranul); Lat și Îngust lasă pagina vizibilă alături, iar o atingere pe pagină închide meniul.",
+        "widths": {
+          "default": "Implicit",
+          "wide": "Lat",
+          "narrow": "Îngust"
+        },
+        "density": "Spațierea meniului de telefon",
+        "densityDescription": "Compact afișează mai multe linkuri pe ecran: rânduri de linkuri de 36px în loc de 44px și mai puțin spațiu în jurul logoului, căutării, blocului serverului și cardului contului.",
+        "densities": {
+          "default": "Implicit",
+          "compact": "Compact"
+        }
+      },
       "navOrder": {
         "userArrange": "Utilizatorii pot aranja",
         "userArrangeDescription": "Ce meniuri au „Aranjează meniul”, inclusiv pentru administratori. Dezactivat, meniul arată tuturor ordinea panoului, iar ordinile salvate de utilizatori sunt ignorate; revin dacă îl activezi din nou.",

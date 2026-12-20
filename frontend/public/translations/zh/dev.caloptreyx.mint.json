@@ -911,6 +911,24 @@
           "floatingBar": "懸浮列"
         }
       },
+      "mobileMenu": {
+        "logoHeight": "手机菜单中的 Logo 高度",
+        "logoHeightDescription": "在手机和平板上滑出的菜单中 Logo 的高度。保持原有比例，且不会宽于菜单。面板尺寸保持面板自身的尺寸：横幅 Logo 会占满菜单宽度，可能使链接的空间变少。",
+        "logoAuto": "面板尺寸",
+        "width": "手机菜单宽度",
+        "widthDescription": "手机菜单覆盖屏幕的比例。默认为面板自身的宽度（整个屏幕）；宽和窄会在旁边保留页面可见，点击页面即可关闭菜单。",
+        "widths": {
+          "default": "預設",
+          "wide": "宽",
+          "narrow": "窄"
+        },
+        "density": "手机菜单间距",
+        "densityDescription": "紧凑可在屏幕上显示更多链接：链接行高为 36px 而非 44px，并减少 Logo、搜索、服务器区块和账户卡片周围的内边距。",
+        "densities": {
+          "default": "預設",
+          "compact": "紧凑"
+        }
+      },
       "navOrder": {
         "userArrange": "用户可排列",
         "userArrangeDescription": "哪些菜单提供“排列菜单”，包括管理员。关闭后，所有人看到面板的默认顺序，用户保存的顺序将被忽略；重新开启后会恢复。",

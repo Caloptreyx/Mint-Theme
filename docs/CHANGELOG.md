@@ -3,6 +3,22 @@
 What changed in each Mint Theme release, newest first. Upgrading is always: replace the extension archive and
 restart the panel. Older releases: [GitHub releases](https://github.com/Caloptreyx/Mint-Theme/releases).
 
+## 2.5.1 (2026-12-20)
+
+New phone menu options under **Theme Editor → Navigation → Sidebar & dock**; each is off by default, so saved themes
+look the same:
+
+- **Phone menu logo height**: sets the logo's height in the menu that slides in on phones and tablets (up to 160 px;
+  **Panel size** keeps the panel's own). The logo keeps its proportions and never gets wider than the menu, so a large
+  banner logo no longer takes most of the screen and the links get room to scroll.
+- **Phone menu width**: **Wide** or **Narrow** keep the page in view beside the menu instead of covering the whole
+  screen.
+- **Phone menu spacing**: **Compact** fits more links: 36 px link rows instead of 44 px and less padding around the
+  logo, the search, the server block and the account card.
+
+Fixed: with the **Light and dark** button on, the phone menu showed it under the menu's close button; it now sits
+just before it.
+
 ## 2.5.0 (2026-12-01)
 
 2.4.11 was never released on its own; its fixes ship here, after the new features.

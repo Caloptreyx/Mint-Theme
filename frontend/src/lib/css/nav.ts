@@ -1,5 +1,5 @@
 // The menu link styles and the sidebar layouts.
-import type { NavHover, NebulaTheme } from '../theme.ts';
+import type { MobileMenuWidth, NavHover, NebulaTheme } from '../theme.ts';
 import type { Motion } from './motion.ts';
 
 const NAV_SOLID = 'background-color:var(--nebula-nav-accent);color:var(--mantine-primary-color-contrast);';
@@ -32,7 +32,7 @@ const NAV_STYLES: Record<
 
 /** Menu links (navHoverCss; 'default' is app.css's accent tint on the current link), then the sidebar layout. */
 export function navCss(t: NebulaTheme, motion: Motion): string[] {
-  return [...(t.navHover === 'default' ? [] : navHoverCss(t.navHover, motion)), ...layoutCss(t)];
+  return [...(t.navHover === 'default' ? [] : navHoverCss(t.navHover, motion)), ...layoutCss(t), ...phoneMenuCss(t)];
 }
 
 /**
@@ -82,7 +82,7 @@ function navHoverCss(hover: Exclude<NavHover, 'default'>, motion: Motion): strin
  * admin routers (the setup wizard's keeps core's look); app.css makes it flush, which is the 'default' layout.
  * Its display, width and position are Tailwind `!` utilities, and a layered !important beats any unlayered one,
  * so the rail and the hidden sidebar cap its size with max-width/max-height instead. Below lg the card is hidden
- * and core's drawer shows, which no rule here touches. The bars across the content, the rail's logo and tooltips
+ * and core's drawer shows, which only phoneMenuCss touches. The bars across the content, the rail's logo and tooltips
  * are elements/sidebar/*; their static styles live in app.css.
  */
 const SIDEBAR = 'html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root))';
@@ -148,6 +148,60 @@ function railCss(): string[] {
     `${SIDEBAR} .nebula-sb-items a::before{content:none;}`,
     `${SIDEBAR} .mantine-Divider-root[data-with-label]{border-top:1px solid var(--mantine-color-default-border);}`,
   ];
+}
+
+/** The drawer's width per `mobileMenuWidth` (Mantine's `--drawer-size`, a share of the window at most). */
+export const PHONE_MENU_WIDTH: Record<Exclude<MobileMenuWidth, 'default'>, string> = {
+  wide: 'min(24rem,85%)',
+  narrow: 'min(17rem,75%)',
+};
+
+/**
+ * Core's phone menu: the Drawer its Sidebar opens below lg (also from the bottom bar's Menu), the only drawer holding a
+ * `#sidebar-content`. Mantine unmounts it while closed. Its header and footer stay put while the links between them
+ * scroll, so every px the logo and the paddings give back goes to the links.
+ */
+const PHONE_MENU = 'html:root .mantine-Drawer-content:has(#sidebar-content)';
+const PHONE_SIDEBAR = `${PHONE_MENU} #sidebar-content`;
+const PHONE_HEADER = `${PHONE_SIDEBAR} > .shrink-0:first-child`;
+// core's AppIcon in the header's logo link (also inside the drawer's copy of a moved dock): a banner image, or the
+// square icon beside the panel's name (an h1)
+const PHONE_LOGO = `${PHONE_HEADER} a > div.select-none:has(> img)`;
+
+/** `mobileLogoHeight`, `mobileMenuWidth` and `mobileMenuDensity`; the defaults emit nothing. */
+function phoneMenuCss(t: NebulaTheme): string[] {
+  const css: string[] = [];
+  const logo = t.mobileLogoHeight;
+  if (logo > 0) {
+    css.push(
+      // core's icon row is h-16; the banner fills the width at its own height (w-full h-auto)
+      `${PHONE_LOGO}{height:auto;}`,
+      `${PHONE_LOGO} > img{display:block;flex:none;height:${logo}px;width:auto;max-width:100%;object-fit:contain;}`,
+      // core squares the icon (h-12 w-12)
+      `${PHONE_LOGO}:has(> h1) > img{width:${logo}px;}`,
+      // the light/dark button (app.css: absolute over a 4rem row) keeps its row from overlapping what follows
+      `${PHONE_HEADER} a:has(+ .nebula-scheme-toggle) > div.select-none{display:flex;align-items:center;min-height:2.75rem;}`,
+      `${PHONE_HEADER} .nebula-scheme-toggle{height:max(${logo}px,2.75rem);}`,
+    );
+  }
+  if (t.mobileMenuWidth !== 'default') css.push(`${PHONE_MENU}{--drawer-size:${PHONE_MENU_WIDTH[t.mobileMenuWidth]};}`);
+  if (t.mobileMenuDensity === 'compact') {
+    css.push(
+      // the drawer's padding (Mantine's ModalBase body)
+      `${PHONE_MENU}{--mb-padding:0.625rem;}`,
+      // links, Quick actions and the server block's buttons: 36px rows, over the touch layer's 44px (app.css)
+      `${PHONE_SIDEBAR} .mantine-Button-root{--button-height-sm:2.25rem;}`,
+      // the footer's server switcher and Mint's search bar
+      `${PHONE_SIDEBAR} .mantine-Input-wrapper{--input-height-sm:2.25rem;}`,
+      `${PHONE_SIDEBAR} .mantine-Divider-root{margin-block:0.25rem;}`,
+      // the routers' spacers under Quick actions and at the top of the links, and the footer's gap
+      `${PHONE_SIDEBAR} > * > .mt-2:empty{margin-top:0.375rem;}`,
+      `${PHONE_SIDEBAR} > .shrink-0:last-child:not(:first-child){padding-top:0.375rem;}`,
+      // the server block and the account card; core pads them with Mantine's `p`, an inline style
+      `${PHONE_SIDEBAR} .mantine-Card-root{padding:0.5rem!important;}`,
+    );
+  }
+  return css;
 }
 
 /** `sidebarLayout` and `dockPosition`; the defaults (flush sidebar, dock in it) emit nothing. */

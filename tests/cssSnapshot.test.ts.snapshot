@@ -1442,6 +1442,65 @@ html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) 
 display:none;
 }
 
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img){
+height:auto;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img) > img{
+display:block;
+flex:none;
+height:56px;
+width:auto;
+max-width:100%;
+object-fit:contain;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a > div.select-none:has(> img):has(> h1) > img{
+width:56px;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child a:has(+ .nebula-scheme-toggle) > div.select-none{
+display:flex;
+align-items:center;
+min-height:2.75rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle{
+height:max(56px,2.75rem);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content){
+--drawer-size:min(17rem,75%);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content){
+--mb-padding:0.625rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content .mantine-Button-root{
+--button-height-sm:2.25rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content .mantine-Input-wrapper{
+--input-height-sm:2.25rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content .mantine-Divider-root{
+margin-block:0.25rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > * > .mt-2:empty{
+margin-top:0.375rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .shrink-0:last-child:not(:first-child){
+padding-top:0.375rem;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content .mantine-Card-root{
+padding:0.5rem!important;
+}
+
 html:root .mantine-Tabs-list:has(> a > .mantine-Tabs-tab){
 column-gap:1.25rem;
 }
@@ -1819,6 +1878,10 @@ margin:0;
 padding:0;
 border:0;
 visibility:hidden;
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content){
+--drawer-size:min(24rem,85%);
 }
 
 html:root[data-mantine-color-scheme="dark"] .mantine-Tabs-list:has(> a > .mantine-Tabs-tab){

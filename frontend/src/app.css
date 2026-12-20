@@ -603,6 +603,16 @@ html[data-nebula-page-power]
   padding-inline-end: 2.5rem;
 }
 
+/* core's drawer puts its close button (44px, absolute at the body's top right) over that corner of the header: the
+   button and the room the logo keeps for it move before it (left to right only; in RTL they sit at the other end) */
+.mantine-Drawer-content #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle:dir(ltr) {
+  inset-inline-end: 3rem;
+}
+
+.mantine-Drawer-content #sidebar-content > .shrink-0:first-child a:has(+ .nebula-scheme-toggle):dir(ltr) > div {
+  padding-inline-end: 5.5rem;
+}
+
 .nebula-dock > .nebula-scheme-toggle {
   order: 1;
 }
