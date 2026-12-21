@@ -135,6 +135,18 @@ fn plan(current: &Fields, record: Option<Record>, desired: Option<&Fields>, mode
     }
 }
 
+/// `record` as the next boot sync would keep it for an admin's Metadata edits made since Mint's write: those fields are
+/// held, with the edit as the panel's value. The status route shows an edit at once this way, not after a restart.
+fn seen(mut record: Record, current: &Fields) -> Record {
+    for (field, value) in current {
+        if record.panel.contains_key(field) && record.wrote.get(field) != Some(value) {
+            record.wrote.remove(field);
+            record.panel.insert(field.clone(), value.clone());
+        }
+    }
+    record
+}
+
 /// The managed fields `metadata` (core's serialized `AppSettingsMetadata`) has.
 fn current_fields(metadata: &Value) -> Fields {
     [THEME_COLOR, PWA_BACKGROUND]
@@ -288,11 +300,15 @@ mod get {
         crate::permissions::can_read(&permissions)?;
 
         let settings = state.settings.get().await?;
-        let record = super::read_record(
-            &settings
-                .find_extension_settings::<crate::settings::ExtensionSettingsData>()?
-                .browser_bar,
-        );
+        let stored =
+            settings.find_extension_settings::<crate::settings::ExtensionSettingsData>()?;
+        let record = match super::read_record(&stored.browser_bar) {
+            Some(record) => Some(super::seen(
+                record,
+                &super::current_fields(&serde_json::to_value(&settings.metadata)?),
+            )),
+            None => None,
+        };
         drop(settings);
 
         let status = match record {
@@ -324,7 +340,9 @@ pub fn admin(state: &State) -> OpenApiRouter<State> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Fields, Mode, Plan, Record, current_fields, desired, plan, read_record, sync_on};
+    use super::{
+        Fields, Mode, Plan, Record, current_fields, desired, plan, read_record, seen, sync_on,
+    };
     use serde_json::json;
 
     fn fields(pairs: &[(&str, &str)]) -> Fields {
@@ -477,6 +495,26 @@ mod tests {
         let taken = plan(&current, Some(held), Some(&desired), Mode::Save);
         assert_eq!(taken.writes, fields(&[("theme_color", "#2fbf8f")]));
         assert_eq!(taken.record.unwrap().wrote, desired);
+    }
+
+    #[test]
+    fn the_status_shows_an_edit_before_any_sync() {
+        let record = Record {
+            panel: want("#6c5ce7", "#222222"),
+            wrote: want("#2fbf8f", "#101a1b"),
+        };
+        assert_eq!(seen(record.clone(), &record.wrote), record, "no edit");
+
+        // the same record the boot sync would keep
+        let edited = want("#abcdef", "#101a1b");
+        let booted = plan(
+            &edited,
+            Some(record.clone()),
+            Some(&record.wrote),
+            Mode::Boot,
+        );
+        assert_eq!(Some(seen(record.clone(), &edited)), booted.record);
+        assert!(!seen(record, &edited).wrote.contains_key("theme_color"));
     }
 
     #[test]
