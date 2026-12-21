@@ -25,12 +25,18 @@ export const BOX_STYLES = ['default', 'line', 'fill', 'pill'] as const;
 export type BoxStyle = (typeof BOX_STYLES)[number];
 export const STAT_STYLES = ['default', 'reversed', 'minimal', 'minimalReversed'] as const;
 export type StatStyle = (typeof STAT_STYLES)[number];
-/** The servers list's default view: 'list' is the table/rows view, 'grid' shows cards. */
-export const SERVER_LIST_VIEWS = ['list', 'grid'] as const;
+/** The servers list's default view: 'list' is the table/rows view, 'grid' shows cards, 'board' columns by status. */
+export const SERVER_LIST_VIEWS = ['list', 'grid', 'board'] as const;
 export type ServerListView = (typeof SERVER_LIST_VIEWS)[number];
-/** The servers grid's cards: 'default' is the art header with the name over it. */
-export const SERVER_CARD_STYLES = ['default', 'banner', 'flat', 'linear', 'minimal', 'compact'] as const;
+/**
+ * The servers grid's cards: 'default' is the art header with the name over it, 'detailed' a large card with live
+ * usage bars against the server's limits.
+ */
+export const SERVER_CARD_STYLES = ['default', 'banner', 'flat', 'linear', 'minimal', 'compact', 'detailed'] as const;
 export type ServerCardStyle = (typeof SERVER_CARD_STYLES)[number];
+/** What the servers list splits into sections by until a user picks their own grouping ('none' is one list). */
+export const SERVER_LIST_GROUPS = ['none', 'location', 'node', 'game', 'status'] as const;
+export type ServerListGroup = (typeof SERVER_LIST_GROUPS)[number];
 /** 'cards' turns every row of core's tables (and the servers list) into its own rounded card. */
 export const TABLE_STYLES = ['table', 'cards'] as const;
 export type TableStyle = (typeof TABLE_STYLES)[number];
@@ -93,6 +99,11 @@ export type MobileMenuDensity = (typeof MOBILE_MENU_DENSITIES)[number];
 export const MOBILE_LOGO_HEIGHT = { min: 0, max: 160, step: 4 } as const;
 /** The logo's height in the desktop sidebar and the bars across the content in px; 0 keeps the panel's own size. */
 export const LOGO_HEIGHT = { min: 0, max: 160, step: 4 } as const;
+/**
+ * The desktop sidebar's width in px, for the layouts with a full sidebar ('default', 'floating', 'pill'; also a folding
+ * one while open). 256 is core's 16rem and emits nothing.
+ */
+export const SIDEBAR_WIDTH = { min: 208, max: 384, step: 8, default: 256 } as const;
 /**
  * The phone menu's header (logo, search, server block): 'fixed' is core's, staying put while the links scroll;
  * 'scroll' lets it scroll away with the links (the footer with the account stays at the bottom).
@@ -392,6 +403,8 @@ export interface NebulaTheme {
   skipLink: boolean;
   /** The servers list's default view before a user toggles their own locally. */
   serverListView: ServerListView;
+  /** The servers list's default sections before a user picks their own grouping. */
+  serverListGroup: ServerListGroup;
   /** The servers grid's cards; the grid's columns follow the style. */
   serverCardStyle: ServerCardStyle;
   tableStyle: TableStyle;
@@ -400,6 +413,8 @@ export interface NebulaTheme {
   sidebarLayout: SidebarLayout;
   dockPosition: DockPosition;
   sidebarCollapse: SidebarCollapse;
+  /** The desktop sidebar's width in px (`SIDEBAR_WIDTH`), where the layout has a full one. */
+  sidebarWidth: number;
   topBarStyle: TopBarStyle;
   density: Density;
   /** Admins let users pick their own navigation layout and density (account page); both off by default. */
@@ -415,6 +430,8 @@ export interface NebulaTheme {
   /** The browser bar colour (meta theme-color) at runtime; 'panel' keeps the panel's Metadata setting. */
   browserBarColor: BrowserBarColor;
   mobileNav: MobileNav;
+  /** Below lg: an app bar across the top (menu, logo or page title, search) in place of core's floating menu button. */
+  mobileTopBar: boolean;
   /** The logo's height in the desktop sidebar, the bars across the content and the rail (px, aspect kept); 0 is the panel's own. */
   logoHeight: number;
   /** The logo's height in the phone menu (px, aspect kept, never wider than the menu); 0 follows `logoHeight`. */
@@ -536,6 +553,7 @@ export const DEFAULT_THEME: NebulaTheme = {
   contentWidth: 'default',
   skipLink: false,
   serverListView: 'list',
+  serverListGroup: 'none',
   serverCardStyle: 'default',
   tableStyle: 'table',
   navHover: 'default',
@@ -543,6 +561,7 @@ export const DEFAULT_THEME: NebulaTheme = {
   sidebarLayout: 'default',
   dockPosition: 'sidebar',
   sidebarCollapse: 'off',
+  sidebarWidth: SIDEBAR_WIDTH.default,
   topBarStyle: 'stacked',
   density: 'default',
   userLayout: NO_USER_LAYOUT,
@@ -550,6 +569,7 @@ export const DEFAULT_THEME: NebulaTheme = {
   favicon: '',
   browserBarColor: 'panel',
   mobileNav: 'drawer',
+  mobileTopBar: false,
   logoHeight: 0,
   mobileLogoHeight: 0,
   mobileMenuWidth: 'default',
