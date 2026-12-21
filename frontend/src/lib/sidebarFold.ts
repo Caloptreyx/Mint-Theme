@@ -1,6 +1,7 @@
-// `sidebarCollapse`: when the desktop sidebar folds to the slim rail and how it shows meanwhile. No React or DOM here,
-// so tests/navLayout.test.ts runs it; elements/sidebar/SidebarFold.tsx binds it to the stored fold and the pointer.
-import type { NebulaTheme, SidebarCollapse, SidebarLayout } from './theme.ts';
+// `sidebarCollapse`: when the desktop sidebar folds to the slim rail and how it shows meanwhile, and which layouts take
+// `sidebarWidth`. No React or DOM here, so tests/navLayout.test.ts runs it; elements/sidebar/SidebarFold.tsx binds it to
+// the stored fold and the pointer.
+import { type NebulaTheme, SIDEBAR_WIDTH, type SidebarCollapse, type SidebarLayout } from './theme.ts';
 
 /** Where a folded sidebar's choice is kept per browser ('1' while folded), like `nebula:sidebar-closed`. */
 export const FOLDED_KEY = 'nebula:sidebar-folded';
@@ -9,6 +10,16 @@ export const FOLD_LEAVE_MS = 280;
 
 /** The layouts whose sidebar folds; pill, slim and horizontal ignore `sidebarCollapse`. */
 export const FOLDING_LAYOUTS: readonly SidebarLayout[] = ['default', 'floating'];
+
+/** The layouts with a full sidebar, which `sidebarWidth` sizes; slim and horizontal ignore it. */
+export const FULL_SIDEBAR_LAYOUTS: readonly SidebarLayout[] = ['default', 'floating', 'pill'];
+
+/** The full sidebar's width in px, null where it stays core's (the default width, or a layout without a full one). */
+export function customSidebarWidth(t: Pick<NebulaTheme, 'sidebarLayout' | 'sidebarWidth'>): number | null {
+  return FULL_SIDEBAR_LAYOUTS.includes(t.sidebarLayout) && t.sidebarWidth !== SIDEBAR_WIDTH.default
+    ? t.sidebarWidth
+    : null;
+}
 
 /** 'toggle' or 'hover' while the theme folds the sidebar. */
 export function foldMode(

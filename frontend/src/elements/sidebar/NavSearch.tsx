@@ -1,11 +1,11 @@
 import type { z } from 'zod';
 import { faMagnifyingGlass, faServer, faUser, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Combobox, TextInput, useCombobox } from '@mantine/core';
+import { Combobox, Tooltip as MantineTooltip, Popover, TextInput, useCombobox } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { createElement, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import type { SearchComponent } from '../../lib/theme.ts';
 import { useNebulaTheme } from '../../lib/apply.ts';
 import {
@@ -135,9 +135,10 @@ function ResultOption({ result, icon }: { result: Result; icon: IconDefinition }
 
 /**
  * An always visible field that finds the user's servers as they type, or in the admin area every server and
- * user the admin may read, like core's palette does there. The last row hands the query to the palette.
+ * user the admin may read, like core's palette does there. The last row hands the query to the palette. `onSubmit`
+ * runs once a row is picked: the one-row top bar's field (BarSearch) closes then.
  */
-function SearchBar() {
+function SearchBar({ onSubmit }: { onSubmit?: () => void }) {
   const { t } = useExtTranslations();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -220,6 +221,7 @@ function SearchBar() {
     combobox.closeDropdown();
     input.current?.blur();
     setQuery('');
+    onSubmit?.();
 
     if (result) navigate(result.path);
     else openQuickActions(query);
@@ -232,6 +234,7 @@ function SearchBar() {
       <Combobox.Target withExpandedAttribute {...(opened && autoOption ? { 'aria-activedescendant': autoOption } : {})}>
         <TextInput
           ref={input}
+          data-autofocus={onSubmit ? true : undefined}
           value={query}
           onChange={(event) => {
             setQuery(event.currentTarget.value);
@@ -311,6 +314,74 @@ function RailButton({ mode }: { mode: Exclude<SearchComponent, 'palette'> }) {
           <FontAwesomeIcon icon={selector ? faServer : faMagnifyingGlass} />
         </ActionIcon>
       </Tooltip>
+    </div>
+  );
+}
+
+// keyboard users get the names too; a touch would only leave the tooltip behind
+const TIP_EVENTS = { hover: true, focus: true, touch: false };
+
+/**
+ * The search in the one-row top bar (`topBarStyle: 'row'`), whose room belongs to the links: icon buttons, each doing
+ * what its `searchComponent` does at full size. 'palette' opens core's palette, and on a server page, where the palette
+ * lists no servers until asked, a second icon opens its server search in place of core's switcher; 'serverSelector' is
+ * that second icon alone; 'searchBar' opens the field itself under its icon.
+ */
+export function BarSearch({ isServer }: { isServer: boolean }) {
+  const { t } = useExtTranslations();
+  const { searchComponent } = useNebulaTheme();
+  const { key } = useLocation();
+  const openQuickActions = useOpenQuickActions();
+  const hint = useQuickActionsHint();
+  const [opened, setOpened] = useState(false);
+  useEffect(() => setOpened(false), [key]);
+
+  if (searchComponent === 'searchBar') {
+    const label = t('navSearch.open', {});
+    return (
+      <div className='nebula-bar-search'>
+        <Popover opened={opened} onChange={setOpened} position='bottom-start' width={320} shadow='md' trapFocus>
+          <MantineTooltip label={label} events={TIP_EVENTS} disabled={opened}>
+            <Popover.Target>
+              <ActionIcon variant='default' size='lg' aria-label={label} onClick={() => setOpened(!opened)}>
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+              </ActionIcon>
+            </Popover.Target>
+          </MantineTooltip>
+          <Popover.Dropdown aria-label={label}>
+            <SearchBar onSubmit={() => setOpened(false)} />
+          </Popover.Dropdown>
+        </Popover>
+      </div>
+    );
+  }
+
+  const buttons = [
+    ...(searchComponent === 'palette'
+      ? [{ icon: faMagnifyingGlass, label: t('navSearch.quickActions', {}), hint, query: '' }]
+      : []),
+    ...(searchComponent === 'serverSelector' || isServer
+      ? [{ icon: faServer, label: t('navSearch.switchServer', {}), hint: null, query: '#' }]
+      : []),
+  ];
+  return (
+    <div className='nebula-bar-search'>
+      {buttons.map((button) => (
+        <MantineTooltip
+          key={button.query}
+          label={button.hint ? `${button.label} (${button.hint})` : button.label}
+          events={TIP_EVENTS}
+        >
+          <ActionIcon
+            variant='default'
+            size='lg'
+            aria-label={button.label}
+            onClick={() => openQuickActions(button.query)}
+          >
+            <FontAwesomeIcon icon={button.icon} />
+          </ActionIcon>
+        </MantineTooltip>
+      ))}
     </div>
   );
 }

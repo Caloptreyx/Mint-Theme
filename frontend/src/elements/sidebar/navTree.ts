@@ -82,6 +82,9 @@ export function moreEntries(kinds: MoreKind[]): boolean[] {
   return shown;
 }
 
+/** Core's links out of a server on its pages: the servers list, the admin area and the server in it. */
+export const leavesServer = (to: string): boolean => /^\/(admin(\/servers\/[^/]+)?)?$/.test(to);
+
 /** The side menu's node logic over `kit`'s React and sidebar parts; `L` is Sidebar.Link's props. */
 export function navTree<L extends NavLinkProps>(kit: NavKit) {
   const { Children, isValidElement, cloneElement, createElement, Fragment, Divider, Link, matchPath } = kit;

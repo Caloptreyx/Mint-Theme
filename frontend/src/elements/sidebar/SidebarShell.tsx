@@ -8,6 +8,7 @@ import { Card, Sidebar, useRelativePageStore } from '../../lib/core.ts';
 import ArrangeMenu from './ArrangeMenu.tsx';
 import GroupedNav from './GroupedNav.tsx';
 import { arrangeMenu, flatten, type SidebarProps, splitHeader, useNavOrders } from './nav.ts';
+import { BarSearch, NavSearch, NavSearchFooter } from './NavSearch.tsx';
 import { SupportMenu } from './SupportNav.tsx';
 import TopNav from './TopNav.tsx';
 
@@ -26,7 +27,7 @@ const BAR_CLASS: Record<Exclude<Bar, 'nav'>, string> = {
  */
 const TOP_BAR_CLASS: Record<TopBarStyle, string> = {
   stacked: 'top-0 flex-col! gap-1.5 rounded-none! border-x-0! border-t-0! px-6! pt-2! pb-1.5!',
-  row: 'top-0 flex-row! items-center gap-3 rounded-none! border-x-0! border-t-0! px-6! py-2!',
+  row: 'top-0 flex-row! items-center gap-2 rounded-none! border-x-0! border-t-0! px-6! py-2!',
   floating: 'top-3 mx-6 mt-3 flex-col! gap-1.5 px-3! pt-2! pb-1.5!',
   tabs: 'top-0 flex-col! gap-1 rounded-none! border-0! px-6! pt-2! pb-0!',
 };
@@ -119,12 +120,31 @@ export default function SidebarShell({ element, ...sidebar }: SidebarProps & { e
       'menu/',
     );
 
-    const dockRow = <div className='nebula-dock'>{dock}</div>;
-    const endRow = <div className='nebula-bar-end'>{footer}</div>;
+    // one row for everything: the search folds to icons and core's server switcher goes with it (BarSearch)
+    const row = topBarStyle === 'row';
+    const dockRow = (
+      <div className='nebula-dock'>
+        {row
+          ? dock.map((node) =>
+              isValidElement<{ isServer: boolean }>(node) && node.type === NavSearch ? (
+                <BarSearch key={node.key} isServer={node.props.isServer} />
+              ) : (
+                node
+              ),
+            )
+          : dock}
+      </div>
+    );
+    const endRow = (
+      <div className='nebula-bar-end'>
+        {row ? footer.filter((node) => !(isValidElement(node) && node.type === NavSearchFooter)) : footer}
+      </div>
+    );
     const topNav = (
       <TopNav
         items={[...nav, ...arrangeMenu(menu, [site, own])]}
         groups={sidebarGroups}
+        iconsOut={row && pathname.startsWith('/server/')}
         end={
           <>
             <SupportMenu />
@@ -138,7 +158,7 @@ export default function SidebarShell({ element, ...sidebar }: SidebarProps & { e
       <>
         {element}
         <ContentBar bar='nav' topBar={topBarStyle === 'stacked' ? undefined : topBarStyle}>
-          {topBarStyle === 'row' ? (
+          {row ? (
             <>
               {dockRow}
               {topNav}

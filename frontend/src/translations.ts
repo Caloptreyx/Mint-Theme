@@ -162,6 +162,7 @@ const translations = defineTranslations({
       everything: 'Search everything for "{query}"',
       quickActions: 'Open quick actions',
       switchServer: 'Switch server',
+      open: 'Search',
     },
     topBar: {
       navigation: 'Main menu',
