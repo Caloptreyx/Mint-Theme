@@ -1,6 +1,8 @@
 import {
+  faClock,
   faEllipsisVertical,
   faHardDrive,
+  faLocationDot,
   faMemory,
   faMicrochip,
   faPlay,
@@ -23,6 +25,7 @@ import {
   ConfirmationModal,
   CopyOnClick,
   formatAllocation,
+  formatMilliseconds,
   Group,
   Menu,
   mbToBytes,
@@ -36,8 +39,13 @@ import {
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { guardLive } from '../page/LiveGuard.tsx';
+import { useNodeFailed } from './failedNodes.ts';
 import GameIcon from './GameIcon.tsx';
+import { serverPlace } from './serverBoard.ts';
+import { usageShare } from './serverUsage.ts';
+import StateNoteText from './StateNoteText.tsx';
 import StatusBadge from './StatusBadge.tsx';
+import UsageMeter from './UsageMeter.tsx';
 import { usePowerUndo } from './usePowerUndo.ts';
 
 const SHADE = 'var(--nebula-card)';
@@ -53,13 +61,15 @@ export const GRID_CLASS: Record<ServerCardStyle, string> = {
   linear: 'gap-2 grid grid-cols-1',
   minimal: 'gap-3 grid sm:grid-cols-2 xl:grid-cols-3',
   compact: 'gap-2 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
+  detailed: 'gap-4 grid md:grid-cols-2 xl:grid-cols-3',
 };
 
 interface Props {
   server: Server;
   art?: string;
   icon?: string;
-  variant: ServerCardStyle;
+  /** A grid card style, or the narrow card of the board's columns. */
+  variant: ServerCardStyle | 'board';
   selected: boolean;
   onSelect: (selected: boolean) => void;
   sKeyPressedRef?: RefObject<boolean>;
@@ -81,6 +91,7 @@ export default function ServerCard({
   const { t: tExt } = useExtTranslations();
   const { user } = useAuth();
   const stats = useServerStats(server);
+  const nodeFailed = useNodeFailed(server.nodeUuid);
   const redact = useRedactAddresses();
   const { handleBulkPowerAction, bulkActionLoading } = usePowerUndo();
   const [confirmKill, setConfirmKill] = useState(false);
@@ -299,6 +310,132 @@ export default function ServerCard({
       {children}
     </NavLink>
   );
+
+  if (variant === 'board') {
+    // the column says the state, so the card adds only what the column does not: which change, what failed, why unknown
+    const { column, note } = serverPlace(server, state, nodeFailed);
+    const quick: [string, string, IconDefinition][] =
+      column === 'online'
+        ? [
+            [tExt('servers.cpu', {}), `${(stats?.cpuAbsolute ?? 0).toFixed(0)}%`, faMicrochip],
+            [tExt('servers.column.memory', {}), bytesToString(stats?.memoryBytes ?? 0), faMemory],
+          ]
+        : [];
+    return (
+      <Card p='sm' hoverable className={`relative gap-1.5 ${outline}`}>
+        <div className='flex items-start gap-2'>
+          <div className='relative z-1 shrink-0 pt-0.5'>{checkbox}</div>
+          <div className='flex min-w-0 flex-1 items-start gap-1.5'>
+            {link(
+              '',
+              <Text size='sm' fw={600} className='line-clamp-2 wrap-anywhere'>
+                {server.name}
+              </Text>,
+            )}
+            {foreignBadge}
+          </div>
+          <div className='relative z-1 -my-1 -me-1 shrink-0'>{powerMenu}</div>
+        </div>
+        <div className='flex min-w-0 items-center gap-1.5'>
+          <GameIcon
+            server={server}
+            icon={icon}
+            className='size-4 rounded-sm text-[0.625rem]'
+            letters={1}
+            glyph='bare'
+            glyphClassName='text-(--mantine-color-dimmed)'
+          />
+          <Text size='xs' c='dimmed' truncate>
+            {server.egg.name} · {server.nodeName}
+          </Text>
+        </div>
+        {note ? (
+          <StateNoteText note={note} />
+        ) : column === 'changing' || server.status ? (
+          <div>{badge('xs')}</div>
+        ) : quick.length > 0 ? (
+          <div className='flex min-w-0 gap-3 text-xs tabular-nums'>
+            {quick.map(([name, value, glyph]) => (
+              <span key={name} className='truncate'>
+                <FontAwesomeIcon icon={glyph} title={name} className='me-1.5 text-(--mantine-color-dimmed)' />
+                {value}
+              </span>
+            ))}
+          </div>
+        ) : null}
+      </Card>
+    );
+  }
+
+  if (variant === 'detailed') {
+    const { note } = serverPlace(server, state, nodeFailed);
+    // values core kept from before the node stopped answering are not the server's any more
+    const reported = note === 'unreachable' ? null : stats;
+    // a starting or stopping server uses its resources too; a stopped one still uses its disk
+    const live = reported && reported.state !== 'offline' ? reported : null;
+    const { cpu, memory, disk } = server.limits;
+    const unlimited = t('common.unlimited', {});
+    return (
+      <Card p='md' hoverable className={`relative gap-4 ${outline}`}>
+        <div className='flex items-center gap-3 max-sm:gap-2'>
+          <div className='relative z-1 shrink-0'>{checkbox}</div>
+          {link(
+            'flex-1',
+            <Group gap='sm' wrap='nowrap' className='max-sm:gap-2!'>
+              <GameIcon server={server} icon={icon} art={art} className='size-10 shrink-0 rounded-md max-sm:size-8' />
+              <div className='min-w-0'>{names}</div>
+            </Group>,
+          )}
+          <div className='relative z-1 shrink-0'>{powerMenu}</div>
+        </div>
+        <div className='flex min-w-0 items-center justify-between gap-3'>
+          <StatusBadge server={server} state={reported?.state} size='sm' className='shrink-0' />
+          {note ? (
+            <StateNoteText note={note} />
+          ) : live?.uptime ? (
+            <span className='truncate text-xs text-(--mantine-color-dimmed)'>
+              <FontAwesomeIcon icon={faClock} title={tExt('servers.column.uptime', {})} className='me-1.5' />
+              {formatMilliseconds(live.uptime, true, false)}
+            </span>
+          ) : null}
+        </div>
+        <div className='flex flex-col gap-3'>
+          <UsageMeter
+            label={tExt('servers.cpu', {})}
+            icon={faMicrochip}
+            used={live && `${live.cpuAbsolute.toFixed(1)}%`}
+            limit={cpu ? `${cpu}%` : unlimited}
+            share={live && usageShare(live.cpuAbsolute, cpu)}
+            unlimited={!cpu}
+          />
+          <UsageMeter
+            label={tExt('servers.column.memory', {})}
+            icon={faMemory}
+            used={live && bytesToString(live.memoryBytes)}
+            limit={memoryLimit}
+            share={live && usageShare(live.memoryBytes, mbToBytes(memory))}
+            unlimited={!memory}
+          />
+          <UsageMeter
+            label={tExt('servers.disk', {})}
+            icon={faHardDrive}
+            used={reported && bytesToString(reported.diskBytes)}
+            limit={diskLimit}
+            share={reported && usageShare(reported.diskBytes, mbToBytes(disk))}
+            unlimited={!disk}
+          />
+        </div>
+        <div className='mt-auto flex min-w-0 items-center justify-between gap-3 border-t border-(--mantine-color-default-border) pt-3'>
+          {/* a long address or location shortens; the location gives way first */}
+          <Text size='sm' c='dimmed' truncate className='shrink-4'>
+            <FontAwesomeIcon icon={faLocationDot} title={tExt('servers.column.location', {})} className='me-1.5' />
+            {server.locationName} · {server.nodeName}
+          </Text>
+          <div className='min-w-0'>{copyAddress}</div>
+        </div>
+      </Card>
+    );
+  }
 
   if (variant === 'banner') {
     // the art gets a strip of its own, without a scrim; the name sits under it
