@@ -214,6 +214,28 @@ export function AuthTextFields({ theme, set }: Props) {
   );
 }
 
+/** The logo on the auth pages and its light mode stand-in. */
+export function LoginLogoFields({ theme, set }: Props) {
+  const { t } = useExtTranslations();
+
+  return (
+    <Stack gap='md'>
+      <UrlInput
+        label={t('editor.login.logo', {})}
+        description={t('editor.login.logoDescription', {})}
+        value={theme.loginLogo}
+        onChange={(loginLogo) => set({ loginLogo })}
+      />
+      <UrlInput
+        label={t('editor.login.logoLight', {})}
+        description={t('editor.login.logoLightDescription', {})}
+        value={theme.loginLogoLight}
+        onChange={(loginLogoLight) => set({ loginLogoLight })}
+      />
+    </Stack>
+  );
+}
+
 /** Up to four links shown on every auth page, in the top bar or above the form. */
 export function SupportLinksFields({ theme, set }: Props) {
   const { t } = useExtTranslations();

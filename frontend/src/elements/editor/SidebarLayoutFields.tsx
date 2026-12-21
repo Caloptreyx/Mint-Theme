@@ -369,6 +369,27 @@ function LogoHeightField({
   );
 }
 
+/** The panel logo's height, with where the logo itself is set. */
+export function PanelLogoField({ theme, set }: Props) {
+  const { t } = useExtTranslations();
+
+  return (
+    <div>
+      <LogoHeightField
+        label={t('editor.logo.height', {})}
+        description={t('editor.logo.heightDescription', {})}
+        zero={t('editor.logo.auto', {})}
+        range={LOGO_HEIGHT}
+        value={theme.logoHeight}
+        onChange={(logoHeight) => set({ logoHeight })}
+      />
+      <Text size='xs' c='dimmed' mt={6}>
+        {t('editor.logo.lightNote', {})}
+      </Text>
+    </div>
+  );
+}
+
 /** Sidebar & dock section: the dashboard layout, where the dock sits, the logo, the phone navigation and phone menu. */
 export default function SidebarLayoutFields({ theme, set }: Props) {
   const { t } = useExtTranslations();
@@ -439,19 +460,7 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
           onChange={(topBarStyle) => set({ topBarStyle })}
         />
       </div>
-      <div>
-        <LogoHeightField
-          label={t('editor.logo.height', {})}
-          description={t('editor.logo.heightDescription', {})}
-          zero={t('editor.logo.auto', {})}
-          range={LOGO_HEIGHT}
-          value={theme.logoHeight}
-          onChange={(logoHeight) => set({ logoHeight })}
-        />
-        <Text size='xs' c='dimmed' mt={6}>
-          {t('editor.logo.lightNote', {})}
-        </Text>
-      </div>
+      <PanelLogoField theme={theme} set={set} />
       <ChoiceCards
         label={t('editor.mobileNav.label', {})}
         description={t('editor.mobileNav.description', {})}

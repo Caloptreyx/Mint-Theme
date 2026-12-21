@@ -1297,6 +1297,116 @@ const translations = defineTranslations({
       apply: 'Apply to draft',
       cancel: 'Cancel',
     },
+    setup: {
+      menu: 'Setup guide',
+      step: 'Step {step} of {total}',
+      skip: 'Skip setup',
+      back: 'Back',
+      next: 'Next',
+      finish: 'Finish',
+      look: {
+        title: 'Pick a look',
+        description:
+          'Colours to start from; Full style presets also set fonts, corners and motion. Fine-tune it later.',
+      },
+      layout: {
+        title: 'Pick a layout',
+        description: 'Where the menu sits, how phones navigate and what server pages open on. The look stays.',
+      },
+      logo: {
+        title: 'Add your logo',
+        description: 'How large it shows in the menu, and an optional one of its own for the login page.',
+        panelSettings: "Set the panel's icon and banner",
+        showLogin: 'Show the login page in the preview',
+        showPanel: 'Show the panel in the preview',
+      },
+      save: {
+        title: 'Save your theme',
+        description: 'Nothing has been saved so far.',
+        changes: 'Saving applies these sections for everyone:',
+        nothing: 'You kept everything as it is, so there is nothing to save.',
+        unsaved: 'Skipping keeps them as unsaved changes in the editor.',
+      },
+    },
+    whatsNew: {
+      menu: "What's new",
+      title: "Mint {version}: what's new",
+      cardText: 'New options in the theme editor.',
+      open: 'Show',
+      dismiss: "Dismiss what's new",
+      description: 'Pick one to open it in the theme editor. Your theme looks the same until you change something.',
+      group: 'Added in {version}',
+      items: {
+        setupGuide: {
+          title: 'Setup guide',
+          text: 'Pick a look, a layout and a logo in a few steps, with a live preview.',
+        },
+        sidebarWidth: {
+          title: 'Sidebar width',
+          text: 'Make the desktop sidebar narrower or wider.',
+        },
+        mobileTopBar: {
+          title: 'Phone top bar',
+          text: 'A bar with the page and the menu button across the top on phones.',
+        },
+        statusBoard: {
+          title: 'Board by status',
+          text: 'Show the servers list as columns, one for each status.',
+        },
+        detailedCards: {
+          title: 'Detailed server cards',
+          text: 'Cards with live CPU, memory and disk usage.',
+        },
+        defaultGrouping: {
+          title: 'Default grouping',
+          text: 'Group the servers list by location, node, game or status until a user picks their own.',
+        },
+        layoutPresets: {
+          title: 'Layout presets',
+          text: 'Set the menu, phone navigation, density and server pages in one click.',
+        },
+        userLayout: {
+          title: 'Users choose their layout',
+          text: 'Let users pick a navigation layout or density on their account page.',
+        },
+        sidebarFolding: {
+          title: 'Sidebar folding',
+          text: 'Fold the sidebar to icons with a button, or open it on hover.',
+        },
+        topBarStyle: {
+          title: 'Top bar styles',
+          text: 'One row, floating or tabs for the horizontal layout.',
+        },
+        logoSizes: {
+          title: 'Logo height',
+          text: 'Size the logo in the sidebar, the top bar and the phone menu.',
+        },
+        phoneMenu: {
+          title: 'Phone menu',
+          text: 'Set its width and spacing, and let its header scroll with the links.',
+        },
+        lightLogos: {
+          title: 'Light mode logos',
+          text: 'A separate logo for the login page and emails while they are light.',
+        },
+        density: {
+          title: 'Density',
+          text: 'Compact fits more rows and cards on desktop screens.',
+        },
+        hideRepeats: {
+          title: 'Hide repeated details',
+          text: 'Leave out details the Home header card already shows.',
+        },
+        scheduledThemes: {
+          title: 'Scheduled themes',
+          text: 'Switch to another look for a date range, once or every year.',
+        },
+        browserBar: {
+          title: 'Browser bar colour in the panel settings',
+          text: 'Save it there too, so link previews and the installed app match.',
+        },
+      },
+    },
     localTheme: {
       apply: 'Preview in browser',
       applyDescription:

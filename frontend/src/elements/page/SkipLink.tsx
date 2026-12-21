@@ -5,9 +5,8 @@ import { useExtTranslations } from '../../translations.ts';
 const ROOTS = '#server-root, #dashboard-root, #admin-root';
 const MARK = 'data-nebula-skip-target';
 
-/** Focus the page's content: an element that takes no focus gets `tabindex=-1` until focus leaves it again. */
-function skipToContent(event: React.MouseEvent<HTMLAnchorElement>) {
-  event.preventDefault();
+/** Focuses the page's content: an element that takes no focus gets `tabindex=-1` until focus leaves it again. */
+export function focusContent() {
   const target = document.querySelector<HTMLElement>(ROOTS) ?? document.querySelector<HTMLElement>('main, form');
   if (!target) return;
   if (!target.hasAttribute('tabindex')) {
@@ -35,8 +34,13 @@ export default function SkipLink() {
   const { skipLink } = useNebulaTheme();
   if (!skipLink) return null;
 
+  const onClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    focusContent();
+  };
+
   return (
-    <a href='#' className='nebula-skip-link' onClick={skipToContent}>
+    <a href='#' className='nebula-skip-link' onClick={onClick}>
       {t('skipLink.label', {})}
     </a>
   );

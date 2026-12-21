@@ -14,6 +14,8 @@ use utoipa::ToSchema;
 /// `email_templates` turns Mint's email templates on, see `mail.rs`; off unless saved as "true".
 /// `browser_bar` remembers the panel's own Metadata colours while `browserBarSync` writes Mint's, see
 /// `browser_bar.rs`; empty while Mint manages nothing.
+/// `first_version` is the Mint version that saved the site's first theme, see `setup.rs`; empty on sites that never
+/// saved one and on those from before 2.5.2.
 #[derive(ToSchema, Serialize, Deserialize, Clone, Default)]
 pub struct ExtensionSettingsData {
     pub theme: compact_str::CompactString,
@@ -23,6 +25,7 @@ pub struct ExtensionSettingsData {
     pub schedules: compact_str::CompactString,
     pub email_templates: bool,
     pub browser_bar: compact_str::CompactString,
+    pub first_version: compact_str::CompactString,
 }
 
 /// Reads a stored flag: only "true" is on, so a missing or unknown value is off.
@@ -46,7 +49,8 @@ impl SettingsSerializeExt for ExtensionSettingsData {
                 "email_templates",
                 if self.email_templates { "true" } else { "false" },
             )
-            .write_raw_setting("browser_bar", self.browser_bar.clone()))
+            .write_raw_setting("browser_bar", self.browser_bar.clone())
+            .write_raw_setting("first_version", self.first_version.clone()))
     }
 }
 
@@ -73,6 +77,9 @@ impl SettingsDeserializeExt for ExtensionSettingsDataDeserializer {
             email_templates: flag(deserializer.take_raw_setting("email_templates")),
             browser_bar: deserializer
                 .take_raw_setting("browser_bar")
+                .unwrap_or_default(),
+            first_version: deserializer
+                .take_raw_setting("first_version")
                 .unwrap_or_default(),
         }))
     }

@@ -16,11 +16,12 @@ import RouteTrail from './elements/editor/RouteTrail.tsx';
 import EditorKeys from './elements/files/EditorKeys.tsx';
 import LayoutChoiceCard from './elements/library/LayoutChoiceCard.tsx';
 import ThemeChoiceCard from './elements/library/ThemeChoiceCard.tsx';
+import CornerNotices from './elements/page/CornerNotices.tsx';
 import LiveGuard from './elements/page/LiveGuard.tsx';
-import LocalThemeNotice from './elements/page/LocalThemeNotice.tsx';
 import { hidePageTitle } from './elements/page/PageTitles.tsx';
 import PageTransition from './elements/page/PageTransition.tsx';
 import SkipLink from './elements/page/SkipLink.tsx';
+import WhatsNewNotice from './elements/page/WhatsNewNotice.tsx';
 import BottomNav from './elements/sidebar/BottomNav.tsx';
 import GroupedNav from './elements/sidebar/GroupedNav.tsx';
 import { withNavSearch } from './elements/sidebar/NavSearch.tsx';
@@ -32,7 +33,7 @@ import { bootTheme, currentTheme, listenForPreview, savedTheme, startTheme, watc
 import { Alert, AppIcon, AuthWrapper, Notification, ServerContentContainer, Sidebar, Spinner } from './lib/core.ts';
 import { mountMobileEditor } from './lib/mobileEditor.ts';
 import { mountDiffMonacoTheme, mountMonacoTheme } from './lib/monacoTheme.ts';
-import { THEME_UPDATE_PERMISSION } from './lib/permissions.ts';
+import { EDITOR_PERMISSIONS } from './lib/permissions.ts';
 import { watchPreviewCards } from './lib/previewCard.ts';
 import { attachTerminal, detachTerminal, initTerminal } from './lib/terminal.ts';
 import { syncPanelThemeVariants } from './lib/themeVariant.ts';
@@ -174,8 +175,10 @@ class DevCaloptreyxMintExtension extends Extension {
     ctx.extensionRegistry.global.prependComponent(SkipLink);
     // route changes animate the content column; the theme's CSS picks the animation, 'none' has no rule
     ctx.extensionRegistry.global.prependComponent(PageTransition);
-    // 'Apply in this browser' (the editor) is on: a corner card says only this browser shows that theme, with Stop
-    ctx.extensionRegistry.global.appendComponent(LocalThemeNotice);
+    // the corner's small cards: 'Apply in this browser' (the editor) is on, so only this browser shows that theme, with
+    // Stop; and in the admin area, once per version, what's new in Mint (rendered inside core's AuthProvider)
+    ctx.extensionRegistry.global.appendComponent(CornerNotices);
+    ctx.extensionRegistry.pages.global.appendComponent(WhatsNewNotice);
     // power buttons and console commands inside the editor's preview frame ask first (elements/page/LiveGuard.tsx)
     ctx.extensionRegistry.global.appendComponent(LiveGuard);
     // the pages visited, so the editor's close button returns to the page it was opened from
@@ -242,7 +245,7 @@ class DevCaloptreyxMintExtension extends Extension {
       path: '/mint',
       category: 'system',
       // core shows it to roles holding either; saving needs settings.update or mint-theme.update (lib/permissions.ts)
-      permission: ['settings.read', THEME_UPDATE_PERMISSION],
+      permission: EDITOR_PERMISSIONS,
       element: ThemeEditor,
       exact: true,
     });
