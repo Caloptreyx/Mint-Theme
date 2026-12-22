@@ -43,6 +43,8 @@ Fixed:
   window.
 - The bulk power bar no longer covers the last servers on the page.
 - A wide banner logo no longer runs into the **Light and dark** button.
+- The search bar's results are no longer cut off in the bars along the top.
+- Opening a server that does not exist no longer breaks the menu.
 - The theme editor's note about a changed Metadata colour shows at once, not after a restart.
 - The **Rail & dock** layout tile drew its dots outside the rail.
 - Chinese: the strings still written in Simplified characters now use Traditional ones, like the rest and the panel.
