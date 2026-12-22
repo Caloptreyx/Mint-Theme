@@ -47,7 +47,7 @@ frontend/src/lib/navOrder.ts  side menu orders: NavOrder, normalizeNavOrder(), a
 frontend/src/lib/routeOrder.ts  withConsoleRoute(): fixes an egg's route order for Home at `/` and the console at `/console`
 frontend/src/lib/customIcon.ts  menu link custom icons (panel 1.2.7+), read defensively for older panels
 frontend/src/lib/cta.ts, ctaStore.ts  announcement buttons: the checks shared with backend/src/cta.rs, and their fetch/cache hooks
-frontend/src/lib/serverListView.ts  the servers list layout choice (table or a card style): stored user choice, theme default, editor picker patch
+frontend/src/lib/serverListView.ts  the servers list layout choice (table, board or a card style) and grouping: stored user choice, theme default, the views offered, editor picker patch
 frontend/src/lib/sidebarFold.ts  `sidebarCollapse`'s decisions: foldMode(), foldView(), railState(), the stored fold key (SidebarFold.tsx binds them)
 frontend/src/lib/previewViewport.ts  the editor preview's device widths, scale to fit and stored device choice
 frontend/src/lib/previewCard.ts  watchPreviewCards(): marks a hovered PreviewCard on its grid's first row (app.css)
@@ -71,6 +71,8 @@ frontend/src/pages/        ServerHome, ServerConsole, ServerList and GroupedServ
 frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, scheduled themes, theme and layout choice), sidebar/, page/ pieces
 frontend/src/elements/sidebar/navTree.ts  the side menu's node logic (flatten, groupNav, arrangeMenu, isNavActive…) over injected React and Sidebar parts; nav.ts binds it to the real ones
 frontend/src/elements/console/quickCommands.ts  snippetCommands(): the commands widget's list of the visitor's own command snippets for the open server's egg
+frontend/src/elements/dashboard/serverBoard.ts  the servers board's logic: serverPlace() (a server's column and why), boardContext(), shownColumns(); ServerBoard.tsx draws it
+frontend/src/elements/dashboard/serverUsage.ts  usageShare(): the detailed card's bars against the limits (UsageMeter.tsx)
 frontend/src/elements/dashboard/powerUndo.ts  PendingPower: Stop and Restart from the servers pages wait UNDO_DELAY_MS for Undo; usePowerUndo.ts binds it to core's toasts and power requests
 frontend/src/app.css       static CSS: @font-face, flush sidebar, active link, sidebar sections, keyframes
 frontend/src/translations.ts  every user facing string
@@ -93,6 +95,7 @@ tests/paint.test.ts        node:test cases for lib/paint.ts (not shipped)
 tests/boot.test.ts         node:test cases for backend/src/boot-cases.json against buildCss(), lib/boot.ts and app.css's import (not shipped)
 tests/initials.test.ts, gameIcons.test.ts  node:test cases for lib/initials.ts and lib/gameIcons.ts (not shipped)
 tests/cta.test.ts, serverOrder.test.ts, routeOrder.test.ts  node:test cases for lib/cta.ts, the servers list ordering and status filter counts, and lib/routeOrder.ts (not shipped)
+tests/serverBoard.test.ts  node:test cases for the board's columns and the detailed card's usage levels (not shipped)
 tests/quickCommands.test.ts, powerUndo.test.ts  node:test cases for the commands widget's snippets and the servers pages' power undo (not shipped)
 tests/email.test.ts        node:test cases for the email fields, palette parity with mail.rs, preview and template checks (not shipped)
 tests/sharing.test.ts      node:test cases for lib/sharing.ts and the browserBarColor field (not shipped)
@@ -950,6 +953,23 @@ and break silently when core moves a file. Everything here is runtime:
   reloads, which would drop it.
   Group headings are siblings of the rows (grid: `col-span-full`), so a row changing group moves, not
   remounts. Sort, group and view persist as `nebula:server-sort`, `nebula:server-group`, `nebula:server-view`.
+  `serverListGroup` is the site's grouping until a user picks one: `parseGroup` answers null for nothing stored and
+  'none' for a picked "No grouping", which wins (`resolveServerListGroup`; the editor's preview ignores storage).
+  The board (`serverListView: 'board'`; `serverBoard.ts`, tested in `tests/serverBoard.test.ts`, `ServerBoard.tsx`) is
+  the same rows, search, filter, sort, groups, selection and power in columns by status. `serverPlace()` picks the
+  column: what the panel knows first (suspended; transferring, installing, restoring are Changing; a failed install or
+  restore is Offline), then the node (maintenance, unreachable, not heard from: Unknown, the card saying which),
+  then the live state. `failedNodesOf` reads core's `failedResourceNodes` (panel 1.2.5+); before that an unreachable
+  node reads as one that has not answered. `boardContext()` gives the filter, its counts and the status sort the same
+  statuses. The switch offers the board only while it is the theme's own view (`offeredViews`), so a stored 'board'
+  falls back elsewhere, and grouping by status is not in its menu (a stored one counts as none). It opens once every
+  node answered or failed, after 2 s at the latest (`BOARD_WAIT_MS`), so servers do not all pass through Unknown
+  first. Online, Changing and Offline always show; Suspended and Unknown from the first server in them on
+  (`useSeenColumns`), so nothing reflows when one leaves. It is an ordering, so it fetches up to
+  `FETCH_ALL_MAX_PAGES` pages and then shows them all on one page; above that it pages and `servers.board.pageOnly`
+  says so. All cards of a board are flat siblings that CSS grid areas (`--cell`) put into the columns: one element per
+  column would remount a card that moves and drop its focus and open menu. The columns stand side by side by a container
+  query on the board's own width (it depends on the side menu) and stack below that, empty ones hidden.
   The toolbar is one shape in both views (the sort select and direction stay in the list too; the 'other users'
   switch is `ml-auto`), and the list's CPU and RAM cells put their bar under the value (RAM's track is 10.5rem).
   Both servers pages start with `ServersHeader` (title, subtitle, the All/Grouped switch on the right; core keeps the
@@ -1140,7 +1160,10 @@ and break silently when core moves a file. Everything here is runtime:
   The editor's tiles for these options play the same keyframes three times slower at the draft's speed, under
   `motion-safe`; the speed tiles play the chosen page transition (Fade up when none).
 - Server cards and table style. `serverCardStyle` is read by the servers grid itself (`ServerCard.tsx`,
-  its `GRID_CLASS` sets the grid's columns per style), so it adds no CSS. `tableStyle: 'cards'` restyles
+  its `GRID_CLASS` sets the grid's columns per style), so it adds no CSS. 'detailed' shows CPU, memory and disk as
+  `UsageMeter`s (`role='meter'`, warning colour and icon from 80% of the limit, danger from 95%; without a limit the
+  value alone, the bar's space kept so cards stay equally tall) and drops the values core still holds of a node that
+  failed. The board has a narrow card of its own (`variant='board'`), whatever the card style. `tableStyle: 'cards'` restyles
   core's `Table` (`elements/Table.tsx`: a div with an inline border and fill around Mantine's
   `TableScrollContainer`) from `buildCss`: the wrapper goes transparent (`!important`, it is inline), the
   table switches to `border-collapse: separate` with row spacing, and each body row gets the card fill with
@@ -1208,7 +1231,8 @@ in `tests/cta.test.ts`, presets, user choices and history in `tests/library.test
 the editor's draft checks in `tests/editorDraft.test.ts`, the scheduled themes in `tests/schedule.test.ts`, the local theme in
 `tests/localTheme.test.ts`, the side menu orders in `tests/navOrder.test.ts`, the contrast fixes in
 `tests/contrast.test.ts`, the share codes in `tests/shareCode.test.ts`, the servers list
-ordering and status filter counts in `tests/serverOrder.test.ts`, the power undo in `tests/powerUndo.test.ts`, the
+ordering and status filter counts in `tests/serverOrder.test.ts`, the board's columns and the usage levels in
+`tests/serverBoard.test.ts`, the power undo in `tests/powerUndo.test.ts`, the
 commands widget's snippets in `tests/quickCommands.test.ts`, the game icons in `tests/gameIcons.test.ts`, the browser bar
 colour and the link preview readers in `tests/sharing.test.ts`, the route order fix in `tests/routeOrder.test.ts`, the side menu's node
 logic and the top bar's fitting in `tests/nav.test.ts`, the sidebar folding in `tests/navLayout.test.ts`, apply.ts's

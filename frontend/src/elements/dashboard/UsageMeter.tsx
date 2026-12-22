@@ -43,7 +43,8 @@ export default function UsageMeter({ label, icon, used, limit, share, unlimited 
               className={`shrink-0 ${level === 'limit' ? 'text-(--mantine-color-red-text)' : 'text-(--mantine-color-yellow-text)'}`}
             />
           )}
-          <span className='truncate'>
+          {/* right to left languages would otherwise reorder "2.6 GiB / 6 GiB" around its slash */}
+          <span dir='ltr' className='truncate'>
             {used ?? '—'}
             <span className='text-(--mantine-color-dimmed)'> / {limit}</span>
           </span>

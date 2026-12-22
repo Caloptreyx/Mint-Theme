@@ -58,11 +58,11 @@ describe('expandTerms', () => {
     ]);
   });
 
-  test('servers section indexes the unified servers list layout picker with all styles', () => {
+  test('servers section indexes the unified servers list layout picker with all styles and the default grouping', () => {
     const serverSettings = SETTINGS.filter((setting) => setting.section === 'servers');
     assert.deepEqual(
       serverSettings.map((setting) => setting.label),
-      ['editor.serverCards.cardStyle'],
+      ['editor.serverCards.cardStyle', 'editor.serverCards.listGroup'],
     );
     assert.deepEqual(serverSettings[0].also, ['editor.serverCards.cardStyleDescription', 'editor.serverCards.styles.']);
   });

@@ -1,6 +1,7 @@
-import type { OrderContext, RowStatus, StatusFilter, Usage } from './serverOrder.ts';
 // The servers board's columns: where each server goes and why. No runtime imports, so tests/serverBoard.test.ts can
 // load it.
+
+import type { OrderContext, RowStatus, StatusFilter, Usage } from './serverOrder.ts';
 import type { Server } from './ServerRow.tsx';
 
 export const BOARD_COLUMNS = ['online', 'changing', 'offline', 'suspended', 'unknown'] as const;
@@ -63,7 +64,7 @@ export function boardContext(
 
 /**
  * The columns to show, in order. A status filter leaves its own. Otherwise Online, Changing and Offline always, and
- * Suspended and Status unknown once some server was in them (`seen`); the board keeps them from then on, so it does
+ * Suspended and Unknown once some server was in them (`seen`); the board keeps them from then on, so it does
  * not reflow when their last server leaves.
  */
 export function shownColumns(filter: StatusFilter, seen: readonly BoardColumn[]): BoardColumn[] {

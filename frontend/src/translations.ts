@@ -77,7 +77,7 @@ const translations = defineTranslations({
       },
       board: {
         changing: 'Changing',
-        unknown: 'Status unknown',
+        unknown: 'Unknown',
         pageOnly: 'The board only covers the servers on this page.',
       },
       note: {

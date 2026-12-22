@@ -1,6 +1,7 @@
-import type { Server } from './ServerRow.tsx';
 // Sorting, grouping, the status filter and client side pages for the servers list. No React or core imports, so
 // tests/serverOrder.test.ts can load it.
+
+import type { Server } from './ServerRow.tsx';
 import { SERVER_LIST_GROUPS, type ServerListGroup } from '../../lib/theme.ts';
 
 export const SORT_KEYS = ['name', 'status', 'game', 'location', 'cpu', 'ram', 'uptime', 'id'] as const;

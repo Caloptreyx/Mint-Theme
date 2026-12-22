@@ -13,11 +13,6 @@ const DOT: Record<BoardColumn, string> = {
   unknown: 'bg-(--mantine-color-gray-filled)',
 };
 
-/**
- * The columns stand side by side once the board itself has room for them: container queries on its own width, since
- * the panel's `lg:` counts the side menu in. Below that they stack as sections, where an empty one has nothing to
- * show. A lone column (a status filter) spreads its cards over the page instead.
- */
 interface Layout {
   grid: string;
   /** The column's place, for its heading and lane. */
@@ -26,6 +21,12 @@ interface Layout {
   lane: string;
   empty: string;
 }
+
+/**
+ * The columns stand side by side once the board itself has room for them: container queries on its own width, since
+ * the panel's `lg:` counts the side menu in. Below that they stack as sections, where an empty one has nothing to
+ * show. A lone column (a status filter) spreads its cards over the page instead.
+ */
 const LAYOUTS: Record<number, Layout> = {
   1: { grid: 'sm:grid-cols-2 xl:grid-cols-3', cell: '', card: '', lane: 'hidden', empty: '' },
   3: {

@@ -136,7 +136,7 @@ const BOARD_WAIT_MS = 2000;
 
 /**
  * Whether the board may show: once every node answered or failed, or after BOARD_WAIT_MS. Opening it earlier would put
- * every server under 'Status unknown' first and move them all a moment later. Once open it stays open; servers
+ * every server under 'Unknown' first and move them all a moment later. Once open it stays open; servers
  * that turn up later wait in that column.
  */
 function useBoardOpen(loaded: boolean, waiting: boolean): boolean {

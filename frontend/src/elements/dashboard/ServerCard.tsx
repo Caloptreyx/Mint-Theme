@@ -260,7 +260,11 @@ export default function ServerCard({
   );
 
   const copyAddress = (
-    <CopyOnClick content={allocation ?? ''} enabled={!!allocation} className='relative z-1 max-w-full text-left!'>
+    <CopyOnClick
+      content={allocation ?? ''}
+      enabled={!!allocation}
+      className={`relative z-1 max-w-full text-left! ${variant === 'detailed' ? 'nebula-touch-slop' : ''}`}
+    >
       <Text size='sm' c='dimmed' truncate>
         {address}
       </Text>
