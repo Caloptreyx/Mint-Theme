@@ -712,6 +712,14 @@ html[data-nebula-page-power]
   font-size: 0.75rem;
 }
 
+/* icon-only, so they no longer have the words' width to hit */
+@media (pointer: coarse) {
+  .nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root .mantine-Button-root {
+    min-width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
 .nebula-bar[data-nebula-top-bar='row'] .nebula-bar-end > #sidebar-account-card {
   gap: 0;
   padding: 0 !important;
