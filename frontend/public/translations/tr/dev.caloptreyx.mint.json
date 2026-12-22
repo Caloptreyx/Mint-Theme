@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Liste görünümü",
-        "grid": "Izgara görünümü"
+        "grid": "Izgara görünümü",
+        "board": "Pano görünümü"
+      },
+      "board": {
+        "changing": "Geçiş halinde",
+        "unknown": "Bilinmiyor",
+        "pageOnly": "Pano yalnızca bu sayfadaki sunucuları kapsar."
+      },
+      "note": {
+        "transferring": "Aktarılıyor",
+        "maintenance": "Node bakımda",
+        "unreachable": "Node'a ulaşılamıyor",
+        "waiting": "Node bekleniyor"
+      },
+      "usage": {
+        "high": "Yüksek kullanım",
+        "limit": "Limite yakın"
       },
       "groups": {
         "empty": "Henüz grup yok",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Gruplama yok",
         "location": "Lokasyona göre grupla",
+        "node": "Node'a göre grupla",
         "game": "Oyuna göre grupla",
         "status": "Duruma göre grupla"
       },
@@ -157,7 +174,8 @@
       "empty": "Hiçbir şey bulunamadı",
       "everything": "Her yerde “{query}” ara",
       "quickActions": "Hızlı işlemleri aç",
-      "switchServer": "Sunucu değiştir"
+      "switchServer": "Sunucu değiştir",
+      "open": "Ara"
     },
     "topBar": {
       "navigation": "Ana menü",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Sunucu listesi düzeni",
-        "cardStyleDescription": "Tablo, sıralanabilir sütun listesini açar; kart stilleri ızgara görünümünü açar ve gruplandırılmış sunucuları da stillendirir. Her stil onay kutusunu, durumu ve güç menüsünü korur ve kullanıcılar yine de görünümü değiştirebilir.",
+        "cardStyleDescription": "Tablo, sıralanabilir sütun listesini açar; Pano, sunucuları duruma göre sütunlara yerleştirir; kart stilleri Izgara görünümü'nü açar ve gruplandırılmış sunucuları da stillendirir. Her stil onay kutusunu, durumu ve güç menüsünü korur ve kullanıcılar yine de görünümü değiştirebilir (panoya yalnızca burada seçiliyse).",
         "styles": {
           "table": "Tablo",
+          "board": "Pano",
           "default": "Varsayılan",
           "banner": "Banner",
           "flat": "Düz",
           "linear": "Doğrusal",
           "minimal": "Minimal",
-          "compact": "Kompakt"
+          "compact": "Kompakt",
+          "detailed": "Ayrıntılı"
         },
+        "listGroup": "Varsayılan gruplama",
+        "listGroupDescription": "Sunucu listesini lokasyona, node'a, oyuna veya duruma göre bölümlere ayırır; Pano düzeninde her bölüm ayrı bir panodur. Kullanıcılar kendileri için başka bir gruplama seçebilir veya gruplamayı kapatabilir.",
         "tablesTitle": "Tablolar",
         "tableStyle": "Tablo stili",
         "tableStyleDescription": "Dosyalar, yedekler, veritabanları ve yönetici sayfaları gibi panel genelindeki listeler ile sunucu listesinin liste görünümü.",
@@ -966,7 +988,15 @@
           "floating": "Yüzen",
           "tabs": "Sekmeler"
         },
+        "width": "Kenar çubuğu genişliği",
+        "widthDescription": "Tam kenar çubuğunun masaüstündeki genişliği; daraltılan bir kenar çubuğu açıkken de geçerlidir. Uzun adlar sığmadığında üç nokta ile biter.",
+        "widthUnavailable": "İnce ve Yatay düzenlerde tam kenar çubuğu yoktur.",
+        "widthAuto": "Panel boyutu",
         "mockConsole": "Konsol"
+      },
+      "mobileTopBar": {
+        "label": "Telefonlarda üst çubuk",
+        "description": "Masaüstü genişliğinin altında, panelin yüzen menü butonu ve sayfa başlığı yerine üstte duran bir çubuk: Menü butonu, bulunduğunuz sayfa ve sunucu ile arama. Kendi Menü butonu olan bir alt çubuk varsa butonun yerini logo alır."
       },
       "mobileNav": {
         "label": "Telefon gezinmesi",
@@ -1205,6 +1235,115 @@
       "preview": "Renkler",
       "apply": "Taslağa uygula",
       "cancel": "İptal"
+    },
+    "setup": {
+      "menu": "Kurulum rehberi",
+      "step": "Adım {step} / {total}",
+      "skip": "Kurulumu atla",
+      "back": "Geri",
+      "next": "İleri",
+      "finish": "Bitir",
+      "look": {
+        "title": "Bir görünüm seçin",
+        "description": "Bir renk setiyle başlayın. Tam stil hazır ayarları yazı tiplerini, köşeleri ve animasyonları da ayarlar. İnce ayarı daha sonra yapabilirsiniz."
+      },
+      "layout": {
+        "title": "Bir düzen seçin",
+        "description": "Menünün nerede durduğu, telefonlarda nasıl gezinildiği ve sunucu sayfalarının neyle açıldığı. Görünüm aynı kalır."
+      },
+      "logo": {
+        "title": "Logonuzu ekleyin",
+        "description": "Menüde ne kadar büyük görüneceği ve isterseniz giriş sayfası için ayrı bir logo.",
+        "panelSettings": "Panelin simgesini ve banner'ını ayarla",
+        "showLogin": "Önizlemede giriş sayfasını göster",
+        "showPanel": "Önizlemede paneli göster"
+      },
+      "save": {
+        "title": "Temanızı kaydedin",
+        "description": "Kaydet'e basana kadar hiçbir şey kaydedilmez.",
+        "changes": "Kaydettiğinizde bu bölümler herkes için uygulanır:",
+        "nothing": "Her şeyi olduğu gibi bıraktınız, bu yüzden kaydedilecek bir şey yok.",
+        "unsaved": "Atlarsanız düzenleyicide kaydedilmemiş değişiklikler olarak kalırlar."
+      }
+    },
+    "whatsNew": {
+      "menu": "Yenilikler",
+      "title": "Mint {version}: yenilikler",
+      "cardText": "Tema düzenleyicide yeni seçenekler.",
+      "open": "Göster",
+      "dismiss": "Yenilikleri kapat",
+      "description": "Tema düzenleyicide açmak için birini seçin. Siz bir şeyi değiştirene kadar temanız aynı görünür.",
+      "group": "{version} sürümünde eklendi",
+      "items": {
+        "setupGuide": {
+          "title": "Kurulum rehberi",
+          "text": "Canlı önizlemeyle birkaç adımda bir görünüm, düzen ve logo seçin."
+        },
+        "sidebarWidth": {
+          "title": "Kenar çubuğu genişliği",
+          "text": "Masaüstü kenar çubuğunu daha dar veya daha geniş yapın."
+        },
+        "mobileTopBar": {
+          "title": "Telefonlarda üst çubuk",
+          "text": "Üstte menü butonunu, sayfayı ve aramayı içeren tek bir çubuk."
+        },
+        "statusBoard": {
+          "title": "Duruma göre pano",
+          "text": "Sunucu listesini her durum için bir sütun olacak şekilde gösterin."
+        },
+        "detailedCards": {
+          "title": "Ayrıntılı sunucu kartları",
+          "text": "Canlı CPU, bellek ve disk kullanımını gösteren kartlar."
+        },
+        "defaultGrouping": {
+          "title": "Varsayılan gruplama",
+          "text": "Kullanıcı kendi gruplamasını seçene kadar sunucu listesini lokasyona, node'a, oyuna veya duruma göre gruplayın."
+        },
+        "layoutPresets": {
+          "title": "Düzen hazır ayarları",
+          "text": "Menüyü, telefon gezinmesini, yoğunluğu ve sunucu sayfalarını tek tıkla ayarlayın."
+        },
+        "userLayout": {
+          "title": "Kullanıcılar düzenlerini seçer",
+          "text": "Kullanıcıların hesap sayfalarında bir gezinme düzeni veya yoğunluk seçmesine izin verin."
+        },
+        "sidebarFolding": {
+          "title": "Kenar çubuğu daraltma",
+          "text": "Kenar çubuğunu bir düğmeyle simgelere daraltın veya üzerine gelince açın."
+        },
+        "topBarStyle": {
+          "title": "Üst çubuk stilleri",
+          "text": "Yatay düzen için tek satır, yüzen veya sekmeler."
+        },
+        "logoSizes": {
+          "title": "Logo yüksekliği",
+          "text": "Logonun kenar çubuğundaki, üst çubuktaki ve telefon menüsündeki boyutunu ayarlayın."
+        },
+        "phoneMenu": {
+          "title": "Telefon menüsü",
+          "text": "Genişliğini ve boşluklarını ayarlayın, başlığının bağlantılarla kaymasını sağlayın."
+        },
+        "lightLogos": {
+          "title": "Açık mod logoları",
+          "text": "Giriş sayfası ve e-postalar açık renkteyken kullanılacak ayrı bir logo."
+        },
+        "density": {
+          "title": "Yoğunluk",
+          "text": "Sıkı, masaüstü ekranlara daha fazla satır ve kart sığdırır."
+        },
+        "hideRepeats": {
+          "title": "Tekrarlanan ayrıntıları gizle",
+          "text": "Ana Sayfa başlık kartının zaten gösterdiği ayrıntıları çıkarın."
+        },
+        "scheduledThemes": {
+          "title": "Zamanlanmış temalar",
+          "text": "Bir tarih aralığı için bir kez veya her yıl başka bir görünüme geçin."
+        },
+        "browserBar": {
+          "title": "Panel ayarlarında tarayıcı çubuğu rengi",
+          "text": "Oraya da kaydedin; böylece bağlantı önizlemeleri ve yüklü uygulama uyumlu olur."
+        }
+      }
     },
     "localTheme": {
       "apply": "Bu tarayıcıda uygula",

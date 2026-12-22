@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Vizualizare listă",
-        "grid": "Vizualizare grilă"
+        "grid": "Vizualizare grilă",
+        "board": "Vizualizare tablă"
+      },
+      "board": {
+        "changing": "În tranziție",
+        "unknown": "Necunoscută",
+        "pageOnly": "Tabla cuprinde doar serverele de pe această pagină."
+      },
+      "note": {
+        "transferring": "Se transferă",
+        "maintenance": "Nod în mentenanță",
+        "unreachable": "Nod inaccesibil",
+        "waiting": "Se așteaptă nodul"
+      },
+      "usage": {
+        "high": "Utilizare ridicată",
+        "limit": "Aproape de limită"
       },
       "groups": {
         "empty": "Încă nu există grupuri",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Fără grupare",
         "location": "Grupează după locație",
+        "node": "Grupează după nod",
         "game": "Grupează după joc",
         "status": "Grupează după stare"
       },
@@ -157,7 +174,8 @@
       "empty": "Nu s-a găsit nimic",
       "everything": "Caută peste tot „{query}”",
       "quickActions": "Deschide acțiunile rapide",
-      "switchServer": "Schimbă serverul"
+      "switchServer": "Schimbă serverul",
+      "open": "Caută"
     },
     "topBar": {
       "navigation": "Meniu principal",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Aspect listă servere",
-        "cardStyleDescription": "Tabel deschide lista sortabilă pe coloane; stilurile de carduri deschid vizualizarea grilă și stilizează și serverele grupate. Fiecare stil păstrează caseta de selectare, starea și meniul de alimentare, iar utilizatorii pot schimba în continuare vizualizarea.",
+        "cardStyleDescription": "Tabel deschide lista sortabilă pe coloane, iar Tablă așază serverele în coloane după stare; stilurile de carduri deschid Vizualizare grilă și stilizează și serverele grupate. Fiecare stil păstrează caseta de selectare, starea și meniul de alimentare, iar utilizatorii pot schimba în continuare vizualizarea (la tablă doar când este aleasă aici).",
         "styles": {
           "table": "Tabel",
+          "board": "Tablă",
           "default": "Implicit",
           "banner": "Banner",
           "flat": "Plat",
           "linear": "Liniar",
           "minimal": "Minimal",
-          "compact": "Compact"
+          "compact": "Compact",
+          "detailed": "Detaliat"
         },
+        "listGroup": "Grupare implicită",
+        "listGroupDescription": "Împarte lista de servere în secțiuni după locație, nod, joc sau stare; în aspectul Tablă, fiecare secțiune este o tablă separată. Utilizatorii își pot alege altă grupare sau niciuna.",
         "tablesTitle": "Tabele",
         "tableStyle": "Stil tabele",
         "tableStyleDescription": "Listele din tot panoul, precum fișierele, backup-urile, bazele de date și paginile de administrare, precum și vizualizarea listă a listei de servere.",
@@ -966,7 +988,15 @@
           "floating": "Flotantă",
           "tabs": "File"
         },
+        "width": "Lățimea barei laterale",
+        "widthDescription": "Cât de lată este bara laterală completă pe desktop, inclusiv cât timp este deschisă una care se restrânge. Numele lungi se termină cu puncte de suspensie când nu mai au loc.",
+        "widthUnavailable": "Aspectele Îngust și Orizontal nu au bară laterală completă.",
+        "widthAuto": "Dimensiunea panoului",
         "mockConsole": "Consolă"
+      },
+      "mobileTopBar": {
+        "label": "Bara de sus pe telefon",
+        "description": "O bară în partea de sus, sub lățimea de desktop, în locul butonului de meniu flotant și al titlului de pagină din panou: butonul Meniu, pagina și serverul pe care te afli și căutarea. Cu o bară de jos, care are propriul Meniu, logoul ia locul butonului."
       },
       "mobileNav": {
         "label": "Navigare pe telefon",
@@ -1205,6 +1235,115 @@
       "preview": "Culori",
       "apply": "Aplică pe ciornă",
       "cancel": "Anulează"
+    },
+    "setup": {
+      "menu": "Ghid de configurare",
+      "step": "Pasul {step} din {total}",
+      "skip": "Omite configurarea",
+      "back": "Înapoi",
+      "next": "Înainte",
+      "finish": "Finalizează",
+      "look": {
+        "title": "Alege un aspect",
+        "description": "Începe cu un set de culori. Presetările de stil complet setează și fonturile, colțurile și animațiile. Poți ajusta detaliile mai târziu."
+      },
+      "layout": {
+        "title": "Alege un aranjament",
+        "description": "Unde stă meniul, cum se navighează pe telefoane și cu ce se deschid paginile serverului. Culorile și stilul rămân."
+      },
+      "logo": {
+        "title": "Adaugă logoul tău",
+        "description": "Cât de mare apare în meniu și, opțional, un logo separat pentru pagina de autentificare.",
+        "panelSettings": "Setează pictograma și bannerul panoului",
+        "showLogin": "Afișează pagina de autentificare în previzualizare",
+        "showPanel": "Afișează panoul în previzualizare"
+      },
+      "save": {
+        "title": "Salvează tema",
+        "description": "Nimic nu se salvează până nu apeși Salvează.",
+        "changes": "Salvarea aplică aceste secțiuni pentru toți:",
+        "nothing": "Ai lăsat totul așa cum era, deci nu este nimic de salvat.",
+        "unsaved": "Dacă omiți, rămân în editor ca modificări nesalvate."
+      }
+    },
+    "whatsNew": {
+      "menu": "Noutăți",
+      "title": "Mint {version}: noutăți",
+      "cardText": "Opțiuni noi în editorul de temă.",
+      "open": "Afișează",
+      "dismiss": "Închide noutățile",
+      "description": "Alege una pentru a o deschide în editorul de temă. Tema ta arată la fel până când modifici ceva.",
+      "group": "Adăugate în {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Ghid de configurare",
+          "text": "Alege un aspect, un aranjament și un logo în câțiva pași, cu previzualizare live."
+        },
+        "sidebarWidth": {
+          "title": "Lățimea barei laterale",
+          "text": "Fă bara laterală de pe desktop mai îngustă sau mai lată."
+        },
+        "mobileTopBar": {
+          "title": "Bara de sus pe telefon",
+          "text": "O singură bară în partea de sus, cu butonul de meniu, pagina și căutarea."
+        },
+        "statusBoard": {
+          "title": "Tablă după stare",
+          "text": "Afișează lista de servere în coloane, câte una pentru fiecare stare."
+        },
+        "detailedCards": {
+          "title": "Carduri de server detaliate",
+          "text": "Carduri cu utilizarea CPU, a memoriei și a discului în timp real."
+        },
+        "defaultGrouping": {
+          "title": "Grupare implicită",
+          "text": "Grupează lista de servere după locație, nod, joc sau stare până când un utilizator își alege propria grupare."
+        },
+        "layoutPresets": {
+          "title": "Presetări de aspect",
+          "text": "Setează meniul, navigarea pe telefon, densitatea și paginile serverului dintr-un clic."
+        },
+        "userLayout": {
+          "title": "Utilizatorii își aleg aspectul",
+          "text": "Lasă utilizatorii să aleagă un aspect al navigării sau o densitate pe pagina contului lor."
+        },
+        "sidebarFolding": {
+          "title": "Restrângerea barei laterale",
+          "text": "Restrânge bara laterală la pictograme cu un buton sau deschide-o la trecerea cursorului."
+        },
+        "topBarStyle": {
+          "title": "Stiluri pentru bara de sus",
+          "text": "Un rând, flotantă sau file pentru aspectul orizontal."
+        },
+        "logoSizes": {
+          "title": "Înălțimea logoului",
+          "text": "Ajustează dimensiunea logoului în bara laterală, în bara de sus și în meniul de telefon."
+        },
+        "phoneMenu": {
+          "title": "Meniul de telefon",
+          "text": "Setează-i lățimea și spațierea și lasă antetul să deruleze cu linkurile."
+        },
+        "lightLogos": {
+          "title": "Logouri în modul luminos",
+          "text": "Un logo separat pentru pagina de autentificare și e-mailuri când sunt luminoase."
+        },
+        "density": {
+          "title": "Densitate",
+          "text": "Compact arată mai multe rânduri și carduri pe ecranele de desktop."
+        },
+        "hideRepeats": {
+          "title": "Ascunde detaliile repetate",
+          "text": "Omite detaliile pe care cardul de antet din Acasă le arată deja."
+        },
+        "scheduledThemes": {
+          "title": "Teme programate",
+          "text": "Treci la alt aspect pentru un interval de date, o dată sau în fiecare an."
+        },
+        "browserBar": {
+          "title": "Culoarea barei browserului în setările panoului",
+          "text": "Salveaz-o și acolo, ca previzualizările linkurilor și aplicația instalată să se potrivească."
+        }
+      }
     },
     "localTheme": {
       "apply": "Aplică în acest browser",

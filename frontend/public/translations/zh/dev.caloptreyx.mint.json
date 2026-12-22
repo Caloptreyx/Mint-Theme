@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "清單檢視",
-        "grid": "格狀檢視"
+        "grid": "格狀檢視",
+        "board": "看板檢視"
+      },
+      "board": {
+        "changing": "處理中",
+        "unknown": "未知",
+        "pageOnly": "看板僅包含本頁的伺服器。"
+      },
+      "note": {
+        "transferring": "轉移中",
+        "maintenance": "節點維護中",
+        "unreachable": "無法連線到節點",
+        "waiting": "正在等待節點"
+      },
+      "usage": {
+        "high": "用量偏高",
+        "limit": "接近上限"
       },
       "groups": {
         "empty": "還沒有群組",
@@ -80,7 +96,7 @@
         "retry": "重試",
         "reorder": "拖曳以重新排序 {name}",
         "selectGroup": "選取 {name} 中的所有伺服器",
-        "limitReached": "最多只能创建 {max} 个服务器分组。",
+        "limitReached": "最多只能建立 {max} 個伺服器群組。",
         "deleteConfirm": "你確定要從你的帳戶刪除 **{group}** 嗎？",
         "removeConfirm": "你確定要從 **{group}** 移除 **{server}** 嗎？",
         "full": "一個群組最多只能容納 {max} 台伺服器。",
@@ -106,6 +122,7 @@
       "group": {
         "none": "不分組",
         "location": "依位置分組",
+        "node": "依節點分組",
         "game": "依遊戲分組",
         "status": "依狀態分組"
       },
@@ -149,15 +166,16 @@
     },
     "navSearch": {
       "placeholder": "搜尋...",
-      "searchServers": "搜索服务器…",
-      "searchServersUsers": "搜索服务器和用户…",
+      "searchServers": "搜尋伺服器…",
+      "searchServersUsers": "搜尋伺服器和使用者…",
       "servers": "伺服器",
       "allServers": "所有伺服器",
       "users": "使用者",
       "empty": "找不到任何結果",
       "everything": "在所有內容中搜尋「{query}」",
       "quickActions": "開啟快速操作",
-      "switchServer": "切換伺服器"
+      "switchServer": "切換伺服器",
+      "open": "搜尋"
     },
     "topBar": {
       "navigation": "主選單",
@@ -182,19 +200,19 @@
       "menu": "選單"
     },
     "arrangeMenu": {
-      "open": "排列菜单",
-      "title": "排列菜单",
+      "open": "排列選單",
+      "title": "排列選單",
       "description": {
-        "server": "将链接和整个分组拖动成你自己的顺序。它适用于每台服务器的菜单，且只有你能看到。",
-        "dashboard": "将链接和整个分组拖动成你自己的顺序。只有你能看到。",
-        "admin": "将链接和整个类别拖动成你自己的顺序。只有你能看到，覆盖在为管理区域设置的顺序之上。"
+        "server": "將連結和整個區段拖曳成你自己的順序。它適用於每台伺服器的選單，且只有你看得到。",
+        "dashboard": "將連結和整個區段拖曳成你自己的順序。只有你看得到。",
+        "admin": "將連結和整個類別拖曳成你自己的順序。只有你看得到，並會覆蓋為管理區域設定的順序。"
       },
-      "move": "移动 {name}",
-      "moveSection": "移动分组 {name}",
-      "barEnd": "此线以上：显示在底部栏",
+      "move": "移動 {name}",
+      "moveSection": "移動區段 {name}",
+      "barEnd": "此線以上：顯示在底部列",
       "reset": "重置",
       "cancel": "取消",
-      "save": "保存"
+      "save": "儲存"
     },
     "mobileEditor": {
       "toolbar": "編輯器按鍵",
@@ -216,7 +234,7 @@
       "commands": "快速指令",
       "snippets": "你的程式碼片段",
       "connect": "連線",
-      "downloadLog": "下载日志",
+      "downloadLog": "下載日誌",
       "history": "資源歷史",
       "networkIn": "網路（傳入）",
       "networkOut": "網路（傳出）",
@@ -247,48 +265,48 @@
       },
       "favicon": {
         "label": "瀏覽器分頁圖示",
-        "description": "替换浏览器标签页中的面板图标，包括登录页面。从面板 1.2.11 起，主屏幕图标保持为面板元数据设置中的图标。留空则保留面板图标。正方形的 PNG、ICO 或 SVG 效果最佳。",
+        "description": "取代瀏覽器分頁中的面板圖示，包括登入頁面。從面板 1.2.11 起，主畫面圖示仍使用面板元資料設定中的圖示。留空則保留面板圖示。正方形的 PNG、ICO 或 SVG 效果最佳。",
         "preview": "分頁預覽"
       },
       "sharing": {
-        "barColor": "浏览器栏颜色",
-        "barColorDescription": "手机浏览器和已安装应用为顶部栏着色所用的颜色。“面板设置”保留面板元数据设置中的主题颜色；“页面背景”跟随浅色和深色模式。",
+        "barColor": "瀏覽器列顏色",
+        "barColorDescription": "手機瀏覽器和已安裝應用為頂部列著色所用的顏色。「面板設定」保留面板元資料設定中的主題顏色；「頁面背景」會跟隨淺色和深色模式。",
         "barColors": {
-          "panel": "面板设置",
-          "background": "页面背景",
-          "accent": "强调色"
+          "panel": "面板設定",
+          "background": "頁面背景",
+          "accent": "強調色"
         },
         "sync": "同時儲存到面板設定",
         "syncDescription": "儲存主題時，將此顏色寫入面板的元資料設定：作為主題顏色，並在有此項的面板上作為已安裝應用的背景顏色。頁面隨後會直接以此顏色載入，連結預覽和已安裝應用也會一致。面板對所有配色只保留一種顏色，因此是深色的那個；淺色模式和 Pure Black 的訪客仍會在頁面載入時切換。關閉後會恢復面板自己的顏色。",
         "syncNoPermission": "開啟或關閉此項會變更面板的元資料設定，因此需要管理員權限 settings.update。",
         "syncPanel": "選擇「面板設定」時不會寫入任何內容；儲存會恢復面板自己的顏色。",
         "syncHeld": "有人在 Mint 寫入後修改了元資料設定中的主題顏色。在主題再次儲存前，會保留他們的顏色。",
-        "linkPreview": "链接预览",
-        "linkPreviewDescription": "聊天应用和社交网站如何显示面板链接。它们读取面板的元数据设置（名称、描述、图片、主题颜色），从不读取主题，因此请在那里编辑。",
-        "editMetadata": "在元数据设置中编辑",
-        "reload": "重新加载",
-        "loadFailed": "无法读取面板的链接标签。请尝试重新加载。",
-        "chat": "聊天应用（Discord）",
-        "social": "社交网站（X）",
-        "noImage": "无图片",
-        "from": "来自 {host}",
-        "colorsHint": "嵌入卡片的边缘是面板的主题颜色。若要与 Mint 匹配，请将下方的颜色复制到元数据设置中。",
+        "linkPreview": "連結預覽",
+        "linkPreviewDescription": "聊天應用程式和社群網站如何顯示面板連結。它們讀取面板的元資料設定（名稱、描述、圖片、主題顏色），從不讀取主題，因此請在那裡編輯。",
+        "editMetadata": "在元資料設定中編輯",
+        "reload": "重新載入",
+        "loadFailed": "無法讀取面板的連結標籤。請嘗試重新載入。",
+        "chat": "聊天應用程式（Discord）",
+        "social": "社群網站（X）",
+        "noImage": "沒有圖片",
+        "from": "來自 {host}",
+        "colorsHint": "嵌入的邊緣是面板的主題顏色。若要與 Mint 一致，請將下方的顏色複製到元資料設定中。",
         "colorsHintSynced": "嵌入的邊緣是 Mint 的顏色，儲存在面板的元資料設定中。關閉儲存到那裡後，下方面板自己的主題顏色會恢復。",
-        "panelColor": "面板主题颜色",
-        "mintAccent": "Mint 强调色",
+        "panelColor": "面板主題顏色",
+        "mintAccent": "Mint 強調色",
         "mintBackground": "Mint 背景",
-        "indexable": "允许搜索引擎收录面板。",
-        "notIndexable": "已要求搜索引擎不要收录面板。",
-        "app": "已安装的应用",
-        "appDescription": "面板可以作为应用安装。其名称、图标和启动画面来自面板的元数据设置；上方的浏览器栏颜色也会为应用的顶栏着色。",
-        "appOff": "面板的元数据设置中已关闭将面板作为应用安装。",
-        "splashColor": "启动画面颜色",
+        "indexable": "允許搜尋引擎收錄面板。",
+        "notIndexable": "已要求搜尋引擎不要收錄面板。",
+        "app": "已安裝應用",
+        "appDescription": "面板可以作為應用程式安裝。其名稱、圖示和啟動畫面來自面板的元資料設定；上方的瀏覽器列顏色也會為應用程式的頂部列著色。",
+        "appOff": "面板的元資料設定中已關閉將面板安裝為應用程式的功能。",
+        "splashColor": "啟動畫面顏色",
         "panelSplashColor": "面板啟動畫面顏色",
-        "splashHint": "启动画面在应用打开时显示。其颜色是面板的 PWA 背景颜色；将其设为 Mint 的背景即可匹配。",
+        "splashHint": "應用程式開啟時會顯示啟動畫面。其顏色是面板的 PWA 背景顏色；將其設為 Mint 的背景即可一致。",
         "splashHintSynced": "應用開啟時會顯示啟動畫面。Mint 將其背景儲存為面板的 PWA 背景顏色；關閉儲存到那裡後，面板自己的顏色會恢復。"
       },
       "close": "關閉編輯器",
-      "support": "在 Discord 获取支持和提交功能请求",
+      "support": "在 Discord 取得支援和提出功能建議",
       "undo": "還原",
       "redo": "重做",
       "reset": "重設為預設值",
@@ -301,13 +319,13 @@
       "imported": "主題已匯入；按下儲存即可套用。",
       "save": "儲存",
       "saved": "主題已儲存。",
-      "savedEmailSyncFailed": "主题已保存，但无法同步邮件配色。请重试保存或检查服务器日志。",
+      "savedEmailSyncFailed": "主題已儲存，但無法同步郵件配色。請再次儲存或檢查伺服器日誌。",
       "loading": "正在載入已儲存的主題…",
       "loadFailed": "無法載入已儲存的主題",
       "loadFailedDescription": "載入完成前將停用儲存，以免已儲存的主題被過時的版本取代。",
       "retry": "重試",
       "fixUrls": "請先修正標示的網址。",
-      "noPermission": "保存需要 settings.update 或 mint-theme.update 管理权限。“在此浏览器中应用”可只让你自己看到草稿。",
+      "noPermission": "儲存需要 settings.update 或 mint-theme.update 管理員權限。「在此瀏覽器中套用」可只讓你自己看到草稿。",
       "urlInvalid": "必須以 https:// 或 / 開頭，且不含空格、引號或括號。",
       "colorInvalid": "不是有效的顏色；請使用 #rrggbb。",
       "leaveTitle": "未儲存的變更",
@@ -323,7 +341,7 @@
       "previewPage": "預覽頁面",
       "previewDevice": "預覽寬度",
       "previewScheme": "預覽配色",
-      "previewZoom": "缩放至 {percent}% ({width}px)",
+      "previewZoom": "縮放至 {percent}% ({width}px)",
       "live": {
         "chip": "即時面板",
         "chipDescription": "預覽是你真實的面板，並以你的身分登入。其中的電源按鈕與指令會先詢問，然後真正執行。",
@@ -332,10 +350,10 @@
         "confirmCommand": "預覽是你真實的面板：指令「{command}」會真正傳送到伺服器。",
         "confirm": "執行"
       },
-      "collapseNav": "隐藏分类菜单",
-      "expandNav": "显示分类菜单",
-      "expandPreview": "展开预览",
-      "restorePreview": "显示设置",
+      "collapseNav": "隱藏區段選單",
+      "expandNav": "顯示區段選單",
+      "expandPreview": "展開預覽",
+      "restorePreview": "顯示設定",
       "status": {
         "unsaved": "未儲存的變更",
         "saved": "所有變更已儲存"
@@ -383,9 +401,9 @@
         "account": "帳戶",
         "admin": "管理",
         "login": "登入頁面",
-        "register": "注册页面",
-        "forgotPassword": "忘记密码页面",
-        "emails": "邮件"
+        "register": "註冊頁面",
+        "forgotPassword": "忘記密碼頁面",
+        "emails": "郵件"
       },
       "groups": {
         "look": "外觀",
@@ -404,8 +422,8 @@
         "styleDescription": "字體、按鈕、圓角、區塊不透明度與邊框。",
         "background": "背景與品牌",
         "backgroundDescription": "整個面板背後的圖片（以頁面顏色淡化），以及瀏覽器分頁圖示。",
-        "sharing": "浏览器与分享",
-        "sharingDescription": "浏览器栏颜色，以及面板链接和已安装应用的外观。其文字和图片来自面板的元数据设置。",
+        "sharing": "瀏覽器與分享",
+        "sharingDescription": "瀏覽器列顏色，以及面板連結和已安裝應用的外觀。其文字和圖片來自面板的元資料設定。",
         "layouts": "版面預設集",
         "layoutsDescription": "一鍵設定選單、手機導覽、間距和伺服器頁面，並讓使用者選擇自己的版面。",
         "sidebar": "側邊欄與 Dock",
@@ -422,8 +440,8 @@
         "serversDescription": "伺服器清單的版面配置與卡片樣式。",
         "login": "登入頁面",
         "loginDescription": "登入、註冊與密碼頁面的版面配置、背景、標誌與支援連結。",
-        "emails": "邮件",
-        "emailsDescription": "可选的品牌邮件模板，与主题颜色同步，并提供实时预览。",
+        "emails": "郵件",
+        "emailsDescription": "可選用的品牌郵件範本，與主題顏色同步，並提供即時預覽。",
         "interface": "行為",
         "interfaceDescription": "頁面標題、手機上的檔案編輯器與 Pure Black。",
         "motion": "動畫",
@@ -462,7 +480,7 @@
       "textFaint": "淡色文字",
       "textOnAccent": "強調色上的文字",
       "line": "細線",
-      "scrollbar": "滚动条",
+      "scrollbar": "捲軸",
       "buttonText": "按鈕文字",
       "success": "成功",
       "warning": "警告",
@@ -549,8 +567,8 @@
       "layoutDescription": "拖曳以重新排序、將卡片移到另一欄，或將其隱藏。",
       "homePhoneOrder": "手機上即時卡片優先",
       "homePhoneOrderDescription": "當兩欄堆疊時（手機與窄視窗），在橫幅之後立即顯示主控台與用量，接著是資訊、網路、更多統計、已安裝與連結。關閉時，卡片保持上方順序，左欄優先。",
-      "homeHideRepeats": "隐藏重复信息",
-      "homeHideRepeatsDescription": "页头卡片已显示服务器的状态和地址。开启后，“信息”卡片不再显示地址和状态行，“网络”卡片不再显示地址和节点行（节点保留在“信息”中）。电源按钮始终只显示一次：页头卡片显示它们时，侧边栏的服务器区块会隐藏自己的按钮。",
+      "homeHideRepeats": "隱藏重複資訊",
+      "homeHideRepeatsDescription": "頁首卡片已顯示伺服器的狀態和位址。開啟後，「資訊」卡片不再顯示位址和狀態列，「網路」卡片不再顯示位址和節點列（節點保留在「資訊」中）。電源按鈕始終只顯示一次：頁首卡片顯示它們時，側邊欄的伺服器區塊會隱藏自己的按鈕。",
       "columnEmpty": "這裡還沒有卡片。",
       "moveColumn": "移到另一欄",
       "reorderCard": "重新排序 {name}",
@@ -572,14 +590,14 @@
       "login": {
         "background": "背景圖片 URL",
         "backgroundDescription": "留空則使用一般背景。",
-        "backgroundLight": "浅色模式背景图片 URL",
-        "backgroundLightDescription": "在浅色模式下改为显示此图片。留空则两种模式都使用上方的图片。",
+        "backgroundLight": "淺色模式背景圖片 URL",
+        "backgroundLightDescription": "在淺色模式下改為顯示此圖片。留空則兩種模式都使用上方的圖片。",
         "dim": "暗化",
         "logo": "標誌 URL",
         "logoDescription": "取代這些頁面上的面板標誌。留空則保留原標誌。",
-        "logoLight": "浅色模式 Logo URL",
-        "logoLightDescription": "页面为浅色时改为显示此 Logo，适用于只在深色背景上清晰的 Logo。留空则两种模式使用同一个 Logo。",
-        "previewPages": "预览按未登录访客看到的样子显示这些页面。其页面菜单可在登录、注册和忘记密码页面之间切换。"
+        "logoLight": "淺色模式標誌 URL",
+        "logoLightDescription": "頁面為淺色時改為顯示此標誌，適用於只在深色背景上清晰的標誌。留空則兩種模式使用同一個標誌。",
+        "previewPages": "預覽會按未登入訪客看到的樣子顯示這些頁面。其頁面選單可在登入、註冊和忘記密碼頁面之間切換。"
       },
       "authLayout": {
         "layoutTitle": "版面配置",
@@ -617,12 +635,12 @@
         "linksPosition": "連結位置",
         "mockTitle": "登入",
         "textsTitle": "文字",
-        "authTitle": "标题",
-        "authTitleDescription": "显示在每个登录、注册和密码页面的表单上方。纯文本，最多 {max} 个字符。留空则不显示。",
-        "authSubtitle": "副标题",
-        "authSubtitleDescription": "标题下方的一行文字。纯文本，最多 {max} 个字符。",
-        "authFooter": "页脚文字",
-        "authFooterDescription": "表单下方的一行文字。纯文本，最多 {max} 个字符。"
+        "authTitle": "標題",
+        "authTitleDescription": "顯示在每個登入、註冊和密碼頁面的表單上方。純文字，最多 {max} 個字元。留空則不顯示。",
+        "authSubtitle": "副標題",
+        "authSubtitleDescription": "標題下方的一行文字。純文字，最多 {max} 個字元。",
+        "authFooter": "頁尾文字",
+        "authFooterDescription": "表單下方的一行文字。純文字，最多 {max} 個字元。"
       },
       "interface": {
         "toastStyle": "通知樣式",
@@ -788,7 +806,7 @@
           "flush": "貼齊",
           "glass": "玻璃",
           "window": "窗口",
-          "crt": "CRT 显示器"
+          "crt": "CRT 顯示器"
         },
         "height": "終端機高度",
         "heightDescription": "填滿會讓終端機延伸至視窗底部，手機上則位於手機列上方。",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "伺服器清單版面",
-        "cardStyleDescription": "表格會開啟可排序的欄位清單；卡片樣式會開啟格狀檢視，也會套用於已分組的伺服器。所有樣式都保留核取方塊、狀態與電源選單，使用者仍可自由切換檢視。",
+        "cardStyleDescription": "「表格」會開啟可排序的欄位清單，「看板」會依狀態將伺服器排成多欄；卡片樣式會開啟格狀檢視，也會套用於已分組的伺服器。所有樣式都保留核取方塊、狀態與電源選單，使用者仍可切換檢視（只有在此選擇看板時才能切換到看板）。",
         "styles": {
           "table": "表格",
+          "board": "看板",
           "default": "預設",
           "banner": "橫幅",
           "flat": "扁平",
           "linear": "線性",
           "minimal": "極簡",
-          "compact": "緊湊"
+          "compact": "緊湊",
+          "detailed": "詳細"
         },
+        "listGroup": "預設分組",
+        "listGroupDescription": "依位置、節點、遊戲或狀態將伺服器清單分成多個區段；在「看板」版面中，每個區段各自是一個看板。使用者可以為自己選擇其他分組方式，或不分組。",
         "tablesTitle": "表格",
         "tableStyle": "表格樣式",
         "tableStyleDescription": "面板中的各種清單，例如檔案、備份、資料庫與管理頁面，以及伺服器清單的清單檢視。",
@@ -966,7 +988,15 @@
           "floating": "浮動",
           "tabs": "分頁"
         },
+        "width": "側邊欄寬度",
+        "widthDescription": "完整側邊欄在桌面上的寬度，可收合的側邊欄展開時也適用。名稱過長而放不下時，結尾會顯示省略號。",
+        "widthUnavailable": "「窄版」和「水平」版面沒有完整側邊欄。",
+        "widthAuto": "面板尺寸",
         "mockConsole": "主控台"
+      },
+      "mobileTopBar": {
+        "label": "手機頂部列",
+        "description": "低於桌面寬度時顯示在頂部的列，取代面板的浮動選單按鈕和頁面標題：包含「選單」按鈕、目前所在的頁面和伺服器，以及搜尋。使用底部列時，因為它有自己的「選單」，按鈕的位置會改為顯示標誌。"
       },
       "mobileNav": {
         "label": "手機導覽",
@@ -978,101 +1008,101 @@
         }
       },
       "logo": {
-        "height": "Logo 高度",
-        "heightDescription": "Logo 在侧边栏、顶部栏（最高 64px）和窄边栏（最高 48px）中的高度。保持原有比例，且不会宽于侧边栏。面板尺寸保持面板自身的尺寸：横幅 Logo 会占满侧边栏宽度。",
+        "height": "標誌高度",
+        "heightDescription": "標誌在側邊欄、頂部列（最高 64px）和窄版圖示列（最高 48px）中的高度。會保持原有比例，且不會寬於側邊欄。「面板尺寸」保留面板本身的尺寸：橫幅標誌會佔滿側邊欄寬度。",
         "auto": "面板尺寸",
-        "lightNote": "页面为浅色时，面板自带的浅色模式图标和横幅（管理 → 设置 → 应用）会显示在侧边栏和手机菜单中。"
+        "lightNote": "頁面為淺色時，面板自己的淺色模式圖示和橫幅（管理 → 設定 → 應用程式）會顯示在側邊欄和手機選單中。"
       },
       "mobileMenu": {
-        "logoHeight": "手机菜单中的 Logo 高度",
-        "logoHeightDescription": "在手机和平板上滑出的菜单中 Logo 的高度。保持原有比例，且不会宽于菜单。“与桌面端相同”沿用上方的 Logo 高度；若其为“面板尺寸”，横幅 Logo 会占满菜单宽度，可能使链接的空间变少。",
+        "logoHeight": "手機選單中的標誌高度",
+        "logoHeightDescription": "在手機和平板上滑出的選單中標誌的高度。會保持原有比例，且不會寬於選單。「與桌面相同」會沿用上方的標誌高度；若其為「面板尺寸」，橫幅標誌會佔滿選單寬度，可能使連結的空間變少。",
         "logoAuto": "面板尺寸",
-        "logoDesktop": "与桌面端相同",
-        "header": "手机菜单页头",
-        "headerDescription": "固定：Logo、搜索和服务器区块保持不动，只有链接滚动。随链接滚动：整个菜单都留给链接，页头随滚动移出，账户保留在底部。",
+        "logoDesktop": "與桌面相同",
+        "header": "手機選單頁首",
+        "headerDescription": "「固定」讓標誌、搜尋和伺服器區塊保持不動，只有連結會捲動。「隨連結捲動」將整個選單留給連結：頁首會隨捲動移出，帳戶保留在底部。",
         "headers": {
           "fixed": "固定",
-          "scroll": "随链接滚动"
+          "scroll": "隨連結捲動"
         },
-        "width": "手机菜单宽度",
-        "widthDescription": "手机菜单覆盖屏幕的比例。默认为面板自身的宽度（整个屏幕）；宽和窄会在旁边保留页面可见，点击页面即可关闭菜单。",
+        "width": "手機選單寬度",
+        "widthDescription": "手機選單覆蓋螢幕的比例。「預設」為面板本身的寬度（整個螢幕）；「寬」和「窄」會讓旁邊的頁面保持可見，點擊頁面即可關閉選單。",
         "widths": {
           "default": "預設",
-          "wide": "宽",
+          "wide": "寬",
           "narrow": "窄"
         },
-        "density": "手机菜单间距",
-        "densityDescription": "紧凑可在屏幕上显示更多链接：链接行高为 36px 而非 44px，并减少 Logo、搜索、服务器区块和账户卡片周围的内边距。",
+        "density": "手機選單間距",
+        "densityDescription": "緊湊可在螢幕上顯示更多連結：連結列高為 36px 而非 44px，並減少標誌、搜尋、伺服器區塊和帳戶卡片周圍的留白。",
         "densities": {
           "default": "預設",
-          "compact": "紧凑"
+          "compact": "緊湊"
         }
       },
       "navOrder": {
-        "userArrange": "用户可排列",
-        "userArrangeDescription": "哪些菜单提供“排列菜单”，包括管理员。关闭后，所有人看到面板的默认顺序，用户保存的顺序将被忽略；重新开启后会恢复。",
+        "userArrange": "使用者可排列",
+        "userArrangeDescription": "哪些選單提供「排列選單」，管理員也包括在內。關閉後，所有人都會看到面板的順序，使用者儲存的順序會被忽略；重新開啟後即會恢復。",
         "menus": {
-          "server": "服务器菜单",
-          "dashboard": "仪表盘菜单",
-          "admin": "管理菜单"
+          "server": "伺服器選單",
+          "dashboard": "儀表板選單",
+          "admin": "管理選單"
         },
-        "label": "管理菜单顺序",
-        "description": "面向所有人的管理区域菜单：拖动链接和整个类别，以及类别内的链接。用户仍可在其上排列自己的菜单。服务器和仪表盘菜单遵循 Egg 配置和用户设置中的路由顺序。",
-        "empty": "管理菜单尚未加载。",
-        "reset": "恢复面板的顺序"
+        "label": "管理選單順序",
+        "description": "所有人看到的管理區域選單：拖曳連結和整個類別，以及類別內的連結。使用者仍可在其上排列自己的選單。伺服器和儀表板選單遵循 Egg 設定和使用者設定中的路由順序。",
+        "empty": "管理選單尚未載入。",
+        "reset": "恢復面板的順序"
       },
       "email": {
-        "enabled": "使用 Mint 邮件模板",
-        "enabledDescription": "默认关闭。开启后，Mint 会将其布局保存到面板的邮件模板中，并使颜色与主题保持一致。关闭后将恢复面板的默认模板。在管理 → 设置 → 邮件模板中手动编辑过的模板在任何情况下都不会被更改。",
-        "enabledOn": "Mint 邮件模板已开启。",
-        "enabledOff": "Mint 邮件模板已关闭。邮件将重新使用面板的默认模板。",
-        "enabledNoPermission": "开启或关闭 Mint 邮件模板需要更新邮件模板的权限。",
-        "statusFailed": "无法加载 Mint 邮件模板是否已开启。",
-        "offNotice": "发送的邮件使用面板的默认模板。下方的预览和设置展示的是开启后 Mint 模板的样子。",
-        "sync": "将主题配色同步到邮件",
-        "syncDescription": "Mint 邮件模板开启时，每次保存主题都会更新全局 mint_email_* 模板变量。关闭后可在管理 → 设置 → 邮件模板中手动管理。",
-        "theme": "邮件配色",
-        "themeDescription": "选择外发邮件跟随深色主题、浅色主题或自定义颜色。",
+        "enabled": "使用 Mint 郵件範本",
+        "enabledDescription": "預設關閉。開啟後，Mint 會將其版面儲存到面板的郵件範本中，並使顏色與主題保持一致。關閉後會恢復面板的預設範本。在管理 → 設定 → 郵件範本中手動編輯過的範本在任何情況下都不會變更。",
+        "enabledOn": "Mint 郵件範本已開啟。",
+        "enabledOff": "Mint 郵件範本已關閉。郵件會重新使用面板的預設範本。",
+        "enabledNoPermission": "開啟或關閉 Mint 郵件範本需要更新郵件範本的權限。",
+        "statusFailed": "無法載入 Mint 郵件範本是否已開啟。",
+        "offNotice": "寄出的郵件使用面板的預設範本。下方的預覽和設定顯示開啟後 Mint 範本的樣子。",
+        "sync": "將主題配色同步到郵件",
+        "syncDescription": "Mint 郵件範本開啟時，每次儲存主題都會更新全域 mint_email_* 範本變數。關閉後可在管理 → 設定 → 郵件範本中手動管理。",
+        "theme": "郵件配色",
+        "themeDescription": "選擇寄出的郵件跟隨深色主題、淺色主題或自訂顏色。",
         "themes": {
-          "dark": "深色主题",
-          "light": "浅色主题",
-          "custom": "自定义"
+          "dark": "深色主題",
+          "light": "淺色主題",
+          "custom": "自訂"
         },
-        "customColorsTitle": "邮件颜色",
+        "customColorsTitle": "郵件顏色",
         "colors": {
           "emailBackground": "外部背景",
           "emailSurface": "卡片表面",
-          "emailText": "标题与正文",
-          "emailAccent": "按钮与强调色",
-          "emailAccentText": "按钮文字"
+          "emailText": "標題與內文",
+          "emailAccent": "按鈕與強調色",
+          "emailAccentText": "按鈕文字"
         },
-        "brandingTitle": "品牌与页脚",
-        "logo": "邮件 Logo URL",
-        "logoDescription": "显示在面板名称上方的可选 PNG、JPEG 或 WebP Logo。以 / 开头的相对路径会自动拼接面板 URL。",
-        "logoLight": "浅色配色邮件 Logo URL",
-        "logoLightDescription": "邮件使用浅色配色时改用此 Logo。留空则所有配色使用同一个 Logo。",
-        "footer": "页脚备注",
-        "footerDescription": "显示在邮件卡片下方的可选简短说明（最多 {max} 个字符）。",
-        "adminHint": "可在管理 → 设置 → 邮件模板中修改文案、翻译或单个模板 HTML。除非你选择“使用 Mint 布局”，Mint 不会覆盖手动编辑过的模板。",
-        "overridesTitle": "部分模板未使用 Mint 布局",
-        "overridesDescription": "这些模板在管理 → 设置 → 邮件模板中保存了自己的 HTML，或已重置为面板默认模板，因此发送的邮件不会使用 Mint 布局：{templates}。",
-        "overridesReset": "使用 Mint 布局",
-        "overridesResetTitle": "使用 Mint 邮件布局",
-        "overridesResetConfirm": "将 {templates} 的 HTML 替换为 Mint 布局？主题、启用开关和文案变量将保留。",
-        "overridesResetDone": "这些邮件模板现已使用 Mint 布局。",
-        "previewFrame": "邮件预览",
-        "previewTemplate": "邮件模板",
+        "brandingTitle": "品牌與頁尾",
+        "logo": "郵件標誌 URL",
+        "logoDescription": "顯示在面板名稱上方的 PNG、JPEG 或 WebP 標誌，可不填。以 / 開頭的路徑會以面板 URL 為基準解析。",
+        "logoLight": "淺色配色郵件標誌 URL",
+        "logoLightDescription": "郵件使用淺色配色時改用此標誌。留空則所有配色使用同一個標誌。",
+        "footer": "頁尾備註",
+        "footerDescription": "顯示在郵件卡片下方的簡短文字，可不填（最多 {max} 個字元）。",
+        "adminHint": "可在管理 → 設定 → 郵件範本中修改文字、翻譯或個別範本的 HTML。除非你選擇「使用 Mint 版面」，否則 Mint 不會覆寫手動編輯過的範本。",
+        "overridesTitle": "部分範本未使用 Mint 版面",
+        "overridesDescription": "這些範本在管理 → 設定 → 郵件範本中儲存了自己的 HTML，或已重設為面板的預設範本，因此寄出的郵件不會使用 Mint 版面：{templates}。",
+        "overridesReset": "使用 Mint 版面",
+        "overridesResetTitle": "使用 Mint 郵件版面",
+        "overridesResetConfirm": "要將 {templates} 的 HTML 替換為 Mint 版面嗎？主旨、啟用開關和文字變數會保留。",
+        "overridesResetDone": "這些郵件範本現在已使用 Mint 版面。",
+        "previewFrame": "郵件預覽",
+        "previewTemplate": "郵件範本",
         "templates": {
-          "account_created": "账户已创建",
-          "password_reset": "重置密码",
-          "email_verification": "验证邮箱",
-          "two_factor_code": "登录验证码 (2FA)",
-          "session_created": "新会话登录",
-          "connection_test": "连接测试",
-          "added_to_server": "已添加到服务器",
-          "removed_from_server": "已从服务器移除",
-          "server_installed": "服务器安装完成",
-          "server_restored": "服务器已恢复"
+          "account_created": "帳戶已建立",
+          "password_reset": "重設密碼",
+          "email_verification": "驗證電子郵件",
+          "two_factor_code": "登入驗證碼 (2FA)",
+          "session_created": "新工作階段",
+          "connection_test": "連線測試",
+          "added_to_server": "已加入伺服器",
+          "removed_from_server": "已從伺服器移除",
+          "server_installed": "伺服器安裝完成",
+          "server_restored": "伺服器已還原"
         }
       }
     },
@@ -1097,11 +1127,11 @@
       "stopOffering": "停止提供給使用者",
       "offered": "已提供給使用者",
       "apply": "套用 {name}",
-      "applyAction": "应用",
-      "active": "当前使用",
+      "applyAction": "套用",
+      "active": "目前使用",
       "kindColours": "配色",
-      "kindFull": "完整样式",
-      "offeredCount": "{count} 个对用户开放",
+      "kindFull": "完整樣式",
+      "offeredCount": "{count} 個提供給使用者",
       "saveBehaviorHint": "點擊預設集會更新草稿。在其選單中提供給使用者會立即儲存。",
       "includeLayout": "包含導覽版面",
       "includeLayoutDescription": "關閉時保留草稿的側邊欄版面、Dock、手機導覽、搜尋、選單連結樣式與選單分區。",
@@ -1206,16 +1236,125 @@
       "apply": "套用到草稿",
       "cancel": "取消"
     },
+    "setup": {
+      "menu": "設定指南",
+      "step": "第 {step} 步，共 {total} 步",
+      "skip": "略過設定",
+      "back": "上一步",
+      "next": "下一步",
+      "finish": "完成",
+      "look": {
+        "title": "選擇外觀",
+        "description": "從一組顏色開始。完整樣式的預設集還會設定字型、圓角和動畫。之後可以再微調。"
+      },
+      "layout": {
+        "title": "選擇版面",
+        "description": "選單的位置、手機上的導覽方式，以及伺服器頁面開啟時顯示的內容。外觀保持不變。"
+      },
+      "logo": {
+        "title": "加入你的標誌",
+        "description": "標誌在選單中的顯示大小，也可以為登入頁面另設專用的標誌。",
+        "panelSettings": "設定面板的圖示和橫幅",
+        "showLogin": "在預覽中顯示登入頁面",
+        "showPanel": "在預覽中顯示面板"
+      },
+      "save": {
+        "title": "儲存你的主題",
+        "description": "在你按下「儲存」之前，不會儲存任何內容。",
+        "changes": "儲存後，以下區段會套用給所有人：",
+        "nothing": "你保留了所有原有設定，因此沒有需要儲存的內容。",
+        "unsaved": "略過後，它們會以未儲存的變更保留在編輯器中。"
+      }
+    },
+    "whatsNew": {
+      "menu": "新功能",
+      "title": "Mint {version} 新功能",
+      "cardText": "主題編輯器中的新選項。",
+      "open": "查看",
+      "dismiss": "關閉新功能提示",
+      "description": "選擇一項即可在主題編輯器中開啟。在你做出變更之前，主題的外觀保持不變。",
+      "group": "於 {version} 新增",
+      "items": {
+        "setupGuide": {
+          "title": "設定指南",
+          "text": "只需幾步即可選擇外觀、版面和標誌，並可即時預覽。"
+        },
+        "sidebarWidth": {
+          "title": "側邊欄寬度",
+          "text": "調窄或調寬桌面側邊欄。"
+        },
+        "mobileTopBar": {
+          "title": "手機頂部列",
+          "text": "在頂部以一列顯示選單按鈕、頁面和搜尋。"
+        },
+        "statusBoard": {
+          "title": "依狀態顯示的看板",
+          "text": "以多欄顯示伺服器清單，每種狀態一欄。"
+        },
+        "detailedCards": {
+          "title": "詳細伺服器卡片",
+          "text": "顯示即時 CPU、記憶體和磁碟用量的卡片。"
+        },
+        "defaultGrouping": {
+          "title": "預設分組",
+          "text": "依位置、節點、遊戲或狀態將伺服器清單分組，直到使用者選擇自己的分組方式。"
+        },
+        "layoutPresets": {
+          "title": "版面預設集",
+          "text": "一鍵設定選單、手機導覽、密度和伺服器頁面。"
+        },
+        "userLayout": {
+          "title": "使用者自選版面",
+          "text": "讓使用者在帳戶頁面選擇導覽版面或密度。"
+        },
+        "sidebarFolding": {
+          "title": "側邊欄收合",
+          "text": "用按鈕將側邊欄收合為圖示，或在懸停時展開。"
+        },
+        "topBarStyle": {
+          "title": "頂部列樣式",
+          "text": "水平版面可用單列、浮動或分頁樣式。"
+        },
+        "logoSizes": {
+          "title": "標誌高度",
+          "text": "調整側邊欄、頂部列和手機選單中的標誌大小。"
+        },
+        "phoneMenu": {
+          "title": "手機選單",
+          "text": "設定寬度和間距，並可讓頁首隨連結捲動。"
+        },
+        "lightLogos": {
+          "title": "淺色模式標誌",
+          "text": "登入頁面和郵件為淺色時使用的獨立標誌。"
+        },
+        "density": {
+          "title": "密度",
+          "text": "緊湊可在桌面螢幕上顯示更多列和卡片。"
+        },
+        "hideRepeats": {
+          "title": "隱藏重複資訊",
+          "text": "省略首頁頁首卡片已顯示的資訊。"
+        },
+        "scheduledThemes": {
+          "title": "排程主題",
+          "text": "在某個日期範圍內切換到另一種外觀，一次或每年。"
+        },
+        "browserBar": {
+          "title": "面板設定中的瀏覽器列顏色",
+          "text": "同時儲存到面板設定，讓連結預覽和已安裝應用的顏色一致。"
+        }
+      }
+    },
     "localTheme": {
-      "apply": "在此浏览器中应用",
-      "applyDescription": "仅在此浏览器中将草稿显示为面板主题，包括登录页面。不会保存任何内容，其他人也看不到。",
-      "applied": "已在此浏览器中应用。只有你能看到。",
-      "editorActive": "此浏览器显示的是你在这里应用的主题，而不是已保存的主题。",
-      "notice": "此浏览器显示的是只有你能看到的主题。",
+      "apply": "在此瀏覽器中套用",
+      "applyDescription": "僅在此瀏覽器中將草稿顯示為面板主題，包括登入頁面。不會儲存任何內容，其他人也看不到。",
+      "applied": "已在此瀏覽器中套用。只有你看得到。",
+      "editorActive": "此瀏覽器顯示的是你在這裡套用的主題，而不是已儲存的主題。",
+      "notice": "此瀏覽器顯示的是只有你看得到的主題。",
       "noticeShort": "本機主題",
       "stop": "停止",
-      "stopDescription": "停止在此浏览器中显示此主题",
-      "stopped": "此浏览器已重新显示已保存的主题。"
+      "stopDescription": "停止在此瀏覽器中顯示此主題",
+      "stopped": "此瀏覽器已重新顯示已儲存的主題。"
     }
   }
 }

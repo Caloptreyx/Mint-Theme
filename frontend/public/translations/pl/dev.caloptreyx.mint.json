@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Widok listy",
-        "grid": "Widok siatki"
+        "grid": "Widok siatki",
+        "board": "Widok tablicy"
+      },
+      "board": {
+        "changing": "W trakcie zmiany",
+        "unknown": "Nieznany status",
+        "pageOnly": "Tablica obejmuje tylko serwery na tej stronie."
+      },
+      "note": {
+        "transferring": "Trwa przenoszenie",
+        "maintenance": "Trwa konserwacja węzła",
+        "unreachable": "Węzeł nieosiągalny",
+        "waiting": "Oczekiwanie na węzeł"
+      },
+      "usage": {
+        "high": "Wysokie użycie",
+        "limit": "Blisko limitu"
       },
       "groups": {
         "empty": "Brak grup",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Bez grupowania",
         "location": "Grupuj według lokalizacji",
+        "node": "Grupuj według węzła",
         "game": "Grupuj według gry",
         "status": "Grupuj według statusu"
       },
@@ -157,7 +174,8 @@
       "empty": "Nic nie znaleziono",
       "everything": "Szukaj wszędzie „{query}”",
       "quickActions": "Otwórz szybkie akcje",
-      "switchServer": "Przełącz serwer"
+      "switchServer": "Przełącz serwer",
+      "open": "Szukaj"
     },
     "topBar": {
       "navigation": "Menu główne",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Układ listy serwerów",
-        "cardStyleDescription": "Tabela otwiera sortowalną listę kolumn; style kart otwierają widok siatki i stylizują też zgrupowane serwery. Każdy styl zachowuje pole wyboru, status i menu zasilania, a użytkownicy nadal mogą przełączać widok.",
+        "cardStyleDescription": "Tabela otwiera sortowalną listę kolumn, a Tablica układa serwery w kolumnach według statusu; style kart otwierają Widok siatki i stylizują też zgrupowane serwery. Każdy styl zachowuje pole wyboru, status i menu zasilania, a użytkownicy nadal mogą przełączać widok (na tablicę tylko wtedy, gdy jest wybrana tutaj).",
         "styles": {
           "table": "Tabela",
+          "board": "Tablica",
           "default": "Domyślny",
           "banner": "Baner",
           "flat": "Płaski",
           "linear": "Liniowy",
           "minimal": "Minimalny",
-          "compact": "Kompaktowy"
+          "compact": "Kompaktowy",
+          "detailed": "Szczegółowy"
         },
+        "listGroup": "Domyślne grupowanie",
+        "listGroupDescription": "Dzieli listę serwerów na sekcje według lokalizacji, węzła, gry lub statusu; w układzie Tablica każda sekcja jest osobną tablicą. Użytkownicy mogą wybrać dla siebie inne grupowanie lub je wyłączyć.",
         "tablesTitle": "Tabele",
         "tableStyle": "Styl tabel",
         "tableStyleDescription": "Listy w całym panelu, takie jak pliki, kopie zapasowe, bazy danych i strony administracyjne, oraz widok listy serwerów.",
@@ -966,7 +988,15 @@
           "floating": "Pływający",
           "tabs": "Karty"
         },
+        "width": "Szerokość paska bocznego",
+        "widthDescription": "Jak szeroki jest pełny pasek boczny na komputerze, także gdy zwijany pasek jest otwarty. Długie nazwy, które się nie mieszczą, kończą się wielokropkiem.",
+        "widthUnavailable": "Układy Wąski i Poziomy nie mają pełnego paska bocznego.",
+        "widthAuto": "Rozmiar panelu",
         "mockConsole": "Konsola"
+      },
+      "mobileTopBar": {
+        "label": "Górny pasek w telefonach",
+        "description": "Pasek u góry ekranu przy szerokości mniejszej niż na komputerze, zamiast pływającego przycisku menu i tytułu strony z panelu: przycisk Menu, bieżąca strona i serwer oraz wyszukiwanie. Gdy włączony jest dolny pasek, który ma własne Menu, miejsce przycisku zajmuje logo."
       },
       "mobileNav": {
         "label": "Nawigacja na telefonie",
@@ -1205,6 +1235,115 @@
       "preview": "Kolory",
       "apply": "Zastosuj do szkicu",
       "cancel": "Anuluj"
+    },
+    "setup": {
+      "menu": "Przewodnik konfiguracji",
+      "step": "Krok {step} z {total}",
+      "skip": "Pomiń konfigurację",
+      "back": "Wstecz",
+      "next": "Dalej",
+      "finish": "Zakończ",
+      "look": {
+        "title": "Wybierz wygląd",
+        "description": "Zacznij od zestawu kolorów. Pełne presety stylu ustawiają też czcionki, zaokrąglenia i animacje. Później możesz wszystko dopracować."
+      },
+      "layout": {
+        "title": "Wybierz układ",
+        "description": "Gdzie znajduje się menu, jak nawiguje się w telefonach i na czym otwierają się strony serwera. Wygląd pozostaje bez zmian."
+      },
+      "logo": {
+        "title": "Dodaj swoje logo",
+        "description": "Jak duże jest logo w menu oraz opcjonalne osobne logo na stronę logowania.",
+        "panelSettings": "Ustaw ikonę i baner panelu",
+        "showLogin": "Pokaż stronę logowania w podglądzie",
+        "showPanel": "Pokaż panel w podglądzie"
+      },
+      "save": {
+        "title": "Zapisz motyw",
+        "description": "Nic nie zostanie zapisane, dopóki nie klikniesz Zapisz.",
+        "changes": "Zapisanie zastosuje te sekcje u wszystkich:",
+        "nothing": "Wszystko pozostało bez zmian, więc nie ma czego zapisywać.",
+        "unsaved": "Po pominięciu pozostaną w edytorze jako niezapisane zmiany."
+      }
+    },
+    "whatsNew": {
+      "menu": "Co nowego",
+      "title": "Mint {version}: co nowego",
+      "cardText": "Nowe opcje w edytorze motywu.",
+      "open": "Pokaż",
+      "dismiss": "Ukryj nowości",
+      "description": "Wybierz pozycję, aby otworzyć ją w edytorze motywu. Motyw wygląda tak samo, dopóki czegoś nie zmienisz.",
+      "group": "Dodano w {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Przewodnik konfiguracji",
+          "text": "Wybierz wygląd, układ i logo w kilku krokach, z podglądem na żywo."
+        },
+        "sidebarWidth": {
+          "title": "Szerokość paska bocznego",
+          "text": "Zwęź lub poszerz pasek boczny na komputerze."
+        },
+        "mobileTopBar": {
+          "title": "Górny pasek w telefonach",
+          "text": "Jeden pasek u góry z przyciskiem menu, bieżącą stroną i wyszukiwaniem."
+        },
+        "statusBoard": {
+          "title": "Tablica według statusu",
+          "text": "Pokaż listę serwerów w kolumnach, po jednej na każdy status."
+        },
+        "detailedCards": {
+          "title": "Szczegółowe karty serwerów",
+          "text": "Karty z bieżącym użyciem CPU, pamięci i dysku."
+        },
+        "defaultGrouping": {
+          "title": "Domyślne grupowanie",
+          "text": "Grupuj listę serwerów według lokalizacji, węzła, gry lub statusu, dopóki użytkownik nie wybierze własnego grupowania."
+        },
+        "layoutPresets": {
+          "title": "Presety układu",
+          "text": "Ustaw menu, nawigację w telefonie, gęstość i strony serwera jednym kliknięciem."
+        },
+        "userLayout": {
+          "title": "Użytkownicy wybierają swój układ",
+          "text": "Pozwól użytkownikom wybrać układ nawigacji lub gęstość na stronie konta."
+        },
+        "sidebarFolding": {
+          "title": "Zwijanie paska bocznego",
+          "text": "Zwijaj pasek boczny do ikon przyciskiem lub otwieraj go po najechaniu."
+        },
+        "topBarStyle": {
+          "title": "Style górnego paska",
+          "text": "Jeden wiersz, pływający lub karty dla układu poziomego."
+        },
+        "logoSizes": {
+          "title": "Wysokość logo",
+          "text": "Ustaw rozmiar logo na pasku bocznym, na górnym pasku i w menu telefonu."
+        },
+        "phoneMenu": {
+          "title": "Menu telefonu",
+          "text": "Ustaw jego szerokość i odstępy oraz pozwól, by nagłówek przewijał się z linkami."
+        },
+        "lightLogos": {
+          "title": "Logo w trybie jasnym",
+          "text": "Osobne logo dla strony logowania i e-maili, gdy są jasne."
+        },
+        "density": {
+          "title": "Gęstość",
+          "text": "Kompaktowa mieści więcej wierszy i kart na ekranach komputerów."
+        },
+        "hideRepeats": {
+          "title": "Ukryj powtarzające się szczegóły",
+          "text": "Pomiń szczegóły, które karta nagłówka na Stronie głównej już pokazuje."
+        },
+        "scheduledThemes": {
+          "title": "Zaplanowane motywy",
+          "text": "Przełącz na inny wygląd w wybranym okresie, jednorazowo lub co roku."
+        },
+        "browserBar": {
+          "title": "Kolor paska przeglądarki w ustawieniach panelu",
+          "text": "Zapisz go także tam, aby pasowały podglądy linków i zainstalowana aplikacja."
+        }
+      }
     },
     "localTheme": {
       "apply": "Zastosuj w tej przeglądarce",

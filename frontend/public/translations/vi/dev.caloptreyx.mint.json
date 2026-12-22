@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Dạng danh sách",
-        "grid": "Dạng lưới"
+        "grid": "Dạng lưới",
+        "board": "Dạng bảng trạng thái"
+      },
+      "board": {
+        "changing": "Đang xử lý",
+        "unknown": "Không rõ",
+        "pageOnly": "Bảng trạng thái chỉ gồm các máy chủ trên trang này."
+      },
+      "note": {
+        "transferring": "Đang chuyển",
+        "maintenance": "Node đang bảo trì",
+        "unreachable": "Không thể kết nối tới node",
+        "waiting": "Đang chờ node"
+      },
+      "usage": {
+        "high": "Mức sử dụng cao",
+        "limit": "Gần tới giới hạn"
       },
       "groups": {
         "empty": "Chưa có nhóm nào",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Không nhóm",
         "location": "Nhóm theo vị trí",
+        "node": "Nhóm theo node",
         "game": "Nhóm theo trò chơi",
         "status": "Nhóm theo trạng thái"
       },
@@ -157,7 +174,8 @@
       "empty": "Không tìm thấy gì",
       "everything": "Tìm mọi thứ cho “{query}”",
       "quickActions": "Mở các thao tác nhanh",
-      "switchServer": "Chuyển máy chủ"
+      "switchServer": "Chuyển máy chủ",
+      "open": "Tìm kiếm"
     },
     "topBar": {
       "navigation": "Menu chính",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Bố cục danh sách máy chủ",
-        "cardStyleDescription": "Bảng mở danh sách cột có thể sắp xếp; các kiểu thẻ mở dạng lưới và cũng áp dụng cho máy chủ theo nhóm. Mọi kiểu đều giữ ô chọn, trạng thái và menu nguồn, và người dùng vẫn có thể chuyển đổi chế độ xem.",
+        "cardStyleDescription": "Bảng mở danh sách cột có thể sắp xếp, còn Bảng trạng thái xếp máy chủ vào các cột theo trạng thái; các kiểu thẻ mở Dạng lưới và cũng áp dụng cho máy chủ theo nhóm. Mọi kiểu đều giữ ô chọn, trạng thái và menu nguồn, và người dùng vẫn có thể chuyển đổi chế độ xem (chỉ chuyển sang bảng trạng thái được khi nó được chọn ở đây).",
         "styles": {
           "table": "Bảng",
+          "board": "Bảng trạng thái",
           "default": "Mặc định",
           "banner": "Biểu ngữ",
           "flat": "Phẳng",
           "linear": "Tuyến tính",
           "minimal": "Tối giản",
-          "compact": "Gọn"
+          "compact": "Gọn",
+          "detailed": "Chi tiết"
         },
+        "listGroup": "Cách nhóm mặc định",
+        "listGroupDescription": "Chia danh sách máy chủ thành các mục theo vị trí, node, trò chơi hoặc trạng thái; trong bố cục Bảng trạng thái, mỗi mục là một bảng riêng. Người dùng có thể tự chọn cách nhóm khác hoặc không nhóm.",
         "tablesTitle": "Bảng",
         "tableStyle": "Kiểu bảng",
         "tableStyleDescription": "Các danh sách trong bảng điều khiển, như tệp, sao lưu, cơ sở dữ liệu và các trang quản trị, cùng dạng danh sách của danh sách máy chủ.",
@@ -966,7 +988,15 @@
           "floating": "Nổi",
           "tabs": "Tab"
         },
+        "width": "Chiều rộng thanh bên",
+        "widthDescription": "Độ rộng của thanh bên đầy đủ trên máy tính, kể cả khi thanh bên thu gọn được đang mở. Tên dài sẽ kết thúc bằng dấu ba chấm khi không đủ chỗ.",
+        "widthUnavailable": "Bố cục Thu gọn và Ngang không có thanh bên đầy đủ.",
+        "widthAuto": "Kích thước của bảng điều khiển",
         "mockConsole": "Console"
+      },
+      "mobileTopBar": {
+        "label": "Thanh trên cùng trên điện thoại",
+        "description": "Một thanh ở đầu màn hình khi hẹp hơn độ rộng máy tính, thay cho nút menu nổi và tiêu đề trang của bảng điều khiển: nút Menu, trang và máy chủ bạn đang xem, và tìm kiếm. Khi dùng thanh dưới cùng, vốn có nút Menu riêng, logo sẽ thay vào chỗ của nút."
       },
       "mobileNav": {
         "label": "Điều hướng trên điện thoại",
@@ -1205,6 +1235,115 @@
       "preview": "Màu sắc",
       "apply": "Áp dụng vào bản nháp",
       "cancel": "Hủy"
+    },
+    "setup": {
+      "menu": "Hướng dẫn thiết lập",
+      "step": "Bước {step} trên {total}",
+      "skip": "Bỏ qua thiết lập",
+      "back": "Quay lại",
+      "next": "Tiếp",
+      "finish": "Hoàn tất",
+      "look": {
+        "title": "Chọn giao diện",
+        "description": "Bắt đầu với một bộ màu. Các mẫu có sẵn đầy đủ còn thiết lập phông chữ, bo góc và hoạt ảnh. Bạn có thể tinh chỉnh sau."
+      },
+      "layout": {
+        "title": "Chọn bố cục",
+        "description": "Vị trí của menu, cách điều hướng trên điện thoại và nội dung mở đầu tiên ở trang máy chủ. Giao diện giữ nguyên."
+      },
+      "logo": {
+        "title": "Thêm logo của bạn",
+        "description": "Kích thước logo trong menu, và một logo riêng tùy chọn cho trang đăng nhập.",
+        "panelSettings": "Đặt biểu tượng và banner của bảng điều khiển",
+        "showLogin": "Hiện trang đăng nhập trong bản xem trước",
+        "showPanel": "Hiện bảng điều khiển trong bản xem trước"
+      },
+      "save": {
+        "title": "Lưu giao diện của bạn",
+        "description": "Chưa có gì được lưu cho đến khi bạn nhấn Lưu.",
+        "changes": "Khi lưu, các mục này sẽ áp dụng cho mọi người:",
+        "nothing": "Bạn đã giữ nguyên mọi thứ nên không có gì để lưu.",
+        "unsaved": "Nếu bỏ qua, chúng vẫn là thay đổi chưa lưu trong trình chỉnh sửa."
+      }
+    },
+    "whatsNew": {
+      "menu": "Có gì mới",
+      "title": "Có gì mới trong Mint {version}",
+      "cardText": "Tùy chọn mới trong trình chỉnh sửa giao diện.",
+      "open": "Xem",
+      "dismiss": "Ẩn mục có gì mới",
+      "description": "Chọn một mục để mở trong trình chỉnh sửa giao diện. Giao diện của bạn giữ nguyên cho đến khi bạn thay đổi gì đó.",
+      "group": "Thêm trong {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Hướng dẫn thiết lập",
+          "text": "Chọn giao diện, bố cục và logo trong vài bước, có xem trước trực tiếp."
+        },
+        "sidebarWidth": {
+          "title": "Chiều rộng thanh bên",
+          "text": "Thu hẹp hoặc mở rộng thanh bên trên máy tính."
+        },
+        "mobileTopBar": {
+          "title": "Thanh trên cùng trên điện thoại",
+          "text": "Một thanh ở đầu màn hình với nút menu, trang và tìm kiếm."
+        },
+        "statusBoard": {
+          "title": "Bảng trạng thái",
+          "text": "Hiển thị danh sách máy chủ thành các cột, mỗi trạng thái một cột."
+        },
+        "detailedCards": {
+          "title": "Thẻ máy chủ chi tiết",
+          "text": "Thẻ hiển thị trực tiếp mức sử dụng CPU, bộ nhớ và đĩa."
+        },
+        "defaultGrouping": {
+          "title": "Cách nhóm mặc định",
+          "text": "Nhóm danh sách máy chủ theo vị trí, node, trò chơi hoặc trạng thái cho đến khi người dùng tự chọn cách riêng."
+        },
+        "layoutPresets": {
+          "title": "Mẫu bố cục",
+          "text": "Thiết lập menu, điều hướng trên điện thoại, mật độ và trang máy chủ chỉ với một cú nhấp."
+        },
+        "userLayout": {
+          "title": "Người dùng tự chọn bố cục",
+          "text": "Cho người dùng chọn bố cục điều hướng hoặc mật độ trên trang tài khoản của họ."
+        },
+        "sidebarFolding": {
+          "title": "Thu gọn thanh bên",
+          "text": "Thu thanh bên về biểu tượng bằng một nút, hoặc mở nó khi rê chuột."
+        },
+        "topBarStyle": {
+          "title": "Kiểu thanh trên cùng",
+          "text": "Một hàng, nổi hoặc tab cho bố cục ngang."
+        },
+        "logoSizes": {
+          "title": "Chiều cao logo",
+          "text": "Chỉnh kích thước logo ở thanh bên, thanh trên cùng và menu điện thoại."
+        },
+        "phoneMenu": {
+          "title": "Menu điện thoại",
+          "text": "Đặt chiều rộng và khoảng cách, và cho phần đầu cuộn cùng các liên kết."
+        },
+        "lightLogos": {
+          "title": "Logo ở chế độ sáng",
+          "text": "Logo riêng cho trang đăng nhập và email khi chúng ở chế độ sáng."
+        },
+        "density": {
+          "title": "Mật độ",
+          "text": "Gọn hiển thị được nhiều hàng và thẻ hơn trên màn hình máy tính."
+        },
+        "hideRepeats": {
+          "title": "Ẩn thông tin trùng lặp",
+          "text": "Bỏ những thông tin mà thẻ đầu trang ở Trang chủ đã hiển thị."
+        },
+        "scheduledThemes": {
+          "title": "Chủ đề theo lịch",
+          "text": "Chuyển sang giao diện khác trong một khoảng ngày, một lần hoặc hằng năm."
+        },
+        "browserBar": {
+          "title": "Màu thanh trình duyệt trong cài đặt bảng điều khiển",
+          "text": "Lưu màu vào đó nữa để xem trước liên kết và ứng dụng đã cài khớp màu."
+        }
+      }
     },
     "localTheme": {
       "apply": "Áp dụng trong trình duyệt này",

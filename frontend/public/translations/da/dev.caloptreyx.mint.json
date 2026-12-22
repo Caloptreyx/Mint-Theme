@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Listevisning",
-        "grid": "Gittervisning"
+        "grid": "Gittervisning",
+        "board": "Tavlevisning"
+      },
+      "board": {
+        "changing": "Skifter",
+        "unknown": "Ukendt",
+        "pageOnly": "Tavlen dækker kun serverne på denne side."
+      },
+      "note": {
+        "transferring": "Overføres",
+        "maintenance": "Node under vedligeholdelse",
+        "unreachable": "Noden kan ikke nås",
+        "waiting": "Venter på noden"
+      },
+      "usage": {
+        "high": "Højt forbrug",
+        "limit": "Tæt på grænsen"
       },
       "groups": {
         "empty": "Ingen grupper endnu",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Ingen gruppering",
         "location": "Gruppér efter lokation",
+        "node": "Gruppér efter node",
         "game": "Gruppér efter spil",
         "status": "Gruppér efter status"
       },
@@ -157,7 +174,8 @@
       "empty": "Intet fundet",
       "everything": "Søg overalt efter »{query}«",
       "quickActions": "Åbn hurtige handlinger",
-      "switchServer": "Skift server"
+      "switchServer": "Skift server",
+      "open": "Søg"
     },
     "topBar": {
       "navigation": "Hovedmenu",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Serverlistens layout",
-        "cardStyleDescription": "Tabel åbner den sorterbare kolonneliste; kortstilarterne åbner gittervisning og styler også grupperede servere. Alle stilarter beholder afkrydsningsfeltet, status og strømmenuen, og brugere kan stadig skifte visning.",
+        "cardStyleDescription": "Tabel åbner den sorterbare kolonneliste, og Tavle stiller serverne op i kolonner efter status; kortstilarterne åbner gittervisning og styler også grupperede servere. Alle stilarter beholder afkrydsningsfeltet, status og strømmenuen, og brugere kan stadig skifte visning (kun til tavlen, når den er valgt her).",
         "styles": {
           "table": "Tabel",
+          "board": "Tavle",
           "default": "Standard",
           "banner": "Banner",
           "flat": "Flad",
           "linear": "Lineær",
           "minimal": "Minimal",
-          "compact": "Kompakt"
+          "compact": "Kompakt",
+          "detailed": "Detaljeret"
         },
+        "listGroup": "Standardgruppering",
+        "listGroupDescription": "Deler serverlisten op i sektioner efter lokation, node, spil eller status; i layoutet Tavle er hver sektion sin egen tavle. Brugere kan vælge en anden gruppering til sig selv eller slet ingen.",
         "tablesTitle": "Tabeller",
         "tableStyle": "Tabelstil",
         "tableStyleDescription": "Lister i hele panelet, som filer, backups, databaser og adminsiderne, samt listevisningen af serverlisten.",
@@ -966,7 +988,15 @@
           "floating": "Svævende",
           "tabs": "Faner"
         },
+        "width": "Sidebjælkens bredde",
+        "widthDescription": "Hvor bred den fulde sidebjælke er på computer, også mens en sammenfoldelig er åben. Lange navne ender med tre prikker, når der ikke er plads.",
+        "widthUnavailable": "Layoutene Slim og Vandret har ingen fuld sidebjælke.",
+        "widthAuto": "Panelets størrelse",
         "mockConsole": "Konsol"
+      },
+      "mobileTopBar": {
+        "label": "Topbjælke på telefoner",
+        "description": "En bjælke øverst under computerbredde i stedet for panelets svævende menuknap og sidetitel: Menu-knappen, den side og server, du er på, og søgningen. Med en bundbjælke, som har sin egen Menu-knap, står logoet på knappens plads."
       },
       "mobileNav": {
         "label": "Mobilnavigation",
@@ -1205,6 +1235,115 @@
       "preview": "Farver",
       "apply": "Anvend på kladde",
       "cancel": "Annuller"
+    },
+    "setup": {
+      "menu": "Opsætningsguide",
+      "step": "Trin {step} af {total}",
+      "skip": "Spring over",
+      "back": "Tilbage",
+      "next": "Næste",
+      "finish": "Afslut",
+      "look": {
+        "title": "Vælg et udseende",
+        "description": "Start med et sæt farver. Forudindstillinger med fuld stil indstiller også skrifttyper, hjørner og animationer. Du kan finjustere det senere."
+      },
+      "layout": {
+        "title": "Vælg et layout",
+        "description": "Hvor menuen sidder, hvordan telefoner navigerer, og hvad serversider åbner på. Udseendet bliver."
+      },
+      "logo": {
+        "title": "Tilføj dit logo",
+        "description": "Hvor stort det vises i menuen, og eventuelt et særskilt logo til loginsiden.",
+        "panelSettings": "Indstil panelets ikon og banner",
+        "showLogin": "Vis loginsiden i forhåndsvisningen",
+        "showPanel": "Vis panelet i forhåndsvisningen"
+      },
+      "save": {
+        "title": "Gem dit tema",
+        "description": "Intet gemmes, før du trykker på Gem.",
+        "changes": "Når du gemmer, gælder disse sektioner for alle:",
+        "nothing": "Du har beholdt alt, som det er, så der er intet at gemme.",
+        "unsaved": "Springer du over, bliver de i editoren som ikke-gemte ændringer."
+      }
+    },
+    "whatsNew": {
+      "menu": "Nyheder",
+      "title": "Mint {version}: nyheder",
+      "cardText": "Nye muligheder i temaeditoren.",
+      "open": "Vis",
+      "dismiss": "Skjul nyheder",
+      "description": "Vælg en for at åbne den i temaeditoren. Dit tema ser ud som før, indtil du ændrer noget.",
+      "group": "Tilføjet i {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Opsætningsguide",
+          "text": "Vælg udseende, layout og logo i få trin med live-forhåndsvisning."
+        },
+        "sidebarWidth": {
+          "title": "Sidebjælkens bredde",
+          "text": "Gør sidebjælken på computer smallere eller bredere."
+        },
+        "mobileTopBar": {
+          "title": "Topbjælke på telefoner",
+          "text": "Én bjælke øverst med menuknappen, siden og søgningen."
+        },
+        "statusBoard": {
+          "title": "Tavle efter status",
+          "text": "Vis serverlisten som kolonner, én for hver status."
+        },
+        "detailedCards": {
+          "title": "Detaljerede serverkort",
+          "text": "Kort med det aktuelle forbrug af CPU, hukommelse og disk."
+        },
+        "defaultGrouping": {
+          "title": "Standardgruppering",
+          "text": "Gruppér serverlisten efter lokation, node, spil eller status, indtil en bruger selv vælger."
+        },
+        "layoutPresets": {
+          "title": "Layout-forudindstillinger",
+          "text": "Indstil menu, telefonnavigation, tæthed og serversider med ét klik."
+        },
+        "userLayout": {
+          "title": "Brugere vælger deres layout",
+          "text": "Lad brugere vælge navigationslayout eller tæthed på deres kontoside."
+        },
+        "sidebarFolding": {
+          "title": "Sammenfoldning af sidebjælken",
+          "text": "Fold sidebjælken sammen til ikoner med en knap, eller åbn den ved hover."
+        },
+        "topBarStyle": {
+          "title": "Topbjælkens stilarter",
+          "text": "Én række, Svævende eller Faner til det vandrette layout."
+        },
+        "logoSizes": {
+          "title": "Logohøjde",
+          "text": "Tilpas logoets størrelse i sidebjælken, topbjælken og telefonmenuen."
+        },
+        "phoneMenu": {
+          "title": "Telefonmenu",
+          "text": "Indstil bredde og afstande, og lad toppen rulle med linkene."
+        },
+        "lightLogos": {
+          "title": "Logoer i lys tilstand",
+          "text": "Et særskilt logo til loginsiden og e-mails, når de er lyse."
+        },
+        "density": {
+          "title": "Tæthed",
+          "text": "Kompakt får plads til flere rækker og kort på computerskærme."
+        },
+        "hideRepeats": {
+          "title": "Skjul gentagne detaljer",
+          "text": "Udelad detaljer, som headerkortet på Hjem allerede viser."
+        },
+        "scheduledThemes": {
+          "title": "Planlagte temaer",
+          "text": "Skift til et andet udseende i en periode, én gang eller hvert år."
+        },
+        "browserBar": {
+          "title": "Browserlinjens farve i panelets indstillinger",
+          "text": "Gem den også dér, så linkforhåndsvisninger og den installerede app passer til."
+        }
+      }
     },
     "localTheme": {
       "apply": "Anvend i denne browser",

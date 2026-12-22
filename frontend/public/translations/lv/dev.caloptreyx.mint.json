@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Saraksta skats",
-        "grid": "Režģa skats"
+        "grid": "Režģa skats",
+        "board": "Dēļa skats"
+      },
+      "board": {
+        "changing": "Mainās",
+        "unknown": "Nezināms statuss",
+        "pageOnly": "Dēlis attiecas tikai uz serveriem šajā lapā."
+      },
+      "note": {
+        "transferring": "Notiek pārsūtīšana",
+        "maintenance": "Mezglam notiek apkope",
+        "unreachable": "Mezgls nav sasniedzams",
+        "waiting": "Gaida mezglu"
+      },
+      "usage": {
+        "high": "Augsta noslodze",
+        "limit": "Tuvu limitam"
       },
       "groups": {
         "empty": "Vēl nav grupu",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Bez grupēšanas",
         "location": "Grupēt pēc atrašanās vietas",
+        "node": "Grupēt pēc mezgla",
         "game": "Grupēt pēc spēles",
         "status": "Grupēt pēc statusa"
       },
@@ -157,7 +174,8 @@
       "empty": "Nekas netika atrasts",
       "everything": "Meklēt visur „{query}”",
       "quickActions": "Atvērt ātrās darbības",
-      "switchServer": "Pārslēgt serveri"
+      "switchServer": "Pārslēgt serveri",
+      "open": "Meklēt"
     },
     "topBar": {
       "navigation": "Galvenā izvēlne",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Serveru saraksta izkārtojums",
-        "cardStyleDescription": "Tabula atver kārtojamu kolonnu sarakstu; kartīšu stili atver režģa skatu un noformē arī grupētos serverus. Katrs stils saglabā izvēles rūtiņu, statusu un strāvas izvēlni, un lietotāji joprojām var pārslēgt skatus.",
+        "cardStyleDescription": "Tabula atver kārtojamu kolonnu sarakstu, un Dēlis izkārto serverus kolonnās pēc statusa; kartīšu stili atver Režģa skatu un noformē arī grupētos serverus. Katrs stils saglabā izvēles rūtiņu, statusu un strāvas izvēlni, un lietotāji joprojām var pārslēgt skatus (uz dēli tikai tad, ja tas izvēlēts šeit).",
         "styles": {
           "table": "Tabula",
+          "board": "Dēlis",
           "default": "Noklusējums",
           "banner": "Reklāmkarogs",
           "flat": "Plakans",
           "linear": "Lineārs",
           "minimal": "Minimāls",
-          "compact": "Kompakts"
+          "compact": "Kompakts",
+          "detailed": "Detalizēts"
         },
+        "listGroup": "Noklusējuma grupēšana",
+        "listGroupDescription": "Sadala serveru sarakstu sadaļās pēc atrašanās vietas, mezgla, spēles vai statusa; izkārtojumā Dēlis katra sadaļa ir atsevišķs dēlis. Lietotāji var sev izvēlēties citu grupēšanu vai nekādu.",
         "tablesTitle": "Tabulas",
         "tableStyle": "Tabulu stils",
         "tableStyleDescription": "Saraksti visā panelī, piemēram, faili, dublējumi, datubāzes un administrēšanas lapas, kā arī serveru saraksta saraksta skats.",
@@ -966,7 +988,15 @@
           "floating": "Peldoša",
           "tabs": "Cilnes"
         },
+        "width": "Sānjoslas platums",
+        "widthDescription": "Cik plata ir pilnā sānjosla datorā, arī tad, kad ir atvērta sakļaujamā sānjosla. Gari nosaukumi, kuriem nepietiek vietas, beidzas ar daudzpunkti.",
+        "widthUnavailable": "Izkārtojumiem Šaurs un Horizontāls nav pilnās sānjoslas.",
+        "widthAuto": "Paneļa izmērs",
         "mockConsole": "Konsole"
+      },
+      "mobileTopBar": {
+        "label": "Augšējā josla tālruņos",
+        "description": "Josla ekrāna augšā, ja platums ir mazāks nekā datorā, paneļa peldošās izvēlnes pogas un lapas virsraksta vietā: poga Izvēlne, pašreizējā lapa un serveris, kā arī meklēšana. Ja ir apakšējā josla, kurai ir sava Izvēlne, pogas vietā ir logotips."
       },
       "mobileNav": {
         "label": "Tālruņa navigācija",
@@ -1205,6 +1235,115 @@
       "preview": "Krāsas",
       "apply": "Lietot melnrakstam",
       "cancel": "Atcelt"
+    },
+    "setup": {
+      "menu": "Iestatīšanas ceļvedis",
+      "step": "{step}. solis no {total}",
+      "skip": "Izlaist iestatīšanu",
+      "back": "Atpakaļ",
+      "next": "Tālāk",
+      "finish": "Pabeigt",
+      "look": {
+        "title": "Izvēlieties izskatu",
+        "description": "Sāciet ar krāsu komplektu. Pilnās stila sagataves iestata arī fontus, stūrus un animācijas. Vēlāk visu varēsiet pieslīpēt."
+      },
+      "layout": {
+        "title": "Izvēlieties izkārtojumu",
+        "description": "Kur atrodas izvēlne, kā navigē tālruņos un ar ko atveras servera lapas. Izskats nemainās."
+      },
+      "logo": {
+        "title": "Pievienojiet savu logotipu",
+        "description": "Cik liels logotips ir izvēlnē un, ja vēlaties, atsevišķs logotips pieteikšanās lapai.",
+        "panelSettings": "Iestatīt paneļa ikonu un reklāmkarogu",
+        "showLogin": "Rādīt priekšskatījumā pieteikšanās lapu",
+        "showPanel": "Rādīt priekšskatījumā paneli"
+      },
+      "save": {
+        "title": "Saglabājiet motīvu",
+        "description": "Nekas netiek saglabāts, kamēr nenospiežat Saglabāt.",
+        "changes": "Saglabājot šīs sadaļas tiks piemērotas visiem:",
+        "nothing": "Jūs neko nemainījāt, tāpēc nav ko saglabāt.",
+        "unsaved": "Ja izlaidīsiet, tās paliks redaktorā kā nesaglabātas izmaiņas."
+      }
+    },
+    "whatsNew": {
+      "menu": "Kas jauns",
+      "title": "Mint {version}: kas jauns",
+      "cardText": "Jaunas iespējas motīvu redaktorā.",
+      "open": "Rādīt",
+      "dismiss": "Paslēpt jaunumus",
+      "description": "Izvēlieties kādu, lai to atvērtu motīvu redaktorā. Motīvs izskatās tāpat, līdz kaut ko maināt.",
+      "group": "Pievienots versijā {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Iestatīšanas ceļvedis",
+          "text": "Izvēlieties izskatu, izkārtojumu un logotipu dažos soļos ar tiešu priekšskatījumu."
+        },
+        "sidebarWidth": {
+          "title": "Sānjoslas platums",
+          "text": "Padariet datora sānjoslu šaurāku vai platāku."
+        },
+        "mobileTopBar": {
+          "title": "Augšējā josla tālruņos",
+          "text": "Viena josla augšā ar izvēlnes pogu, pašreizējo lapu un meklēšanu."
+        },
+        "statusBoard": {
+          "title": "Dēlis pēc statusa",
+          "text": "Rādiet serveru sarakstu kolonnās, pa vienai katram statusam."
+        },
+        "detailedCards": {
+          "title": "Detalizētas serveru kartītes",
+          "text": "Kartītes ar pašreizējo CPU, atmiņas un diska noslodzi."
+        },
+        "defaultGrouping": {
+          "title": "Noklusējuma grupēšana",
+          "text": "Grupējiet serveru sarakstu pēc atrašanās vietas, mezgla, spēles vai statusa, līdz lietotājs izvēlas savu grupēšanu."
+        },
+        "layoutPresets": {
+          "title": "Izkārtojuma sagataves",
+          "text": "Iestatiet izvēlni, tālruņa navigāciju, blīvumu un servera lapas ar vienu klikšķi."
+        },
+        "userLayout": {
+          "title": "Lietotāji izvēlas savu izkārtojumu",
+          "text": "Ļaujiet lietotājiem konta lapā izvēlēties navigācijas izkārtojumu vai blīvumu."
+        },
+        "sidebarFolding": {
+          "title": "Sānjoslas sakļaušana",
+          "text": "Sakļaujiet sānjoslu līdz ikonām ar pogu vai atveriet to uzvirzot."
+        },
+        "topBarStyle": {
+          "title": "Augšējās joslas stili",
+          "text": "Viena rinda, peldoša vai cilnes horizontālajam izkārtojumam."
+        },
+        "logoSizes": {
+          "title": "Logotipa augstums",
+          "text": "Iestatiet logotipa izmēru sānjoslā, augšējā joslā un tālruņa izvēlnē."
+        },
+        "phoneMenu": {
+          "title": "Tālruņa izvēlne",
+          "text": "Iestatiet tās platumu un atstarpes un ļaujiet galvenei ritināties kopā ar saitēm."
+        },
+        "lightLogos": {
+          "title": "Gaišā režīma logotipi",
+          "text": "Atsevišķs logotips pieteikšanās lapai un e-pastiem, kad tie ir gaiši."
+        },
+        "density": {
+          "title": "Blīvums",
+          "text": "Kompakts ietilpina vairāk rindu un kartīšu datora ekrānos."
+        },
+        "hideRepeats": {
+          "title": "Slēpt atkārtotās detaļas",
+          "text": "Izlaidiet detaļas, ko Sākuma lapas galvenes kartīte jau rāda."
+        },
+        "scheduledThemes": {
+          "title": "Ieplānotie motīvi",
+          "text": "Pārslēdzieties uz citu izskatu uz datumu periodu, vienreiz vai katru gadu."
+        },
+        "browserBar": {
+          "title": "Pārlūka joslas krāsa paneļa iestatījumos",
+          "text": "Saglabājiet to arī tur, lai saišu priekšskatījumi un instalētā lietotne būtu saskaņoti."
+        }
+      }
     },
     "localTheme": {
       "apply": "Lietot šajā pārlūkā",

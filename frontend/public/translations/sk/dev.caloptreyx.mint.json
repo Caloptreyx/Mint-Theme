@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Zobrazenie zoznamu",
-        "grid": "Zobrazenie mriežky"
+        "grid": "Zobrazenie mriežky",
+        "board": "Zobrazenie nástenky"
+      },
+      "board": {
+        "changing": "Prebieha zmena",
+        "unknown": "Neznámy stav",
+        "pageOnly": "Nástenka zahŕňa len servery na tejto stránke."
+      },
+      "note": {
+        "transferring": "Prebieha presun",
+        "maintenance": "Údržba uzla",
+        "unreachable": "Uzol je nedostupný",
+        "waiting": "Čaká sa na uzol"
+      },
+      "usage": {
+        "high": "Vysoké využitie",
+        "limit": "Blízko limitu"
       },
       "groups": {
         "empty": "Zatiaľ žiadne skupiny",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Bez zoskupenia",
         "location": "Zoskupiť podľa lokality",
+        "node": "Zoskupiť podľa uzla",
         "game": "Zoskupiť podľa hry",
         "status": "Zoskupiť podľa stavu"
       },
@@ -157,7 +174,8 @@
       "empty": "Nič sa nenašlo",
       "everything": "Hľadať všade „{query}“",
       "quickActions": "Otvoriť rýchle akcie",
-      "switchServer": "Prepnúť server"
+      "switchServer": "Prepnúť server",
+      "open": "Hľadať"
     },
     "topBar": {
       "navigation": "Hlavná ponuka",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Rozloženie zoznamu serverov",
-        "cardStyleDescription": "Tabuľka otvorí zoraditeľný zoznam stĺpcov; štýly kariet otvoria zobrazenie mriežky a štýlujú aj zoskupené servery. Každý štýl zachováva zaškrtávacie políčko, stav a ponuku napájania a používatelia si môžu zobrazenie naďalej prepínať.",
+        "cardStyleDescription": "Tabuľka otvorí zoraditeľný zoznam stĺpcov a Nástenka rozdelí servery do stĺpcov podľa stavu; štýly kariet otvoria Zobrazenie mriežky a štýlujú aj zoskupené servery. Každý štýl zachováva zaškrtávacie políčko, stav a ponuku napájania a používatelia si môžu zobrazenie naďalej prepínať (na nástenku len vtedy, keď je vybraná tu).",
         "styles": {
           "table": "Tabuľka",
+          "board": "Nástenka",
           "default": "Predvolený",
           "banner": "Banner",
           "flat": "Plochý",
           "linear": "Lineárny",
           "minimal": "Minimalistický",
-          "compact": "Kompaktný"
+          "compact": "Kompaktný",
+          "detailed": "Podrobný"
         },
+        "listGroup": "Predvolené zoskupenie",
+        "listGroupDescription": "Rozdelí zoznam serverov na sekcie podľa lokality, uzla, hry alebo stavu; v rozložení Nástenka je každá sekcia samostatnou nástenkou. Používatelia si môžu vybrať iné zoskupenie alebo žiadne.",
         "tablesTitle": "Tabuľky",
         "tableStyle": "Štýl tabuliek",
         "tableStyleDescription": "Zoznamy v celom paneli, napríklad súbory, zálohy, databázy a stránky administrácie, a zobrazenie zoznamu v zozname serverov.",
@@ -966,7 +988,15 @@
           "floating": "Plávajúca",
           "tabs": "Karty"
         },
+        "width": "Šírka bočného panela",
+        "widthDescription": "Aký široký je celý bočný panel na počítači, aj keď je zbaľovací panel otvorený. Dlhé názvy, ktoré sa nezmestia, sa končia tromi bodkami.",
+        "widthUnavailable": "Rozloženia Úzke a Vodorovné nemajú celý bočný panel.",
+        "widthAuto": "Veľkosť panela",
         "mockConsole": "Konzola"
+      },
+      "mobileTopBar": {
+        "label": "Horná lišta na telefónoch",
+        "description": "Lišta v hornej časti obrazovky pri šírke menšej ako na počítači, namiesto plávajúceho tlačidla ponuky a názvu stránky z panela: tlačidlo Ponuka, aktuálna stránka a server a vyhľadávanie. Pri dolnej lište, ktorá má vlastné tlačidlo Ponuka, je na mieste tlačidla logo."
       },
       "mobileNav": {
         "label": "Navigácia na telefóne",
@@ -1205,6 +1235,115 @@
       "preview": "Farby",
       "apply": "Použiť na koncept",
       "cancel": "Zrušiť"
+    },
+    "setup": {
+      "menu": "Sprievodca nastavením",
+      "step": "Krok {step} z {total}",
+      "skip": "Preskočiť nastavenie",
+      "back": "Späť",
+      "next": "Ďalej",
+      "finish": "Dokončiť",
+      "look": {
+        "title": "Vyberte vzhľad",
+        "description": "Začnite sadou farieb. Úplné predvoľby štýlu nastavia aj písma, zaoblenie rohov a animácie. Neskôr môžete všetko doladiť."
+      },
+      "layout": {
+        "title": "Vyberte rozloženie",
+        "description": "Kde je ponuka, ako sa naviguje na telefónoch a čím sa otvárajú stránky servera. Vzhľad zostáva."
+      },
+      "logo": {
+        "title": "Pridajte svoje logo",
+        "description": "Aké veľké je logo v ponuke a voliteľne samostatné logo pre prihlasovaciu stránku.",
+        "panelSettings": "Nastaviť ikonu a banner panela",
+        "showLogin": "Zobraziť v náhľade prihlasovaciu stránku",
+        "showPanel": "Zobraziť v náhľade panel"
+      },
+      "save": {
+        "title": "Uložte tému",
+        "description": "Nič sa neuloží, kým nestlačíte Uložiť.",
+        "changes": "Uložením sa tieto sekcie použijú pre všetkých:",
+        "nothing": "Nič ste nezmenili, takže nie je čo uložiť.",
+        "unsaved": "Ak nastavenie preskočíte, zostanú v editore ako neuložené zmeny."
+      }
+    },
+    "whatsNew": {
+      "menu": "Čo je nové",
+      "title": "Mint {version}: čo je nové",
+      "cardText": "Nové možnosti v editore témy.",
+      "open": "Zobraziť",
+      "dismiss": "Skryť novinky",
+      "description": "Vyberte položku a otvorí sa v editore témy. Téma vyzerá rovnako, kým niečo nezmeníte.",
+      "group": "Pridané vo verzii {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Sprievodca nastavením",
+          "text": "Vyberte vzhľad, rozloženie a logo v niekoľkých krokoch so živým náhľadom."
+        },
+        "sidebarWidth": {
+          "title": "Šírka bočného panela",
+          "text": "Zúžte alebo rozšírte bočný panel na počítači."
+        },
+        "mobileTopBar": {
+          "title": "Horná lišta na telefónoch",
+          "text": "Jedna lišta hore s tlačidlom ponuky, aktuálnou stránkou a vyhľadávaním."
+        },
+        "statusBoard": {
+          "title": "Nástenka podľa stavu",
+          "text": "Zobrazte zoznam serverov v stĺpcoch, jeden pre každý stav."
+        },
+        "detailedCards": {
+          "title": "Podrobné karty serverov",
+          "text": "Karty s aktuálnym využitím CPU, pamäte a disku."
+        },
+        "defaultGrouping": {
+          "title": "Predvolené zoskupenie",
+          "text": "Zoskupte zoznam serverov podľa lokality, uzla, hry alebo stavu, kým si používateľ nevyberie vlastné zoskupenie."
+        },
+        "layoutPresets": {
+          "title": "Predvoľby rozloženia",
+          "text": "Nastavte ponuku, navigáciu na telefóne, hustotu a stránky servera jedným kliknutím."
+        },
+        "userLayout": {
+          "title": "Používatelia si vyberajú rozloženie",
+          "text": "Nechajte používateľov vybrať si rozloženie navigácie alebo hustotu na stránke účtu."
+        },
+        "sidebarFolding": {
+          "title": "Zbaľovanie bočného panela",
+          "text": "Zbaľte bočný panel na ikony tlačidlom alebo ho otvárajte pri prejdení myšou."
+        },
+        "topBarStyle": {
+          "title": "Štýly hornej lišty",
+          "text": "Jeden riadok, plávajúca alebo karty pre vodorovné rozloženie."
+        },
+        "logoSizes": {
+          "title": "Výška loga",
+          "text": "Nastavte veľkosť loga v bočnom paneli, v hornej lište a v mobilnej ponuke."
+        },
+        "phoneMenu": {
+          "title": "Mobilná ponuka",
+          "text": "Nastavte jej šírku a rozostupy a nechajte hlavičku posúvať sa s odkazmi."
+        },
+        "lightLogos": {
+          "title": "Logá pre svetlý režim",
+          "text": "Samostatné logo pre prihlasovaciu stránku a e-maily, keď sú svetlé."
+        },
+        "density": {
+          "title": "Hustota",
+          "text": "Kompaktná zobrazí viac riadkov a kariet na obrazovkách počítačov."
+        },
+        "hideRepeats": {
+          "title": "Skryť opakujúce sa údaje",
+          "text": "Vynechajte údaje, ktoré už zobrazuje karta hlavičky na stránke Domov."
+        },
+        "scheduledThemes": {
+          "title": "Naplánované témy",
+          "text": "Prepnite na iný vzhľad na určité obdobie, raz alebo každý rok."
+        },
+        "browserBar": {
+          "title": "Farba lišty prehliadača v nastaveniach panela",
+          "text": "Uložte ju aj tam, aby s ňou ladili náhľady odkazov aj nainštalovaná aplikácia."
+        }
+      }
     },
     "localTheme": {
       "apply": "Použiť v tomto prehliadači",

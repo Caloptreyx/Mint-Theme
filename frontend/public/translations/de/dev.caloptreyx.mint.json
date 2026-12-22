@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Listenansicht",
-        "grid": "Rasteransicht"
+        "grid": "Rasteransicht",
+        "board": "Board-Ansicht"
+      },
+      "board": {
+        "changing": "Im Wechsel",
+        "unknown": "Unbekannt",
+        "pageOnly": "Das Board umfasst nur die Server auf dieser Seite."
+      },
+      "note": {
+        "transferring": "Wird übertragen",
+        "maintenance": "Node in Wartung",
+        "unreachable": "Node nicht erreichbar",
+        "waiting": "Warten auf den Node"
+      },
+      "usage": {
+        "high": "Hohe Auslastung",
+        "limit": "Nahe am Limit"
       },
       "groups": {
         "empty": "Noch keine Gruppen",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Keine Gruppierung",
         "location": "Nach Standort gruppieren",
+        "node": "Nach Node gruppieren",
         "game": "Nach Spiel gruppieren",
         "status": "Nach Status gruppieren"
       },
@@ -157,7 +174,8 @@
       "empty": "Nichts gefunden",
       "everything": "Überall nach „{query}“ suchen",
       "quickActions": "Schnellaktionen öffnen",
-      "switchServer": "Server wechseln"
+      "switchServer": "Server wechseln",
+      "open": "Suchen"
     },
     "topBar": {
       "navigation": "Hauptmenü",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Layout der Serverliste",
-        "cardStyleDescription": "Tabelle öffnet die sortierbare Spaltenliste; die Kartenstile öffnen die Rasteransicht und gestalten auch gruppierte Server. Jeder Stil behält das Kontrollkästchen, den Status und das Power-Menü, und Nutzer können die Ansicht weiterhin wechseln.",
+        "cardStyleDescription": "Tabelle öffnet die sortierbare Spaltenliste, Board ordnet die Server nach Status in Spalten; die Kartenstile öffnen die Rasteransicht und gestalten auch gruppierte Server. Jeder Stil behält das Kontrollkästchen, den Status und das Power-Menü, und Benutzer können die Ansicht weiterhin wechseln (zum Board nur, wenn es hier ausgewählt ist).",
         "styles": {
           "table": "Tabelle",
+          "board": "Board",
           "default": "Standard",
           "banner": "Banner",
           "flat": "Flach",
           "linear": "Linear",
           "minimal": "Minimal",
-          "compact": "Kompakt"
+          "compact": "Kompakt",
+          "detailed": "Detailliert"
         },
+        "listGroup": "Standardgruppierung",
+        "listGroupDescription": "Teilt die Serverliste nach Standort, Node, Spiel oder Status in Abschnitte; im Layout Board ist jeder Abschnitt ein eigenes Board. Benutzer können für sich eine andere Gruppierung wählen oder keine.",
         "tablesTitle": "Tabellen",
         "tableStyle": "Tabellenstil",
         "tableStyleDescription": "Listen im gesamten Panel, etwa Dateien, Backups, Datenbanken und die Admin-Seiten, sowie die Listenansicht der Serverliste.",
@@ -966,7 +988,15 @@
           "floating": "Schwebend",
           "tabs": "Tabs"
         },
+        "width": "Breite der Seitenleiste",
+        "widthDescription": "Wie breit die volle Seitenleiste auf dem Desktop ist, auch solange eine einklappbare geöffnet ist. Lange Namen enden mit Auslassungspunkten, wenn der Platz nicht reicht.",
+        "widthUnavailable": "Die Layouts Schmal und Horizontal haben keine volle Seitenleiste.",
+        "widthAuto": "Panel-Größe",
         "mockConsole": "Konsole"
+      },
+      "mobileTopBar": {
+        "label": "Obere Leiste auf Handys",
+        "description": "Eine Leiste am oberen Rand unterhalb der Desktop-Breite, anstelle des schwebenden Menü-Buttons und des Seitentitels des Panels: der Menü-Button, die aktuelle Seite und der Server sowie die Suche. Mit einer unteren Leiste, die ihren eigenen Menü-Button hat, steht das Logo an der Stelle des Buttons."
       },
       "mobileNav": {
         "label": "Smartphone-Navigation",
@@ -1205,6 +1235,115 @@
       "preview": "Farben",
       "apply": "Auf Entwurf anwenden",
       "cancel": "Abbrechen"
+    },
+    "setup": {
+      "menu": "Einrichtungsassistent",
+      "step": "Schritt {step} von {total}",
+      "skip": "Überspringen",
+      "back": "Zurück",
+      "next": "Weiter",
+      "finish": "Fertig",
+      "look": {
+        "title": "Aussehen wählen",
+        "description": "Beginne mit einer Farbpalette. Vorlagen mit vollständigem Stil legen auch Schriften, Ecken und Animationen fest. Feinheiten kannst du später anpassen."
+      },
+      "layout": {
+        "title": "Layout wählen",
+        "description": "Wo das Menü sitzt, wie auf Handys navigiert wird und womit Serverseiten öffnen. Das Aussehen bleibt."
+      },
+      "logo": {
+        "title": "Logo hinzufügen",
+        "description": "Wie groß es im Menü erscheint, und auf Wunsch ein eigenes für die Anmeldeseite.",
+        "panelSettings": "Icon und Banner des Panels festlegen",
+        "showLogin": "Anmeldeseite in der Vorschau zeigen",
+        "showPanel": "Panel in der Vorschau zeigen"
+      },
+      "save": {
+        "title": "Design speichern",
+        "description": "Gespeichert wird erst, wenn du auf Speichern klickst.",
+        "changes": "Beim Speichern gelten diese Bereiche für alle:",
+        "nothing": "Du hast alles so gelassen, wie es ist. Es gibt nichts zu speichern.",
+        "unsaved": "Beim Überspringen bleiben sie als ungespeicherte Änderungen im Editor."
+      }
+    },
+    "whatsNew": {
+      "menu": "Neuerungen",
+      "title": "Mint {version}: Neuerungen",
+      "cardText": "Neue Optionen im Design-Editor.",
+      "open": "Anzeigen",
+      "dismiss": "Neuerungen ausblenden",
+      "description": "Wähle eine aus, um sie im Design-Editor zu öffnen. Dein Design sieht gleich aus, bis du etwas änderst.",
+      "group": "Neu in {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Einrichtungsassistent",
+          "text": "Wähle in wenigen Schritten Aussehen, Layout und Logo, mit Live-Vorschau."
+        },
+        "sidebarWidth": {
+          "title": "Breite der Seitenleiste",
+          "text": "Mach die Desktop-Seitenleiste schmaler oder breiter."
+        },
+        "mobileTopBar": {
+          "title": "Obere Leiste auf Handys",
+          "text": "Eine Leiste am oberen Rand mit Menü-Button, Seite und Suche."
+        },
+        "statusBoard": {
+          "title": "Board nach Status",
+          "text": "Zeige die Serverliste in Spalten, eine für jeden Status."
+        },
+        "detailedCards": {
+          "title": "Detaillierte Serverkarten",
+          "text": "Karten mit der aktuellen Auslastung von CPU, Arbeitsspeicher und Speicherplatz."
+        },
+        "defaultGrouping": {
+          "title": "Standardgruppierung",
+          "text": "Gruppiere die Serverliste nach Standort, Node, Spiel oder Status, bis Benutzer selbst etwas anderes wählen."
+        },
+        "layoutPresets": {
+          "title": "Layout-Vorlagen",
+          "text": "Lege Menü, Handy-Navigation, Dichte und Serverseiten mit einem Klick fest."
+        },
+        "userLayout": {
+          "title": "Benutzer wählen ihr Layout",
+          "text": "Lass Benutzer auf ihrer Kontoseite ein Navigationslayout oder eine Dichte wählen."
+        },
+        "sidebarFolding": {
+          "title": "Einklappen der Seitenleiste",
+          "text": "Klappe die Seitenleiste per Button zu Symbolen ein oder öffne sie beim Überfahren."
+        },
+        "topBarStyle": {
+          "title": "Stile der oberen Leiste",
+          "text": "Eine Zeile, Schwebend oder Tabs für das horizontale Layout."
+        },
+        "logoSizes": {
+          "title": "Logohöhe",
+          "text": "Lege die Größe des Logos in der Seitenleiste, der oberen Leiste und im Smartphone-Menü fest."
+        },
+        "phoneMenu": {
+          "title": "Smartphone-Menü",
+          "text": "Lege Breite und Abstände fest und lass den Kopfbereich mit den Links scrollen."
+        },
+        "lightLogos": {
+          "title": "Logos im hellen Modus",
+          "text": "Ein eigenes Logo für die Anmeldeseite und E-Mails, solange sie hell sind."
+        },
+        "density": {
+          "title": "Dichte",
+          "text": "Kompakt zeigt mehr Zeilen und Karten auf Desktop-Bildschirmen."
+        },
+        "hideRepeats": {
+          "title": "Doppelte Angaben ausblenden",
+          "text": "Lass Angaben weg, die die Kopfkarte der Startseite bereits zeigt."
+        },
+        "scheduledThemes": {
+          "title": "Geplante Themes",
+          "text": "Wechsle für einen Zeitraum zu einem anderen Aussehen, einmalig oder jedes Jahr."
+        },
+        "browserBar": {
+          "title": "Farbe der Browserleiste in den Panel-Einstellungen",
+          "text": "Speichere sie auch dort, damit Linkvorschauen und die installierte App dazu passen."
+        }
+      }
     },
     "localTheme": {
       "apply": "In diesem Browser anwenden",

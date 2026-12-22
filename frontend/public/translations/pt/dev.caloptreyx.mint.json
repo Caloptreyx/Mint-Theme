@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Visualização em lista",
-        "grid": "Visualização em grade"
+        "grid": "Visualização em grade",
+        "board": "Visualização em quadro"
+      },
+      "board": {
+        "changing": "Em transição",
+        "unknown": "Desconhecido",
+        "pageOnly": "O quadro mostra apenas os servidores desta página."
+      },
+      "note": {
+        "transferring": "Transferindo",
+        "maintenance": "Node em manutenção",
+        "unreachable": "Node inacessível",
+        "waiting": "Aguardando o node"
+      },
+      "usage": {
+        "high": "Uso alto",
+        "limit": "Perto do limite"
       },
       "groups": {
         "empty": "Nenhum grupo ainda",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Sem agrupamento",
         "location": "Agrupar por local",
+        "node": "Agrupar por node",
         "game": "Agrupar por jogo",
         "status": "Agrupar por status"
       },
@@ -157,7 +174,8 @@
       "empty": "Nada encontrado",
       "everything": "Pesquisar tudo por “{query}”",
       "quickActions": "Abrir ações rápidas",
-      "switchServer": "Trocar de servidor"
+      "switchServer": "Trocar de servidor",
+      "open": "Pesquisar"
     },
     "topBar": {
       "navigation": "Menu principal",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Layout da lista de servidores",
-        "cardStyleDescription": "Tabela abre a lista ordenável em colunas; os estilos de card abrem a visualização em grade e também estilizam os servidores agrupados. Todos os estilos mantêm a caixa de seleção, o status e o menu de energia, e os usuários ainda podem alternar entre as visualizações.",
+        "cardStyleDescription": "Tabela abre a lista ordenável em colunas e Quadro organiza os servidores em colunas por status; os estilos de card abrem a Visualização em grade e também estilizam os servidores agrupados. Todos os estilos mantêm a caixa de seleção, o status e o menu de energia, e os usuários ainda podem alternar entre as visualizações (para o quadro, só quando ele está escolhido aqui).",
         "styles": {
           "table": "Tabela",
+          "board": "Quadro",
           "default": "Padrão",
           "banner": "Banner",
           "flat": "Plano",
           "linear": "Linear",
           "minimal": "Mínimo",
-          "compact": "Compacto"
+          "compact": "Compacto",
+          "detailed": "Detalhado"
         },
+        "listGroup": "Agrupamento padrão",
+        "listGroupDescription": "Divide a lista de servidores em seções por local, node, jogo ou status; no layout Quadro, cada seção é um quadro próprio. Os usuários podem escolher outro agrupamento para si, ou nenhum.",
         "tablesTitle": "Tabelas",
         "tableStyle": "Estilo das tabelas",
         "tableStyleDescription": "Listas em todo o painel, como arquivos, backups, bancos de dados e as páginas de admin, e a visualização em lista da lista de servidores.",
@@ -966,7 +988,15 @@
           "floating": "Flutuante",
           "tabs": "Abas"
         },
+        "width": "Largura da barra lateral",
+        "widthDescription": "A largura da barra lateral completa no desktop, também enquanto uma barra recolhível está aberta. Nomes longos terminam em reticências quando falta espaço.",
+        "widthUnavailable": "Os layouts Compacto e Horizontal não têm barra lateral completa.",
+        "widthAuto": "Tamanho do painel",
         "mockConsole": "Console"
+      },
+      "mobileTopBar": {
+        "label": "Barra superior no celular",
+        "description": "Uma barra no topo abaixo da largura de desktop, no lugar do botão de menu flutuante e do título da página do painel: o botão Menu, a página e o servidor em que você está e a pesquisa. Com uma barra inferior, que tem o próprio Menu, o logo ocupa o lugar do botão."
       },
       "mobileNav": {
         "label": "Navegação no celular",
@@ -1205,6 +1235,115 @@
       "preview": "Cores",
       "apply": "Aplicar ao rascunho",
       "cancel": "Cancelar"
+    },
+    "setup": {
+      "menu": "Guia de configuração",
+      "step": "Etapa {step} de {total}",
+      "skip": "Pular configuração",
+      "back": "Voltar",
+      "next": "Avançar",
+      "finish": "Concluir",
+      "look": {
+        "title": "Escolha um visual",
+        "description": "Comece com um conjunto de cores. As predefinições de estilo completo também definem fontes, cantos e movimento. Ajuste os detalhes depois."
+      },
+      "layout": {
+        "title": "Escolha um layout",
+        "description": "Onde o menu fica, como se navega no celular e com o que as páginas do servidor abrem. O visual continua o mesmo."
+      },
+      "logo": {
+        "title": "Adicione seu logo",
+        "description": "O tamanho dele no menu e, se quiser, um logo próprio para a página de login.",
+        "panelSettings": "Definir o ícone e o banner do painel",
+        "showLogin": "Mostrar a página de login na prévia",
+        "showPanel": "Mostrar o painel na prévia"
+      },
+      "save": {
+        "title": "Salve seu tema",
+        "description": "Nada é salvo até você clicar em Salvar.",
+        "changes": "Ao salvar, estas seções são aplicadas para todos:",
+        "nothing": "Você deixou tudo como estava, então não há nada para salvar.",
+        "unsaved": "Se você pular, elas ficam no editor como alterações não salvas."
+      }
+    },
+    "whatsNew": {
+      "menu": "Novidades",
+      "title": "Mint {version}: novidades",
+      "cardText": "Novas opções no editor de tema.",
+      "open": "Mostrar",
+      "dismiss": "Dispensar as novidades",
+      "description": "Escolha uma para abri-la no editor de tema. Seu tema continua igual até você mudar algo.",
+      "group": "Adicionado em {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Guia de configuração",
+          "text": "Escolha um visual, um layout e um logo em poucas etapas, com prévia ao vivo."
+        },
+        "sidebarWidth": {
+          "title": "Largura da barra lateral",
+          "text": "Deixe a barra lateral do desktop mais estreita ou mais larga."
+        },
+        "mobileTopBar": {
+          "title": "Barra superior no celular",
+          "text": "Uma barra no topo com o botão de menu, a página e a pesquisa."
+        },
+        "statusBoard": {
+          "title": "Quadro por status",
+          "text": "Mostre a lista de servidores em colunas, uma para cada status."
+        },
+        "detailedCards": {
+          "title": "Cards de servidor detalhados",
+          "text": "Cards com o uso de CPU, memória e disco ao vivo."
+        },
+        "defaultGrouping": {
+          "title": "Agrupamento padrão",
+          "text": "Agrupe a lista de servidores por local, node, jogo ou status até o usuário escolher o próprio agrupamento."
+        },
+        "layoutPresets": {
+          "title": "Predefinições de layout",
+          "text": "Defina o menu, a navegação no celular, a densidade e as páginas do servidor com um clique."
+        },
+        "userLayout": {
+          "title": "Usuários escolhem o layout",
+          "text": "Deixe os usuários escolherem um layout de navegação ou uma densidade na página da conta."
+        },
+        "sidebarFolding": {
+          "title": "Recolhimento da barra lateral",
+          "text": "Recolha a barra lateral para ícones com um botão ou abra-a ao passar o mouse."
+        },
+        "topBarStyle": {
+          "title": "Estilos da barra superior",
+          "text": "Uma linha, flutuante ou abas para o layout horizontal."
+        },
+        "logoSizes": {
+          "title": "Altura do logo",
+          "text": "Ajuste o tamanho do logo na barra lateral, na barra superior e no menu do celular."
+        },
+        "phoneMenu": {
+          "title": "Menu do celular",
+          "text": "Defina a largura e o espaçamento, e deixe o cabeçalho rolar com os links."
+        },
+        "lightLogos": {
+          "title": "Logos no modo claro",
+          "text": "Um logo separado para a página de login e os e-mails quando estão claros."
+        },
+        "density": {
+          "title": "Densidade",
+          "text": "Compacto mostra mais linhas e cards em telas de desktop."
+        },
+        "hideRepeats": {
+          "title": "Ocultar detalhes repetidos",
+          "text": "Omita os detalhes que o card de cabeçalho do Início já mostra."
+        },
+        "scheduledThemes": {
+          "title": "Temas agendados",
+          "text": "Mude para outro visual durante um período, uma vez ou todo ano."
+        },
+        "browserBar": {
+          "title": "Cor da barra do navegador nas configurações do painel",
+          "text": "Salve-a também lá, para que as prévias de links e o app instalado combinem."
+        }
+      }
     },
     "localTheme": {
       "apply": "Aplicar neste navegador",

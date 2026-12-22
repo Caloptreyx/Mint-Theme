@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Vista elenco",
-        "grid": "Vista griglia"
+        "grid": "Vista griglia",
+        "board": "Vista bacheca"
+      },
+      "board": {
+        "changing": "In transizione",
+        "unknown": "Sconosciuto",
+        "pageOnly": "La bacheca comprende solo i server di questa pagina."
+      },
+      "note": {
+        "transferring": "In trasferimento",
+        "maintenance": "Nodo in manutenzione",
+        "unreachable": "Nodo non raggiungibile",
+        "waiting": "In attesa del nodo"
+      },
+      "usage": {
+        "high": "Utilizzo elevato",
+        "limit": "Vicino al limite"
       },
       "groups": {
         "empty": "Ancora nessun gruppo",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Nessun raggruppamento",
         "location": "Raggruppa per posizione",
+        "node": "Raggruppa per nodo",
         "game": "Raggruppa per gioco",
         "status": "Raggruppa per stato"
       },
@@ -157,7 +174,8 @@
       "empty": "Nessun risultato",
       "everything": "Cerca ovunque «{query}»",
       "quickActions": "Apri azioni rapide",
-      "switchServer": "Cambia server"
+      "switchServer": "Cambia server",
+      "open": "Cerca"
     },
     "topBar": {
       "navigation": "Menu principale",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Layout elenco server",
-        "cardStyleDescription": "Tabella apre l'elenco ordinabile a colonne; gli stili delle schede aprono la vista griglia e definiscono anche lo stile dei server raggruppati. Ogni stile mantiene la casella di selezione, lo stato e il menu di alimentazione, e gli utenti possono comunque cambiare vista.",
+        "cardStyleDescription": "Tabella apre l'elenco ordinabile a colonne e Bacheca dispone i server in colonne per stato; gli stili delle schede aprono la Vista griglia e definiscono anche lo stile dei server raggruppati. Ogni stile mantiene la casella di selezione, lo stato e il menu di alimentazione, e gli utenti possono comunque cambiare vista (alla bacheca solo se è scelta qui).",
         "styles": {
           "table": "Tabella",
+          "board": "Bacheca",
           "default": "Predefinito",
           "banner": "Banner",
           "flat": "Piatto",
           "linear": "Lineare",
           "minimal": "Minimale",
-          "compact": "Compatto"
+          "compact": "Compatto",
+          "detailed": "Dettagliato"
         },
+        "listGroup": "Raggruppamento predefinito",
+        "listGroupDescription": "Divide l'elenco server in sezioni per posizione, nodo, gioco o stato; nel layout Bacheca ogni sezione è una bacheca a sé. Gli utenti possono scegliere per sé un altro raggruppamento, o nessuno.",
         "tablesTitle": "Tabelle",
         "tableStyle": "Stile delle tabelle",
         "tableStyleDescription": "Gli elenchi del pannello, come file, backup, database e pagine admin, e la vista elenco dei server.",
@@ -966,7 +988,15 @@
           "floating": "Fluttuante",
           "tabs": "Schede"
         },
+        "width": "Larghezza della barra laterale",
+        "widthDescription": "Quanto è larga la barra laterale completa su desktop, anche quando ne è aperta una comprimibile. I nomi lunghi finiscono con i puntini di sospensione quando non c'è più spazio.",
+        "widthUnavailable": "I layout Sottile e Orizzontale non hanno una barra laterale completa.",
+        "widthAuto": "Dimensione del pannello",
         "mockConsole": "Console"
+      },
+      "mobileTopBar": {
+        "label": "Barra superiore sui telefoni",
+        "description": "Una barra in alto sotto la larghezza desktop, al posto del pulsante menu fluttuante e del titolo della pagina del pannello: il pulsante Menu, la pagina e il server in cui ti trovi e la ricerca. Con una barra inferiore, che ha il proprio Menu, il logo prende il posto del pulsante."
       },
       "mobileNav": {
         "label": "Navigazione su telefono",
@@ -1205,6 +1235,115 @@
       "preview": "Colori",
       "apply": "Applica alla bozza",
       "cancel": "Annulla"
+    },
+    "setup": {
+      "menu": "Guida alla configurazione",
+      "step": "Passaggio {step} di {total}",
+      "skip": "Salta configurazione",
+      "back": "Indietro",
+      "next": "Avanti",
+      "finish": "Fine",
+      "look": {
+        "title": "Scegli un aspetto",
+        "description": "Parti da un insieme di colori. I preset di stile completo impostano anche font, angoli e animazioni. Potrai perfezionarlo più tardi."
+      },
+      "layout": {
+        "title": "Scegli un layout",
+        "description": "Dove si trova il menu, come si naviga sui telefoni e con cosa si aprono le pagine del server. L'aspetto resta."
+      },
+      "logo": {
+        "title": "Aggiungi il tuo logo",
+        "description": "Quanto è grande nel menu e, se vuoi, un logo a parte per la pagina di accesso.",
+        "panelSettings": "Imposta l'icona e il banner del pannello",
+        "showLogin": "Mostra la pagina di accesso nell'anteprima",
+        "showPanel": "Mostra il pannello nell'anteprima"
+      },
+      "save": {
+        "title": "Salva il tuo tema",
+        "description": "Non viene salvato nulla finché non premi Salva.",
+        "changes": "Il salvataggio applica queste sezioni per tutti:",
+        "nothing": "Hai lasciato tutto com'era, quindi non c'è nulla da salvare.",
+        "unsaved": "Se salti, restano nell'editor come modifiche non salvate."
+      }
+    },
+    "whatsNew": {
+      "menu": "Novità",
+      "title": "Mint {version}: novità",
+      "cardText": "Nuove opzioni nell'editor del tema.",
+      "open": "Mostra",
+      "dismiss": "Nascondi le novità",
+      "description": "Scegline una per aprirla nell'editor del tema. Il tuo tema resta uguale finché non modifichi qualcosa.",
+      "group": "Aggiunte in {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Guida alla configurazione",
+          "text": "Scegli un aspetto, un layout e un logo in pochi passaggi, con anteprima dal vivo."
+        },
+        "sidebarWidth": {
+          "title": "Larghezza della barra laterale",
+          "text": "Rendi la barra laterale su desktop più stretta o più larga."
+        },
+        "mobileTopBar": {
+          "title": "Barra superiore sui telefoni",
+          "text": "Un'unica barra in alto con il pulsante menu, la pagina e la ricerca."
+        },
+        "statusBoard": {
+          "title": "Bacheca per stato",
+          "text": "Mostra l'elenco server in colonne, una per ogni stato."
+        },
+        "detailedCards": {
+          "title": "Schede server dettagliate",
+          "text": "Schede con l'utilizzo di CPU, memoria e disco dal vivo."
+        },
+        "defaultGrouping": {
+          "title": "Raggruppamento predefinito",
+          "text": "Raggruppa l'elenco server per posizione, nodo, gioco o stato finché un utente non sceglie il proprio."
+        },
+        "layoutPresets": {
+          "title": "Preset di layout",
+          "text": "Imposta menu, navigazione su telefono, densità e pagine del server con un clic."
+        },
+        "userLayout": {
+          "title": "Gli utenti scelgono il layout",
+          "text": "Lascia che gli utenti scelgano un layout di navigazione o una densità nella loro pagina account."
+        },
+        "sidebarFolding": {
+          "title": "Compressione della barra laterale",
+          "text": "Comprimi la barra laterale a icone con un pulsante, o aprila al passaggio del mouse."
+        },
+        "topBarStyle": {
+          "title": "Stili della barra superiore",
+          "text": "Una riga, fluttuante o a schede per il layout orizzontale."
+        },
+        "logoSizes": {
+          "title": "Altezza del logo",
+          "text": "Regola la dimensione del logo nella barra laterale, nella barra superiore e nel menu mobile."
+        },
+        "phoneMenu": {
+          "title": "Menu mobile",
+          "text": "Imposta larghezza e spaziatura, e lascia che l'intestazione scorra con i link."
+        },
+        "lightLogos": {
+          "title": "Loghi in modalità chiara",
+          "text": "Un logo a parte per la pagina di accesso e le email quando sono chiare."
+        },
+        "density": {
+          "title": "Densità",
+          "text": "Compatta mostra più righe e schede sugli schermi desktop."
+        },
+        "hideRepeats": {
+          "title": "Nascondi i dettagli ripetuti",
+          "text": "Ometti i dettagli che la scheda di intestazione della Home mostra già."
+        },
+        "scheduledThemes": {
+          "title": "Temi programmati",
+          "text": "Passa a un altro aspetto per un intervallo di date, una volta o ogni anno."
+        },
+        "browserBar": {
+          "title": "Colore della barra del browser nelle impostazioni del pannello",
+          "text": "Salvalo anche lì, così le anteprime dei link e l'app installata corrispondono."
+        }
+      }
     },
     "localTheme": {
       "apply": "Applica in questo browser",

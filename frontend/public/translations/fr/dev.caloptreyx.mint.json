@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Vue en liste",
-        "grid": "Vue en grille"
+        "grid": "Vue en grille",
+        "board": "Vue en colonnes"
+      },
+      "board": {
+        "changing": "En transition",
+        "unknown": "Inconnu",
+        "pageOnly": "Les colonnes ne portent que sur les serveurs de cette page."
+      },
+      "note": {
+        "transferring": "Transfert en cours",
+        "maintenance": "Nœud en maintenance",
+        "unreachable": "Nœud injoignable",
+        "waiting": "En attente du nœud"
+      },
+      "usage": {
+        "high": "Utilisation élevée",
+        "limit": "Proche de la limite"
       },
       "groups": {
         "empty": "Aucun groupe pour le moment",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Aucun regroupement",
         "location": "Grouper par emplacement",
+        "node": "Grouper par nœud",
         "game": "Grouper par jeu",
         "status": "Grouper par statut"
       },
@@ -157,7 +174,8 @@
       "empty": "Aucun résultat",
       "everything": "Tout rechercher pour « {query} »",
       "quickActions": "Ouvrir les actions rapides",
-      "switchServer": "Changer de serveur"
+      "switchServer": "Changer de serveur",
+      "open": "Rechercher"
     },
     "topBar": {
       "navigation": "Menu principal",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Disposition de la liste des serveurs",
-        "cardStyleDescription": "Tableau ouvre la liste triable en colonnes ; les styles de cartes ouvrent la vue grille et habillent aussi les serveurs groupés. Chaque style conserve la case à cocher, le statut et le menu d'alimentation, et les utilisateurs peuvent toujours changer de vue.",
+        "cardStyleDescription": "Tableau ouvre la liste détaillée à trier et Colonnes répartit les serveurs dans une colonne par statut ; les styles de cartes ouvrent la vue en grille et habillent aussi les serveurs groupés. Chaque style conserve la case à cocher, le statut et le menu d'alimentation, et les utilisateurs peuvent toujours changer de vue (vers les colonnes seulement si ce style est choisi ici).",
         "styles": {
           "table": "Tableau",
+          "board": "Colonnes",
           "default": "Par défaut",
           "banner": "Bannière",
           "flat": "Plat",
           "linear": "Linéaire",
           "minimal": "Minimal",
-          "compact": "Compact"
+          "compact": "Compact",
+          "detailed": "Détaillé"
         },
+        "listGroup": "Regroupement par défaut",
+        "listGroupDescription": "Divise la liste des serveurs en sections par emplacement, nœud, jeu ou statut ; avec la disposition Colonnes, chaque section a ses propres colonnes. Les utilisateurs peuvent choisir un autre regroupement pour eux-mêmes, ou aucun.",
         "tablesTitle": "Tableaux",
         "tableStyle": "Style des tableaux",
         "tableStyleDescription": "Les listes du panel, comme les fichiers, les sauvegardes, les bases de données et les pages d'administration, ainsi que la vue en liste de la liste des serveurs.",
@@ -966,7 +988,15 @@
           "floating": "Flottante",
           "tabs": "Onglets"
         },
+        "width": "Largeur de la barre latérale",
+        "widthDescription": "La largeur de la barre latérale complète sur ordinateur, y compris quand une barre repliable est ouverte. Les noms trop longs se terminent par des points de suspension.",
+        "widthUnavailable": "Les dispositions Compact et Horizontal n'ont pas de barre latérale complète.",
+        "widthAuto": "Taille du panel",
         "mockConsole": "Console"
+      },
+      "mobileTopBar": {
+        "label": "Barre supérieure sur téléphone",
+        "description": "Une barre en haut de l'écran sous la largeur ordinateur, à la place du bouton de menu flottant et du titre de page du panel : le bouton Menu, la page et le serveur où vous êtes, et la recherche. Avec une barre inférieure, qui a son propre bouton Menu, le logo prend la place du bouton."
       },
       "mobileNav": {
         "label": "Navigation mobile",
@@ -1205,6 +1235,115 @@
       "preview": "Couleurs",
       "apply": "Appliquer au brouillon",
       "cancel": "Annuler"
+    },
+    "setup": {
+      "menu": "Guide de configuration",
+      "step": "Étape {step} sur {total}",
+      "skip": "Ignorer",
+      "back": "Retour",
+      "next": "Suivant",
+      "finish": "Terminer",
+      "look": {
+        "title": "Choisissez une apparence",
+        "description": "Commencez par un jeu de couleurs. Les préréglages de style complet règlent aussi les polices, les coins et les animations. Vous pourrez affiner plus tard."
+      },
+      "layout": {
+        "title": "Choisissez une disposition",
+        "description": "L'emplacement du menu, la navigation sur téléphone et la page sur laquelle s'ouvrent les serveurs. L'apparence ne change pas."
+      },
+      "logo": {
+        "title": "Ajoutez votre logo",
+        "description": "Sa taille dans le menu et, si vous le souhaitez, un logo distinct pour la page de connexion.",
+        "panelSettings": "Définir l'icône et la bannière du panel",
+        "showLogin": "Afficher la page de connexion dans l'aperçu",
+        "showPanel": "Afficher le panel dans l'aperçu"
+      },
+      "save": {
+        "title": "Enregistrez votre thème",
+        "description": "Rien n'est enregistré tant que vous n'appuyez pas sur Enregistrer.",
+        "changes": "L'enregistrement applique ces sections pour tout le monde :",
+        "nothing": "Vous avez tout gardé tel quel, il n'y a donc rien à enregistrer.",
+        "unsaved": "Si vous ignorez cette étape, elles restent dans l'éditeur comme modifications non enregistrées."
+      }
+    },
+    "whatsNew": {
+      "menu": "Nouveautés",
+      "title": "Mint {version} : nouveautés",
+      "cardText": "De nouvelles options dans l'éditeur de thème.",
+      "open": "Voir",
+      "dismiss": "Masquer les nouveautés",
+      "description": "Choisissez-en une pour l'ouvrir dans l'éditeur de thème. Votre thème garde la même apparence tant que vous ne modifiez rien.",
+      "group": "Ajouté dans {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Guide de configuration",
+          "text": "Choisissez une apparence, une disposition et un logo en quelques étapes, avec un aperçu en direct."
+        },
+        "sidebarWidth": {
+          "title": "Largeur de la barre latérale",
+          "text": "Rendez la barre latérale plus étroite ou plus large sur ordinateur."
+        },
+        "mobileTopBar": {
+          "title": "Barre supérieure sur téléphone",
+          "text": "Une barre en haut de l'écran avec le bouton de menu, la page et la recherche."
+        },
+        "statusBoard": {
+          "title": "Colonnes par statut",
+          "text": "Affichez la liste des serveurs en colonnes, une par statut."
+        },
+        "detailedCards": {
+          "title": "Cartes de serveur détaillées",
+          "text": "Des cartes avec l'utilisation en direct du CPU, de la mémoire et du disque."
+        },
+        "defaultGrouping": {
+          "title": "Regroupement par défaut",
+          "text": "Groupez la liste des serveurs par emplacement, nœud, jeu ou statut, jusqu'à ce qu'un utilisateur fasse son propre choix."
+        },
+        "layoutPresets": {
+          "title": "Préréglages de disposition",
+          "text": "Réglez le menu, la navigation sur téléphone, la densité et les pages serveur en un clic."
+        },
+        "userLayout": {
+          "title": "Disposition au choix des utilisateurs",
+          "text": "Laissez les utilisateurs choisir une disposition de navigation ou une densité sur leur page de compte."
+        },
+        "sidebarFolding": {
+          "title": "Repli de la barre latérale",
+          "text": "Repliez la barre latérale en icônes avec un bouton, ou ouvrez-la au survol."
+        },
+        "topBarStyle": {
+          "title": "Styles de la barre supérieure",
+          "text": "Une ligne, Flottante ou Onglets pour la disposition horizontale."
+        },
+        "logoSizes": {
+          "title": "Hauteur du logo",
+          "text": "Ajustez la taille du logo dans la barre latérale, la barre supérieure et le menu mobile."
+        },
+        "phoneMenu": {
+          "title": "Menu mobile",
+          "text": "Réglez sa largeur et son espacement, et laissez son en-tête défiler avec les liens."
+        },
+        "lightLogos": {
+          "title": "Logos en mode clair",
+          "text": "Un logo distinct pour la page de connexion et les e-mails quand ils sont clairs."
+        },
+        "density": {
+          "title": "Densité",
+          "text": "Compact affiche plus de lignes et de cartes sur les écrans d'ordinateur."
+        },
+        "hideRepeats": {
+          "title": "Masquer les détails répétés",
+          "text": "Retirez les détails que la carte d'en-tête de l'Accueil affiche déjà."
+        },
+        "scheduledThemes": {
+          "title": "Thèmes programmés",
+          "text": "Passez à une autre apparence pendant une période, une fois ou chaque année."
+        },
+        "browserBar": {
+          "title": "Couleur de la barre du navigateur dans les paramètres du panel",
+          "text": "Enregistrez-la aussi à cet endroit, pour que les aperçus de liens et l'app installée s'accordent."
+        }
+      }
     },
     "localTheme": {
       "apply": "Appliquer dans ce navigateur",

@@ -70,7 +70,23 @@
       },
       "view": {
         "list": "Listvy",
-        "grid": "Rutnätsvy"
+        "grid": "Rutnätsvy",
+        "board": "Tavelvy"
+      },
+      "board": {
+        "changing": "Ändras",
+        "unknown": "Okänd",
+        "pageOnly": "Tavlan omfattar bara servrarna på den här sidan."
+      },
+      "note": {
+        "transferring": "Överförs",
+        "maintenance": "Noden är under underhåll",
+        "unreachable": "Noden kan inte nås",
+        "waiting": "Väntar på noden"
+      },
+      "usage": {
+        "high": "Hög användning",
+        "limit": "Nära gränsen"
       },
       "groups": {
         "empty": "Inga grupper än",
@@ -106,6 +122,7 @@
       "group": {
         "none": "Ingen gruppering",
         "location": "Gruppera efter plats",
+        "node": "Gruppera efter nod",
         "game": "Gruppera efter spel",
         "status": "Gruppera efter status"
       },
@@ -157,7 +174,8 @@
       "empty": "Inget hittades",
       "everything": "Sök överallt efter ”{query}”",
       "quickActions": "Öppna snabbåtgärder",
-      "switchServer": "Byt server"
+      "switchServer": "Byt server",
+      "open": "Sök"
     },
     "topBar": {
       "navigation": "Huvudmeny",
@@ -890,16 +908,20 @@
       },
       "serverCards": {
         "cardStyle": "Layout för serverlistan",
-        "cardStyleDescription": "Tabell öppnar den sorterbara kolumnlistan; kortstilarna öppnar rutnätsvyn och stylar även grupperade servrar. Alla stilar behåller kryssrutan, statusen och strömmenyn, och användare kan fortfarande byta vy.",
+        "cardStyleDescription": "Tabell öppnar den sorterbara kolumnlistan och Tavla ordnar servrarna i kolumner efter status; kortstilarna öppnar rutnätsvyn och stylar även grupperade servrar. Alla stilar behåller kryssrutan, statusen och strömmenyn, och användare kan fortfarande byta vy (till tavlan bara när den är vald här).",
         "styles": {
           "table": "Tabell",
+          "board": "Tavla",
           "default": "Standard",
           "banner": "Banner",
           "flat": "Platt",
           "linear": "Linjär",
           "minimal": "Minimal",
-          "compact": "Kompakt"
+          "compact": "Kompakt",
+          "detailed": "Detaljerad"
         },
+        "listGroup": "Standardgruppering",
+        "listGroupDescription": "Delar upp serverlistan i avsnitt efter plats, nod, spel eller status; i layouten Tavla är varje avsnitt en egen tavla. Användare kan välja en annan gruppering för egen del, eller ingen.",
         "tablesTitle": "Tabeller",
         "tableStyle": "Tabellstil",
         "tableStyleDescription": "Listor i hela panelen, som filer, säkerhetskopieringar, databaser och adminsidorna, samt listvyn av serverlistan.",
@@ -966,7 +988,15 @@
           "floating": "Flytande",
           "tabs": "Flikar"
         },
+        "width": "Sidofältets bredd",
+        "widthDescription": "Hur brett hela sidofältet är på datorn, även medan ett hopfällbart är öppet. Långa namn slutar med tre punkter när de inte får plats.",
+        "widthUnavailable": "Layouterna Smal och Horisontell har inget helt sidofält.",
+        "widthAuto": "Panelens storlek",
         "mockConsole": "Konsol"
+      },
+      "mobileTopBar": {
+        "label": "Toppfält på telefoner",
+        "description": "Ett fält längst upp under datorbredd, i stället för panelens flytande menyknapp och sidrubrik: Meny-knappen, sidan och servern du är på samt sökningen. Med ett bottenfält, som har en egen Meny-knapp, tar logotypen knappens plats."
       },
       "mobileNav": {
         "label": "Mobilnavigering",
@@ -1205,6 +1235,115 @@
       "preview": "Färger",
       "apply": "Använd på utkast",
       "cancel": "Avbryt"
+    },
+    "setup": {
+      "menu": "Konfigurationsguide",
+      "step": "Steg {step} av {total}",
+      "skip": "Hoppa över",
+      "back": "Tillbaka",
+      "next": "Nästa",
+      "finish": "Slutför",
+      "look": {
+        "title": "Välj ett utseende",
+        "description": "Börja med en uppsättning färger. Förinställningar med full stil ställer även in typsnitt, hörn och animationer. Du kan finjustera det senare."
+      },
+      "layout": {
+        "title": "Välj en layout",
+        "description": "Var menyn sitter, hur telefoner navigerar och vad serversidor öppnas på. Utseendet behålls."
+      },
+      "logo": {
+        "title": "Lägg till din logotyp",
+        "description": "Hur stor den visas i menyn, och om du vill en egen för inloggningssidan.",
+        "panelSettings": "Ställ in panelens ikon och banner",
+        "showLogin": "Visa inloggningssidan i förhandsvisningen",
+        "showPanel": "Visa panelen i förhandsvisningen"
+      },
+      "save": {
+        "title": "Spara ditt tema",
+        "description": "Inget sparas förrän du trycker på Spara.",
+        "changes": "När du sparar gäller de här avsnitten för alla:",
+        "nothing": "Du behöll allt som det är, så det finns inget att spara.",
+        "unsaved": "Om du hoppar över ligger de kvar i redigeraren som osparade ändringar."
+      }
+    },
+    "whatsNew": {
+      "menu": "Nyheter",
+      "title": "Mint {version}: nyheter",
+      "cardText": "Nya alternativ i temaredigeraren.",
+      "open": "Visa",
+      "dismiss": "Dölj nyheter",
+      "description": "Välj en för att öppna den i temaredigeraren. Ditt tema ser likadant ut tills du ändrar något.",
+      "group": "Tillagt i {version}",
+      "items": {
+        "setupGuide": {
+          "title": "Konfigurationsguide",
+          "text": "Välj utseende, layout och logotyp i några få steg, med liveförhandsvisning."
+        },
+        "sidebarWidth": {
+          "title": "Sidofältets bredd",
+          "text": "Gör datorns sidofält smalare eller bredare."
+        },
+        "mobileTopBar": {
+          "title": "Toppfält på telefoner",
+          "text": "Ett fält längst upp med menyknappen, sidan och sökningen."
+        },
+        "statusBoard": {
+          "title": "Tavla efter status",
+          "text": "Visa serverlistan som kolumner, en för varje status."
+        },
+        "detailedCards": {
+          "title": "Detaljerade serverkort",
+          "text": "Kort med aktuell användning av CPU, minne och disk."
+        },
+        "defaultGrouping": {
+          "title": "Standardgruppering",
+          "text": "Gruppera serverlistan efter plats, nod, spel eller status tills en användare väljer själv."
+        },
+        "layoutPresets": {
+          "title": "Layoutförinställningar",
+          "text": "Ställ in menyn, telefonnavigeringen, tätheten och serversidorna med ett klick."
+        },
+        "userLayout": {
+          "title": "Användare väljer sin layout",
+          "text": "Låt användare välja navigeringslayout eller täthet på sin kontosida."
+        },
+        "sidebarFolding": {
+          "title": "Hopfällning av sidofältet",
+          "text": "Fäll ihop sidofältet till ikoner med en knapp, eller öppna det vid hovring."
+        },
+        "topBarStyle": {
+          "title": "Toppfältets stilar",
+          "text": "En rad, Flytande eller Flikar för den horisontella layouten."
+        },
+        "logoSizes": {
+          "title": "Logohöjd",
+          "text": "Anpassa logotypens storlek i sidofältet, toppfältet och mobilmenyn."
+        },
+        "phoneMenu": {
+          "title": "Mobilmeny",
+          "text": "Ställ in bredd och avstånd, och låt sidhuvudet rulla med länkarna."
+        },
+        "lightLogos": {
+          "title": "Logotyper i ljust läge",
+          "text": "En egen logotyp för inloggningssidan och e-posten när de är ljusa."
+        },
+        "density": {
+          "title": "Täthet",
+          "text": "Kompakt får plats med fler rader och kort på datorskärmar."
+        },
+        "hideRepeats": {
+          "title": "Dölj upprepade uppgifter",
+          "text": "Utelämna uppgifter som rubrikkortet på Hem redan visar."
+        },
+        "scheduledThemes": {
+          "title": "Schemalagda teman",
+          "text": "Byt till ett annat utseende under en period, en gång eller varje år."
+        },
+        "browserBar": {
+          "title": "Webbläsarfältets färg i panelens inställningar",
+          "text": "Spara den även där, så att länkförhandsvisningar och den installerade appen matchar."
+        }
+      }
     },
     "localTheme": {
       "apply": "Använd i den här webbläsaren",
