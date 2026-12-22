@@ -1,7 +1,8 @@
-import { PRESETS } from './presets.ts';
 // The setup guide's decisions (elements/editor/SetupGuide.tsx) and the backend's answer it and 'What's new' ask for.
 // Pure, so tests/setup.test.ts runs it.
-import { LAYOUT_FIELDS, type NebulaTheme } from './theme.ts';
+
+import { PRESETS, presetMatchesTheme } from './presets.ts';
+import { LAYOUT_FIELDS, type NebulaTheme, presetLook } from './theme.ts';
 
 /** Core synced user setting: true once this admin finished or skipped the setup guide. */
 export const SETUP_DONE_KEY = 'nebula::setup_done';
@@ -47,7 +48,16 @@ const PRESET_FIELDS = [...new Set(PRESETS.flatMap(({ theme }) => Object.keys(the
 );
 
 /**
- * `look` as the guide applies it: over the preset fields the draft had when the guide opened (`start`), so trying a
+ * The draft whose style the next look goes over: still `start` while `draft` shows its style or a look applied to it
+ * (undo included), else the draft itself, which got its style from the history, a share code or a file meanwhile.
+ */
+export function lookStart(start: NebulaTheme, draft: NebulaTheme): NebulaTheme {
+  const looks = [{}, ...PRESETS.map(({ theme }) => presetLook(theme, false))];
+  return looks.some((look) => presetMatchesTheme(setupLook(start, look), draft)) ? start : draft;
+}
+
+/**
+ * `look` as the guide applies it: over the preset fields the draft had before the guide's first look (`start`), so trying a
  * full style preset and then a colours only one shows the second as it is, not with the first one's fonts and corners.
  */
 export function setupLook(start: NebulaTheme, look: Partial<NebulaTheme>): Partial<NebulaTheme> {

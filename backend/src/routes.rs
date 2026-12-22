@@ -54,8 +54,9 @@ pub(crate) enum StoreError {
 }
 
 /// Saves `theme` (None: the built-in look) as the site theme and returns its version. The replaced
-/// theme moves to the history unless nothing changed, and the site's first theme records this Mint version. With a `base`, the save is refused when the
-/// stored theme is no longer that version, so one admin's save never silently drops another's.
+/// theme moves to the history unless nothing changed, and the site's first theme records this Mint
+/// version. With a `base`, the save is refused when the stored theme is no longer that version, so
+/// one admin's save never silently drops another's.
 pub(crate) fn store_theme(
     stored: &mut crate::settings::ExtensionSettingsData,
     theme: Option<serde_json::Value>,

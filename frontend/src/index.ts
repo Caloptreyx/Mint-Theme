@@ -7,7 +7,7 @@ import ProfileCard from './elements/account/ProfileCard.tsx';
 import { withAnnouncementCta, withServerAnnouncements } from './elements/announcements/AnnouncementCta.tsx';
 import AnnouncementCtaTab from './elements/announcements/AnnouncementCtaTab.tsx';
 import { AuthLayout, withAuthContent } from './elements/auth/AuthLayout.tsx';
-import { type AuthPreview, AUTH_PREVIEWS, AuthLogo, AuthScope } from './elements/auth/AuthScope.tsx';
+import { type AuthPreview, AUTH_PREVIEWS, AuthLogo, AuthPreviewScope, AuthScope } from './elements/auth/AuthScope.tsx';
 import ConsoleRedirect, { withConsoleFallback } from './elements/console/ConsoleFallback.tsx';
 import ConsoleRouteOrder from './elements/console/ConsoleRouteOrder.tsx';
 import { noteResourceHistory, RESOURCE_HISTORY_PATH } from './elements/console/ConsoleWidgets.tsx';
@@ -151,7 +151,10 @@ class DevCaloptreyxMintExtension extends Extension {
 
     // auth routes redirect signed in users, so the editor previews the real auth pages here instead
     for (const [page, path] of Object.entries(AUTH_PREVIEWS) as [AuthPreview, string][]) {
-      ctx.extensionRegistry.routes.addGlobalRoute({ path, element: () => createElement(AUTH_PAGES[page]) });
+      ctx.extensionRegistry.routes.addGlobalRoute({
+        path,
+        element: () => createElement(AuthPreviewScope, null, createElement(AUTH_PAGES[page])),
+      });
     }
 
     // xterm takes its font, cursor and line height from its options, not the CSS, so the theme hands them over

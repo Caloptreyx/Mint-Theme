@@ -924,8 +924,8 @@ and break silently when core moves a file. Everything here is runtime:
   mode of the editor's settings panel (`setup` in `ThemeEditor`, the step or null) in place of the section menu and the
   settings: look (`BuiltinPresetTiles`), layout (`LayoutPresetTiles`), logo (`PanelLogoField`, `LoginLogoFields`), save
   (`ChangeList`), all shared with the sections that own them. A choice only patches the draft, so the preview, undo, the
-  draft guard, the phone panes and the 409 modal are the editor's own; a look goes over the style the draft had when the
-  guide opened (`setupLook()`), so trying a full style preset leaves nothing behind. The last step's Save is `doSave()`
+  draft guard, the phone panes and the 409 modal are the editor's own; a look goes over the style the draft had before the
+  guide's first look (`lookStart()`, `setupLook()`), so trying a full style preset leaves nothing behind. The last step's Save is `doSave()`
   without the review (it lists the sections itself) and closes the guide once stored. Focus moves to each step's heading,
   whose name starts with 'Step n of 4'. Skipping, finishing or following a setting link leaves the normal editor with the
   draft as it is and sets core's synced user setting `nebula::setup_done`. It opens by itself only once the theme loaded

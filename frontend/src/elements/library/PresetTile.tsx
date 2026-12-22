@@ -42,7 +42,7 @@ export default function PresetTile({
           aria-label={t('library.apply', { name })}
           aria-pressed={active}
           onClick={onApply}
-          className='group flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm px-1.5 py-1 -ms-1.5 -my-1 text-start transition-colors hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled)'
+          className='nebula-touch-slop group flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm px-1.5 py-1 -ms-1.5 -my-1 text-start transition-colors hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled)'
         >
           <div className='min-w-0 flex-1'>
             <Group gap={6} wrap='nowrap'>

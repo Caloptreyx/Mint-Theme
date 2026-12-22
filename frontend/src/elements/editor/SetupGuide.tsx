@@ -1,12 +1,12 @@
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Anchor, Title } from '@mantine/core';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { SectionChange } from '../../lib/editorSections.ts';
 import type { NebulaTheme } from '../../lib/theme.ts';
 import { Button, Group, Stack, Text, Tooltip, useAdminCan } from '../../lib/core.ts';
 import { useCanSaveTheme } from '../../lib/permissions.ts';
-import { SETUP_STEPS, setupLook, type SetupStep } from '../../lib/setup.ts';
+import { lookStart, SETUP_STEPS, setupLook, type SetupStep } from '../../lib/setup.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { BuiltinPresetTiles } from '../library/PresetTile.tsx';
 import { LoginLogoFields } from './AuthLayoutFields.tsx';
@@ -67,8 +67,8 @@ export default function SetupGuide({
   const canSaveTheme = useCanSaveTheme();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  // the draft as the guide found it: the looks go over its style (setupLook)
-  const [start] = useState(theme);
+  // the draft before the guide's first look: the looks go over its style
+  const start = useRef(theme);
   const index = SETUP_STEPS.indexOf(step);
   const stepText = t('setup.step', { step: index + 1, total: SETUP_STEPS.length });
 
@@ -77,6 +77,11 @@ export default function SetupGuide({
     scrollRef.current?.scrollTo({ top: 0 });
     headingRef.current?.focus({ preventScroll: true });
   }, [step]);
+
+  const applyLook = (look: Partial<NebulaTheme>) => {
+    start.current = lookStart(start.current, theme);
+    set(setupLook(start.current, look));
+  };
 
   const go = (to: number) => onStep(SETUP_STEPS[to]);
   const pad = narrow ? 'px-3' : 'px-5';
@@ -114,7 +119,7 @@ export default function SetupGuide({
       <div ref={scrollRef} className={`min-h-0 flex-1 overflow-y-auto py-4 ${pad}`}>
         {step === 'look' && (
           <Stack gap={6}>
-            <BuiltinPresetTiles theme={theme} onApply={(_, look) => set(setupLook(start, look))} />
+            <BuiltinPresetTiles theme={theme} onApply={(_, look) => applyLook(look)} />
           </Stack>
         )}
         {step === 'layout' && <LayoutPresetTiles theme={theme} onApply={(_, patch) => set(patch)} />}
@@ -137,7 +142,12 @@ export default function SetupGuide({
               )}
             </div>
             <LoginLogoFields theme={theme} set={set} />
-            <Button size='xs' variant='default' className='self-start' onClick={() => onShowLogin(!loginShown)}>
+            <Button
+              size='xs'
+              variant='default'
+              className='nebula-touch-target self-start'
+              onClick={() => onShowLogin(!loginShown)}
+            >
               {t(loginShown ? 'setup.logo.showPanel' : 'setup.logo.showLogin', {})}
             </Button>
           </Stack>

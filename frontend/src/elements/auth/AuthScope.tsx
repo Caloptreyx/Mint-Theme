@@ -1,5 +1,14 @@
 import { useComputedColorScheme } from '@mantine/core';
-import { createContext, type ReactElement, useContext, useLayoutEffect, useSyncExternalStore } from 'react';
+import {
+  createContext,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { holdSiteTheme, useNebulaTheme } from '../../lib/apply.ts';
 import { useGlobalStore } from '../../lib/core.ts';
 
@@ -16,6 +25,21 @@ export const AUTH_PREVIEWS = {
 export type AuthPreview = keyof typeof AUTH_PREVIEWS;
 
 export const isAuthPreview = (path: string) => Object.values<string>(AUTH_PREVIEWS).includes(path);
+
+/**
+ * Around a previewed auth page: inert until it has rendered, so its autofocused first field doesn't pull the keyboard
+ * out of the editor into the preview frame.
+ */
+export function AuthPreviewScope({ children }: { children?: ReactNode }) {
+  const [inert, setInert] = useState(true);
+  useEffect(() => setInert(false), []);
+
+  return (
+    <div inert={inert} className='contents'>
+      {children}
+    </div>
+  );
+}
 
 let mounted = 0;
 const listeners = new Set<() => void>();

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { PRESETS, presetMatchesTheme } from '../frontend/src/lib/presets.ts';
-import { asksForSetup, opensSetup, readSetupStatus, setupLook } from '../frontend/src/lib/setup.ts';
+import { asksForSetup, lookStart, opensSetup, readSetupStatus, setupLook } from '../frontend/src/lib/setup.ts';
 import { DEFAULT_THEME, presetLook } from '../frontend/src/lib/theme.ts';
 
 describe('readSetupStatus', () => {
@@ -56,5 +56,15 @@ describe('setupLook', () => {
     assert.equal(after.sidebarLayout, 'slim');
     assert.equal(after.density, 'compact');
     assert.equal(after.loginLogo, '/logo.svg');
+  });
+
+  test('looks keep going over the first draft, undo included, until the draft gets its style elsewhere', () => {
+    const start = { ...DEFAULT_THEME, radius: 9 };
+    const styled = { ...start, ...setupLook(start, look('Contrast')) };
+    assert.equal(lookStart(start, start), start);
+    assert.equal(lookStart(start, styled), start);
+    assert.equal(lookStart(start, { ...styled, sidebarLayout: 'slim', loginLogo: '/logo.svg' }), start);
+    const loaded = { ...styled, radius: 3 };
+    assert.equal(lookStart(start, loaded), loaded);
   });
 });

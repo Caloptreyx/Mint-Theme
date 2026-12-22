@@ -290,7 +290,8 @@ export default function ThemeEditor() {
   const [focusTarget, setFocusTarget] = useState<{ to: 'title' | 'nav' } | null>(null);
   const titleId = useId();
   // the path the editor is open at (`/admin/mint` or core's extension configure page), fixed for its lifetime
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const [editorPath] = useState(pathname);
   const frame = useRef<HTMLIFrameElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -343,7 +344,8 @@ export default function ThemeEditor() {
   }, []);
 
   // a share link (`/admin/mint#mint-share=<code>`) opens the paste modal with its code, a setting link
-  // (`#mint-setting=<field>`) that setting; the hash goes at once so a reload or a copied address doesn't bring it back
+  // (`#mint-setting=<field>`) that setting; the hash goes at once so a reload or a copied address doesn't bring it back.
+  // `location`: a link followed or pasted while the editor is open changes nothing but the hash
   useEffect(() => {
     const { hash, pathname, search } = window.location;
     const target = parseSettingHash(hash);
@@ -356,7 +358,7 @@ export default function ThemeEditor() {
       userNavigated.current = OWN_PAGES.includes(settingFor(target)?.section);
     } else return;
     window.history.replaceState(window.history.state, '', pathname + search);
-  }, []);
+  }, [location]);
 
   /** Loads the stored theme; `replace` drops the draft, otherwise edits made meanwhile are kept. */
   const fetchTheme = (replace: boolean) => {

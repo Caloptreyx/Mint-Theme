@@ -1307,7 +1307,7 @@ const translations = defineTranslations({
       look: {
         title: 'Pick a look',
         description:
-          'Colours to start from; Full style presets also set fonts, corners and motion. Fine-tune it later.',
+          'Start with a set of colours. Full style presets also set fonts, corners and motion. Fine-tune it later.',
       },
       layout: {
         title: 'Pick a layout',
@@ -1322,7 +1322,7 @@ const translations = defineTranslations({
       },
       save: {
         title: 'Save your theme',
-        description: 'Nothing has been saved so far.',
+        description: 'Nothing is saved until you press Save.',
         changes: 'Saving applies these sections for everyone:',
         nothing: 'You kept everything as it is, so there is nothing to save.',
         unsaved: 'Skipping keeps them as unsaved changes in the editor.',
