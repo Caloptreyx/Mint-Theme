@@ -17,7 +17,8 @@ export default function ServerState() {
   }
 
   return (
-    <Badge variant='light' color={color} tt='none' size='lg' radius='sm' className='shrink-0'>
+    // as wide for every power state: the pills after it stay on their line as the state changes
+    <Badge variant='light' color={color} tt='none' size='lg' radius='sm' className='min-w-22 shrink-0'>
       <span className='flex items-center gap-2'>
         <span className={`size-2 rounded-full bg-server-status-${server.isSuspended ? 'offline' : state}`} />
         {label}
