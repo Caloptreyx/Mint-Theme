@@ -636,7 +636,7 @@ html[data-nebula-page-power] .nebula-dock > a > .mantine-Card-root {
   }
 
   /* and its icon, which core sizes with the text, ends where the text starts */
-  .nebula-console .mantine-Input-input[data-with-left-section] {
+  .nebula-console .mantine-Input-wrapper[data-with-left-section] .mantine-Input-input {
     padding-inline-start: 2.75rem;
   }
 }
