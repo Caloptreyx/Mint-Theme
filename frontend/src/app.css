@@ -868,8 +868,8 @@ html [data-nebula-editor-keys] {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* the 'Apply in this browser' notice (LocalThemeNotice) sits in the bottom right corner, above the bar */
-html[data-nebula-bottom-nav] [data-nebula-local-notice] {
+/* the corner's notices (CornerNotices: 'Apply in this browser', 'What's new') sit above the bar */
+html[data-nebula-bottom-nav] [data-nebula-corner] {
   bottom: calc(0.75rem + var(--nebula-bottom-nav-h));
 }
 

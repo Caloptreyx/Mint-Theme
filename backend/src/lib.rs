@@ -18,6 +18,7 @@ mod presets;
 mod routes;
 mod schedules;
 pub mod settings;
+mod setup;
 mod updates;
 
 #[derive(Default)]
@@ -78,6 +79,10 @@ impl Extension for ExtensionStruct {
                     .nest(
                         "/extensions/dev.caloptreyx.mint/browser-bar",
                         browser_bar::admin(&state),
+                    )
+                    .nest(
+                        "/extensions/dev.caloptreyx.mint/setup",
+                        setup::admin(&state),
                     )
             })
             .add_client_api_router(|routes| {

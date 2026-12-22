@@ -17,14 +17,19 @@ export type SettingHit = SearchHit<SettingDoc>;
 const ENGLISH: Record<string, string> = translations.mapping;
 const TERMS = SETTINGS.map((setting) => expandTerms(setting.also ?? [], Object.keys(ENGLISH)));
 
-/** The settings matching `query`, in the current language with the English text searchable too. */
-export function useSettingSearch(query: string): SettingHit[] {
+/** A setting's texts by key, for keys only known at runtime; `{max}` style placeholders are left out. */
+export function useSettingText(): (key: string) => string {
   const { t } = useExtTranslations();
-  // prefixes expand to keys only known at runtime; `{max}` style placeholders are left out of the text
-  const lookup = (key: string) =>
+  return (key) =>
     (t as unknown as (key: string, values: object) => string)(key, {})
       .replace(/\s*\{\w+\}/g, '')
       .trim();
+}
+
+/** The settings matching `query`, in the current language with the English text searchable too. */
+export function useSettingSearch(query: string): SettingHit[] {
+  const { t } = useExtTranslations();
+  const lookup = useSettingText();
 
   const docs = SETTINGS.map((setting, i): SettingDoc => ({
     setting,

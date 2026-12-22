@@ -20,7 +20,7 @@ import {
 import { useExtTranslations } from '../../translations.ts';
 import PresetsSection from '../library/PresetsSection.tsx';
 import SchedulesSection from '../library/SchedulesSection.tsx';
-import AuthLayoutFields, { AuthTextFields, SupportLinksFields } from './AuthLayoutFields.tsx';
+import AuthLayoutFields, { AuthTextFields, LoginLogoFields, SupportLinksFields } from './AuthLayoutFields.tsx';
 import BoxFields from './BoxFields.tsx';
 import ChoiceCards from './ChoiceCards.tsx';
 import ConsoleLayoutField from './ConsoleLayoutField.tsx';
@@ -353,18 +353,7 @@ export default function Sections({ section, theme, valid, set }: Props) {
                 onChange={(loginDim) => set({ loginDim })}
               />
             </Labelled>
-            <UrlInput
-              label={t('editor.login.logo', {})}
-              description={t('editor.login.logoDescription', {})}
-              value={theme.loginLogo}
-              onChange={(loginLogo) => set({ loginLogo })}
-            />
-            <UrlInput
-              label={t('editor.login.logoLight', {})}
-              description={t('editor.login.logoLightDescription', {})}
-              value={theme.loginLogoLight}
-              onChange={(loginLogoLight) => set({ loginLogoLight })}
-            />
+            <LoginLogoFields theme={theme} set={set} />
           </Stack>
           <SupportLinksFields theme={theme} set={set} />
           <Text size='xs' c='dimmed'>

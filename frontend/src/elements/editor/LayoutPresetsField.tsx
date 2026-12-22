@@ -15,9 +15,9 @@ const ACCENT = 'bg-(--mantine-color-blue-filled)';
 const DIM = 'bg-(--mantine-color-dimmed)';
 
 /** Menu links: bars in a sidebar, dots in a rail or a row. */
-function Links({ dots, gap }: { dots: boolean; gap: string }) {
+function Links({ dots, row = false, gap }: { dots: boolean; row?: boolean; gap: string }) {
   return (
-    <span className={`flex ${dots ? 'flex-row' : 'flex-col'} ${gap}`}>
+    <span className={`flex ${row ? 'flex-row' : 'flex-col'} ${gap}`}>
       {[0, 1, 2].map((index) => (
         <span
           key={index}
@@ -56,7 +56,7 @@ function PresetMock({ patch }: { patch: LayoutPreset['patch'] }) {
           {topBar && (
             <span className={`flex h-2.5 shrink-0 items-center gap-1 rounded-[3px] border px-1 ${SURFACE}`}>
               <span className={`size-1.5 shrink-0 rounded-[2px] ${ACCENT}`} />
-              {horizontal && <Links dots gap='gap-1' />}
+              {horizontal && <Links dots row gap='gap-1' />}
             </span>
           )}
           <ConsoleMock layout={patch.consoleLayout} />
@@ -78,15 +78,61 @@ function PresetMock({ patch }: { patch: LayoutPreset['patch'] }) {
   );
 }
 
+/** The layout presets as tiles; one is selected while the draft has exactly its fields. */
+export function LayoutPresetTiles({
+  theme,
+  onApply,
+}: {
+  theme: NebulaTheme;
+  onApply: (name: string, patch: LayoutPreset['patch']) => void;
+}) {
+  const { t } = useExtTranslations();
+  const active = matchingLayoutPreset(theme)?.id;
+
+  return (
+    <div className='grid grid-cols-2 gap-2'>
+      {LAYOUT_PRESETS.map((preset) => {
+        const selected = preset.id === active;
+        const name = t(preset.name, {});
+        return (
+          <UnstyledButton
+            key={preset.id}
+            aria-pressed={selected}
+            aria-label={t('library.apply', { name })}
+            onClick={() => onApply(name, preset.patch)}
+            className='flex flex-col gap-1 text-start'
+          >
+            <div
+              aria-hidden
+              className={`h-20 overflow-hidden rounded-md border p-2 bg-(--mantine-color-body) transition-colors ${
+                selected
+                  ? 'border-(--mantine-color-blue-filled) ring-1 ring-(--mantine-color-blue-filled)'
+                  : 'border-(--mantine-color-default-border) hover:border-(--mantine-color-dimmed)'
+              }`}
+            >
+              <PresetMock patch={preset.patch} />
+            </div>
+            <Text size='xs' fw={selected ? 600 : 500} c={selected ? undefined : 'dimmed'}>
+              {name}
+            </Text>
+            <Text size='xs' c='dimmed' className='leading-tight'>
+              {t(`editor.layoutPresets.details.${preset.id}`, {})}
+            </Text>
+          </UnstyledButton>
+        );
+      })}
+    </div>
+  );
+}
+
 /**
  * Layout presets (the Navigation group's first section): tiles that lay a preset's navigation, density and server
- * pages over the draft as one undo step, with the toast look presets show; a tile is selected while the draft has
- * exactly its fields. Below, what users may choose for themselves on their account page (`userLayout`).
+ * pages over the draft as one undo step, with the toast look presets show. Below, what users may choose for themselves
+ * on their account page (`userLayout`).
  */
 export default function LayoutPresetsField({ theme, set }: Props) {
   const { t } = useExtTranslations();
   const apply = useApplyPatch(theme, set);
-  const active = matchingLayoutPreset(theme)?.id;
 
   return (
     <Stack gap='xl'>
@@ -97,37 +143,8 @@ export default function LayoutPresetsField({ theme, set }: Props) {
         <Text size='xs' c='dimmed'>
           {t('editor.layoutPresets.description', {})}
         </Text>
-        <div className='mt-1.5 grid grid-cols-2 gap-2'>
-          {LAYOUT_PRESETS.map((preset) => {
-            const selected = preset.id === active;
-            const name = t(preset.name, {});
-            return (
-              <UnstyledButton
-                key={preset.id}
-                aria-pressed={selected}
-                aria-label={t('library.apply', { name })}
-                onClick={() => apply(name, preset.patch)}
-                className='flex flex-col gap-1 text-start'
-              >
-                <div
-                  aria-hidden
-                  className={`h-20 overflow-hidden rounded-md border p-2 bg-(--mantine-color-body) transition-colors ${
-                    selected
-                      ? 'border-(--mantine-color-blue-filled) ring-1 ring-(--mantine-color-blue-filled)'
-                      : 'border-(--mantine-color-default-border) hover:border-(--mantine-color-dimmed)'
-                  }`}
-                >
-                  <PresetMock patch={preset.patch} />
-                </div>
-                <Text size='xs' fw={selected ? 600 : 500} c={selected ? undefined : 'dimmed'}>
-                  {name}
-                </Text>
-                <Text size='xs' c='dimmed' className='leading-tight'>
-                  {t(`editor.layoutPresets.details.${preset.id}`, {})}
-                </Text>
-              </UnstyledButton>
-            );
-          })}
+        <div className='mt-1.5'>
+          <LayoutPresetTiles theme={theme} onApply={apply} />
         </div>
       </div>
       <Stack gap='md'>

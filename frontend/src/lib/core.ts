@@ -143,6 +143,7 @@ export { SocketRequest } from '@/plugins/websocket/useWebsocketEvent.ts';
 
 // Providers
 export { useAuth } from '@/providers/AuthProvider.tsx';
+export { useCurrentWindow } from '@/providers/CurrentWindowProvider.tsx';
 export { useFileManager } from '@/providers/FileManagerProvider.tsx';
 export { useToast } from '@/providers/ToastProvider.tsx';
 export { useTranslations } from '@/providers/TranslationProvider.tsx';

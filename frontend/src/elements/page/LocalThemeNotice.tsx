@@ -5,9 +5,8 @@ import { Button, Card, Text } from '../../lib/core.ts';
 import { useExtTranslations } from '../../translations.ts';
 
 /**
- * While 'Apply in this browser' is on, a small card in the bottom right corner says so and turns it off; on phones a
- * one line pill, so it covers little of the page. Below core's ActionBar (z-90) and toasts (z-999), above the bottom
- * bar (app.css); a card right inside a `.fixed` box stays solid.
+ * While 'Apply in this browser' is on, a small card in the bottom right corner (CornerNotices) says so and turns it
+ * off; on phones a one line pill, so it covers little of the page.
  */
 export default function LocalThemeNotice() {
   const { t } = useExtTranslations();
@@ -17,11 +16,7 @@ export default function LocalThemeNotice() {
   if (!local || window.parent !== window) return null;
 
   return (
-    <div
-      data-nebula-local-notice
-      role='status'
-      className='fixed right-3 bottom-3 z-80 max-w-[calc(100vw-1.5rem)] print:hidden'
-    >
+    <div role='status' className='pointer-events-auto max-w-full'>
       <Card
         p='xs'
         title={t('localTheme.notice', {})}

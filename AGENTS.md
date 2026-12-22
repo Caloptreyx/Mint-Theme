@@ -15,7 +15,7 @@ An extension is a Rust crate plus a TypeScript frontend that the panel compiles 
 ```
 Metadata.toml              package name, display name, panel version range
 backend/src/lib.rs         Extension impl: mounts the routers, hands over the settings deserializer
-backend/src/settings.rs    seven opaque settings: `theme` (the editor's JSON), `announcement_ctas`, `presets`, `theme_history`, `schedules`, `email_templates` (bool, off unless "true"), `browser_bar` (browser_bar.rs's record)
+backend/src/settings.rs    eight opaque settings: `theme` (the editor's JSON), `announcement_ctas`, `presets`, `theme_history`, `schedules`, `email_templates` (bool, off unless "true"), `browser_bar` (browser_bar.rs's record), `first_version` (setup.rs)
 backend/src/routes.rs      GET /mint/theme (public, `{ theme, version, scheduled? }` with an ETag), GET /mint/boot.css (public, the first frame) and PUT /api/admin/.../theme (settings.update or mint-theme.update)
 backend/src/boot.rs        the stored theme's first-frame stylesheet served as /mint/boot.css; boot-cases.json beside it is its expected output
 backend/src/browser_bar.rs opt-in `browserBarSync`: writes the browser bar colour into core's Metadata settings (theme PUT, boot sync), puts the panel's own back; GET .../browser-bar (admin API)
@@ -24,6 +24,7 @@ backend/src/banner.rs      per user account banner GET/upload/remove (client API
 backend/src/cta.rs         announcement call to action buttons: GET (client API) and PUT (admin API)
 backend/src/presets.rs     custom presets and user selectable presets: GET/POST/PATCH/DELETE (admin API), theme-choices GET (client API)
 backend/src/history.rs     the last 10 replaced themes (written by the theme PUT), GET (admin API)
+backend/src/setup.rs       whether the site ever saved a theme and which Mint version saved the first one: GET .../setup (admin API)
 backend/src/schedules.rs   scheduled themes: GET/POST/PATCH/DELETE (admin API), the time matching and the cached plan the public routes ask which one shows now
 backend/src/mail.rs        opt-in email templates (`backend/mails/*.html`): GET/PUT .../email-templates (admin API), boot reconcile, `mint_email_*` globals synced from the saved theme
 backend/src/updates.rs     check_for_updates: GitHub releases of Caloptreyx/Mint-Theme, cached 10 min in memory, ETag revalidated; a failed check (5 s timeout) is not retried for 2 min, a stale list is served meanwhile
@@ -57,6 +58,8 @@ frontend/src/lib/terminalLog.ts  the 'Download log' button's bufferText() (xterm
 frontend/src/lib/mobileEditor.ts  the phone-friendly Monaco options and the active editor for the keys toolbar
 frontend/src/lib/permissions.ts  useCanSaveTheme(): settings.update or mint-theme.update
 frontend/src/lib/library.ts  presets, users' theme choices and history: ids, normalizers, resolveUserTheme()
+frontend/src/lib/setup.ts  the setup guide's steps and decisions: asksForSetup(), opensSetup(), lookStart(), setupLook(), readSetupStatus()
+frontend/src/lib/whatsNew.ts  What's new: the entries per version (WHATS_NEW), whatsNewState() (who gets the card), setting links (settingLink(), parseSettingHash())
 frontend/src/lib/schedule.ts  scheduled themes: scheduledSite() (the overlay), snapshots, the range checks, the API's normalizers
 frontend/src/lib/editorSearch.ts  the editor's settings index (SETTINGS, COLOR_GROUPS) and searchSettings()
 frontend/src/lib/editorSections.ts  SECTION_FIELDS (from SETTINGS' fields), sectionChanges(), changedSections(), revertSection()
@@ -66,7 +69,7 @@ frontend/src/lib/redact.ts  core's 'Hide server addresses' setting: useRedactAdd
 frontend/src/lib/sharing.ts  browserBarColor() (meta theme-color per scheme), readLinkPreview(), readManifest() and readBrowserBarStatus(): what the editor's Browser & sharing section reads from the panel and from browser_bar.rs
 frontend/src/lib/initials.ts  initials(): a server name's letters (game icon fallback); railInitials(): the same as a CSS string for the slim rail's tile
 frontend/src/lib/gameIcons.ts  gameGlyph(): an egg name's glyph family; serverEmblem(): uploaded icon, glyph or initials
-frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), schedules, emailTemplates, browserBar, updateAnnouncementCta
+frontend/src/api/          the extension's own requests: updateTheme, library (presets, history), schedules, emailTemplates, browserBar, setup, updateAnnouncementCta
 frontend/src/pages/        ServerHome, ServerConsole, ServerList and GroupedServerList (dashboard), ThemeEditor
 frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, scheduled themes, theme and layout choice), sidebar/, page/ pieces
 frontend/src/elements/sidebar/navTree.ts  the side menu's node logic (flatten, groupNav, arrangeMenu, isNavActive…) over injected React and Sidebar parts; nav.ts binds it to the real ones
@@ -86,6 +89,8 @@ tests/editorSearch.test.ts node:test cases for the editor search's matching and 
 tests/editorSections.test.ts node:test cases for lib/editorSections.ts: every theme field in exactly one section, changes, revert (not shipped)
 tests/editorDraft.test.ts  node:test cases for lib/editorDraft.ts (not shipped)
 tests/localTheme.test.ts   node:test cases for lib/localTheme.ts (not shipped)
+tests/setup.test.ts        node:test cases for lib/setup.ts: when the setup guide opens by itself, its looks over the draft (not shipped)
+tests/whatsNew.test.ts     node:test cases for lib/whatsNew.ts: every item's setting, the versions against backend/Cargo.toml, who gets the card, setting links (not shipped)
 tests/schedule.test.ts     node:test cases for lib/schedule.ts: the paint order with picks and the local theme, snapshots, ranges (not shipped)
 tests/contrast.test.ts, shareCode.test.ts  node:test cases for the contrast fixes and the share codes (not shipped)
 tests/navOrder.test.ts     node:test cases for lib/navOrder.ts (not shipped)
@@ -781,8 +786,8 @@ and break silently when core moves a file. Everything here is runtime:
   (`lib/editorReturn.ts`, fed by the global `RouteTrail`), else `/admin/extensions` (or `/admin`). The editor (and
   everything only it imports) is a lazy chunk (`index.ts`, `Suspense` with core's `Spinner.Centered`); `buildCss`,
   `normalizeTheme` and `apply.ts` stay in the entry chunk. A top bar holds close, the title with the draft's state (unsaved or
-  saved), undo, redo, history, a 'More actions' menu (import, export, copy share code and link, paste share code,
-  Discord support, Reset to default), then 'Apply
+  saved), undo, redo, history, a 'More actions' menu (import, export, copy share code and link, paste share
+  code, Setup guide, What's new, Discord support, Reset to default), then 'Apply
   in this browser' (and its Stop while a local theme is active), 'Discard changes' (only while dirty) and Save. Below
   it: the section menu (`elements/editor/EditorNav.tsx`: the settings search on top, then the sections under four
   foldable groups, Look, Navigation, Pages and Interface; a folded group holding the open section keeps its heading
@@ -901,10 +906,12 @@ and break silently when core moves a file. Everything here is runtime:
   the site theme in this browser only (auth pages included, `holdSiteTheme()` holds it too), users' picks still go
   over it. It is read with `parseLocalTheme()` (normalizeTheme, the security boundary) at startup, where it also
   skips the first visit guard, and from other tabs' `storage` events (removal included). The preview frame keeps
-  painting drafts. `LocalThemeNotice` (`global.appendComponent`) shows a card in the bottom right corner while one
+  painting drafts. `LocalThemeNotice` shows a card in the bottom right corner while one
   is active (below `sm` a one line pill, 'Local theme', with the full text as its title), with Stop
-  (`clearLocalTheme()`); z-80 keeps it under core's ActionBar and toasts, app.css lifts it over
-  the bottom bar, and it never renders in the preview frame. The editor shows the same state with its own Stop.
+  (`clearLocalTheme()`); it never renders in the preview frame. It sits in `CornerNotices` (`global.appendComponent`),
+  the corner's stack: z-80 keeps it under core's ActionBar and toasts, app.css lifts it over the bottom bar, and other
+  notices join it through `InCorner` (a portal, for those that need core's AuthProvider, which `global` is outside of).
+  The editor shows the same state with its own Stop.
   `siteTheme()` (local ?? saved with the active schedule) is what the account page's theme choice shows as the panel
   default.
 - The editor's search (`elements/editor/SettingsSearch.tsx`, `lib/editorSearch.ts`) runs over `SETTINGS`, a
@@ -917,6 +924,34 @@ and break silently when core moves a file. Everything here is runtime:
   sections that fetch first; it then focuses the matching control (with `preventScroll`; the scroll is instant
   under reduced motion). A new editor field goes into `SETTINGS` too, with the theme fields it edits in its
   `fields` (tests/editorSearch.test.ts fails for a theme field no setting lists).
+- The setup guide (`elements/editor/SetupGuide.tsx`, `lib/setup.ts`, `backend/src/setup.rs`, `tests/setup.test.ts`) is a
+  mode of the editor's settings panel (`setup` in `ThemeEditor`, the step or null) in place of the section menu and the
+  settings: look (`BuiltinPresetTiles`), layout (`LayoutPresetTiles`), logo (`PanelLogoField`, `LoginLogoFields`), save
+  (`ChangeList`), all shared with the sections that own them. A choice only patches the draft, so the preview, undo, the
+  draft guard, the phone panes and the 409 modal are the editor's own; a look goes over the style the draft had before
+  the guide's first look (`lookStart()`, `setupLook()`), so trying a full style preset leaves nothing behind. The login
+  page the logo step previews is `inert` until rendered (`AuthPreviewScope`), so its autofocused field can't take the
+  keyboard out of the editor. The last step's Save is `doSave()` without the review (it lists the sections itself) and
+  closes the guide once stored. Focus moves to each step's heading, whose name starts with 'Step n of 4'. Skipping,
+  finishing or following a setting link leaves the normal editor with the draft as it is and sets core's synced user
+  setting `nebula::setup_done`. It opens by itself only once the theme loaded and there is none, for an admin who may
+  save it and has not done it, when no share or setting link opened the editor, nothing was started meanwhile and `GET
+  .../setup` (`can_read`, `{ saved, first_version }`) says `saved: false`: no theme and no history, so a reset theme is
+  not a first run. The theme PUT records the crate version in `first_version` with the first theme ever
+  (`note_first_save()`); sites from before 2.5.2 never get one. More actions → Setup guide opens it any time, without
+  the save permission too (Save is off with the usual reason).
+- What's new (`lib/whatsNew.ts`, `elements/page/WhatsNewNotice.tsx`, `elements/editor/WhatsNewModal.tsx`,
+  `tests/whatsNew.test.ts`). `WHATS_NEW` ships the entries, newest first; add one for a release with new options, with its
+  `whatsNew.items.<id>` texts. An item names the theme field it opens; `settingFor()` (editorSearch.ts) finds the setting
+  that edits it in `SETTINGS`. Settings that edit no field go by their label key, `setup` is the guide. The card
+  (`pages.global.appendComponent`, inside core's AuthProvider, in the corner) shows in the admin area, not in the editor,
+  core's windows or the preview frame, once per version to whoever may open the editor (`EDITOR_PERMISSIONS`):
+  `whatsNewState()` compares core's synced user setting `nebula::whats_new` (the version seen, set by opening the list or
+  dismissing) and only for an unseen version asks `GET .../setup` once; never on a site that never saved a theme or whose
+  `first_version` is that version or newer, and a failed request shows nothing. The list is a lazy chunk, since it brings
+  the settings index. Its links are `/admin/mint#mint-setting=<target>`: the editor opens the section, reveals the
+  setting once the theme loaded and removes the hash like the share link's; an unknown target opens the editor normally.
+  More actions → What's new opens the same list, whose links then stay inside the editor (`openTarget()`).
 - The preview frame is the live panel. `LiveGuard` (`elements/page/LiveGuard.tsx`, a global component) confirms
   `guardLive()` calls while `inPreviewFrame()` (apply.ts: the editor's bridge has sent a draft): Mint's power buttons
   (Home and console banners, server card menus, bulk bar, group power) and the console's command buttons. Core's own
@@ -1228,7 +1263,8 @@ tests/coreAnchors.test.ts`; the shared CI's checkout at `../panel` is found with
 `tests/motion.test.ts`, the console page's in `tests/console.test.ts`), the announcement button checks
 in `tests/cta.test.ts`, presets, user choices and history in `tests/library.test.ts`, the editor search in
 `tests/editorSearch.test.ts`, the editor's sections over fields (changes, revert) in `tests/editorSections.test.ts`,
-the editor's draft checks in `tests/editorDraft.test.ts`, the scheduled themes in `tests/schedule.test.ts`, the local theme in
+the editor's draft checks in `tests/editorDraft.test.ts`, the setup guide in `tests/setup.test.ts`, What's new in
+`tests/whatsNew.test.ts`, the scheduled themes in `tests/schedule.test.ts`, the local theme in
 `tests/localTheme.test.ts`, the side menu orders in `tests/navOrder.test.ts`, the contrast fixes in
 `tests/contrast.test.ts`, the share codes in `tests/shareCode.test.ts`, the servers list
 ordering and status filter counts in `tests/serverOrder.test.ts`, the board's columns and the usage levels in

@@ -673,6 +673,11 @@ export const SETTINGS: Setting[] = [
   },
 ];
 
+/** The setting a link names: the one editing a theme field, or by its label key one that edits none (Layout presets). */
+export const settingFor = (target: string): Setting | undefined =>
+  SETTINGS.find(({ fields }) => fields?.some((field) => field === target)) ??
+  SETTINGS.find(({ label }) => label === target);
+
 /** The keys a setting's `also` stands for, prefixes expanded against every key there is. */
 export function expandTerms(terms: readonly string[], keys: readonly string[]): string[] {
   return terms.flatMap((term) => (term.endsWith('.') ? keys.filter((key) => key.startsWith(term)) : [term]));

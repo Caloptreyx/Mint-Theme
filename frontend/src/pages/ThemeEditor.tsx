@@ -5,6 +5,7 @@ import {
   faArrowRotateRight,
   faArrowUpRightFromSquare,
   faBars,
+  faBullhorn,
   faClockRotateLeft,
   faCodeCompare,
   faCompress,
@@ -13,6 +14,7 @@ import {
   faEllipsisVertical,
   faExpand,
   faLink,
+  faListCheck,
   faPaste,
   faRotateRight,
   faShareNodes,
@@ -28,6 +30,8 @@ import { isAxiosError } from 'axios';
 import { useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { useBeforeUnload, useLocation, useNavigate } from 'react-router';
+import { z } from 'zod';
+import { getSetupStatus } from '../api/setup.ts';
 import updateTheme from '../api/updateTheme.ts';
 import { type AuthPreview, AUTH_PREVIEWS, isAuthPreview } from '../elements/auth/AuthScope.tsx';
 import EditorNav, { SECTION_ICONS } from '../elements/editor/EditorNav.tsx';
@@ -40,10 +44,14 @@ import {
   SettingResults,
   SettingSearchInput,
   useSettingSearch,
+  useSettingText,
 } from '../elements/editor/SettingsSearch.tsx';
+import SetupGuide from '../elements/editor/SetupGuide.tsx';
+import WhatsNewModal from '../elements/editor/WhatsNewModal.tsx';
 import HistoryModal from '../elements/library/HistoryModal.tsx';
 import { ScheduleNotice } from '../elements/library/SchedulesSection.tsx';
 import ShareCodeModal, { useShareCode } from '../elements/library/ShareCodeModal.tsx';
+import { useWhatsNewSeen } from '../elements/page/useWhatsNewSeen.ts';
 import {
   applyLocalTheme,
   clearLocalTheme,
@@ -79,9 +87,12 @@ import {
   useGlobalStore,
   useKeyboardShortcuts,
   useToast,
+  useUserSetting,
+  useUserSettingsStore,
 } from '../lib/core.ts';
 import { invalidUrls, isThemeFile } from '../lib/editorDraft.ts';
 import { editorReturnPath } from '../lib/editorReturn.ts';
+import { settingFor } from '../lib/editorSearch.ts';
 import { revertSection, sectionChanges } from '../lib/editorSections.ts';
 import { EMAIL_PREVIEW_PAGE, EMAIL_TEMPLATES, type EmailTemplateId, renderEmailPreviewHtml } from '../lib/email.ts';
 import { normalizeTheme } from '../lib/normalize.ts';
@@ -93,8 +104,10 @@ import {
   storedPreviewDevices,
   storePreviewDevices,
 } from '../lib/previewViewport.ts';
+import { asksForSetup, opensSetup, SETUP_DONE_KEY, type SetupStatus, type SetupStep } from '../lib/setup.ts';
 import { SHARE_HASH } from '../lib/shareCode.ts';
 import { DEFAULT_THEME, type NebulaTheme } from '../lib/theme.ts';
+import { parseSettingHash, SETUP_TARGET } from '../lib/whatsNew.ts';
 import { useExtTranslations } from '../translations.ts';
 
 const SUPPORT_URL = 'https://discord.gg/4qjMWU7S8x';
@@ -110,6 +123,11 @@ const subscribeWide = (onChange: () => void) => {
 };
 const isWide = () => wideQuery?.matches ?? true;
 const HISTORY = 50;
+// one schema instance, core caches parsed settings per schema
+const SETUP_DONE_SCHEMA = z.boolean();
+
+/** Sections that point the preview at a page of their own without needing a server (`openSection`). */
+const OWN_PAGES: (Section | undefined)[] = ['login', 'emails', 'servers'];
 
 /** Core's toast stack, a direct child of `#root` (ToastProvider): left out of `inert` so toasts and their actions work. */
 const TOAST_STACK = '.fixed.z-999';
@@ -251,6 +269,15 @@ export default function ThemeEditor() {
   const [previewExpanded, setPreviewExpanded] = useState(false);
   // the 'Review changes' modal Save opens while more than one section changed
   const [reviewing, setReviewing] = useState(false);
+  // the setup guide's step while it stands in for the section menu and the settings, null for the normal editor
+  const [setup, setSetup] = useState<SetupStep | null>(null);
+  const [setupStatus, setSetupStatus] = useState<SetupStatus | null>(null);
+  const [setupDone, setSetupDone] = useUserSetting(SETUP_DONE_KEY, SETUP_DONE_SCHEMA, false);
+  const settingsLoaded = useUserSettingsStore((state) => state.serverLoaded);
+  // a share or setting link opened the editor, so the guide never opens by itself over what it shows
+  const byLink = useRef(false);
+  const [whatsNewOpen, setWhatsNewOpen] = useState(false);
+  const [, markWhatsNewSeen] = useWhatsNewSeen();
   // hold-to-compare: the preview shows the saved theme while the button is held (`compareTheme` for the bridge)
   const [comparing, setComparing] = useState(false);
   const compareTheme = useRef<NebulaTheme | null>(null);
@@ -274,6 +301,7 @@ export default function ThemeEditor() {
   const userNavigated = useRef(false);
   const history = useHistory(draft, setDraft);
   const hits = useSettingSearch(query);
+  const settingText = useSettingText();
   const shareCode = useShareCode(valid);
 
   const set = (patch: Partial<NebulaTheme>) => setDraft((d) => ({ ...d, ...patch }));
@@ -314,14 +342,27 @@ export default function ThemeEditor() {
     };
   }, []);
 
-  // a share link (`/admin/mint#mint-share=<code>`) opens the paste modal with its code; the hash goes at once so a
-  // reload or a copied address doesn't bring it back
-  useEffect(() => {
+  // a share link (`/admin/mint#mint-share=<code>`) opens the paste modal with its code, a setting link
+  // (`#mint-setting=<field>`) that setting; the hash goes at once so a reload or a copied address doesn't bring it back
+  const followLink = () => {
     const { hash, pathname, search } = window.location;
-    if (!hash.startsWith(`#${SHARE_HASH}`)) return;
-    setShareText(hash.slice(SHARE_HASH.length + 1));
+    const target = parseSettingHash(hash);
+    if (hash.startsWith(`#${SHARE_HASH}`)) {
+      byLink.current = true;
+      setShareText(hash.slice(SHARE_HASH.length + 1));
+    } else if (target !== null) {
+      byLink.current = openTarget(target);
+      // nobody picked a page yet: unless the section has its own, the preview still opens the admin's first server
+      userNavigated.current = OWN_PAGES.includes(settingFor(target)?.section);
+    } else return;
     window.history.replaceState(window.history.state, '', pathname + search);
-  }, []);
+  };
+  useEffect(followLink, []);
+  // one pasted while the editor is open; the router never sees it while the blocker guards a draft
+  useEffect(() => {
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
+  });
 
   /** Loads the stored theme; `replace` drops the draft, otherwise edits made meanwhile are kept. */
   const fetchTheme = (replace: boolean) => {
@@ -386,9 +427,27 @@ export default function ThemeEditor() {
   }, [scheme]);
 
   useEffect(() => {
-    if (!reveal || !contentRef.current) return;
+    // a link opens the editor before the theme loaded; the notices and fields still move until then
+    if (!reveal || load === 'pending' || !contentRef.current) return;
     return revealLabel(contentRef.current, reveal, () => setReveal(null));
-  }, [reveal]);
+  }, [reveal, load]);
+
+  // a site with no theme: ask whether it ever saved one, then open the setup guide
+  useEffect(() => {
+    const asks = asksForSetup({
+      loaded: load === 'ok',
+      version: version.current,
+      canSave: canSaveTheme,
+      done: settingsLoaded ? setupDone : undefined,
+      byLink: byLink.current,
+    });
+    if (asks) getSetupStatus().then(setSetupStatus);
+  }, [load, canSaveTheme, settingsLoaded, setupDone]);
+  useEffect(() => {
+    // not over anything the admin started meanwhile
+    const busy = dirty || userNavigated.current || setup !== null || shareText !== null || historyOpen || whatsNewOpen;
+    if (opensSetup(setupStatus, busy)) openSetup();
+  }, [setupStatus]);
 
   useEffect(() => {
     if (focusTarget?.to === 'title') sectionTitleRef.current?.focus({ preventScroll: true });
@@ -432,6 +491,8 @@ export default function ThemeEditor() {
   /** Stores `theme` (made from the draft `sent`); without `base` it replaces whatever is stored. */
   const store = (theme: NebulaTheme, sent: NebulaTheme, base?: string) => {
     setSaving(true);
+    // saving is the setup guide's last step
+    const finishes = setup === 'save';
     updateTheme(theme, base)
       .then((res) => {
         version.current = res.version;
@@ -440,6 +501,7 @@ export default function ThemeEditor() {
         // edits made while the request was out stay in the draft (and count as unsaved)
         setDraft((d) => (d === sent ? theme : d));
         setConflict(null);
+        if (finishes) closeSetup();
         addToast(
           t(res.emailSyncFailed ? 'editor.savedEmailSyncFailed' : 'editor.saved', {}),
           res.emailSyncFailed ? 'warning' : 'success',
@@ -453,10 +515,10 @@ export default function ThemeEditor() {
   };
 
   /** Save and Mod+S. Changes in one section save at once (its dot and Revert already show them); more open the review
-   * first, whose Confirm (or Mod+S while it is open) passes `reviewed`. */
+   * first, whose Confirm (or Mod+S while it is open) passes `reviewed`; the setup guide's last step lists them too. */
   const doSave = (reviewed = false) => {
     if (!canSave || saving) return;
-    if (!reviewed && changes.length > 1) return setReviewing(true);
+    if (!reviewed && setup !== 'save' && changes.length > 1) return setReviewing(true);
     setReviewing(false);
     store(normalized, draft, version.current);
   };
@@ -507,6 +569,53 @@ export default function ThemeEditor() {
     openSection(hit.doc.setting.section);
     setQuery('');
     setReveal(hit.doc.label);
+  };
+
+  /** Shows the settings pane, whatever the editor showed before. */
+  const showSettings = () => {
+    setQuery('');
+    setPreviewPane(false);
+    setPreviewExpanded(false);
+  };
+
+  /** Switches the preview between the login page and the panel, leaving the panel page that shows alone. */
+  const showLogin = (login: boolean) => {
+    if (login) setPage(AUTH_PREVIEWS.login);
+    else if (isAuthPreview(page) || isEmailPreview) setPage(serverId ? `/server/${serverId}` : '/');
+  };
+
+  const openSetup = () => {
+    showSettings();
+    showLogin(false);
+    setSetup('look');
+  };
+
+  /** The normal editor with the draft as it is; the guide no longer opens by itself. */
+  const leaveSetup = () => {
+    showLogin(false);
+    setSetup(null);
+    setSetupDone(true);
+  };
+
+  /** Skipped or finished. */
+  const closeSetup = () => {
+    leaveSetup();
+    setFocusTarget({ to: wide || !listing ? 'title' : 'nav' });
+  };
+
+  /** Opens the setting a link names (its section, scrolled to and flashed) or the setup guide; false if there is none. */
+  const openTarget = (target: string): boolean => {
+    if (target === SETUP_TARGET) {
+      openSetup();
+      return true;
+    }
+    const setting = settingFor(target);
+    if (!setting) return false;
+    if (setup) leaveSetup();
+    showSettings();
+    openSection(setting.section);
+    setReveal(settingText(setting.label));
+    return true;
   };
 
   /** 'Apply in this browser': the draft becomes the site theme here only, auth pages included, until 'Stop'. */
@@ -561,8 +670,8 @@ export default function ThemeEditor() {
   const close = () => navigate(editorReturnPath(editorPath) ?? closeTo);
 
   const searching = query.trim() !== '';
-  const navShown = wide ? !navCollapsed && !previewExpanded : !previewPane && listing && !searching;
-  const panelShown = wide ? !previewExpanded : !previewPane && (!listing || searching);
+  const navShown = !setup && (wide ? !navCollapsed && !previewExpanded : !previewPane && listing && !searching);
+  const panelShown = wide ? !previewExpanded : !previewPane && (!listing || searching || setup !== null);
   const showLocalHeader = dirty || local || !canSaveTheme;
   const searchInput = <SettingSearchInput query={query} onQuery={setQuery} onSubmit={() => hits[0] && pick(hits[0])} />;
 
@@ -584,6 +693,39 @@ export default function ThemeEditor() {
           ? t('editor.fixUrls', {})
           : null;
 
+  const notices = (
+    <>
+      {load === 'pending' && (
+        <Group gap='xs' className='px-5 pt-3' role='status'>
+          <Loader size='xs' />
+          <Text size='xs' c='dimmed'>
+            {t('editor.loading', {})}
+          </Text>
+        </Group>
+      )}
+      {load === 'failed' && (
+        <div className='px-5 pt-3'>
+          <Alert color='red' title={t('editor.loadFailed', {})}>
+            <Stack gap='xs' align='flex-start'>
+              <Text size='xs'>{t('editor.loadFailedDescription', {})}</Text>
+              <Button size='xs' variant='light' color='red' onClick={() => fetchTheme(false)}>
+                {t('editor.retry', {})}
+              </Button>
+            </Stack>
+          </Alert>
+        </div>
+      )}
+      {!canSaveTheme && (
+        <div className='px-5 pt-3'>
+          <Text size='xs' c='dimmed'>
+            {t('editor.noPermission', {})}
+          </Text>
+        </div>
+      )}
+      <ScheduleNotice />
+    </>
+  );
+
   // portaled to body beside Mantine's modals and menus, with the panel behind inert (useInertPanel)
   return createPortal(
     <div
@@ -600,6 +742,7 @@ export default function ThemeEditor() {
         {iconButton(t('editor.close', {}), faArrowLeft, close)}
         {wide &&
           !previewExpanded &&
+          !setup &&
           iconButton(t(navCollapsed ? 'editor.expandNav' : 'editor.collapseNav', {}), faBars, () =>
             setNavCollapsed((v) => !v),
           )}
@@ -682,6 +825,18 @@ export default function ThemeEditor() {
                 {t('share.paste', {})}
               </Menu.Item>
               <Menu.Divider />
+              <Menu.Item leftSection={<FontAwesomeIcon icon={faListCheck} />} onClick={openSetup}>
+                {t('setup.menu', {})}
+              </Menu.Item>
+              <Menu.Item
+                leftSection={<FontAwesomeIcon icon={faBullhorn} />}
+                onClick={() => {
+                  markWhatsNewSeen();
+                  setWhatsNewOpen(true);
+                }}
+              >
+                {t('whatsNew.menu', {})}
+              </Menu.Item>
               <Menu.Item
                 leftSection={<FontAwesomeIcon icon={faDiscord} />}
                 onClick={() => window.open(SUPPORT_URL, '_blank', 'noopener,noreferrer')}
@@ -764,7 +919,7 @@ export default function ThemeEditor() {
             onChange={(value) => setPreviewPane(value === 'preview')}
           />
           {/* phones keep the search above the list and its results, so it stays put while the results replace it */}
-          {!previewPane && (listing || searching) && <div className='pt-2'>{searchInput}</div>}
+          {!previewPane && !setup && (listing || searching) && <div className='pt-2'>{searchInput}</div>}
         </div>
       )}
 
@@ -788,99 +943,100 @@ export default function ThemeEditor() {
           className={`flex flex-col bg-(--nebula-card) ${wide ? 'shrink-0 min-w-80 max-w-[calc(100vw-36rem)] border-e border-(--mantine-color-default-border)' : 'flex-1 min-w-0'}`}
           style={wide ? { width: panelWidth } : undefined}
         >
-          <div
-            className={`flex items-start gap-2 border-b border-(--mantine-color-default-border) ${wide ? 'px-5 pt-4 pb-3' : 'px-3 pt-3 pb-3'}`}
-          >
-            {!wide && !searching && (
-              <ActionIcon
-                variant='subtle'
-                color='gray'
-                size='lg'
-                className='shrink-0'
-                aria-label={t('editor.allSections', {})}
-                onClick={() => {
-                  setListing(true);
-                  setFocusTarget({ to: 'nav' });
-                }}
+          {setup ? (
+            // a loaded theme is a new draft to start from
+            <SetupGuide
+              key={load === 'pending' ? 'loading' : 'loaded'}
+              step={setup}
+              onStep={(step) => {
+                showLogin(false);
+                setSetup(step);
+              }}
+              theme={draft}
+              set={set}
+              narrow={!wide}
+              changes={changes}
+              dirty={dirty}
+              canSave={canSave}
+              saving={saving}
+              saveBlocked={saveBlocked}
+              onSave={() => doSave()}
+              loginShown={isAuthPreview(page)}
+              onShowLogin={showLogin}
+              onClose={closeSetup}
+            >
+              {notices}
+            </SetupGuide>
+          ) : (
+            <>
+              <div
+                className={`flex items-start gap-2 border-b border-(--mantine-color-default-border) ${wide ? 'px-5 pt-4 pb-3' : 'px-3 pt-3 pb-3'}`}
               >
-                <FontAwesomeIcon icon={faArrowLeft} />
-              </ActionIcon>
-            )}
-            {searching ? (
-              <div className='min-w-0'>
-                <Title order={4}>{t('editor.search.title', {})}</Title>
-                <Text size='xs' c='dimmed'>
-                  {t('editor.search.resultsFor', { query: query.trim() })}
-                </Text>
+                {!wide && !searching && (
+                  <ActionIcon
+                    variant='subtle'
+                    color='gray'
+                    size='lg'
+                    className='shrink-0'
+                    aria-label={t('editor.allSections', {})}
+                    onClick={() => {
+                      setListing(true);
+                      setFocusTarget({ to: 'nav' });
+                    }}
+                  >
+                    <FontAwesomeIcon icon={faArrowLeft} />
+                  </ActionIcon>
+                )}
+                {searching ? (
+                  <div className='min-w-0'>
+                    <Title order={4}>{t('editor.search.title', {})}</Title>
+                    <Text size='xs' c='dimmed'>
+                      {t('editor.search.resultsFor', { query: query.trim() })}
+                    </Text>
+                  </div>
+                ) : (
+                  <div className='min-w-0'>
+                    {/* focused when the section opens from the menu, so keyboard and screen reader users land on it */}
+                    <Title order={4} ref={sectionTitleRef} tabIndex={-1} className='outline-none'>
+                      {t(`editor.section.${section}`, {})}
+                    </Title>
+                    <Text size='xs' c='dimmed'>
+                      {t(`editor.section.${section}Description`, {})}
+                    </Text>
+                  </div>
+                )}
+                {!searching && changedIds.includes(section) && (
+                  <Tooltip label={t('editor.changes.revertSection', { section: t(`editor.section.${section}`, {}) })}>
+                    <Button
+                      size='xs'
+                      variant='subtle'
+                      color='gray'
+                      className='ms-auto shrink-0'
+                      leftSection={<FontAwesomeIcon icon={faArrowRotateLeft} />}
+                      aria-label={t('editor.changes.revertSection', { section: t(`editor.section.${section}`, {}) })}
+                      onClick={() => {
+                        revert(section);
+                        // the button goes with the change, so the focus moves to the section's title
+                        setFocusTarget({ to: 'title' });
+                      }}
+                    >
+                      {t('editor.changes.revert', {})}
+                    </Button>
+                  </Tooltip>
+                )}
               </div>
-            ) : (
-              <div className='min-w-0'>
-                {/* focused when the section opens from the menu, so keyboard and screen reader users land on it */}
-                <Title order={4} ref={sectionTitleRef} tabIndex={-1} className='outline-none'>
-                  {t(`editor.section.${section}`, {})}
-                </Title>
-                <Text size='xs' c='dimmed'>
-                  {t(`editor.section.${section}Description`, {})}
-                </Text>
+
+              {notices}
+
+              <div ref={contentRef} className={`flex-1 min-h-0 overflow-y-auto ${wide ? 'px-5' : 'px-3'} py-4`}>
+                {query.trim() ? (
+                  <SettingResults query={query} hits={hits} icons={SECTION_ICONS} onPick={pick} />
+                ) : (
+                  <Sections section={section} theme={draft} valid={valid} set={set} />
+                )}
               </div>
-            )}
-            {!searching && changedIds.includes(section) && (
-              <Tooltip label={t('editor.changes.revertSection', { section: t(`editor.section.${section}`, {}) })}>
-                <Button
-                  size='xs'
-                  variant='subtle'
-                  color='gray'
-                  className='ms-auto shrink-0'
-                  leftSection={<FontAwesomeIcon icon={faArrowRotateLeft} />}
-                  aria-label={t('editor.changes.revertSection', { section: t(`editor.section.${section}`, {}) })}
-                  onClick={() => {
-                    revert(section);
-                    // the button goes with the change, so the focus moves to the section's title
-                    setFocusTarget({ to: 'title' });
-                  }}
-                >
-                  {t('editor.changes.revert', {})}
-                </Button>
-              </Tooltip>
-            )}
-          </div>
-
-          {load === 'pending' && (
-            <Group gap='xs' className='px-5 pt-3' role='status'>
-              <Loader size='xs' />
-              <Text size='xs' c='dimmed'>
-                {t('editor.loading', {})}
-              </Text>
-            </Group>
+            </>
           )}
-          {load === 'failed' && (
-            <div className='px-5 pt-3'>
-              <Alert color='red' title={t('editor.loadFailed', {})}>
-                <Stack gap='xs' align='flex-start'>
-                  <Text size='xs'>{t('editor.loadFailedDescription', {})}</Text>
-                  <Button size='xs' variant='light' color='red' onClick={() => fetchTheme(false)}>
-                    {t('editor.retry', {})}
-                  </Button>
-                </Stack>
-              </Alert>
-            </div>
-          )}
-          {!canSaveTheme && (
-            <div className='px-5 pt-3'>
-              <Text size='xs' c='dimmed'>
-                {t('editor.noPermission', {})}
-              </Text>
-            </div>
-          )}
-          <ScheduleNotice />
-
-          <div ref={contentRef} className={`flex-1 min-h-0 overflow-y-auto ${wide ? 'px-5' : 'px-3'} py-4`}>
-            {query.trim() ? (
-              <SettingResults query={query} hits={hits} icons={SECTION_ICONS} onPick={pick} />
-            ) : (
-              <Sections section={section} theme={draft} valid={valid} set={set} />
-            )}
-          </div>
           <HistoryModal opened={historyOpen} onClose={() => setHistoryOpen(false)} onLoad={setDraft} />
           <ShareCodeModal
             opened={shareText !== null}
@@ -1073,6 +1229,7 @@ export default function ThemeEditor() {
       >
         {t('editor.resetConfirm', {})}
       </ConfirmationModal>
+      <WhatsNewModal opened={whatsNewOpen} onClose={() => setWhatsNewOpen(false)} onPick={openTarget} />
       <SaveReview
         opened={reviewing}
         changes={changes}

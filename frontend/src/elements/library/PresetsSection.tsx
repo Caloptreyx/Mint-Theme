@@ -29,7 +29,6 @@ import {
   Text,
   TextInput,
   Tooltip,
-  UnstyledButton,
   useToast,
 } from '../../lib/core.ts';
 import {
@@ -46,8 +45,8 @@ import { isFullStylePreset, PRESETS, presetMatchesTheme } from '../../lib/preset
 import { type NebulaTheme, presetLook } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import { useApplyPatch } from '../editor/useApplyPatch.ts';
+import PresetTile from './PresetTile.tsx';
 import { useShareCode } from './ShareCodeModal.tsx';
-import Swatches from './Swatches.tsx';
 
 function NameModal({
   opened,
@@ -127,7 +126,6 @@ function PresetCard({
   name: string;
   theme: Partial<NebulaTheme>;
   active: boolean;
-  /** Built-in presets show whether they only touch colours or also replace layout, typography and motion. */
   kind?: 'colours' | 'full';
   /** Built-ins stay uncluttered; custom presets keep the share code shortcut. */
   shareable?: boolean;
@@ -145,90 +143,34 @@ function PresetCard({
   const shareCode = useShareCode(shareable ? theme : {});
 
   return (
-    <Card
-      p='xs'
-      className={
-        active
-          ? 'border-(--mantine-primary-color-filled)! ring-1 ring-(--mantine-primary-color-filled)/40 bg-(--mantine-primary-color-light)/15!'
-          : undefined
-      }
-    >
-      <div className='flex items-start gap-1'>
-        <UnstyledButton
-          aria-label={t('library.apply', { name })}
-          aria-pressed={active}
-          onClick={onApply}
-          className='group flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm px-1.5 py-1 -ms-1.5 -my-1 text-start transition-colors hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--mantine-primary-color-filled)'
-        >
-          <div className='min-w-0 flex-1'>
-            <Group gap={6} wrap='nowrap'>
-              <Text size='sm' fw={600} truncate>
-                {name}
-              </Text>
-              {active ? (
-                <Badge size='xs' variant='light' className='shrink-0'>
-                  {t('library.active', {})}
-                </Badge>
-              ) : (
-                <Badge
-                  size='xs'
-                  variant='default'
-                  className='shrink-0 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'
-                >
-                  {t('library.applyAction', {})}
-                </Badge>
-              )}
-            </Group>
-            {kind && (
-              <Text
-                size='xs'
-                c={kind === 'full' ? undefined : 'dimmed'}
-                className={
-                  kind === 'full'
-                    ? 'text-(--mantine-primary-color-light-color) leading-tight mt-0.5'
-                    : 'leading-tight mt-0.5'
-                }
-              >
-                {kind === 'full' ? t('library.kindFull', {}) : t('library.kindColours', {})}
-              </Text>
-            )}
-            {users && (
-              <Text size='xs' c='dimmed' className='leading-tight mt-0.5'>
-                <FontAwesomeIcon icon={faUsers} className='me-1' />
-                {t('library.offered', {})}
-              </Text>
-            )}
-          </div>
-          <Swatches theme={theme} />
-        </UnstyledButton>
-        <Menu position='bottom-end'>
-          <Menu.Target>
-            <ActionIcon variant='subtle' color='gray' size='sm' aria-label={t('library.actionsFor', { name })}>
-              <FontAwesomeIcon icon={faEllipsisVertical} />
-            </ActionIcon>
-          </Menu.Target>
-          <Menu.Dropdown>
+    <PresetTile name={name} theme={theme} active={active} kind={kind} users={users} onApply={onApply}>
+      <Menu position='bottom-end'>
+        <Menu.Target>
+          <ActionIcon variant='subtle' color='gray' size='sm' aria-label={t('library.actionsFor', { name })}>
+            <FontAwesomeIcon icon={faEllipsisVertical} />
+          </ActionIcon>
+        </Menu.Target>
+        <Menu.Dropdown>
+          <Menu.Item
+            leftSection={<FontAwesomeIcon icon={users ? faUserSlash : faUsers} />}
+            disabled={disabled || !!blocked}
+            onClick={() => onUsers(!users)}
+          >
+            {users ? t('library.stopOffering', {}) : t('library.offer', {})}
+          </Menu.Item>
+          {shareable && (
             <Menu.Item
-              leftSection={<FontAwesomeIcon icon={users ? faUserSlash : faUsers} />}
-              disabled={disabled || !!blocked}
-              onClick={() => onUsers(!users)}
+              leftSection={<FontAwesomeIcon icon={faShareNodes} />}
+              disabled={!shareCode}
+              onClick={() => shareCode && handleRawCopyToClipboard(shareCode, addToast)}
             >
-              {users ? t('library.stopOffering', {}) : t('library.offer', {})}
+              {t('share.copyCode', {})}
             </Menu.Item>
-            {shareable && (
-              <Menu.Item
-                leftSection={<FontAwesomeIcon icon={faShareNodes} />}
-                disabled={!shareCode}
-                onClick={() => shareCode && handleRawCopyToClipboard(shareCode, addToast)}
-              >
-                {t('share.copyCode', {})}
-              </Menu.Item>
-            )}
-            {children}
-          </Menu.Dropdown>
-        </Menu>
-      </div>
-    </Card>
+          )}
+          {children}
+        </Menu.Dropdown>
+      </Menu>
+    </PresetTile>
   );
 }
 
