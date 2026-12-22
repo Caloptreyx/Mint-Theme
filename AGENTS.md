@@ -925,17 +925,18 @@ and break silently when core moves a file. Everything here is runtime:
   mode of the editor's settings panel (`setup` in `ThemeEditor`, the step or null) in place of the section menu and the
   settings: look (`BuiltinPresetTiles`), layout (`LayoutPresetTiles`), logo (`PanelLogoField`, `LoginLogoFields`), save
   (`ChangeList`), all shared with the sections that own them. A choice only patches the draft, so the preview, undo, the
-  draft guard, the phone panes and the 409 modal are the editor's own; a look goes over the style the draft had before the
-  guide's first look (`lookStart()`, `setupLook()`), so trying a full style preset leaves nothing behind. The login page
-  the logo step previews is `inert` until rendered (`AuthPreviewScope`), so its autofocused field can't take the
-  keyboard out of the editor. The last step's Save is `doSave()` without the review (it lists the sections itself) and closes the guide once stored. Focus moves to each step's heading,
-  whose name starts with 'Step n of 4'. Skipping, finishing or following a setting link leaves the normal editor with the
-  draft as it is and sets core's synced user setting `nebula::setup_done`. It opens by itself only once the theme loaded
-  and there is none, for an admin who may save it and has not done it, when no share or setting link opened the editor,
-  nothing was started meanwhile and `GET .../setup` (`can_read`, `{ saved, first_version }`) says `saved: false`: no theme
-  and no history, so a reset theme is not a first run. The theme PUT records the crate version in `first_version` with
-  the first theme ever (`note_first_save()`); sites from before 2.5.2 never get one. More actions → Setup guide opens it
-  any time, without the save permission too (Save is off with the usual reason).
+  draft guard, the phone panes and the 409 modal are the editor's own; a look goes over the style the draft had before
+  the guide's first look (`lookStart()`, `setupLook()`), so trying a full style preset leaves nothing behind. The login
+  page the logo step previews is `inert` until rendered (`AuthPreviewScope`), so its autofocused field can't take the
+  keyboard out of the editor. The last step's Save is `doSave()` without the review (it lists the sections itself) and
+  closes the guide once stored. Focus moves to each step's heading, whose name starts with 'Step n of 4'. Skipping,
+  finishing or following a setting link leaves the normal editor with the draft as it is and sets core's synced user
+  setting `nebula::setup_done`. It opens by itself only once the theme loaded and there is none, for an admin who may
+  save it and has not done it, when no share or setting link opened the editor, nothing was started meanwhile and `GET
+  .../setup` (`can_read`, `{ saved, first_version }`) says `saved: false`: no theme and no history, so a reset theme is
+  not a first run. The theme PUT records the crate version in `first_version` with the first theme ever
+  (`note_first_save()`); sites from before 2.5.2 never get one. More actions → Setup guide opens it any time, without
+  the save permission too (Save is off with the usual reason).
 - What's new (`lib/whatsNew.ts`, `elements/page/WhatsNewNotice.tsx`, `elements/editor/WhatsNewModal.tsx`,
   `tests/whatsNew.test.ts`). `WHATS_NEW` ships the entries, newest first; add one for a release with new options, with its
   `whatsNew.items.<id>` texts. An item names the theme field it opens; `settingFor()` (editorSearch.ts) finds the setting
