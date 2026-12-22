@@ -196,7 +196,7 @@ editor can repaint the panel live without a reload.
   to copy is a `CopyValue` (`elements/page/`): core's `CopyOnClick` with Mint's focus ring and that hit area.
 - What sticks over the page: controls keep clear of the bars when the keyboard moves to them by `scroll-margin-top`
   (`--nebula-bar-h`) and `-bottom` (`--nebula-bottom-nav-h`, and `--nebula-bulk-h`, which `BulkPowerBar` measures while it
-  is up; the page's end keeps that room too). On the page's controls, not as a scroll padding on html, which would also
+  is up, and `--nebula-corner-h` while `CornerNotices` shows a card; the page's end keeps that room too). On the page's controls, not as a scroll padding on html, which would also
   scroll the page for the bar's own controls.
 - `favicon` is not CSS: `applyTheme()` parks core's icon links (`.app-icon`, whose href core's App sets from
   `settings.app.icon`) under another rel and adds its own `icon` link, plus an `apple-touch-icon` only where one of the
