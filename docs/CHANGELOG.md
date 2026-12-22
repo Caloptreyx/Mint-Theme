@@ -3,6 +3,39 @@
 What changed in each Mint Theme release, newest first. Upgrading is always: replace the extension archive and
 restart the panel. Older releases: [GitHub releases](https://github.com/Caloptreyx/Mint-Theme/releases).
 
+## 2.5.2 (2026-12-22)
+
+New options, each off by default, so saved themes look the same:
+
+- **Setup guide**: on a site that has never saved a Mint theme, the theme editor opens with a short guide: pick a look,
+  a layout and a logo, then save. Every step has the live preview and can be skipped, and nothing is saved until you
+  press Save. Open it again any time from the editor's **More actions** menu.
+- **What's new**: after an update, admins who can open the theme editor see a small card in the admin area once per
+  version, with a list of the new options; each opens its setting in the editor. This one covers 2.5.1 and 2.5.2. New
+  sites get the setup guide instead. The list is also in the editor's **More actions** menu.
+- **Board** (Pages → Servers list): the servers in columns by status: Online, Changing (starting, stopping, installing,
+  restoring, transferring), Offline, Suspended and Unknown, which says why (node unreachable, in maintenance, or not
+  reported yet). Cards move as their servers change. Search, the status filter, grouping, selection, bulk power and the
+  Undo on Stop and Restart work as in the other views. On phones the columns stack.
+- **Detailed cards** (Pages → Servers list): large cards with live CPU, memory and disk bars against the server's limits,
+  uptime, address, node and location. Bars change colour near the limit and say so.
+- **Sections by node** and a **Default grouping** (Pages → Servers list): the servers page can be grouped by node as well
+  as by location, game and status, and the site can pick the grouping people start with. Their own pick still wins.
+- **Sidebar width** (Navigation → Sidebar & dock): 208 to 384 px for the layouts with a full sidebar, also while a folding
+  one is open. **Panel size** (256 px) is the default.
+- **Top bar on phones** (Navigation → Sidebar & dock): one bar along the top with the menu button, the page and the server
+  you are on, and the search, in place of the panel's floating menu button. With a bottom bar the logo takes the menu
+  button's place.
+
+Changed:
+
+- **One row** top bar: more links fit on server pages before they go into **More**. The search is an icon that opens the
+  same search, and the server block and the account take less room.
+
+Fixed:
+
+FIXES
+
 ## 2.5.1 (2026-12-20)
 
 New logo and phone menu options, most under **Theme Editor → Navigation → Sidebar & dock**; each is off by default,
