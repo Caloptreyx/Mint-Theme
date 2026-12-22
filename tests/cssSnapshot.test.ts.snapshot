@@ -819,6 +819,7 @@ background:transparent;
 }
 
 html:root #sidebar-content a > .mantine-Button-root .mantine-Button-label > :is(svg,.svg-inline--fa),html:root .nebula-topnav a > .mantine-Button-root .mantine-Button-label > :is(svg,.svg-inline--fa),html:root .nebula-topnav-menu a > .mantine-Button-root .mantine-Button-label > :is(svg,.svg-inline--fa){
+--nebula-nav-tile:0.375em;
 padding:0.375em 0.3em;
 border-radius:var(--mantine-radius-sm);
 transition:background-color 180ms ease,color 180ms ease;

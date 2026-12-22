@@ -89,7 +89,7 @@ function navHoverCss(hover: Exclude<NavHover, 'default'>, motion: Motion): strin
   if (hover === 'iconPill') {
     const icon = on(`${BUTTON}${ICON}`);
     css.push(
-      `${icon}{padding:0.375em 0.3em;border-radius:var(--mantine-radius-sm);transition:background-color ${motion.ms(120)}ms ease,color ${motion.ms(120)}ms ease;}`,
+      `${icon}{--nebula-nav-tile:0.375em;padding:0.375em 0.3em;border-radius:var(--mantine-radius-sm);transition:background-color ${motion.ms(120)}ms ease,color ${motion.ms(120)}ms ease;}`,
       motion.still(`${icon}{transition:none;}`),
     );
   }

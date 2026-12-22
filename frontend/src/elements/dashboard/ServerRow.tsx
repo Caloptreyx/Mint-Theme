@@ -145,7 +145,7 @@ export default function ServerRow({
               onSelect(!selected);
             }
           }}
-          className='min-w-0 rounded-sm after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-(--mantine-color-blue-filled)'
+          className='min-w-0 rounded-sm after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-(--nebula-focus)'
         >
           <Text fw={600} truncate>
             {server.name}

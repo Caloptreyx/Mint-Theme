@@ -312,28 +312,32 @@ html[data-nebula-pending] body {
 }
 
 /* core's menu labels are flex boxes, which cut a text that is too long without an ellipsis: the indent takes 29px off
-   the longest admin names (they get the row's end padding back first) and a wide font is too much for Quick actions
-   beside its shortcut. As blocks they need room for the descenders, which core's buttons trim. The rail hides them */
+   the longest admin names (they get the row's end padding back first), and a wide font is too much for Quick actions
+   beside its shortcut. As blocks they are one line as tall as the button, with the icon floated so the space after it
+   collapses as it does in the flex box. The rail hides the texts */
 html:not([data-nebula-layout='slim'], [data-nebula-fold='rail']) .nebula-sb-items a > .mantine-Button-root {
   padding-inline-end: 0.25rem;
 }
 
 html:not([data-nebula-layout='slim'], [data-nebula-fold='rail'])
-  :is(.nebula-sb-items a, #sidebar-content > .shrink-0:first-child)
-  > .mantine-Button-root
+  #sidebar-content
+  :is(a > .mantine-Button-root, .nebula-arrange, .shrink-0:first-child > .mantine-Button-root)
   .mantine-Button-label {
   display: block;
-  height: auto;
-  line-height: 1.5;
+  line-height: calc(var(--button-height) - 2px);
   text-align: start;
   text-box-trim: none;
   text-overflow: ellipsis;
 }
 
-/* floated, so the space between icon and text collapses as it does in the flex box */
-html:not([data-nebula-layout='slim'], [data-nebula-fold='rail']) .nebula-sb-items a .mantine-Button-label > svg {
+/* `--nebula-nav-tile`: what the 'iconPill' menu style pads the icon with (lib/css/nav.ts) */
+html:not([data-nebula-layout='slim'], [data-nebula-fold='rail'])
+  #sidebar-content
+  :is(a > .mantine-Button-root, .nebula-arrange)
+  .mantine-Button-label
+  > :is(svg, .svg-inline--fa) {
   float: inline-start;
-  margin-block: 0.25em;
+  margin-block: calc((1lh - 1em) / 2 - var(--nebula-nav-tile, 0em));
 }
 
 /* the marker sits on the link wrapper because Mantine clips overflow on the button itself */

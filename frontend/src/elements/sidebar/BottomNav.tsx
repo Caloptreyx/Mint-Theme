@@ -31,7 +31,7 @@ const DASHBOARD_ORDER = ['/', '/account', '/admin'];
 // colours, the current page's pill and the press tint are app.css's (`.nebula-bn-*`), which also gives Menu the pill
 // while no link on the bar is the current page
 const ITEM_CLASS =
-  'nebula-bn-item flex min-w-0 flex-1 flex-col items-center gap-1 px-1 pt-2 pb-1.5 text-[11px] font-medium leading-none rounded-md focus-visible:outline-solid! focus-visible:outline-2! focus-visible:-outline-offset-2! focus-visible:outline-(--mantine-color-blue-filled)!';
+  'nebula-bn-item flex min-w-0 flex-1 flex-col items-center gap-1 px-1 pt-2 pb-1.5 text-[11px] font-medium leading-none rounded-md focus-visible:outline-solid! focus-visible:outline-2! focus-visible:-outline-offset-2! focus-visible:outline-(--nebula-focus)!';
 const ICON_CLASS = 'nebula-bn-icon flex h-7 w-12 items-center justify-center rounded-full text-base';
 
 // 'bottomBar' spans the bottom edge and reaches under the system navigation bar (`.nebula-bn-edge`, app.css);
