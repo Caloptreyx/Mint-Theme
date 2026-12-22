@@ -91,7 +91,9 @@ export default function ServerCard({
   const { t: tExt } = useExtTranslations();
   const { user } = useAuth();
   const stats = useServerStats(server);
-  const nodeFailed = useNodeFailed(server.nodeUuid);
+  const place = serverPlace(server, stats?.state, useNodeFailed(server.nodeUuid));
+  // a node in maintenance or not answering vouches for none of the values core still has
+  const reported = place.column === 'unknown' ? null : stats;
   const redact = useRedactAddresses();
   const { handleBulkPowerAction, bulkActionLoading } = usePowerUndo();
   const [confirmKill, setConfirmKill] = useState(false);
@@ -101,7 +103,7 @@ export default function ServerCard({
   useEffect(() => {
     if (state !== 'stopping') setConfirmKill(false);
   }, [state]);
-  const running = state === 'running';
+  const running = place.column === 'online';
   const memoryLimit = server.limits.memory ? bytesToString(mbToBytes(server.limits.memory)) : t('common.unlimited', {});
   const diskLimit = server.limits.disk ? bytesToString(mbToBytes(server.limits.disk)) : t('common.unlimited', {});
   const allocation = server.allocation ? formatAllocation(server.allocation, server.egg.separatePort) : null;
@@ -115,7 +117,11 @@ export default function ServerCard({
       faMemory,
     ],
     [tExt('servers.cpu', {}), running ? `${(stats?.cpuAbsolute ?? 0).toFixed(2)}%` : '--', faMicrochip],
-    [tExt('servers.disk', {}), `${bytesToString(stats?.diskBytes ?? 0)} / ${diskLimit}`, faHardDrive],
+    [
+      tExt('servers.disk', {}),
+      reported ? `${bytesToString(reported.diskBytes)} / ${diskLimit}` : diskLimit,
+      faHardDrive,
+    ],
   ];
 
   // narrower cards wrap a long value such as "1.23 GiB / 16.00 GiB" at its spaces instead of cutting it
@@ -157,7 +163,7 @@ export default function ServerCard({
     />
   );
 
-  const badge = (size: 'xs' | 'sm') => <StatusBadge server={server} state={state} size={size} />;
+  const badge = (size: 'xs' | 'sm') => <StatusBadge server={server} place={place} state={state} size={size} />;
 
   // the same checks as core's server list (ServerItem): the user's or their role's control permissions, no power
   // while the panel or the node is busy with the server, and each action only where it makes sense
@@ -312,7 +318,7 @@ export default function ServerCard({
 
   if (variant === 'board') {
     // the column says the state, so the card adds only what the column does not: which change, what failed, why unknown
-    const { column, note } = serverPlace(server, state, nodeFailed);
+    const { column, note } = place;
     const quick: [string, string, IconDefinition][] =
       column === 'online'
         ? [
@@ -369,9 +375,7 @@ export default function ServerCard({
   }
 
   if (variant === 'detailed') {
-    const { note } = serverPlace(server, state, nodeFailed);
-    // values core kept from before the node stopped answering are not the server's any more
-    const reported = note === 'unreachable' ? null : stats;
+    const { note } = place;
     // a starting or stopping server uses its resources too; a stopped one still uses its disk
     const live = reported && reported.state !== 'offline' ? reported : null;
     const { cpu, memory, disk } = server.limits;
@@ -390,7 +394,7 @@ export default function ServerCard({
           <div className='relative z-1 shrink-0'>{powerMenu}</div>
         </div>
         <div className='flex min-w-0 items-center justify-between gap-3'>
-          <StatusBadge server={server} state={reported?.state} size='sm' className='shrink-0' />
+          <StatusBadge server={server} place={place} state={state} size='sm' className='shrink-0' reasonShown />
           {note ? (
             <StateNoteText note={note} />
           ) : live?.uptime ? (

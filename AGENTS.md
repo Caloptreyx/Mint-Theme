@@ -75,7 +75,7 @@ frontend/src/pages/        ServerHome, ServerConsole, ServerList and GroupedServ
 frontend/src/elements/     account/, announcements/, auth/, console/, home/, dashboard/, editor/, files/ (phone editor keys), library/ (presets, history, scheduled themes, theme and layout choice), sidebar/, page/ pieces
 frontend/src/elements/sidebar/navTree.ts  the side menu's node logic (flatten, groupNav, arrangeMenu, isNavActive…) over injected React and Sidebar parts; nav.ts binds it to the real ones
 frontend/src/elements/console/quickCommands.ts  snippetCommands(): the commands widget's list of the visitor's own command snippets for the open server's egg
-frontend/src/elements/dashboard/serverBoard.ts  the servers board's logic: serverPlace() (a server's column and why), boardContext(), shownColumns(); ServerBoard.tsx draws it
+frontend/src/elements/dashboard/serverBoard.ts  serverPlace() (each server's status and why, for every view), listContext() (the orderings' context), the board's shownColumns() and splitColumns(); ServerBoard.tsx draws it
 frontend/src/elements/dashboard/serverUsage.ts  usageShare(): the detailed card's bars against the limits (UsageMeter.tsx)
 frontend/src/elements/dashboard/powerUndo.ts  PendingPower: Stop and Restart from the servers pages wait UNDO_DELAY_MS for Undo; usePowerUndo.ts binds it to core's toasts and power requests
 frontend/src/app.css       static CSS: @font-face, flush sidebar, active link, sidebar sections, keyframes
@@ -999,12 +999,16 @@ and break silently when core moves a file. Everything here is runtime:
 - `pages.dashboard.home.enterContainerAll(...).addPropsInterceptor` replaces the servers list. The
   list route is hardcoded in the panel's router, so this props interceptor (it can replace `children`
   and `title`) is the only runtime way in. Its sort, grouping and status filter (`elements/dashboard/serverOrder.ts`,
-  tested in `tests/serverOrder.test.ts`) take each server's status from `rowStatus(server, usage)`: suspended
-  first, then the panel's `server.status`, then the node's live state from core's `serverResourceUsage` (null
-  until reported). The list reads that usage only when `needsUsage(sort, group, filter)` and passes it in as an
+  tested in `tests/serverOrder.test.ts`), the badges and the board take each server's status from one function,
+  `serverPlace()` (`serverBoard.ts`): what the panel knows first (suspended; transferring, installing, restoring are
+  Changing; a failed install or restore is Offline), then the node (in maintenance, unreachable, not heard from:
+  Unknown, in no status filter and under Other when grouped by status), then the live state from core's
+  `serverResourceUsage`. A node in maintenance may still answer: core's resources route does not look at the flag, so
+  never read a power state for display without `serverPlace`. `listContext()` makes the orderings' context from it.
+  The list reads that usage only when `needsUsage(sort, group, filter)` and passes it in as an
   argument (React Compiler), and subscribes the held servers' nodes itself (`subscribeToNode`) for the orderings and
   the status filter's counts. Each filter option shows a count ('Online (3)'): `statusCounts` over the servers the
-  list holds, by the same `rowStatus` the filter uses (an unreported server is in none), through a `useShallow`
+  list holds, by the same status the filter uses (an unknown one is in none), through a `useShallow`
   user store selector so a stats tick re-renders only when a count moves. `filterCounts`: while the list holds every
   server (one API page, or every page fetched for an ordering) they are exact and 'All' is how many it holds; while it
   holds one page of several, 'All' is the API's total and the statuses count that page only, shown as lower bounds
@@ -1012,7 +1016,8 @@ and break silently when core moves a file. Everything here is runtime:
   Core's servers API has no sort parameter, so while an ordering is active and the list has 2 to 10 API pages
   (`FETCH_ALL_MAX_PAGES`) every page is fetched in parallel and paged in the browser (changing an ordering goes back
   to page 1); above that, or if the fetch fails, only the loaded page is ordered and `servers.pageOnly` says so.
-  Row and card badges come from `StatusBadge.tsx`. `ServerRow` is a real `NavLink` on the name with an
+  Row and card badges come from `StatusBadge.tsx` (an Unknown one has the reason as its tooltip, except on the detailed
+  card, which writes it); an Unknown server shows no live values. `ServerRow` is a real `NavLink` on the name with an
   `after:absolute after:inset-0` overlay (as `ServerCard`), with the checkbox above it. `ServerCard`'s power menu
   copies core `ServerItem`'s permission (`control.*`) and state checks, including Kill (confirmed) while stopping.
   Stop and Restart from the servers pages (card menus, both bulk bars, group power) go through `usePowerUndo`
@@ -1031,12 +1036,9 @@ and break silently when core moves a file. Everything here is runtime:
   `serverListGroup` is the site's grouping until a user picks one: `parseGroup` answers null for nothing stored and
   'none' for a picked "No grouping", which wins (`resolveServerListGroup`; the editor's preview ignores storage).
   The board (`serverListView: 'board'`; `serverBoard.ts`, tested in `tests/serverBoard.test.ts`, `ServerBoard.tsx`) is
-  the same rows, search, filter, sort, groups, selection and power in columns by status. `serverPlace()` picks the
-  column: what the panel knows first (suspended; transferring, installing, restoring are Changing; a failed install or
-  restore is Offline), then the node (maintenance, unreachable, not heard from: Unknown, the card saying which),
-  then the live state. `failedNodesOf` reads core's `failedResourceNodes` (panel 1.2.5+); before that an unreachable
-  node reads as one that has not answered. `boardContext()` gives the filter, its counts and the status sort the same
-  statuses. The switch offers the board only while it is the theme's own view (`offeredViews`), so a stored 'board'
+  the same rows, search, filter, sort, groups, selection and power in columns by status (`serverPlace()`, an Unknown
+  card says why). `failedNodesOf` reads core's `failedResourceNodes` (panel 1.2.5+); before that an unreachable
+  node reads as one that has not answered. The switch offers the board only while it is the theme's own view (`offeredViews`), so a stored 'board'
   falls back elsewhere, and grouping by status is not in its menu (a stored one counts as none). It opens once every
   node answered or failed, after 2 s at the latest (`STATES_WAIT_MS`; so does a list or grid that opens grouped or sorted by state), so servers do not all pass through Unknown
   first. Online, Changing and Offline always show; Suspended and Unknown from the first server in them on

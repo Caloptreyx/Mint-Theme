@@ -1,5 +1,5 @@
-// The servers board's columns: where each server goes and why. No runtime imports, so tests/serverBoard.test.ts can
-// load it.
+// Each server's status and why, for every view of the servers page: the board's column, the badge, the filter, its
+// counts, the sort and the status groups. No runtime imports, so tests/serverBoard.test.ts can load it.
 
 import type { OrderContext, RowStatus, StatusFilter, Usage } from './serverOrder.ts';
 import type { Server } from './ServerRow.tsx';
@@ -48,8 +48,8 @@ const COLUMN_STATUS: Record<BoardColumn, RowStatus | null> = {
   unknown: null,
 };
 
-/** The list's ordering context with the board's statuses, so the filter and its counts match the columns. */
-export function boardContext(
+/** The list's ordering context, whatever the view: the filter, its counts, the sort and the groups go by `serverPlace`. */
+export function listContext(
   usage: Readonly<Record<string, Usage>> | null,
   failedNodes: Readonly<Record<string, true>>,
 ): OrderContext & { place: (server: Server) => ServerPlace } {

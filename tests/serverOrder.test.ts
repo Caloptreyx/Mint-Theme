@@ -1,9 +1,10 @@
 // Sorting, grouping, the status filter and client side pages of the servers list: the stored choice is read back
 // from localStorage, servers without a value (no live stats, no status yet) must never sort above the ones that
-// have one, and a status comes from the server itself before the node's live state.
+// have one, and every ordering goes by the one status serverPlace (tests/serverBoard.test.ts) gives a server.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import type { Server } from '../frontend/src/elements/dashboard/ServerRow.tsx';
+import { listContext } from '../frontend/src/elements/dashboard/serverBoard.ts';
 import {
   FETCH_ALL_MAX_PAGES,
   filterCounts,
@@ -11,12 +12,10 @@ import {
   groupServers,
   needsUsage,
   nextSort,
-  type OrderContext,
   pageOfGroups,
   pagesToFetch,
   parseGroup,
   parseSort,
-  rowStatus,
   serializeSort,
   sortServers,
   statusCounts,
@@ -31,7 +30,10 @@ const server = (uuid: string, name: string, location = 'Berlin', egg = 'Paper', 
     locationUuid: `loc-${location}`,
     locationName: location,
     egg: { uuid: `egg-${egg}`, name: egg },
+    nodeUuid: 'n1',
+    nodeMaintenanceEnabled: false,
     isSuspended: false,
+    isTransferring: false,
     status: null,
     ...over,
   }) as unknown as Server;
@@ -39,7 +41,7 @@ const server = (uuid: string, name: string, location = 'Berlin', egg = 'Paper', 
 const running = (cpu: number): Usage => ({ state: 'running', cpuAbsolute: cpu, memoryBytes: cpu * 10, uptime: cpu });
 const inState = (state: string): Usage => ({ ...running(1), state });
 const names = (list: Server[]) => list.map((entry) => entry.name);
-const context = (usage: Record<string, Usage>): OrderContext => ({ usage: (uuid) => usage[uuid] });
+const context = (usage: Record<string, Usage>) => listContext(usage, {});
 
 describe('stored choices', () => {
   test('a stored sort round trips', () => {
@@ -114,24 +116,6 @@ describe('sortServers', () => {
   });
 });
 
-describe('rowStatus', () => {
-  test('suspension wins over everything, then the panel status, then the live state', () => {
-    const suspended = { isSuspended: true, status: 'installing' as const };
-    assert.equal(rowStatus(suspended, running(1)), 'suspended');
-    assert.equal(rowStatus({ isSuspended: true, status: null }, undefined), 'suspended');
-    assert.equal(rowStatus({ isSuspended: false, status: 'restoring_backup' }, running(1)), 'other');
-    assert.equal(rowStatus({ isSuspended: false, status: null }, running(1)), 'running');
-    assert.equal(rowStatus({ isSuspended: false, status: null }, inState('offline')), 'offline');
-  });
-
-  test('starting and stopping are other, no live state yet is unknown', () => {
-    const plain = { isSuspended: false, status: null };
-    assert.equal(rowStatus(plain, inState('starting')), 'other');
-    assert.equal(rowStatus(plain, inState('stopping')), 'other');
-    assert.equal(rowStatus(plain, undefined), null);
-  });
-});
-
 describe('filterServers', () => {
   const list = [
     server('a', 'up'),
@@ -160,6 +144,43 @@ describe('filterServers', () => {
     }
     // installing is 'other' whatever the node says; the unreported server is in no status
     assert.deepEqual(counts, { running: 1, offline: 1, suspended: 1, other: 1 });
+  });
+});
+
+describe('a server whose node cannot vouch for it', () => {
+  // the node may still answer in maintenance, and core keeps the last state of one that stopped answering
+  const list = [
+    server('up', 'up'),
+    server('down', 'down'),
+    server('m1', 'maintained, up', 'Berlin', 'Paper', { nodeUuid: 'n2', nodeMaintenanceEnabled: true }),
+    server('m2', 'maintained, down', 'Berlin', 'Paper', { nodeUuid: 'n2', nodeMaintenanceEnabled: true }),
+    server('lost', 'unreachable', 'Berlin', 'Paper', { nodeUuid: 'n3' }),
+  ];
+  const ctx = listContext(
+    { up: running(1), down: inState('offline'), m1: running(9), m2: inState('offline'), lost: running(9) },
+    { n3: true },
+  );
+
+  test('is in no status: not in a filter, not in its count, and on the board Unknown', () => {
+    assert.deepEqual(names(filterServers(list, 'running', ctx)), ['up']);
+    assert.deepEqual(names(filterServers(list, 'offline', ctx)), ['down']);
+    assert.deepEqual(statusCounts(list, ctx), { running: 1, offline: 1, suspended: 0, other: 0 });
+    assert.deepEqual(
+      list.map((entry) => ctx.place(entry).column),
+      ['online', 'offline', 'unknown', 'unknown', 'unknown'],
+    );
+  });
+
+  test('groups under Other and sorts last by status', () => {
+    assert.deepEqual(
+      groupServers(list, 'status', null, ctx).map((group) => [group.key, names(group.servers)]),
+      [
+        ['running', ['up']],
+        ['offline', ['down']],
+        ['other', ['maintained, up', 'maintained, down', 'unreachable']],
+      ],
+    );
+    assert.deepEqual(names(sortServers(list, { key: 'status', dir: 'desc' }, ctx)).slice(0, 2), ['down', 'up']);
   });
 });
 

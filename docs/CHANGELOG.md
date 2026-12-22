@@ -5,7 +5,8 @@ restart the panel. Older releases: [GitHub releases](https://github.com/Caloptre
 
 ## 2.5.2 (2026-12-22)
 
-New options, each off by default, so saved themes look the same:
+New options, each off by default. A saved theme keeps its settings; what looks different after the upgrade is under
+Changed and Fixed:
 
 - **Setup guide**: on a site that has never saved a Mint theme, the theme editor opens with a short guide: pick a look,
   a layout and a logo, then save. Every step has the live preview and can be skipped, and nothing is saved until you
@@ -42,6 +43,9 @@ Fixed:
 - Long menu names end in an ellipsis instead of being cut, and the **More** menu scrolls when it is longer than the
   window.
 - The bulk power bar no longer covers the last servers on the page.
+- Every view of the servers page gives a server the same status. While its node is in maintenance or does not answer it
+  is **Unknown**, with the reason, instead of the last state the node reported; a server being transferred says so, and
+  a failed install or backup restore counts as offline.
 - A wide banner logo no longer runs into the **Light and dark** button.
 - The search bar's results are no longer cut off in the bars along the top.
 - Opening a server that does not exist no longer breaks the menu.

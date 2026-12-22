@@ -22,7 +22,7 @@ import SectionHeading from '../elements/dashboard/SectionHeading.tsx';
 import {
   BOARD_COLUMNS,
   type BoardColumn,
-  boardContext,
+  listContext,
   type ServerPlace,
   shownColumns,
 } from '../elements/dashboard/serverBoard.ts';
@@ -39,7 +39,6 @@ import {
   isOrdered,
   needsUsage,
   nextSort,
-  type OrderContext,
   pageOfGroups,
   pagesToFetch,
   parseGroup,
@@ -265,14 +264,7 @@ export default function ServerList() {
   // the filter's counts over the servers the list holds (every page when it fetched them all, else the loaded
   // one); shallowly compared, so a stats tick re-renders only when a count moves
   const counts = useUserStore(
-    useShallow((state) =>
-      statusCounts(
-        rows,
-        board
-          ? boardContext(state.serverResourceUsage, failedNodesOf(state))
-          : { usage: (uuid) => state.serverResourceUsage[uuid] },
-      ),
-    ),
+    useShallow((state) => statusCounts(rows, listContext(state.serverResourceUsage, failedNodesOf(state)))),
   );
   const optionCounts = filterCounts(counts, rows.length, total, !clientPaged && serverPages > 1);
 
@@ -307,8 +299,7 @@ export default function ServerList() {
     restart(sort, group, next);
   };
 
-  const boardOrder = boardContext(usage, failedNodes);
-  const order: OrderContext = board ? boardOrder : { usage: (uuid) => usage?.[uuid] };
+  const order = listContext(usage, failedNodes);
   const matched = sortServers(filterServers(rows, filter, order), sort, order);
   const allGroups = groupServers(matched, group, sort, order);
   // a board holding every server shows them all, or its columns and their counts would be a page's
@@ -338,12 +329,12 @@ export default function ServerList() {
   const onSelect = (uuid: string) => (checked: boolean) => onSelectMany([uuid], checked);
 
   const loaded = !loading && !fetchingAll && rows.length > 0;
-  const waiting = wantsUsage && rows.some((server) => boardOrder.place(server).note === 'waiting');
+  const waiting = wantsUsage && rows.some((server) => order.place(server).note === 'waiting');
   const boardOpen = useOpenOnceKnown(board && loaded, waiting);
   // the other views only wait when they open ordered by state: rows on screen are never taken away again
   const listOpen = useOpenOnceKnown(loaded, waiting);
   // the other views may not read the usage, so there every server would count as unknown
-  const seenColumns = useSeenColumns(board && boardOpen ? rows : NO_SERVERS, boardOrder.place);
+  const seenColumns = useSeenColumns(board && boardOpen ? rows : NO_SERVERS, order.place);
 
   const onBulkAction = (action: z.infer<typeof serverPowerAction>) =>
     guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, async () => {
@@ -564,7 +555,7 @@ export default function ServerList() {
           groups={groups}
           groupHeading={grouped ? (entry) => groupHeading(entry, 'px-1 pb-2') : null}
           shown={shownColumns(filter, seenColumns)}
-          place={boardOrder.place}
+          place={order.place}
           selected={chosen}
           onSelect={onSelectMany}
           renderCard={(server) => serverCard(server, 'board')}

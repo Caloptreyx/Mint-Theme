@@ -38,28 +38,12 @@ export interface Usage {
   uptime: number;
 }
 
+/** Made by `listContext` (serverBoard.ts), so every view goes by the same statuses. */
 export interface OrderContext {
   usage: (uuid: string) => Usage | undefined;
-  /** The board's own statuses (its columns); without it servers go by `rowStatus`. */
-  status?: (server: Server) => RowStatus | null;
+  /** Null while the server's state is not known: its node is in maintenance, unreachable or has not reported it yet. */
+  status: (server: Server) => RowStatus | null;
 }
-
-/**
- * The server's status from what the list already has: suspension and the panel's own status (installing,
- * restoring a backup) win over the node's power state. Null while the node has not reported the server yet.
- */
-export function rowStatus(
-  server: Pick<Server, 'isSuspended' | 'status'>,
-  usage: Pick<Usage, 'state'> | undefined,
-): RowStatus | null {
-  if (server.isSuspended) return 'suspended';
-  if (server.status) return 'other';
-  if (!usage) return null;
-  return usage.state === 'running' ? 'running' : usage.state === 'offline' ? 'offline' : 'other';
-}
-
-const statusOf = (server: Server, ctx: OrderContext): RowStatus | null =>
-  ctx.status ? ctx.status(server) : rowStatus(server, ctx.usage(server.uuid));
 
 /** Whether sorting, grouping or filtering needs core's live usage for every loaded server. */
 export function needsUsage(sort: Sort | null, group: GroupKey, filter: StatusFilter): boolean {
@@ -129,7 +113,7 @@ function sortValue(server: Server, key: SortKey, ctx: OrderContext): string | nu
     case 'id':
       return server.uuidShort;
     case 'status': {
-      const status = statusOf(server, ctx);
+      const status = ctx.status(server);
       return status ? STATUS_ORDER.indexOf(status) : null;
     }
   }
@@ -153,20 +137,20 @@ export function sortServers(servers: Server[], sort: Sort | null, ctx: OrderCont
   return [...servers].sort((a, b) => compareValues(values.get(a.uuid) ?? null, values.get(b.uuid) ?? null, sort.dir));
 }
 
-/** The servers in the filter's status; one the node has not reported yet only shows under 'all'. */
+/** The servers in the filter's status; one whose state is not known only shows under 'all'. */
 export function filterServers(servers: Server[], filter: StatusFilter, ctx: OrderContext): Server[] {
   if (filter === 'all') return servers;
-  return servers.filter((server) => statusOf(server, ctx) === filter);
+  return servers.filter((server) => ctx.status(server) === filter);
 }
 
 /**
- * How many of the servers are in each status, as `filterServers` goes; one the node has not reported
- * yet is in none. A flat record, so a store selector returning it can be compared shallowly.
+ * How many of the servers are in each status, as `filterServers` goes; one whose state is not known is in
+ * none. A flat record, so a store selector returning it can be compared shallowly.
  */
 export function statusCounts(servers: Server[], ctx: OrderContext): Record<RowStatus, number> {
   const counts: Record<RowStatus, number> = { running: 0, offline: 0, suspended: 0, other: 0 };
   for (const server of servers) {
-    const status = statusOf(server, ctx);
+    const status = ctx.status(server);
     if (status) counts[status]++;
   }
   return counts;
@@ -223,7 +207,7 @@ export function groupServers(servers: Server[], group: GroupKey, sort: Sort | nu
 
   const groups = new Map<string, ServerGroup>();
   for (const server of servers) {
-    const status = group === 'status' ? (statusOf(server, ctx) ?? 'other') : '';
+    const status = group === 'status' ? (ctx.status(server) ?? 'other') : '';
     const [key, label] =
       group === 'location'
         ? [server.locationUuid, server.locationName]

@@ -19,7 +19,9 @@ import {
   useTranslations,
 } from '../../lib/core.ts';
 import { useExtTranslations } from '../../translations.ts';
+import { useNodeFailed } from './failedNodes.ts';
 import GameIcon from './GameIcon.tsx';
+import { serverPlace } from './serverBoard.ts';
 import StatusBadge from './StatusBadge.tsx';
 
 export type Server = z.infer<typeof serverSchema>;
@@ -88,8 +90,9 @@ export default function ServerRow({
   const { t } = useTranslations();
   const { t: tExt } = useExtTranslations();
   const stats = useServerStats(server);
+  const place = serverPlace(server, stats?.state, useNodeFailed(server.nodeUuid));
 
-  const running = stats?.state === 'running';
+  const running = place.column === 'online';
   const memoryLimit = mbToBytes(server.limits.memory);
   const percent = (used: number, limit: number) => (limit === 0 ? 0 : Math.min(100, (used / limit) * 100));
 
@@ -163,7 +166,7 @@ export default function ServerRow({
         )}
       </div>
 
-      <StatusBadge server={server} state={stats?.state} size='sm' className='max-w-full' />
+      <StatusBadge server={server} place={place} state={stats?.state} size='sm' className='max-w-full' />
 
       <Text size='sm' c='dimmed' truncate className={COLUMN_CLASS.location}>
         {server.locationName}

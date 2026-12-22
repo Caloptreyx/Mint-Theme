@@ -1,11 +1,11 @@
-// The servers board's columns (what the panel knows wins over the node, and the node over a stale state) and the
-// detailed card's usage levels.
+// Each server's status on the servers page (what the panel knows wins over the node, and the node over a stale state),
+// the board's columns and the detailed card's usage levels.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import type { Usage } from '../frontend/src/elements/dashboard/serverOrder.ts';
 import type { Server } from '../frontend/src/elements/dashboard/ServerRow.tsx';
 import {
-  boardContext,
+  listContext,
   serverPlace,
   shownColumns,
   splitColumns,
@@ -74,7 +74,7 @@ describe('the board as an ordering', () => {
     server('late'),
     server('up too'),
   ];
-  const ctx = boardContext(
+  const ctx = listContext(
     {
       unreachable: usage('running'),
       up: usage('running'),
