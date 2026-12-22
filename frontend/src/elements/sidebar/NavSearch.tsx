@@ -1,5 +1,11 @@
 import type { z } from 'zod';
-import { faMagnifyingGlass, faServer, faUser, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import {
+  faMagnifyingGlass,
+  faRightLeft,
+  faServer,
+  faUser,
+  type IconDefinition,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Combobox, Tooltip as MantineTooltip, Popover, TextInput, useCombobox } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
@@ -356,12 +362,13 @@ export function BarSearch({ isServer }: { isServer: boolean }) {
     );
   }
 
+  // not faServer: the menu's Servers link beside it has that icon
   const buttons = [
     ...(searchComponent === 'palette'
       ? [{ icon: faMagnifyingGlass, label: t('navSearch.quickActions', {}), hint, query: '' }]
       : []),
     ...(searchComponent === 'serverSelector' || isServer
-      ? [{ icon: faServer, label: t('navSearch.switchServer', {}), hint: null, query: '#' }]
+      ? [{ icon: faRightLeft, label: t('navSearch.switchServer', {}), hint: null, query: '#' }]
       : []),
   ];
   return (
