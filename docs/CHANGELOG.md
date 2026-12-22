@@ -34,7 +34,18 @@ Changed:
 
 Fixed:
 
-FIXES
+- Keyboard focus is visible on copyable addresses, the chart legend, Compact cards and the bottom bar, and stays clear
+  of the bars along the top and bottom.
+- Touch screens: small controls Mint draws (addresses, the console's buttons, the theme editor's lists and switches,
+  section headings, menu entries) are at least 44 px to the touch.
+- The servers table keeps its Name column at 1024 px: columns now go by the table's own width, not the window's.
+- Long menu names end in an ellipsis instead of being cut, and the **More** menu scrolls when it is longer than the
+  window.
+- The bulk power bar no longer covers the last servers on the page.
+- A wide banner logo no longer runs into the **Light and dark** button.
+- The theme editor's note about a changed Metadata colour shows at once, not after a restart.
+- The **Rail & dock** layout tile drew its dots outside the rail.
+- Chinese: the strings still written in Simplified characters now use Traditional ones, like the rest and the panel.
 
 ## 2.5.1 (2026-12-20)
 
