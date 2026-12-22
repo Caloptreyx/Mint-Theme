@@ -49,9 +49,9 @@ const BAR_GAP: Record<Exclude<MobileNav, 'drawer'>, string> = { bottomBar: '0px'
 const MENU_BUTTON = '.mantine-Card-root > .mantine-ActionIcon-root';
 let warnedMissingButton = false;
 
-/** Clicks core's menu button, looking through the Sidebar's own nodes between the marker and the bar. */
-function openDrawer(marker: HTMLElement | null, bar: HTMLElement | null) {
-  for (let node = marker?.nextElementSibling; node && node !== bar; node = node.nextElementSibling) {
+/** Clicks core's menu button, looking from a phone bar's marker up to the Sidebar's desktop card. */
+export function openDrawer(marker: HTMLElement | null) {
+  for (let node = marker?.nextElementSibling; node && node.id !== 'sidebar-desktop'; node = node.nextElementSibling) {
     const button = node.matches(MENU_BUTTON) ? node : node.querySelector(MENU_BUTTON);
     if (button instanceof HTMLElement) {
       button.click();
@@ -60,7 +60,7 @@ function openDrawer(marker: HTMLElement | null, bar: HTMLElement | null) {
   }
   if (!warnedMissingButton) {
     warnedMissingButton = true;
-    console.warn("[Mint] the bottom bar's Menu button found no sidebar menu button to open the drawer with");
+    console.warn("[Mint] the phone bar's Menu button found no sidebar menu button to open the drawer with");
   }
 }
 
@@ -207,7 +207,7 @@ export default function BottomNav({ element, ...sidebar }: SidebarProps & { elem
           <button
             type='button'
             aria-haspopup='dialog'
-            onClick={() => openDrawer(marker.current, bar.current)}
+            onClick={() => openDrawer(marker.current)}
             className={`nebula-bn-menu ${ITEM_CLASS} text-[11px]! leading-none!`}
           >
             <span className={ICON_CLASS}>

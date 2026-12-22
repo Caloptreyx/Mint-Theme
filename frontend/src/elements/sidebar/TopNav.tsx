@@ -1,5 +1,6 @@
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Tooltip } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
 import {
   Fragment,
@@ -14,8 +15,8 @@ import {
 import { useLocation } from 'react-router';
 import { Button, Menu } from '../../lib/core.ts';
 import { useExtTranslations } from '../../translations.ts';
-import { groupNav, isNavActive, isNavDivider } from './nav.ts';
-import { fitTopNav, type MoreKind, moreEntries, type NavEntry } from './navTree.ts';
+import { findLink, groupNav, isNavActive, isNavDivider } from './nav.ts';
+import { fitTopNav, leavesServer, type MoreKind, moreEntries, type NavEntry } from './navTree.ts';
 
 /** A dropdown in the top bar: a section's links, or the entries that ran out of room ('More'). */
 function NavMenu({ label, active, children }: { label: string; active: boolean; children: ReactNode }) {
@@ -95,14 +96,36 @@ function useFitting(nav: RefObject<HTMLElement | null>, signature: string): numb
   return fitting;
 }
 
+/** A link out of the server as its icon, named by a tooltip (its text stays for screen readers, app.css). */
+function withIcon(node: ReactNode, iconsOut: boolean): ReactNode {
+  const link = iconsOut ? findLink(node) : null;
+  if (!link?.icon || !link.name || !leavesServer(link.to)) return node;
+  return (
+    <Tooltip label={link.name} position='bottom' events={{ hover: true, focus: true, touch: false }}>
+      <div className='nebula-topnav-icon'>{node}</div>
+    </Tooltip>
+  );
+}
+
 /**
  * The horizontal layout's menu: core's Sidebar.Link elements in a row. With `sidebarGroups` on, each labelled
  * divider's links go in a dropdown; other dividers are thin rules. What runs out of room goes into a trailing
  * 'More' dropdown (measured with a ResizeObserver), and `end` comes last in the row ('Arrange menu'). A section
  * whose links all render nothing (core's `ServerCan` without access) shows neither its dropdown nor its label in
- * 'More': a hidden copy of its links tells app.css.
+ * 'More': a hidden copy of its links tells app.css. `iconsOut` (the one-row bar on server pages) shows the links that
+ * lead out of the server as icons with tooltips, which leaves the row to the server's own; 'More' names them in full.
  */
-export default function TopNav({ items, groups, end }: { items: ReactNode[]; groups: boolean; end: ReactNode }) {
+export default function TopNav({
+  items,
+  groups,
+  iconsOut,
+  end,
+}: {
+  items: ReactNode[];
+  groups: boolean;
+  iconsOut: boolean;
+  end: ReactNode;
+}) {
   const { t } = useExtTranslations();
   const { pathname } = useLocation();
   const nav = useRef<HTMLElement>(null);
@@ -152,7 +175,7 @@ export default function TopNav({ items, groups, end }: { items: ReactNode[]; gro
             ) : isNavDivider(entry.node) ? (
               <span className='nebula-topnav-rule' />
             ) : (
-              entry.node
+              withIcon(entry.node, iconsOut)
             )}
           </div>
         );

@@ -49,7 +49,8 @@ frontend/src/lib/routeOrder.ts  withConsoleRoute(): fixes an egg's route order f
 frontend/src/lib/customIcon.ts  menu link custom icons (panel 1.2.7+), read defensively for older panels
 frontend/src/lib/cta.ts, ctaStore.ts  announcement buttons: the checks shared with backend/src/cta.rs, and their fetch/cache hooks
 frontend/src/lib/serverListView.ts  the servers list layout choice (table, board or a card style) and grouping: stored user choice, theme default, the views offered, editor picker patch
-frontend/src/lib/sidebarFold.ts  `sidebarCollapse`'s decisions: foldMode(), foldView(), railState(), the stored fold key (SidebarFold.tsx binds them)
+frontend/src/lib/sidebarFold.ts  `sidebarCollapse`'s decisions: foldMode(), foldView(), railState(), the stored fold key (SidebarFold.tsx binds them); customSidebarWidth(): which layouts take `sidebarWidth`
+frontend/src/lib/appBarTitle.ts  appBarTitle(): what the phone's top app bar names the page (MobileTopBar.tsx draws it)
 frontend/src/lib/previewViewport.ts  the editor preview's device widths, scale to fit and stored device choice
 frontend/src/lib/previewCard.ts  watchPreviewCards(): marks a hovered PreviewCard on its grid's first row (app.css)
 frontend/src/lib/editorReturn.ts  the pages visited (RouteTrail) and the one the editor's close button returns to
@@ -94,8 +95,9 @@ tests/whatsNew.test.ts     node:test cases for lib/whatsNew.ts: every item's set
 tests/schedule.test.ts     node:test cases for lib/schedule.ts: the paint order with picks and the local theme, snapshots, ranges (not shipped)
 tests/contrast.test.ts, shareCode.test.ts  node:test cases for the contrast fixes and the share codes (not shipped)
 tests/navOrder.test.ts     node:test cases for lib/navOrder.ts (not shipped)
-tests/nav.test.ts          node:test cases for elements/sidebar/navTree.ts on plain element objects, the top bar's fitTopNav and moreEntries (not shipped)
-tests/navLayout.test.ts    node:test cases for lib/sidebarFold.ts and the sidebarCollapse rules (not shipped)
+tests/nav.test.ts          node:test cases for elements/sidebar/navTree.ts on plain element objects, the top bar's fitTopNav, moreEntries and leavesServer (not shipped)
+tests/navLayout.test.ts    node:test cases for lib/sidebarFold.ts, the sidebarCollapse and sidebarWidth rules (not shipped)
+tests/appBar.test.ts       node:test cases for lib/appBarTitle.ts and mobileTopBar's logo rule (not shipped)
 tests/paint.test.ts        node:test cases for lib/paint.ts (not shipped)
 tests/boot.test.ts         node:test cases for backend/src/boot-cases.json against buildCss(), lib/boot.ts and app.css's import (not shipped)
 tests/initials.test.ts, gameIcons.test.ts  node:test cases for lib/initials.ts and lib/gameIcons.ts (not shipped)
@@ -464,8 +466,13 @@ and break silently when core moves a file. Everything here is runtime:
   `topBarStyle` (horizontal only; site wide, not in `USER_THEME_FIELDS`) is SidebarShell's choice of the bar's classes
   (`TOP_BAR_CLASS`) and children plus `data-nebula-top-bar` on the bar ('stacked', the 2.5.1 bar, sets none), styled
   by static app.css, so `buildCss` emits nothing for it. 'row' puts the dock, `TopNav` and the account in one row
-  (the menu `flex: 1 1 0` with 9rem kept for 'More' and the end icons; the search and server block narrower, the
-  switcher 10rem, the account as its avatar); 'floating' is the stacked rows in an inset rounded card, the links
+  and gives the menu all the room it can (`flex: 1 1 0`, at least 9rem for 'More' and the end icons): the search is
+  `BarSearch` (NavSearch.tsx), 34px icons with tooltips ('palette': core's palette, plus on a server page its `#`
+  server search, since core's switcher is left out; 'serverSelector': the `#` one alone; 'searchBar': the field in a
+  popover), the server block is its name over its state beside icon-only power buttons, the panel's name shows from
+  96rem on a server page, the account is its avatar, and on a server page `TopNav`'s `iconsOut` draws the links out of
+  the server (`leavesServer`: the servers list, the admin area, the server in it) as icons with tooltips. What is
+  hidden keeps its text for screen readers (clipped, or `font-size: 0`). 'floating' is the stacked rows in an inset rounded card, the links
   centred by auto margins before them and before `end` (0 once the row overflows); 'tabs' drops the button fills
   (outranking `navHover`'s rules), dims idle links and underlines the current link, section or 'More'
   (`data-nebula-current` on NavMenu's trigger) with a 2px inset shadow in the accent read on the bar
@@ -493,6 +500,14 @@ and break silently when core moves a file. Everything here is runtime:
   keeps the full menu, and the setup wizard's sidebar never folds. The editor's Sidebar & dock section shows both
   options after Dock position as tiles (`FoldMock`, `TopBarMock`), each resting (`inert`, dimmed, the description
   saying why) while the layout ignores it.
+- `sidebarWidth` (px, `SIDEBAR_WIDTH` 208 to 384, 256 = core's and emits nothing; site wide, in no preset; `widthCss` in
+  lib/css/nav.ts, `tests/navLayout.test.ts`) sizes the full sidebar of `FULL_SIDEBAR_LAYOUTS` ('default', 'floating',
+  'pill') and a folding one while open; slim and horizontal ignore it. Core's layered `w-64!` cannot be overridden, but
+  `min-width` and `max-width` bound it, so both are set. With folding, the rail gets `min-width: 4rem`, `min-width` moves
+  in the same transition as `max-width`, and 'hover' gives back `calc(4rem - <width>px)`. Link labels become blocks so
+  a long name ends in an ellipsis (core clips it), and under 240px the search's shortcut hint goes so its text fits. A
+  user's own layout keeps the site's width. The editor's slider (`SizeField`) sits under the folding tiles and rests
+  while the layout has no full sidebar.
 - `mobileNav: 'bottomBar' | 'floatingBar'` (`elements/sidebar/BottomNav.tsx`), a second `Sidebar.addRenderInterceptor`
   registered after the shell: below `lg` a fixed bar with up to four links taken from the menu the Sidebar received,
   wrappers kept, so a `ServerCan` without access renders nothing and the next link fills in. 'bottomBar' spans the
@@ -511,8 +526,8 @@ and break silently when core moves a file. Everything here is runtime:
   Admin. A menu with an order (the site's or the user's, see Menu order) gives its own first links instead, after the
   header's. Core keeps the drawer's open state inside the Sidebar, so Menu clicks core's own floating menu button: the
   bar renders a hidden `[data-nebula-bottom-nav-marker]` just before core's element, Menu looks for
-  `.mantine-Card-root > .mantine-ActionIcon-root` among the nodes between the marker and the bar (one console warning
-  if none), and app.css hides that card. Core's mobile page title (1.2.4+, the id-less div right after that card,
+  `.mantine-Card-root > .mantine-ActionIcon-root` among the nodes from the marker up to the desktop card (`openDrawer`;
+  one console warning if none), and app.css hides that card. Core's mobile page title (1.2.4+, the id-less div right after that card,
   pulled up beside it with `-mt-12`) gets its own margin back there, and an `:empty` one (pages that put nothing in it:
   Home, the file editor, Account) is hidden instead of leaving a blank 84px band. The bar uses core's `lg:` variant (a container
   query since 1.2.2) and writes the room it covers into `--nebula-bottom-nav-h` on html as
@@ -534,6 +549,22 @@ and break silently when core moves a file. Everything here is runtime:
   icons themselves, so they resolve the route icon an admin picked (panel 1.2.7+, `customIcon` on `Sidebar.Link`) with
   `lib/customIcon.ts`, a copy of core's `useCustomIcon` that reads the link prop and the global store's `icons` only
   where they exist.
+  `mobileTopBar` (`elements/sidebar/MobileTopBar.tsx`, `lib/appBarTitle.ts`, `tests/appBar.test.ts`; site wide, one of
+  `LAYOUT_NAV_FIELDS` and off in every layout preset, so a user's own navigation replaces it like `mobileNav`) is a third
+  render interceptor, registered last so its bar comes first in the page: below `lg` a sticky 56px row plus the top
+  safe area, in place of core's floating menu button and its page title band (both hidden after
+  `[data-nebula-app-bar-marker]`, with BottomNav's marker between them when both are on; core's components do not
+  change). It holds a Menu button (`openDrawer`, shared with BottomNav), the title and a search button for the palette
+  (`useOpenQuickActions`; none for a suspended account, like core's). With a bottom bar, which has its own Menu, the
+  logo linking home takes the Menu button's place, and the button comes back (`.nebula-app-bar-spare`) while the phone
+  file editor's key row stands in for that bar. The title is `appBarTitle()`: core's `pageHeader` (`useRelativePageStore`,
+  1.2.4+, read defensively) or, on a server's pages, the page part of the document title over the server's name; a page
+  without one shows AppIcon. Up to 1.2.3 pages keep their title in the content and the bar only names the server. It is
+  the page's `h1` only where the band was, since core hides the page's own heading then. The bar's height goes to
+  `--nebula-app-bar-h` on html, with `data-nebula-app-bar` while it shows, for `scroll-padding-top`, the content's top
+  padding and toasts at the top. Its logo follows `mobileLogoHeight`/`logoHeight` up to 2.5rem. The setup wizard keeps
+  core's button. Core swallows Enter and Space on Files (its shortcuts call `preventDefault` whatever has focus), also on
+  its own Quick actions button, so no bar's buttons take them there.
   The phone menu itself (core's drawer, whichever of the three opens it) has four site wide options, not in
   `USER_THEME_FIELDS` (`phoneMenuCss`, lib/css/nav.ts, `tests/phoneMenu.test.ts`; every rule is scoped to
   `.mantine-Drawer-content:has(#sidebar-content)`, the only drawer holding a side menu, and the defaults emit nothing).

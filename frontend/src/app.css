@@ -619,35 +619,118 @@ html[data-nebula-page-power]
 }
 
 /* `topBarStyle` (SidebarShell sets `data-nebula-top-bar` on the bar; 'stacked' has none). 'row': the dock, the menu
-   and the account in one row. The menu takes the room between them, keeping enough for 'More' and the end icons;
-   the dock and the account give up what they can spare (a narrower search and server block, the switcher at 10rem,
-   the account as its avatar) */
+   and the account in one row. The menu takes all the room between them, so everything else is as small as it goes: the
+   search is icons (BarSearch, no server switcher), the server block a name over its state with icon-only power
+   buttons, the account its avatar, and the links have tighter paddings. What is hidden here keeps its text for screen
+   readers (`font-size: 0`, or clipped) */
 .nebula-bar[data-nebula-top-bar='row'] > .nebula-dock {
   flex: 0 1 auto;
+  gap: 0.5rem;
 }
 
 .nebula-bar[data-nebula-top-bar='row'] > .nebula-topnav {
   flex: 1 1 0;
+  gap: 0.125rem;
   min-width: 9rem;
 }
 
-.nebula-bar[data-nebula-top-bar='row'] .nebula-dock > :is(.mantine-Button-root, .nebula-nav-search) {
-  flex-basis: 12rem;
-  width: 12rem;
-  min-width: 6rem;
+.nebula-bar-search {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-topnav .mantine-Button-root {
+  padding-inline: 0.625rem;
+}
+
+/* the links out of a server (TopNav's `iconsOut`), named by a tooltip */
+.nebula-bar[data-nebula-top-bar='row'] .nebula-topnav-icon .mantine-Button-label {
+  font-size: 0;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-topnav-icon .mantine-Button-label > :is(svg, .svg-inline--fa) {
+  margin: 0;
+  font-size: 1rem;
 }
 
 .nebula-bar[data-nebula-top-bar='row'] .nebula-dock > .mantine-Card-root,
 .nebula-bar[data-nebula-top-bar='row'] .nebula-dock > a > .mantine-Card-root {
-  grid-template-columns: minmax(0, 9rem) auto;
+  grid-template-columns: fit-content(8rem) auto;
+  column-gap: 0.5rem;
+  /* core pads both cards inline (Mantine's `p`) */
+  padding-block: 0.25rem !important;
+  padding-inline: 0.625rem 0.375rem !important;
 }
 
-.nebula-bar[data-nebula-top-bar='row'] .nebula-bar-end > :not(#sidebar-account-card) {
-  width: 10rem;
+/* one over the other, also while the buttons are gone (Home and the console have their own) */
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root > :nth-child(-n + 2) {
+  grid-column: 1;
+}
+
+/* core's state row: the indicator, the state, then the uptime, which Home and the console show too */
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root > :nth-child(2) > :nth-child(3),
+.nebula-bar[data-nebula-top-bar='row']:has(.nebula-dock .mantine-Card-root) .nebula-dock > a > div > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* wide enough for the panel's name beside the server's */
+@container page (width >= 96rem) {
+  .nebula-bar[data-nebula-top-bar='row']:has(.nebula-dock .mantine-Card-root) .nebula-dock > a > div > h1 {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root > :nth-child(3) {
+  gap: 0.25rem;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root .mantine-Button-root {
+  padding-inline: 0.5rem;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root .mantine-Button-label {
+  font-size: 0;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root .mantine-Button-section {
+  margin: 0;
+}
+
+/* the restart button's icon is its label, not a section */
+.nebula-bar[data-nebula-top-bar='row']
+  .nebula-dock
+  .mantine-Card-root
+  .mantine-Button-label
+  > :is(svg, .svg-inline--fa) {
+  font-size: 0.75rem;
+}
+
+/* icon-only, so they no longer have the words' width to hit */
+@media (pointer: coarse) {
+  .nebula-bar[data-nebula-top-bar='row'] .nebula-dock .mantine-Card-root .mantine-Button-root {
+    min-width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.nebula-bar[data-nebula-top-bar='row'] .nebula-bar-end > #sidebar-account-card {
+  gap: 0;
+  padding: 0 !important;
 }
 
 .nebula-bar[data-nebula-top-bar='row'] #sidebar-account-card > :first-child > span {
   display: none;
+}
+
+.nebula-bar[data-nebula-top-bar='row'] #sidebar-account-card .mantine-Avatar-root {
+  --avatar-size: 2.25rem !important;
 }
 
 /* 'floating': the menu row's links sit in the middle of the room before the end icons. Once some run out of room the
@@ -871,6 +954,125 @@ html [data-nebula-editor-keys] {
 /* the corner's notices (CornerNotices: 'Apply in this browser', 'What's new') sit above the bar */
 html[data-nebula-bottom-nav] [data-nebula-corner] {
   bottom: calc(0.75rem + var(--nebula-bottom-nav-h));
+}
+
+/* MobileTopBar (`mobileTopBar`): core's floating menu button and its page title band (panel 1.2.4+) after the bar's
+   marker, with the bottom bar's marker between them when both are on, give way to the bar for good: it keeps a Menu
+   button for the pages where the bottom bar steps aside */
+[data-nebula-app-bar-marker] + .mantine-Card-root,
+[data-nebula-app-bar-marker] + .mantine-Card-root + div:not([id]),
+[data-nebula-app-bar-marker] + [data-nebula-bottom-nav-marker] + .mantine-Card-root,
+[data-nebula-app-bar-marker] + [data-nebula-bottom-nav-marker] + .mantine-Card-root + div:not([id]) {
+  display: none !important;
+}
+
+/* one 56px row under the status bar (the safe areas), whatever it holds */
+.nebula-app-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: content-box;
+  height: 3.5rem;
+  padding-block-start: env(safe-area-inset-top, 0px);
+  padding-left: max(0.375rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.375rem, env(safe-area-inset-right, 0px));
+}
+
+.nebula-app-bar > .mantine-ActionIcon-root {
+  flex: none;
+}
+
+/* with a bottom bar the Menu button only shows while the phone file editor's key row stands in for it */
+html:not(:has([data-nebula-editor-keys])) .nebula-app-bar-spare,
+html:has([data-nebula-editor-keys]) .nebula-app-bar-icon {
+  display: none;
+}
+
+.nebula-app-bar-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nebula-app-bar-title > :first-child {
+  margin: 0;
+  font-size: var(--mantine-font-size-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.nebula-app-bar-title > :nth-child(2) {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1.3;
+}
+
+/* the logo: the square icon in a 44px target, or core's AppIcon (the icon beside the name, or the banner) */
+.nebula-app-bar-icon,
+.nebula-app-bar-home {
+  display: flex;
+  align-items: center;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.nebula-app-bar-icon {
+  flex: none;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.nebula-app-bar-home {
+  width: fit-content;
+  max-width: 100%;
+  height: 2.75rem;
+}
+
+.nebula-app-bar-home > div {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+}
+
+.nebula-app-bar :is(.nebula-app-bar-icon, .nebula-app-bar-home > div) > img {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--nebula-app-bar-logo, 2rem);
+  object-fit: contain;
+}
+
+.nebula-app-bar-home > div:has(> h1) > img {
+  flex: none;
+}
+
+.nebula-app-bar-home h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nebula-app-bar :focus-visible {
+  outline: 2px solid var(--nebula-focus, var(--mantine-color-text));
+  outline-offset: -2px;
+}
+
+/* while it shows: scrolling to an anchor or a focused field stops below it, the content starts 1rem under it (core's
+   containers bring half of that), and toasts at the top clear it */
+html[data-nebula-app-bar] {
+  scroll-padding-top: calc(var(--nebula-app-bar-h) + 0.5rem);
+}
+
+html[data-nebula-app-bar] [data-nebula-app-bar-marker] ~ :is(#dashboard-root, #server-root, #admin-root) {
+  padding-top: 0.5rem;
+}
+
+html[data-nebula-app-bar] .fixed.z-999.top-4 {
+  top: calc(var(--nebula-app-bar-h) + 0.5rem);
 }
 
 /* the bar's links and Menu: the current page's icon gets an accent pill that grows in from its middle, and a press

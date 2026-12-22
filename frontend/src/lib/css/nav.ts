@@ -1,7 +1,7 @@
 import type { MobileMenuWidth, NavHover, NebulaTheme, SidebarCollapse } from '../theme.ts';
 import type { Motion } from './motion.ts';
 // The menu link styles and the sidebar layouts.
-import { foldMode } from '../sidebarFold.ts';
+import { customSidebarWidth, foldMode } from '../sidebarFold.ts';
 
 const NAV_SOLID = 'background-color:var(--nebula-nav-accent);color:var(--mantine-primary-color-contrast);';
 const NAV_TINT = 'background-color:var(--nebula-nav-tint);color:var(--mantine-color-text);';
@@ -229,6 +229,8 @@ function phoneMenuCss(t: NebulaTheme): string[] {
   const css: string[] = [];
   const logo = t.mobileLogoHeight || t.logoHeight;
   if (logo > 0) css.push(...logoCss(PHONE_HEADER, logo));
+  // the top app bar (`mobileTopBar`, app.css) follows it as far as its 56px row allows
+  if (logo > 0 && t.mobileTopBar) css.push(`html:root .nebula-app-bar{--nebula-app-bar-logo:min(${logo}px,2.5rem);}`);
   if (t.mobileMenuWidth !== 'default') css.push(`${PHONE_MENU}{--drawer-size:${PHONE_MENU_WIDTH[t.mobileMenuWidth]};}`);
   if (t.mobileMenuHeader === 'scroll') {
     css.push(
@@ -261,24 +263,50 @@ function phoneMenuCss(t: NebulaTheme): string[] {
 
 /**
  * `sidebarCollapse` (the 'default' and 'floating' layouts): folded, the card is the slim rail; open, it is core's 16rem
- * again, a number so the width can move between the two. 'toggle' moves the content column with it. 'hover' opens over
- * the page: the margin gives back what the card grew by, so the column stays put, and the card rises over the bars.
+ * again (or `sidebarWidth`), a number so the width can move between the two. 'toggle' moves the content column with it.
+ * 'hover' opens over the page: the margin gives back what the card grew by, so the column stays put, and the card rises
+ * over the bars. A custom width moves min-width and max-width together, so the card is exactly as wide as both.
  */
-function foldCss(mode: Exclude<SidebarCollapse, 'off'>, motion: Motion): string[] {
+function foldCss(mode: Exclude<SidebarCollapse, 'off'>, width: number | null, motion: Motion): string[] {
+  const moves = [...(width ? ['min-width'] : []), 'max-width', 'margin-inline-end', 'box-shadow'];
   const css = [
     ...railCss(FOLDED),
-    `${UNFOLDED}{max-width:16rem;}`,
-    motion.moving(
-      `${SIDEBAR}{transition:max-width ${motion.ms(200)}ms ease,margin-inline-end ${motion.ms(200)}ms ease,box-shadow ${motion.ms(200)}ms ease;}`,
-    ),
+    ...(width ? [`${FOLDED}{min-width:4rem;}`] : [`${UNFOLDED}{max-width:16rem;}`]),
+    motion.moving(`${SIDEBAR}{transition:${moves.map((name) => `${name} ${motion.ms(200)}ms ease`).join(',')};}`),
   ];
   if (mode === 'hover') {
-    css.push(`${UNFOLDED}{z-index:40;margin-inline-end:-12rem;box-shadow:var(--mantine-shadow-xl);}`);
+    const margin = width ? `calc(4rem - ${width}px)` : '-12rem';
+    css.push(`${UNFOLDED}{z-index:40;margin-inline-end:${margin};box-shadow:var(--mantine-shadow-xl);}`);
   }
   return css;
 }
 
-/** `sidebarLayout`, `dockPosition` and `sidebarCollapse`; the defaults (flush sidebar, dock in it) emit nothing. */
+/**
+ * `sidebarWidth` on the full sidebar, or on a folding one while it is open. Core pins the card with a layered
+ * `w-64!`, which nothing unlayered beats, but min-width and max-width still bound it.
+ */
+function widthCss(sidebar: string, width: number): string[] {
+  const search = `${headerOf(sidebar)} .nebula-nav-search .mantine-Input-wrapper:has(kbd)`;
+  return [
+    `${sidebar}{min-width:${width}px;max-width:${width}px;}`,
+    // core's link label is a flex row that clips a long name; as a block it ends in an ellipsis
+    `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{display:block;line-height:calc(var(--button-height) - 2px);text-align:start;text-box:normal;text-overflow:ellipsis;}`,
+    // the icon, however tall its menu style makes it, on the middle of the text
+    `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label > *{position:relative;top:-0.1em;vertical-align:middle;}`,
+    // core's Quick actions button and the search bar: their text needs the room the shortcut takes
+    ...(width < 240
+      ? [
+          `${headerOf(sidebar)} > .mantine-Button-root .mantine-Button-section[data-position="right"],${search} > .mantine-Input-section[data-position="right"]{display:none;}`,
+          `${search} > .mantine-Input-input{padding-inline-end:0.5rem;text-overflow:ellipsis;}`,
+        ]
+      : []),
+  ];
+}
+
+/**
+ * `sidebarLayout`, `dockPosition`, `sidebarCollapse` and `sidebarWidth`; the defaults (flush sidebar at core's width,
+ * dock in it) emit nothing.
+ */
 function layoutCss(t: NebulaTheme, motion: Motion): string[] {
   const css: string[] = [];
   // core's own inset card, which app.css flattens
@@ -296,7 +324,9 @@ function layoutCss(t: NebulaTheme, motion: Motion): string[] {
   }
   if (t.sidebarLayout === 'slim') css.push(...railCss());
   const fold = foldMode(t);
-  if (fold) css.push(...foldCss(fold, motion));
+  const width = customSidebarWidth(t);
+  if (fold) css.push(...foldCss(fold, width, motion));
+  if (width) css.push(...widthCss(fold ? UNFOLDED : SIDEBAR, width));
   // SidebarShell's top bar takes over; the card stays mounted for core but takes no room
   if (t.sidebarLayout === 'horizontal') {
     css.push(`${SIDEBAR}{max-width:0;max-height:0;margin:0;padding:0;border:0;visibility:hidden;}`);

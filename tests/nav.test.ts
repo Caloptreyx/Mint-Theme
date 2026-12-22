@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import type { ReactNode } from 'react';
 import { EMPTY_NAV_ORDER, type NavOrder, navLinkId } from '../frontend/src/lib/navOrder.ts';
-import { fitTopNav, moreEntries, type NavKit, navTree } from '../frontend/src/elements/sidebar/navTree.ts';
+import { fitTopNav, leavesServer, moreEntries, type NavKit, navTree } from '../frontend/src/elements/sidebar/navTree.ts';
 
 // a stand-in for React: elements are plain objects, children are arrays or single nodes
 const ELEMENT = Symbol('element');
@@ -205,6 +205,14 @@ describe('isNavActive', () => {
     assert.equal(nav.isNavActive(link('/admin/nodes', { activeMatches: ['/admin/node'] }), '/admin/node/3'), true);
     assert.equal(nav.isNavActive(link('https://docs.example.com'), '/'), false);
     assert.equal(nav.isNavActive(divider('d'), '/'), false);
+  });
+});
+
+describe('leavesServer', () => {
+  test("the links the one-row bar shows as icons: out of the server, not its own pages or other links", () => {
+    for (const to of ['/', '/admin', '/admin/servers/5a100000']) assert.equal(leavesServer(to), true, to);
+    for (const to of ['/server/5a100000', '/server/5a100000/files', '/account', '/admin/servers', 'https://a.example/'])
+      assert.equal(leavesServer(to), false, to);
   });
 });
 

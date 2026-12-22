@@ -1,6 +1,6 @@
 import { Slider } from '@mantine/core';
-import { Group, Stack, Text } from '../../lib/core.ts';
-import { FOLDING_LAYOUTS } from '../../lib/sidebarFold.ts';
+import { Group, Stack, Switch, Text } from '../../lib/core.ts';
+import { FOLDING_LAYOUTS, FULL_SIDEBAR_LAYOUTS } from '../../lib/sidebarFold.ts';
 import {
   DOCK_POSITIONS,
   type DockPosition,
@@ -17,6 +17,7 @@ import {
   type NebulaTheme,
   SIDEBAR_COLLAPSES,
   SIDEBAR_LAYOUTS,
+  SIDEBAR_WIDTH,
   type SidebarCollapse,
   type SidebarLayout,
   TOP_BAR_STYLES,
@@ -243,19 +244,29 @@ function TopBarMock({ style, label }: { style: TopBarStyle; label: string }) {
 }
 
 /** A phone: core's floating menu button over the page, or the bottom bar (on the edge or floating) with its current
- * link in the accent. */
-function PhoneMock({ nav }: { nav: MobileNav }) {
+ * link in the accent; with `topBar` the app bar across the top holds the menu button or the logo, the title and the
+ * search. */
+function PhoneMock({ nav, topBar }: { nav: MobileNav; topBar: boolean }) {
   return (
     <div className='flex h-full w-8 flex-col overflow-hidden rounded-[6px] border-2 border-(--mantine-color-default-border)'>
+      {topBar && (
+        <div className={`flex h-2.5 shrink-0 items-center gap-0.5 border-b px-0.5 ${SURFACE}`}>
+          <span
+            className={`shrink-0 ${nav === 'drawer' ? 'h-0.5 w-1 rounded-full bg-(--mantine-color-dimmed)' : 'size-1.5 rounded-[2px] bg-(--mantine-color-blue-filled)'}`}
+          />
+          <span className='h-0.5 w-2.5 rounded-full bg-(--mantine-color-text)' />
+          <span className='ml-auto size-1 shrink-0 rounded-full border border-(--mantine-color-dimmed)' />
+        </div>
+      )}
       <div className='flex min-h-0 flex-1 flex-col gap-0.5 p-0.5'>
-        {nav === 'drawer' && (
+        {nav === 'drawer' && !topBar && (
           <span
             className={`-ml-0.5 flex h-2 w-3 shrink-0 items-center justify-end rounded-r-[2px] border border-l-0 pr-0.5 ${SURFACE}`}
           >
             <span className='h-0.5 w-1 rounded-full bg-(--mantine-color-dimmed)' />
           </span>
         )}
-        <span className='h-0.5 w-1/2 shrink-0 rounded-full bg-(--mantine-color-text)' />
+        {!topBar && <span className='h-0.5 w-1/2 shrink-0 rounded-full bg-(--mantine-color-text)' />}
         {/* too narrow for the console's name */}
         <ConsoleBox label='' />
       </div>
@@ -327,11 +338,12 @@ function PhoneHeaderMock({ header }: { header: MobileMenuHeader }) {
   );
 }
 
-/** A logo height slider: 0 shows `zero` (the panel's size, or following another slider). */
-function LogoHeightField({
+/** A slider in px: at `base` it shows `zero` (the panel's size, or following another slider). */
+function SizeField({
   label,
   description,
   zero,
+  base = 0,
   range,
   value,
   onChange,
@@ -339,10 +351,12 @@ function LogoHeightField({
   label: string;
   description: string;
   zero: string;
+  base?: number;
   range: { min: number; max: number; step: number };
   value: number;
   onChange: (value: number) => void;
 }) {
+  const shown = (size: number) => (size === base ? zero : `${size}px`);
   return (
     <div>
       <Group justify='space-between' mb={6}>
@@ -350,7 +364,7 @@ function LogoHeightField({
           {label}
         </Text>
         <Text size='xs' c='dimmed'>
-          {value ? `${value}px` : zero}
+          {shown(value)}
         </Text>
       </Group>
       <Slider
@@ -358,7 +372,7 @@ function LogoHeightField({
         max={range.max}
         step={range.step}
         thumbLabel={label}
-        label={(height) => (height ? `${height}px` : zero)}
+        label={shown}
         value={value}
         onChange={onChange}
       />
@@ -375,7 +389,7 @@ export function PanelLogoField({ theme, set }: Props) {
 
   return (
     <div>
-      <LogoHeightField
+      <SizeField
         label={t('editor.logo.height', {})}
         description={t('editor.logo.heightDescription', {})}
         zero={t('editor.logo.auto', {})}
@@ -390,12 +404,13 @@ export function PanelLogoField({ theme, set }: Props) {
   );
 }
 
-/** Sidebar & dock section: the dashboard layout, where the dock sits, the logo, the phone navigation and phone menu. */
+/** Sidebar & dock section: the dashboard layout, the dock, folding and width, the logo, the phone navigation and menu. */
 export default function SidebarLayoutFields({ theme, set }: Props) {
   const { t } = useExtTranslations();
   const label = t('editor.navLayout.mockConsole', {});
   const horizontal = theme.sidebarLayout === 'horizontal';
   const folds = FOLDING_LAYOUTS.includes(theme.sidebarLayout);
+  const full = FULL_SIDEBAR_LAYOUTS.includes(theme.sidebarLayout);
 
   return (
     <Stack gap='lg'>
@@ -445,6 +460,17 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
           onChange={(sidebarCollapse) => set({ sidebarCollapse })}
         />
       </div>
+      <div inert={!full} className={full ? undefined : 'opacity-50'}>
+        <SizeField
+          label={t('editor.navLayout.width', {})}
+          description={full ? t('editor.navLayout.widthDescription', {}) : t('editor.navLayout.widthUnavailable', {})}
+          zero={t('editor.navLayout.widthAuto', {})}
+          base={SIDEBAR_WIDTH.default}
+          range={SIDEBAR_WIDTH}
+          value={theme.sidebarWidth}
+          onChange={(sidebarWidth) => set({ sidebarWidth })}
+        />
+      </div>
       <div inert={!horizontal} className={horizontal ? undefined : 'opacity-50'}>
         <ChoiceCards
           label={t('editor.navLayout.topBar', {})}
@@ -469,11 +495,17 @@ export default function SidebarLayoutFields({ theme, set }: Props) {
         choices={MOBILE_NAVS.map((nav) => ({
           value: nav,
           label: t(`editor.mobileNav.options.${nav}`, {}),
-          preview: <PhoneMock nav={nav} />,
+          preview: <PhoneMock nav={nav} topBar={theme.mobileTopBar} />,
         }))}
         onChange={(mobileNav) => set({ mobileNav })}
       />
-      <LogoHeightField
+      <Switch
+        label={t('editor.mobileTopBar.label', {})}
+        description={t('editor.mobileTopBar.description', {})}
+        checked={theme.mobileTopBar}
+        onChange={(e) => set({ mobileTopBar: e.currentTarget.checked })}
+      />
+      <SizeField
         label={t('editor.mobileMenu.logoHeight', {})}
         description={t('editor.mobileMenu.logoHeightDescription', {})}
         zero={

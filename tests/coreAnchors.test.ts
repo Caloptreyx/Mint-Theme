@@ -51,6 +51,22 @@ const ANCHORS: Anchor[] = [
     since: '1.2.4',
     uses: "app.css (core's mobile page title beside the bottom bar)",
   },
+  {
+    pattern: /<Card\s[^>]*'[^']*\blg:hidden!/,
+    in: `${SRC}/elements/navigation/Sidebar.tsx`,
+    uses: "BottomNav.tsx, app.css (core's phone menu button, first after the phone bars' markers)",
+  },
+  {
+    pattern: /\bpageHeader: PageHeader \| null;/,
+    in: `${SRC}/stores/slices/relativePage`,
+    since: '1.2.4',
+    uses: "MobileTopBar.tsx (the page's title)",
+  },
+  {
+    pattern: /\{indicator\}<\/span>\s*<span\b[^>]*>\{label\}<\/span>\s*\{uptime && /,
+    in: `${SRC}/elements/ServerStatusIndicator.tsx`,
+    uses: "app.css (the one-row top bar's server block: the uptime is the state row's third child)",
+  },
   { pattern: /id='server-root'/, in: `${SRC}/routers/ServerRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   { pattern: /id='dashboard-root'/, in: `${SRC}/routers/DashboardRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   { pattern: /id='admin-root'/, in: `${SRC}/routers/AdminRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
