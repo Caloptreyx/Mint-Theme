@@ -8,14 +8,25 @@ import {
   faSortDown,
   faSortUp,
   faTableCellsLarge,
+  faTableColumns,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Pagination } from '@mantine/core';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import type { ServerListView } from '../lib/theme.ts';
+import type { ServerCardStyle, ServerListView } from '../lib/theme.ts';
 import BulkPowerBar from '../elements/dashboard/BulkPowerBar.tsx';
+import { failedNodesOf } from '../elements/dashboard/failedNodes.ts';
+import SectionHeading from '../elements/dashboard/SectionHeading.tsx';
+import {
+  BOARD_COLUMNS,
+  type BoardColumn,
+  boardContext,
+  type ServerPlace,
+  shownColumns,
+} from '../elements/dashboard/serverBoard.ts';
+import ServerBoard from '../elements/dashboard/ServerBoard.tsx';
 import ServerCard, { GRID_CLASS } from '../elements/dashboard/ServerCard.tsx';
 import { ServerAddGroupModal } from '../elements/dashboard/ServerGroupModals.tsx';
 import {
@@ -53,7 +64,6 @@ import { useNebulaTheme } from '../lib/apply.ts';
 import {
   ActionIcon,
   AdminCan,
-  Badge,
   Card,
   Checkbox,
   Group,
@@ -73,7 +83,13 @@ import {
   useTranslations,
   useUserStore,
 } from '../lib/core.ts';
-import { parseServerListView, resolveServerListView, SERVER_VIEW_STORAGE_KEY } from '../lib/serverListView.ts';
+import {
+  offeredViews,
+  parseServerListView,
+  resolveServerListGroup,
+  resolveServerListView,
+  SERVER_VIEW_STORAGE_KEY,
+} from '../lib/serverListView.ts';
 import { useExtTranslations } from '../translations.ts';
 
 function stored(key: string): string | null {
@@ -101,6 +117,48 @@ async function fetchEveryServer(pages: number, search: string, other: boolean): 
   return [...new Map(results.flatMap((result) => result.data).map((server) => [server.uuid, server])).values()];
 }
 
+const NO_SERVERS: Server[] = [];
+const VIEW_ICONS = { list: faList, grid: faTableCellsLarge, board: faTableColumns };
+
+/**
+ * A toolbar choice made inside the editor's preview: it stands until the draft changes what it overrides (`key`).
+ */
+function usePreviewChoice<T>(key: string): [T | null, (value: T) => void] {
+  const [choice, setChoice] = useState<{ value: T; key: string } | null>(null);
+  useEffect(() => {
+    setChoice((prev) => (prev === null || prev.key === key ? prev : null));
+  }, [key]);
+  return [choice?.key === key ? choice.value : null, (value) => setChoice({ value, key })];
+}
+
+/** How long the board waits for every node's first answer before it opens without the missing ones. */
+const BOARD_WAIT_MS = 2000;
+
+/**
+ * Whether the board may show: once every node answered or failed, or after BOARD_WAIT_MS. Opening it earlier would put
+ * every server under 'Unknown' first and move them all a moment later. Once open it stays open; servers
+ * that turn up later wait in that column.
+ */
+function useBoardOpen(loaded: boolean, waiting: boolean): boolean {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!loaded || open) return;
+    const timer = setTimeout(() => setOpen(true), waiting ? BOARD_WAIT_MS : 0);
+    return () => clearTimeout(timer);
+  }, [loaded, waiting, open]);
+  return open || (loaded && !waiting);
+}
+
+/** Every column that has held a server since the page opened, so searching or a last server leaving drops none. */
+function useSeenColumns(servers: readonly Server[], place: (server: Server) => ServerPlace): readonly BoardColumn[] {
+  const [seen, setSeen] = useState<readonly BoardColumn[]>([]);
+  const fresh = BOARD_COLUMNS.filter(
+    (column) => !seen.includes(column) && servers.some((server) => place(server).column === column),
+  );
+  if (fresh.length > 0) setSeen([...seen, ...fresh]);
+  return seen;
+}
+
 export default function ServerList() {
   const { t, tItem } = useTranslations();
   const { t: tExt } = useExtTranslations();
@@ -112,19 +170,30 @@ export default function ServerList() {
   const [storedView, setStoredView] = useState<ServerListView | null>(() =>
     inPreview ? null : parseServerListView(stored(SERVER_VIEW_STORAGE_KEY)),
   );
-  const previewKey = `${theme.serverListView}:${theme.serverCardStyle}`;
-  const [iframeView, setIframeView] = useState<{ view: ServerListView; key: string } | null>(null);
-  useEffect(() => {
-    setIframeView((prev) => (prev === null || prev.key === previewKey ? prev : null));
-  }, [previewKey]);
+  const [iframeView, setIframeView] = usePreviewChoice<ServerListView>(
+    `${theme.serverListView}:${theme.serverCardStyle}`,
+  );
   const view = resolveServerListView({
     themeView: theme.serverListView,
     inPreview,
     storedView,
-    iframeOverride: iframeView && iframeView.key === previewKey ? iframeView.view : null,
+    iframeOverride: iframeView,
   });
+  const board = view === 'board';
   const [sort, setSort] = useState<Sort | null>(() => parseSort(stored(SORT_STORAGE_KEY)));
-  const [group, setGroup] = useState<GroupKey>(() => parseGroup(stored(GROUP_STORAGE_KEY)));
+  // the user's own grouping, 'none' included, wins over `theme.serverListGroup`; the preview follows the theme's
+  const [storedGroup, setStoredGroup] = useState<GroupKey | null>(() =>
+    inPreview ? null : parseGroup(stored(GROUP_STORAGE_KEY)),
+  );
+  const [iframeGroup, setIframeGroup] = usePreviewChoice<GroupKey>(theme.serverListGroup);
+  const pickedGroup = resolveServerListGroup({
+    themeGroup: theme.serverListGroup,
+    inPreview,
+    storedGroup,
+    iframeOverride: iframeGroup,
+  });
+  // the board is the grouping by status
+  const group = board && pickedGroup === 'status' ? 'none' : pickedGroup;
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [selected, setSelected] = useState<string[]>([]);
   const [addGroupModal, setAddGroupModal] = useState<{ server: Server; opened: boolean } | null>(null);
@@ -133,8 +202,9 @@ export default function ServerList() {
 
   // Status and the live values come from core's resource usage store, which core's useServerStats fills per node.
   // The list reads it only while an ordering needs it, so it does not re-render on every stats tick otherwise.
-  const wantsUsage = needsUsage(sort, group, filter);
+  const wantsUsage = board || needsUsage(sort, group, filter);
   const usage = useUserStore((state) => (wantsUsage ? state.serverResourceUsage : null));
+  const failedNodes = useUserStore(failedNodesOf);
   const subscribeToNode = useUserStore((state) => state.subscribeToNode);
   const serverGroups = useUserStore((state) => state.serverGroups);
 
@@ -159,7 +229,8 @@ export default function ServerList() {
   const total = servers?.total ?? 0;
   const perPage = servers?.perPage || 1;
   const serverPages = Math.ceil(total / perPage);
-  const ordered = isOrdered(sort, group, filter);
+  // the board is an ordering too: its columns need every server
+  const ordered = board || isOrdered(sort, group, filter);
   const allPages = pagesToFetch(total, perPage, ordered);
   const everything = useQuery({
     queryKey: [...queryKeys.user.servers.all(), showOthers, { allPages, search: debouncedSearch }],
@@ -187,13 +258,20 @@ export default function ServerList() {
   // the filter's counts over the servers the list holds (every page when it fetched them all, else the loaded
   // one); shallowly compared, so a stats tick re-renders only when a count moves
   const counts = useUserStore(
-    useShallow((state) => statusCounts(rows, { usage: (uuid) => state.serverResourceUsage[uuid] })),
+    useShallow((state) =>
+      statusCounts(
+        rows,
+        board
+          ? boardContext(state.serverResourceUsage, failedNodesOf(state))
+          : { usage: (uuid) => state.serverResourceUsage[uuid] },
+      ),
+    ),
   );
   const optionCounts = filterCounts(counts, rows.length, total, !clientPaged && serverPages > 1);
 
   const changeView = (next: ServerListView) => {
     if (inPreview) {
-      setIframeView({ view: next, key: previewKey });
+      setIframeView(next);
       return;
     }
     setStoredView(next);
@@ -201,7 +279,7 @@ export default function ServerList() {
   };
   // a new ordering of every server starts on its first page
   const restart = (nextSort: Sort | null, nextGroup: GroupKey, nextFilter: StatusFilter) => {
-    if (pagesToFetch(total, perPage, isOrdered(nextSort, nextGroup, nextFilter)) > 0) setPage(1);
+    if (pagesToFetch(total, perPage, board || isOrdered(nextSort, nextGroup, nextFilter)) > 0) setPage(1);
   };
   const changeSort = (next: Sort | null) => {
     setSort(next);
@@ -209,8 +287,12 @@ export default function ServerList() {
     restart(next, group, filter);
   };
   const changeGroup = (next: GroupKey) => {
-    setGroup(next);
-    store(GROUP_STORAGE_KEY, next);
+    if (inPreview) {
+      setIframeGroup(next);
+    } else {
+      setStoredGroup(next);
+      store(GROUP_STORAGE_KEY, next);
+    }
     restart(sort, next, filter);
   };
   const changeFilter = (next: StatusFilter) => {
@@ -218,12 +300,14 @@ export default function ServerList() {
     restart(sort, group, next);
   };
 
-  const order: OrderContext = { usage: (uuid) => usage?.[uuid] };
+  const boardOrder = boardContext(usage, failedNodes);
+  const order: OrderContext = board ? boardOrder : { usage: (uuid) => usage?.[uuid] };
   const matched = sortServers(filterServers(rows, filter, order), sort, order);
   const allGroups = groupServers(matched, group, sort, order);
-  const pages = clientPaged ? Math.ceil(matched.length / perPage) : serverPages;
+  // a board holding every server shows them all, or its columns and their counts would be a page's
+  const pages = !clientPaged ? serverPages : board ? 1 : Math.ceil(matched.length / perPage);
   const currentPage = clientPaged ? Math.min(page, Math.max(pages, 1)) : (servers?.page ?? 1);
-  const groups = clientPaged ? pageOfGroups(allGroups, currentPage, perPage) : allGroups;
+  const groups = clientPaged && !board ? pageOfGroups(allGroups, currentPage, perPage) : allGroups;
   const visible = groups.flatMap((entry) => entry.servers);
   const pageOnly = !clientPaged && serverPages > 1 && ordered;
   // every server the list could show: those matching the filter when all pages are here, else the API's count
@@ -242,10 +326,15 @@ export default function ServerList() {
     setSelected((prev) => (prev.every((uuid) => keep.has(uuid)) ? prev : prev.filter((uuid) => keep.has(uuid))));
   }, [visibleKey]);
 
-  const onSelect = (uuid: string) => (checked: boolean) =>
-    setSelected((prev) =>
-      checked ? (prev.includes(uuid) ? prev : [...prev, uuid]) : prev.filter((other) => other !== uuid),
-    );
+  const onSelectMany = (uuids: string[], checked: boolean) =>
+    setSelected((prev) => [...prev.filter((uuid) => !uuids.includes(uuid)), ...(checked ? uuids : [])]);
+  const onSelect = (uuid: string) => (checked: boolean) => onSelectMany([uuid], checked);
+
+  const boardOpen = useBoardOpen(
+    board && !loading && !fetchingAll && rows.length > 0,
+    rows.some((server) => boardOrder.place(server).note === 'waiting'),
+  );
+  const seenColumns = useSeenColumns(boardOpen ? rows : NO_SERVERS, boardOrder.place);
 
   const onBulkAction = (action: z.infer<typeof serverPowerAction>) =>
     guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, async () => {
@@ -257,33 +346,17 @@ export default function ServerList() {
       setSelected([]);
     });
 
-  // a group's heading ticks or clears just that group's servers
-  const groupHeading = (entry: ServerGroup, className: string) => {
-    const ids = entry.servers.map((server) => server.uuid);
-    const picked = ids.filter((uuid) => chosen.includes(uuid)).length;
-    const name = group === 'status' ? tExt(`servers.filter.${entry.key as RowStatus}`, {}) : entry.label;
-    return (
-      <div key={`group:${entry.key}`} className={`flex min-w-0 items-center gap-3 ${className}`}>
-        <Checkbox
-          checked={picked === ids.length}
-          indeterminate={picked > 0 && picked < ids.length}
-          onChange={() =>
-            setSelected((prev) => [
-              ...prev.filter((uuid) => !ids.includes(uuid)),
-              ...(picked === ids.length ? [] : ids),
-            ])
-          }
-          aria-label={tExt('serverSort.selectGroup', { name })}
-        />
-        <Text component='h3' fw={600} size='sm' truncate>
-          {name}
-        </Text>
-        <Badge variant='light' color='gray' size='sm' className='shrink-0'>
-          {ids.length}
-        </Badge>
-      </div>
-    );
-  };
+  const groupHeading = (entry: ServerGroup, className: string) => (
+    <SectionHeading
+      key={`group:${entry.key}`}
+      name={group === 'status' ? tExt(`servers.filter.${entry.key as RowStatus}`, {}) : entry.label}
+      ids={entry.servers.map((server) => server.uuid)}
+      selected={chosen}
+      onSelect={onSelectMany}
+      size={board ? 'md' : 'sm'}
+      className={className}
+    />
+  );
   const grouped = group !== 'none';
 
   const cards = theme.tableStyle === 'cards';
@@ -330,8 +403,39 @@ export default function ServerList() {
       </div>
     </div>
   );
-  // every row and heading stays a sibling, so a row that changes group moves instead of remounting
   const hasAvailableGroup = (uuid: string) => serverGroups.some((g) => !g.serverOrder.includes(uuid));
+  const serverCard = (server: Server, variant: ServerCardStyle | 'board') => {
+    const addToGroup = t('pages.account.home.tooltip.addToGroup', {});
+    return (
+      <ServerCard
+        key={server.uuid}
+        server={server}
+        art={theme.eggs[server.egg.uuid]?.banner || theme.homeBanner}
+        variant={variant}
+        icon={theme.eggs[server.egg.uuid]?.icon}
+        selected={chosen.includes(server.uuid)}
+        onSelect={onSelect(server.uuid)}
+        sKeyPressedRef={sKeyPressedRef}
+        menuItems={
+          hasAvailableGroup(server.uuid) ? (
+            <Menu.Item
+              leftSection={<FontAwesomeIcon icon={faPlus} />}
+              onClick={() => setAddGroupModal({ server, opened: true })}
+            >
+              {addToGroup}
+            </Menu.Item>
+          ) : (
+            <Tooltip label={t('pages.account.home.tooltip.noGroups', {})} innerClassName='block w-full'>
+              <Menu.Item leftSection={<FontAwesomeIcon icon={faPlus} />} disabled>
+                {addToGroup}
+              </Menu.Item>
+            </Tooltip>
+          )
+        }
+      />
+    );
+  };
+  // every row and heading stays a sibling, so a row that changes group moves instead of remounting
   const listRows = groups.flatMap((entry) => [
     ...(grouped
       ? [
@@ -384,9 +488,12 @@ export default function ServerList() {
           w={180}
         />
         <Select
-          data={GROUP_KEYS.map((value) => ({ value, label: tExt(`serverSort.group.${value}`, {}) }))}
+          data={GROUP_KEYS.filter((value) => !board || value !== 'status').map((value) => ({
+            value,
+            label: tExt(`serverSort.group.${value}`, {}),
+          }))}
           value={group}
-          onChange={(value) => changeGroup(parseGroup(value))}
+          onChange={(value) => changeGroup(parseGroup(value) ?? 'none')}
           aria-label={tExt('serverSort.groupBy', {})}
           w={170}
         />
@@ -418,13 +525,10 @@ export default function ServerList() {
         <SegmentedControl
           value={view}
           onChange={(value) => changeView(value as ServerListView)}
-          data={[
-            { value: 'list', label: <FontAwesomeIcon icon={faList} aria-label={tExt('servers.view.list', {})} /> },
-            {
-              value: 'grid',
-              label: <FontAwesomeIcon icon={faTableCellsLarge} aria-label={tExt('servers.view.grid', {})} />,
-            },
-          ]}
+          data={offeredViews(theme.serverListView).map((value) => ({
+            value,
+            label: <FontAwesomeIcon icon={VIEW_ICONS[value]} aria-label={tExt(`servers.view.${value}`, {})} />,
+          }))}
         />
         {/* right aligned, on the toolbar's last line when it wraps; a plain div, since Mantine's own styles beat a
             utility margin on the Switch */}
@@ -442,46 +546,26 @@ export default function ServerList() {
         </AdminCan>
       </Group>
 
-      {loading || fetchingAll ? (
+      {loading || fetchingAll || (board && rows.length > 0 && !boardOpen) ? (
         <Spinner.Centered />
       ) : visible.length === 0 ? (
         <Text c='dimmed'>{tExt(rows.length === 0 ? 'servers.none' : 'servers.noMatch', {})}</Text>
+      ) : board ? (
+        <ServerBoard
+          groups={groups}
+          groupHeading={grouped ? (entry) => groupHeading(entry, 'px-1 pb-2') : null}
+          shown={shownColumns(filter, seenColumns)}
+          place={boardOrder.place}
+          selected={chosen}
+          onSelect={onSelectMany}
+          renderCard={(server) => serverCard(server, 'board')}
+        />
       ) : view === 'grid' ? (
         // headings span the whole row whatever the card style's column count, and the cards stay siblings
         <div className={GRID_CLASS[theme.serverCardStyle]}>
           {groups.flatMap((entry) => [
             ...(grouped ? [groupHeading(entry, 'col-span-full px-1 not-first:mt-2')] : []),
-            ...entry.servers.map((server) => {
-              const canAdd = hasAvailableGroup(server.uuid);
-              return (
-                <ServerCard
-                  key={server.uuid}
-                  server={server}
-                  art={theme.eggs[server.egg.uuid]?.banner || theme.homeBanner}
-                  variant={theme.serverCardStyle}
-                  icon={theme.eggs[server.egg.uuid]?.icon}
-                  selected={chosen.includes(server.uuid)}
-                  onSelect={onSelect(server.uuid)}
-                  sKeyPressedRef={sKeyPressedRef}
-                  menuItems={
-                    canAdd ? (
-                      <Menu.Item
-                        leftSection={<FontAwesomeIcon icon={faPlus} />}
-                        onClick={() => setAddGroupModal({ server, opened: true })}
-                      >
-                        {t('pages.account.home.tooltip.addToGroup', {})}
-                      </Menu.Item>
-                    ) : (
-                      <Tooltip label={t('pages.account.home.tooltip.noGroups', {})} innerClassName='block w-full'>
-                        <Menu.Item leftSection={<FontAwesomeIcon icon={faPlus} />} disabled>
-                          {t('pages.account.home.tooltip.addToGroup', {})}
-                        </Menu.Item>
-                      </Tooltip>
-                    )
-                  }
-                />
-              );
-            }),
+            ...entry.servers.map((server) => serverCard(server, theme.serverCardStyle)),
           ])}
         </div>
       ) : cards ? (
@@ -507,7 +591,7 @@ export default function ServerList() {
             </Text>
             {pageOnly && (
               <Text size='xs' c='dimmed'>
-                {tExt('servers.pageOnly', {})}
+                {tExt(board ? 'servers.board.pageOnly' : 'servers.pageOnly', {})}
               </Text>
             )}
           </div>

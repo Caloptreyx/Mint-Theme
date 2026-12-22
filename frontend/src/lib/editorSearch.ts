@@ -455,6 +455,12 @@ export const SETTINGS: Setting[] = [
     also: ['editor.serverCards.cardStyleDescription', 'editor.serverCards.styles.'],
     fields: ['serverListView', 'serverCardStyle'],
   },
+  {
+    section: 'servers',
+    label: 'editor.serverCards.listGroup',
+    also: ['editor.serverCards.listGroupDescription'],
+    fields: ['serverListGroup'],
+  },
 
   {
     section: 'login',
@@ -699,6 +705,7 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   smartphone: ['phone'],
   cellphone: ['phone'],
   touch: ['phone'],
+  kanban: ['board'],
   phone: ['mobile'],
   holiday: ['schedule'],
   seasonal: ['schedule'],

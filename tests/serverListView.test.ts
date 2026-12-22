@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
+  offeredViews,
   parseServerListView,
   patchForServerListChoice,
+  resolveServerListGroup,
   resolveServerListView,
   SERVER_LIST_CHOICES,
   serverListChoiceOf,
@@ -10,9 +12,10 @@ import {
 import { SERVER_CARD_STYLES } from '../frontend/src/lib/theme.ts';
 
 describe('parseServerListView', () => {
-  test('accepts list and grid, returns null for anything else', () => {
+  test('accepts list, grid and board, returns null for anything else', () => {
     assert.equal(parseServerListView('list'), 'list');
     assert.equal(parseServerListView('grid'), 'grid');
+    assert.equal(parseServerListView('board'), 'board');
     for (const raw of [null, undefined, '', 'List', 'GRID', 'cards']) {
       assert.equal(parseServerListView(raw), null, String(raw));
     }
@@ -20,9 +23,8 @@ describe('parseServerListView', () => {
 });
 
 describe('unified servers list layout picker', () => {
-  test('exposes table followed by every server card style', () => {
-    assert.deepEqual(SERVER_LIST_CHOICES, ['table', ...SERVER_CARD_STYLES]);
-    assert.equal(SERVER_LIST_CHOICES.length, 7);
+  test('exposes table and board followed by every server card style', () => {
+    assert.deepEqual(SERVER_LIST_CHOICES, ['table', 'board', ...SERVER_CARD_STYLES]);
   });
 
   test('maps theme state to table when in list view, else the active card style', () => {
@@ -31,6 +33,11 @@ describe('unified servers list layout picker', () => {
     for (const style of SERVER_CARD_STYLES) {
       assert.equal(serverListChoiceOf({ serverListView: 'grid', serverCardStyle: style }), style);
     }
+  });
+
+  test('the board is a choice of its own, and picking it keeps the card style for Grid view and grouped servers', () => {
+    assert.equal(serverListChoiceOf({ serverListView: 'board', serverCardStyle: 'banner' }), 'board');
+    assert.deepEqual(patchForServerListChoice('board'), { serverListView: 'board' });
   });
 
   test('picking table sets list view while preserving serverCardStyle; picking a card style sets grid view and style', () => {
@@ -71,5 +78,29 @@ describe('resolveServerListView', () => {
       }),
       'grid',
     );
+  });
+
+  test('the board is offered only where it is the theme default; a stored board falls back elsewhere', () => {
+    assert.deepEqual(offeredViews('list'), ['list', 'grid']);
+    assert.deepEqual(offeredViews('grid'), ['list', 'grid']);
+    assert.deepEqual(offeredViews('board'), ['list', 'grid', 'board']);
+    assert.equal(resolveServerListView({ themeView: 'grid', inPreview: false, storedView: 'board' }), 'grid');
+    assert.equal(resolveServerListView({ themeView: 'list', inPreview: false, storedView: 'board' }), 'list');
+    assert.equal(resolveServerListView({ themeView: 'board', inPreview: false, storedView: null }), 'board');
+    assert.equal(resolveServerListView({ themeView: 'board', inPreview: false, storedView: 'list' }), 'list');
+  });
+});
+
+describe('resolveServerListGroup', () => {
+  test("the site's grouping applies until the user picks one, 'none' included", () => {
+    assert.equal(resolveServerListGroup({ themeGroup: 'node', inPreview: false, storedGroup: null }), 'node');
+    assert.equal(resolveServerListGroup({ themeGroup: 'node', inPreview: false, storedGroup: 'game' }), 'game');
+    assert.equal(resolveServerListGroup({ themeGroup: 'node', inPreview: false, storedGroup: 'none' }), 'none');
+  });
+
+  test("the preview shows the theme's, or what was picked inside it", () => {
+    assert.equal(resolveServerListGroup({ themeGroup: 'node', inPreview: true, storedGroup: 'game' }), 'node');
+    const picked = { themeGroup: 'node', inPreview: true, storedGroup: null, iframeOverride: 'none' } as const;
+    assert.equal(resolveServerListGroup(picked), 'none');
   });
 });

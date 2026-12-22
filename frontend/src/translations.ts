@@ -73,6 +73,22 @@ const translations = defineTranslations({
       view: {
         list: 'List view',
         grid: 'Grid view',
+        board: 'Board view',
+      },
+      board: {
+        changing: 'Changing',
+        unknown: 'Unknown',
+        pageOnly: 'The board only covers the servers on this page.',
+      },
+      note: {
+        transferring: 'Transferring',
+        maintenance: 'Node in maintenance',
+        unreachable: 'Node unreachable',
+        waiting: 'Waiting for the node',
+      },
+      usage: {
+        high: 'High usage',
+        limit: 'Near the limit',
       },
       groups: {
         empty: 'No groups yet',
@@ -108,6 +124,7 @@ const translations = defineTranslations({
       group: {
         none: 'No grouping',
         location: 'Group by location',
+        node: 'Group by node',
         game: 'Group by game',
         status: 'Group by status',
       },
@@ -949,16 +966,21 @@ const translations = defineTranslations({
       serverCards: {
         cardStyle: 'Servers list layout',
         cardStyleDescription:
-          'Table opens the sortable column list; the card styles open Grid view and also style Grouped servers. Every style keeps the checkbox, status and power menu, and users can still switch views.',
+          'Table opens the sortable column list and Board puts the servers in columns by status; the card styles open Grid view and also style Grouped servers. Every style keeps the checkbox, status and power menu, and users can still switch views (to the board only when it is picked here).',
         styles: {
           table: 'Table',
+          board: 'Board',
           default: 'Default',
           banner: 'Banner',
           flat: 'Flat',
           linear: 'Linear',
           minimal: 'Minimal',
           compact: 'Compact',
+          detailed: 'Detailed',
         },
+        listGroup: 'Default grouping',
+        listGroupDescription:
+          'Splits the servers list into sections by location, node, game or status; in the Board layout each section is a board of its own. Users can pick another grouping for themselves, or none.',
         tablesTitle: 'Tables',
         tableStyle: 'Table style',
         tableStyleDescription:

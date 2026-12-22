@@ -1,11 +1,11 @@
-import { Stack, Text } from '../../lib/core.ts';
+import { Select, Stack, Text } from '../../lib/core.ts';
 import {
   patchForServerListChoice,
   SERVER_LIST_CHOICES,
   type ServerListChoice,
   serverListChoiceOf,
 } from '../../lib/serverListView.ts';
-import { type NebulaTheme, TABLE_STYLES, type TableStyle } from '../../lib/theme.ts';
+import { type NebulaTheme, SERVER_LIST_GROUPS, TABLE_STYLES, type TableStyle } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
 import ChoiceCards from './ChoiceCards.tsx';
 
@@ -28,7 +28,7 @@ const STATS = (
   </>
 );
 
-/** A skeleton of the servers list in table view or one of the grid card styles. */
+/** A skeleton of the servers list in table view, as a board or in one of the grid card styles. */
 function LayoutMock({ style }: { style: ServerListChoice }) {
   if (style === 'table') {
     return (
@@ -44,6 +44,52 @@ function LayoutMock({ style }: { style: ServerListChoice }) {
             <span className={`${NAME} w-1/3`} />
             {STATUS}
             <span className={`${DIM} ml-auto w-1/5`} />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (style === 'board') {
+    const columns = [
+      { dot: 'bg-(--mantine-color-green-filled)', cards: 3 },
+      { dot: 'bg-(--mantine-color-yellow-filled)', cards: 1 },
+      { dot: 'bg-(--mantine-color-red-filled)', cards: 2 },
+    ];
+    return (
+      <div className='grid size-full grid-cols-3 gap-1'>
+        {columns.map(({ dot, cards }) => (
+          <div key={dot} className='flex flex-col gap-1 rounded-sm bg-(--mantine-color-text)/10 p-1'>
+            <div className='flex items-center gap-0.5'>
+              <span className={`size-1 shrink-0 rounded-full ${dot}`} />
+              <span className={`${DIM} w-1/2`} />
+            </div>
+            {Array.from({ length: cards }, (_, card) => (
+              <div key={card} className={`${CARD} flex h-2.5 shrink-0 items-center px-0.5`}>
+                <span className={`${NAME} w-2/3`} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (style === 'detailed') {
+    return (
+      <div className={`${CARD} flex size-full flex-col justify-between p-1.5`}>
+        <div className='flex items-center gap-1'>
+          {EMBLEM}
+          <span className={`${NAME} w-1/2`} />
+          <span className='ml-auto flex'>{STATUS}</span>
+        </div>
+        {[
+          'w-1/2 bg-(--mantine-color-blue-filled)',
+          'w-4/5 bg-(--mantine-color-yellow-filled)',
+          'w-1/3 bg-(--mantine-color-blue-filled)',
+        ].map((bar) => (
+          <div key={bar} className='h-1 overflow-hidden rounded-full bg-(--mantine-color-text)/15'>
+            <div className={`h-full rounded-full ${bar}`} />
           </div>
         ))}
       </div>
@@ -174,7 +220,7 @@ function TableMock({ style }: { style: TableStyle }) {
   );
 }
 
-/** Servers list section: unified layout picker (Table list view or one of the Grid card styles). */
+/** Servers list section: unified layout picker (Table, Board or one of the Grid card styles) and the default grouping. */
 export default function ServerCardFields({ theme, set }: Props) {
   const { t } = useExtTranslations();
 
@@ -191,6 +237,16 @@ export default function ServerCardFields({ theme, set }: Props) {
           preview: <LayoutMock style={choice} />,
         }))}
         onChange={(choice) => set(patchForServerListChoice(choice))}
+      />
+      <Select
+        label={t('editor.serverCards.listGroup', {})}
+        description={t('editor.serverCards.listGroupDescription', {})}
+        data={SERVER_LIST_GROUPS.map((group) => ({ value: group, label: t(`serverSort.group.${group}`, {}) }))}
+        value={theme.serverListGroup}
+        onChange={(value) => {
+          const serverListGroup = SERVER_LIST_GROUPS.find((group) => group === value);
+          if (serverListGroup) set({ serverListGroup });
+        }}
       />
     </Stack>
   );

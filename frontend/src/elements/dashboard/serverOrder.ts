@@ -1,6 +1,8 @@
-// Sorting, grouping, the status filter and client side pages for the servers list. No runtime imports, so
+// Sorting, grouping, the status filter and client side pages for the servers list. No React or core imports, so
 // tests/serverOrder.test.ts can load it.
+
 import type { Server } from './ServerRow.tsx';
+import { SERVER_LIST_GROUPS, type ServerListGroup } from '../../lib/theme.ts';
 
 export const SORT_KEYS = ['name', 'status', 'game', 'location', 'cpu', 'ram', 'uptime', 'id'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
@@ -10,8 +12,9 @@ export interface Sort {
   dir: SortDir;
 }
 
-export const GROUP_KEYS = ['none', 'location', 'game', 'status'] as const;
-export type GroupKey = (typeof GROUP_KEYS)[number];
+/** The site's default (`serverListGroup`) and the user's pick take the same values. */
+export const GROUP_KEYS = SERVER_LIST_GROUPS;
+export type GroupKey = ServerListGroup;
 
 export const SORT_STORAGE_KEY = 'nebula:server-sort';
 export const GROUP_STORAGE_KEY = 'nebula:server-group';
@@ -37,6 +40,8 @@ export interface Usage {
 
 export interface OrderContext {
   usage: (uuid: string) => Usage | undefined;
+  /** The board's own statuses (its columns); without it servers go by `rowStatus`. */
+  status?: (server: Server) => RowStatus | null;
 }
 
 /**
@@ -52,6 +57,9 @@ export function rowStatus(
   if (!usage) return null;
   return usage.state === 'running' ? 'running' : usage.state === 'offline' ? 'offline' : 'other';
 }
+
+const statusOf = (server: Server, ctx: OrderContext): RowStatus | null =>
+  ctx.status ? ctx.status(server) : rowStatus(server, ctx.usage(server.uuid));
 
 /** Whether sorting, grouping or filtering needs core's live usage for every loaded server. */
 export function needsUsage(sort: Sort | null, group: GroupKey, filter: StatusFilter): boolean {
@@ -79,9 +87,9 @@ export function pagesToFetch(total: number, perPage: number, ordered: boolean): 
 }
 
 export interface ServerGroup {
-  /** Location or egg uuid, or the status. */
+  /** Location, node or egg uuid, or the status. */
   key: string;
-  /** The location or egg name; for 'status' the status itself, to be translated. */
+  /** The location, node or egg name; for 'status' the status itself, to be translated. */
   label: string;
   servers: Server[];
 }
@@ -97,8 +105,9 @@ export function serializeSort(sort: Sort | null): string | null {
   return sort ? `${sort.key}:${sort.dir}` : null;
 }
 
-export function parseGroup(raw: string | null): GroupKey {
-  return GROUP_KEYS.includes(raw as GroupKey) ? (raw as GroupKey) : 'none';
+/** A stored or picked grouping; null when there is none, so the site's default applies ('none' is a pick). */
+export function parseGroup(raw: string | null): GroupKey | null {
+  return GROUP_KEYS.find((key) => key === raw) ?? null;
 }
 
 /** A column header click: a new column sorts ascending, then descending, then back to the API's order. */
@@ -120,7 +129,7 @@ function sortValue(server: Server, key: SortKey, ctx: OrderContext): string | nu
     case 'id':
       return server.uuidShort;
     case 'status': {
-      const status = rowStatus(server, ctx.usage(server.uuid));
+      const status = statusOf(server, ctx);
       return status ? STATUS_ORDER.indexOf(status) : null;
     }
   }
@@ -147,17 +156,17 @@ export function sortServers(servers: Server[], sort: Sort | null, ctx: OrderCont
 /** The servers in the filter's status; one the node has not reported yet only shows under 'all'. */
 export function filterServers(servers: Server[], filter: StatusFilter, ctx: OrderContext): Server[] {
   if (filter === 'all') return servers;
-  return servers.filter((server) => rowStatus(server, ctx.usage(server.uuid)) === filter);
+  return servers.filter((server) => statusOf(server, ctx) === filter);
 }
 
 /**
- * How many of the servers are in each status, by `rowStatus` as `filterServers` goes; one the node has not reported
+ * How many of the servers are in each status, as `filterServers` goes; one the node has not reported
  * yet is in none. A flat record, so a store selector returning it can be compared shallowly.
  */
 export function statusCounts(servers: Server[], ctx: OrderContext): Record<RowStatus, number> {
   const counts: Record<RowStatus, number> = { running: 0, offline: 0, suspended: 0, other: 0 };
   for (const server of servers) {
-    const status = rowStatus(server, ctx.usage(server.uuid));
+    const status = statusOf(server, ctx);
     if (status) counts[status]++;
   }
   return counts;
@@ -214,13 +223,15 @@ export function groupServers(servers: Server[], group: GroupKey, sort: Sort | nu
 
   const groups = new Map<string, ServerGroup>();
   for (const server of servers) {
-    const status = group === 'status' ? (rowStatus(server, ctx.usage(server.uuid)) ?? 'other') : '';
+    const status = group === 'status' ? (statusOf(server, ctx) ?? 'other') : '';
     const [key, label] =
       group === 'location'
         ? [server.locationUuid, server.locationName]
-        : group === 'game'
-          ? [server.egg.uuid, server.egg.name]
-          : [status, status];
+        : group === 'node'
+          ? [server.nodeUuid, server.nodeName]
+          : group === 'game'
+            ? [server.egg.uuid, server.egg.name]
+            : [status, status];
     const existing = groups.get(key);
     if (existing) existing.servers.push(server);
     else groups.set(key, { key, label, servers: [server] });

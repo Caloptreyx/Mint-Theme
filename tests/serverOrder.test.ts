@@ -47,11 +47,12 @@ describe('stored choices', () => {
     assert.equal(serializeSort(null), null);
   });
 
-  test('anything unknown falls back to the API order and no grouping', () => {
+  test("anything unknown falls back to the API order and the site's grouping", () => {
     for (const raw of [null, '', 'name', 'name:up', 'owner:asc', 'name:asc:x']) assert.equal(parseSort(raw), null);
-    assert.equal(parseGroup('node'), 'none');
-    assert.equal(parseGroup(null), 'none');
-    assert.equal(parseGroup('game'), 'game');
+    for (const raw of [null, '', 'owner', 'Node']) assert.equal(parseGroup(raw), null);
+    for (const raw of ['node', 'game']) assert.equal(parseGroup(raw), raw);
+    // a pick of its own, not the absence of one
+    assert.equal(parseGroup('none'), 'none');
   });
 });
 
@@ -260,6 +261,26 @@ describe('groupServers', () => {
     assert.deepEqual(
       groups.map((group) => group.label),
       ['Paris', 'Berlin', 'Amsterdam'],
+    );
+  });
+
+  test('nodes group by uuid, so two of the same name stay apart', () => {
+    const on = (uuid: string, nodeUuid: string, nodeName: string) =>
+      server(uuid, uuid, 'Berlin', 'Paper', { nodeUuid, nodeName });
+    const groups = groupServers(
+      [on('a', 'n2', 'node-1'), on('b', 'n3', 'node-10'), on('c', 'n1', 'node-1'), on('d', 'n4', 'node-2')],
+      'node',
+      null,
+      ctx,
+    );
+    assert.deepEqual(
+      groups.map((group) => [group.key, group.label, names(group.servers)]),
+      [
+        ['n1', 'node-1', ['c']],
+        ['n2', 'node-1', ['a']],
+        ['n4', 'node-2', ['d']],
+        ['n3', 'node-10', ['b']],
+      ],
     );
   });
 
