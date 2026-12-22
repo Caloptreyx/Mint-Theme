@@ -37,9 +37,8 @@ describe('entries', () => {
     for (const { id, opens } of items) {
       if (opens === SETUP_TARGET) continue;
       if (opens in DEFAULT_THEME) {
-        // a field no setting lists at all fails tests/editorSearch.test.ts
         const holding = SETTINGS.filter(({ fields }) => fields?.some((field) => field === opens));
-        assert.ok(holding.length <= 1, id);
+        assert.equal(holding.length, 1, `${id}: settings editing ${opens}`);
         assert.equal(settingFor(opens), holding[0], id);
       } else {
         assert.equal(SETTINGS.filter(({ label }) => label === opens).length, 1, id);

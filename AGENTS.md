@@ -58,7 +58,7 @@ frontend/src/lib/terminalLog.ts  the 'Download log' button's bufferText() (xterm
 frontend/src/lib/mobileEditor.ts  the phone-friendly Monaco options and the active editor for the keys toolbar
 frontend/src/lib/permissions.ts  useCanSaveTheme(): settings.update or mint-theme.update
 frontend/src/lib/library.ts  presets, users' theme choices and history: ids, normalizers, resolveUserTheme()
-frontend/src/lib/setup.ts  the setup guide's steps and decisions: asksForSetup(), opensSetup(), setupLook(), readSetupStatus()
+frontend/src/lib/setup.ts  the setup guide's steps and decisions: asksForSetup(), opensSetup(), lookStart(), setupLook(), readSetupStatus()
 frontend/src/lib/whatsNew.ts  What's new: the entries per version (WHATS_NEW), whatsNewState() (who gets the card), setting links (settingLink(), parseSettingHash())
 frontend/src/lib/schedule.ts  scheduled themes: scheduledSite() (the overlay), snapshots, the range checks, the API's normalizers
 frontend/src/lib/editorSearch.ts  the editor's settings index (SETTINGS, COLOR_GROUPS) and searchSettings()
@@ -907,7 +907,8 @@ and break silently when core moves a file. Everything here is runtime:
   is active (below `sm` a one line pill, 'Local theme', with the full text as its title), with Stop
   (`clearLocalTheme()`); it never renders in the preview frame. It sits in `CornerNotices` (`global.appendComponent`),
   the corner's stack: z-80 keeps it under core's ActionBar and toasts, app.css lifts it over the bottom bar, and other
-  notices join it through `InCorner` (a portal, for those that need core's AuthProvider, which `global` is outside of). The editor shows the same state with its own Stop.
+  notices join it through `InCorner` (a portal, for those that need core's AuthProvider, which `global` is outside of).
+  The editor shows the same state with its own Stop.
   `siteTheme()` (local ?? saved with the active schedule) is what the account page's theme choice shows as the panel
   default.
 - The editor's search (`elements/editor/SettingsSearch.tsx`, `lib/editorSearch.ts`) runs over `SETTINGS`, a
@@ -925,8 +926,9 @@ and break silently when core moves a file. Everything here is runtime:
   settings: look (`BuiltinPresetTiles`), layout (`LayoutPresetTiles`), logo (`PanelLogoField`, `LoginLogoFields`), save
   (`ChangeList`), all shared with the sections that own them. A choice only patches the draft, so the preview, undo, the
   draft guard, the phone panes and the 409 modal are the editor's own; a look goes over the style the draft had before the
-  guide's first look (`lookStart()`, `setupLook()`), so trying a full style preset leaves nothing behind. The last step's Save is `doSave()`
-  without the review (it lists the sections itself) and closes the guide once stored. Focus moves to each step's heading,
+  guide's first look (`lookStart()`, `setupLook()`), so trying a full style preset leaves nothing behind. The login page
+  the logo step previews is `inert` until rendered (`AuthPreviewScope`), so its autofocused field can't take the
+  keyboard out of the editor. The last step's Save is `doSave()` without the review (it lists the sections itself) and closes the guide once stored. Focus moves to each step's heading,
   whose name starts with 'Step n of 4'. Skipping, finishing or following a setting link leaves the normal editor with the
   draft as it is and sets core's synced user setting `nebula::setup_done`. It opens by itself only once the theme loaded
   and there is none, for an admin who may save it and has not done it, when no share or setting link opened the editor,

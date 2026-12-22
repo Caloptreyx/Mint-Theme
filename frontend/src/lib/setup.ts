@@ -57,8 +57,9 @@ export function lookStart(start: NebulaTheme, draft: NebulaTheme): NebulaTheme {
 }
 
 /**
- * `look` as the guide applies it: over the preset fields the draft had before the guide's first look (`start`), so trying a
- * full style preset and then a colours only one shows the second as it is, not with the first one's fonts and corners.
+ * `look` as the guide applies it: over the preset fields the draft had before the guide's first look (`start`), so
+ * trying a full style preset and then a colours only one shows the second as it is, not with the first one's fonts and
+ * corners.
  */
 export function setupLook(start: NebulaTheme, look: Partial<NebulaTheme>): Partial<NebulaTheme> {
   return { ...Object.fromEntries(PRESET_FIELDS.map((key) => [key, start[key]])), ...look };

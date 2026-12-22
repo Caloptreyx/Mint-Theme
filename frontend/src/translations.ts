@@ -1346,8 +1346,8 @@ const translations = defineTranslations({
           text: 'Make the desktop sidebar narrower or wider.',
         },
         mobileTopBar: {
-          title: 'Phone top bar',
-          text: 'A bar with the page and the menu button across the top on phones.',
+          title: 'Top bar on phones',
+          text: 'One bar across the top with the menu button, the page and the search.',
         },
         statusBoard: {
           title: 'Board by status',
