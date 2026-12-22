@@ -948,6 +948,125 @@ html[data-nebula-bottom-nav] [data-nebula-local-notice] {
   bottom: calc(0.75rem + var(--nebula-bottom-nav-h));
 }
 
+/* MobileTopBar (`mobileTopBar`): core's floating menu button and its page title band (panel 1.2.4+) after the bar's
+   marker, with the bottom bar's marker between them when both are on, give way to the bar for good: it keeps a Menu
+   button for the pages where the bottom bar steps aside */
+[data-nebula-app-bar-marker] + .mantine-Card-root,
+[data-nebula-app-bar-marker] + .mantine-Card-root + div:not([id]),
+[data-nebula-app-bar-marker] + [data-nebula-bottom-nav-marker] + .mantine-Card-root,
+[data-nebula-app-bar-marker] + [data-nebula-bottom-nav-marker] + .mantine-Card-root + div:not([id]) {
+  display: none !important;
+}
+
+/* one 56px row under the status bar (the safe areas), whatever it holds */
+.nebula-app-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: content-box;
+  height: 3.5rem;
+  padding-block-start: env(safe-area-inset-top, 0px);
+  padding-left: max(0.375rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.375rem, env(safe-area-inset-right, 0px));
+}
+
+.nebula-app-bar > .mantine-ActionIcon-root {
+  flex: none;
+}
+
+/* with a bottom bar the Menu button only shows while the phone file editor's key row stands in for it */
+html:not(:has([data-nebula-editor-keys])) .nebula-app-bar-spare,
+html:has([data-nebula-editor-keys]) .nebula-app-bar-icon {
+  display: none;
+}
+
+.nebula-app-bar-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nebula-app-bar-title > :first-child {
+  margin: 0;
+  font-size: var(--mantine-font-size-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.nebula-app-bar-title > :nth-child(2) {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1.3;
+}
+
+/* the logo: the square icon in a 44px target, or core's AppIcon (the icon beside the name, or the banner) */
+.nebula-app-bar-icon,
+.nebula-app-bar-home {
+  display: flex;
+  align-items: center;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.nebula-app-bar-icon {
+  flex: none;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.nebula-app-bar-home {
+  width: fit-content;
+  max-width: 100%;
+  height: 2.75rem;
+}
+
+.nebula-app-bar-home > div {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+}
+
+.nebula-app-bar :is(.nebula-app-bar-icon, .nebula-app-bar-home > div) > img {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--nebula-app-bar-logo, 2rem);
+  object-fit: contain;
+}
+
+.nebula-app-bar-home > div:has(> h1) > img {
+  flex: none;
+}
+
+.nebula-app-bar-home h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nebula-app-bar :focus-visible {
+  outline: 2px solid var(--nebula-focus, var(--mantine-color-text));
+  outline-offset: -2px;
+}
+
+/* while it shows: scrolling to an anchor or a focused field stops below it, the content starts 1rem under it (core's
+   containers bring half of that), and toasts at the top clear it */
+html[data-nebula-app-bar] {
+  scroll-padding-top: calc(var(--nebula-app-bar-h) + 0.5rem);
+}
+
+html[data-nebula-app-bar] [data-nebula-app-bar-marker] ~ :is(#dashboard-root, #server-root, #admin-root) {
+  padding-top: 0.5rem;
+}
+
+html[data-nebula-app-bar] .fixed.z-999.top-4 {
+  top: calc(var(--nebula-app-bar-h) + 0.5rem);
+}
+
 /* the bar's links and Menu: the current page's icon gets an accent pill that grows in from its middle, and a press
    shows a lighter one at once. Menu takes the current look while no link on the bar is the current page (past the
    fourth, links are hidden), so the bar always shows where you are */

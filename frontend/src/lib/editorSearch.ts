@@ -223,6 +223,12 @@ export const SETTINGS: Setting[] = [
   },
   {
     section: 'sidebar',
+    label: 'editor.navLayout.width',
+    also: ['editor.navLayout.widthDescription', 'editor.navLayout.widthUnavailable', 'editor.navLayout.widthAuto'],
+    fields: ['sidebarWidth'],
+  },
+  {
+    section: 'sidebar',
     label: 'editor.navLayout.topBar',
     also: [
       'editor.navLayout.topBarDescription',
@@ -236,6 +242,12 @@ export const SETTINGS: Setting[] = [
     label: 'editor.mobileNav.label',
     also: ['editor.mobileNav.description', 'editor.mobileNav.options.'],
     fields: ['mobileNav'],
+  },
+  {
+    section: 'sidebar',
+    label: 'editor.mobileTopBar.label',
+    also: ['editor.mobileTopBar.description'],
+    fields: ['mobileTopBar'],
   },
   {
     section: 'sidebar',

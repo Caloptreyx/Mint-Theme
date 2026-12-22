@@ -23,6 +23,7 @@ import PageTransition from './elements/page/PageTransition.tsx';
 import SkipLink from './elements/page/SkipLink.tsx';
 import BottomNav from './elements/sidebar/BottomNav.tsx';
 import GroupedNav from './elements/sidebar/GroupedNav.tsx';
+import MobileTopBar from './elements/sidebar/MobileTopBar.tsx';
 import { withNavSearch } from './elements/sidebar/NavSearch.tsx';
 import { RailLogo, RailTip, withRailServer } from './elements/sidebar/Rail.tsx';
 import { withSchemeToggle } from './elements/sidebar/SchemeToggle.tsx';
@@ -94,6 +95,8 @@ class DevCaloptreyxMintExtension extends Extension {
     // `mobileNav` 'bottomBar' or 'floatingBar': below lg a bar of menu links whose Menu button opens core's drawer;
     // registered after the shell so its first node stays core's floating menu button, which the bar clicks
     Sidebar.addRenderInterceptor((element, props) => createElement(BottomNav, { ...props, element }));
+    // `mobileTopBar`: below lg an app bar across the top, first in the page, instead of core's menu button and title band
+    Sidebar.addRenderInterceptor((element, props) => createElement(MobileTopBar, { ...props, element }));
     // while core's ServerStateGuard blocks every page but the server root (an install, restore or transfer), the
     // Console link points to Home, which shows the live console then; before RailTip so it gets core's own element
     Sidebar.Link.addRenderInterceptor(withConsoleFallback);

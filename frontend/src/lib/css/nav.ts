@@ -229,6 +229,8 @@ function phoneMenuCss(t: NebulaTheme): string[] {
   const css: string[] = [];
   const logo = t.mobileLogoHeight || t.logoHeight;
   if (logo > 0) css.push(...logoCss(PHONE_HEADER, logo));
+  // the top app bar (`mobileTopBar`, app.css) follows it as far as its 56px row allows
+  if (logo > 0 && t.mobileTopBar) css.push(`html:root .nebula-app-bar{--nebula-app-bar-logo:min(${logo}px,2.5rem);}`);
   if (t.mobileMenuWidth !== 'default') css.push(`${PHONE_MENU}{--drawer-size:${PHONE_MENU_WIDTH[t.mobileMenuWidth]};}`);
   if (t.mobileMenuHeader === 'scroll') {
     css.push(

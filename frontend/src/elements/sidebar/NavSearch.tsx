@@ -69,7 +69,7 @@ function useQuickActionsHint(): string | null {
 }
 
 /** Opens core's palette with `query` typed in; its own shortcut keeps working whatever the menu shows. */
-function useOpenQuickActions() {
+export function useOpenQuickActions() {
   const setQuery = useQuickActionsStore((state) => state.setQuery);
   const setOpen = useQuickActionsStore((state) => state.setOpen);
 

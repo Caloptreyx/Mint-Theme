@@ -1033,7 +1033,17 @@ const translations = defineTranslations({
           floating: 'Floating',
           tabs: 'Tabs',
         },
+        width: 'Sidebar width',
+        widthDescription:
+          'How wide the full sidebar is on desktop, also while a folding one is open. Long names end in an ellipsis when they run out of room.',
+        widthUnavailable: 'The Slim and Horizontal layouts have no full sidebar.',
+        widthAuto: 'Panel size',
         mockConsole: 'Console',
+      },
+      mobileTopBar: {
+        label: 'Top bar on phones',
+        description:
+          "A bar along the top below desktop width, in place of the panel's floating menu button and page title: the Menu button, the page and the server you are on, and the search. With a bottom bar, which has its own Menu, the logo takes the button's place.",
       },
       mobileNav: {
         label: 'Phone navigation',
