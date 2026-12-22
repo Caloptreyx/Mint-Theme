@@ -9,6 +9,7 @@ export interface PageHeader {
 
 export interface AppBarTitle {
   title: string;
+  /** '' keeps its line free: a server's page gets its name a moment after the server's, and the title must not jump. */
   subtitle?: string;
   /** The bar stands in for the page's own heading, which core hides below lg while the band has it. */
   heading: boolean;
@@ -34,5 +35,6 @@ export function appBarTitle(
       ? documentTitle.slice(0, -context.length).trim()
       : pageHeader?.title;
   const heading = !!pageHeader;
-  return page && page !== server ? { title: page, subtitle: server, heading } : { title: server, heading };
+  if (page && page !== server) return { title: page, subtitle: server, heading };
+  return { title: server, subtitle: pageHeader === undefined ? undefined : '', heading };
 }

@@ -114,9 +114,11 @@ const FIXTURES: Record<string, Partial<NebulaTheme>> = {
     mobileMenuWidth: 'narrow',
     mobileMenuDensity: 'compact',
     mobileMenuHeader: 'scroll',
+    mobileTopBar: true,
+    sidebarWidth: 320,
     density: 'compact',
   },
-  'pill layout': { blockOpacity: 85, navHover: 'pill', sidebarLayout: 'pill' },
+  'pill layout': { blockOpacity: 85, navHover: 'pill', sidebarLayout: 'pill', sidebarWidth: 208 },
   'secondary fill menu': {
     navHover: 'filledSecondary',
     overlayMotion: 'default',

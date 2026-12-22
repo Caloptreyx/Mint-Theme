@@ -49,9 +49,9 @@ const BAR_GAP: Record<Exclude<MobileNav, 'drawer'>, string> = { bottomBar: '0px'
 const MENU_BUTTON = '.mantine-Card-root > .mantine-ActionIcon-root';
 let warnedMissingButton = false;
 
-/** Clicks core's menu button, the first match among the Sidebar's own nodes after a bar's marker. */
+/** Clicks core's menu button, looking from a phone bar's marker up to the Sidebar's desktop card. */
 export function openDrawer(marker: HTMLElement | null) {
-  for (let node = marker?.nextElementSibling; node; node = node.nextElementSibling) {
+  for (let node = marker?.nextElementSibling; node && node.id !== 'sidebar-desktop'; node = node.nextElementSibling) {
     const button = node.matches(MENU_BUTTON) ? node : node.querySelector(MENU_BUTTON);
     if (button instanceof HTMLElement) {
       button.click();

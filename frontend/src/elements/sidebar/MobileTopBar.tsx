@@ -102,7 +102,7 @@ function AppBar({ bottomNav }: { bottomNav: boolean }) {
               {bottomNav && <HomeIcon />}
               <div className='nebula-app-bar-title'>
                 <Title className='truncate'>{title.title}</Title>
-                {title.subtitle && <span className='truncate'>{title.subtitle}</span>}
+                {title.subtitle !== undefined && <span className='truncate'>{title.subtitle || '\u00a0'}</span>}
               </div>
             </>
           ) : (
