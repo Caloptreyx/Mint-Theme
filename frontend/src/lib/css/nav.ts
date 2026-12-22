@@ -290,7 +290,9 @@ function widthCss(sidebar: string, width: number): string[] {
   return [
     `${sidebar}{min-width:${width}px;max-width:${width}px;}`,
     // core's link label is a flex row that clips a long name; as a block it ends in an ellipsis
-    `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{display:block;line-height:calc(var(--button-height) - 2px);text-overflow:ellipsis;}`,
+    `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{display:block;line-height:calc(var(--button-height) - 2px);text-align:start;text-box:normal;text-overflow:ellipsis;}`,
+    // the icon, however tall its menu style makes it, on the middle of the text
+    `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label > *{position:relative;top:-0.1em;vertical-align:middle;}`,
     // core's Quick actions button and the search bar: their text needs the room the shortcut takes
     ...(width < 240
       ? [
