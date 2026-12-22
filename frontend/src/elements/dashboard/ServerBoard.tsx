@@ -10,7 +10,7 @@ const DOT: Record<BoardColumn, string> = {
   changing: 'bg-(--mantine-color-yellow-filled)',
   offline: 'bg-(--mantine-color-red-filled)',
   suspended: 'bg-(--mantine-color-red-filled)',
-  unknown: 'bg-(--mantine-color-gray-filled)',
+  unknown: 'bg-(--mantine-color-dimmed)',
 };
 
 interface Layout {
@@ -25,26 +25,27 @@ interface Layout {
 /**
  * The columns stand side by side once the board itself has room for them: container queries on its own width, since
  * the panel's `lg:` counts the side menu in. Below that they stack as sections, where an empty one has nothing to
- * show. A lone column (a status filter) spreads its cards over the page instead.
+ * show. A lone column (a status filter) spreads its cards over the page instead. Side by side, every row under the
+ * headings is as tall as the tallest card, so the cards are equal and line up across the columns.
  */
 const LAYOUTS: Record<number, Layout> = {
   1: { grid: 'sm:grid-cols-2 xl:grid-cols-3', cell: '', card: '', lane: 'hidden', empty: '' },
   3: {
-    grid: 'sm:grid-cols-2 @min-[42rem]:grid-cols-3 @min-[42rem]:pb-2',
+    grid: 'sm:grid-cols-2 @min-[42rem]:auto-rows-fr @min-[42rem]:grid-cols-3 @min-[42rem]:grid-rows-[auto] @min-[42rem]:pb-2',
     cell: '@min-[42rem]:[grid-area:var(--cell)] @min-[42rem]:mt-0',
     card: '@min-[42rem]:[grid-area:var(--cell)] @min-[42rem]:mx-2',
     lane: 'hidden @min-[42rem]:block',
     empty: '@max-[42rem]:hidden',
   },
   4: {
-    grid: 'sm:grid-cols-2 @min-[50rem]:grid-cols-4 @min-[50rem]:pb-2',
+    grid: 'sm:grid-cols-2 @min-[50rem]:auto-rows-fr @min-[50rem]:grid-cols-4 @min-[50rem]:grid-rows-[auto] @min-[50rem]:pb-2',
     cell: '@min-[50rem]:[grid-area:var(--cell)] @min-[50rem]:mt-0',
     card: '@min-[50rem]:[grid-area:var(--cell)] @min-[50rem]:mx-2',
     lane: 'hidden @min-[50rem]:block',
     empty: '@max-[50rem]:hidden',
   },
   5: {
-    grid: 'sm:grid-cols-2 @min-[58rem]:grid-cols-5 @min-[58rem]:pb-2',
+    grid: 'sm:grid-cols-2 @min-[58rem]:auto-rows-fr @min-[58rem]:grid-cols-5 @min-[58rem]:grid-rows-[auto] @min-[58rem]:pb-2',
     cell: '@min-[58rem]:[grid-area:var(--cell)] @min-[58rem]:mt-0',
     card: '@min-[58rem]:[grid-area:var(--cell)] @min-[58rem]:mx-2',
     lane: 'hidden @min-[58rem]:block',

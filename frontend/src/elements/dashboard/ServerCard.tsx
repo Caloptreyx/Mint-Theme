@@ -338,7 +338,8 @@ export default function ServerCard({
             )}
             {foreignBadge}
           </div>
-          <div className='relative z-1 -my-1 -me-1 shrink-0'>{powerMenu}</div>
+          {/* taller than the name, on touch more so: it reaches into the card's padding instead of pushing lines down */}
+          <div className='relative z-1 -my-1 -me-1 shrink-0 pointer-coarse:-my-2.5'>{powerMenu}</div>
         </div>
         <div className='flex min-w-0 items-center gap-1.5'>
           <GameIcon
@@ -353,20 +354,21 @@ export default function ServerCard({
             {server.egg.name} · {server.nodeName}
           </Text>
         </div>
-        {note ? (
-          <StateNoteText note={note} />
-        ) : column === 'changing' || server.status ? (
-          <div>{badge('xs')}</div>
-        ) : quick.length > 0 ? (
-          <div className='flex min-w-0 gap-3 text-xs tabular-nums'>
-            {quick.map(([name, value, glyph]) => (
+        {/* the line is there in every state, empty or not, so a card that moves keeps its height */}
+        <div className='flex h-5 min-w-0 items-center gap-3 text-xs tabular-nums'>
+          {note ? (
+            <StateNoteText note={note} />
+          ) : column === 'changing' || server.status ? (
+            badge('xs')
+          ) : (
+            quick.map(([name, value, glyph]) => (
               <span key={name} className='truncate'>
                 <FontAwesomeIcon icon={glyph} title={name} className='me-1.5 text-(--mantine-color-dimmed)' />
                 {value}
               </span>
-            ))}
-          </div>
-        ) : null}
+            ))
+          )}
+        </div>
       </Card>
     );
   }
@@ -429,13 +431,13 @@ export default function ServerCard({
             unlimited={!disk}
           />
         </div>
-        <div className='mt-auto flex min-w-0 items-center justify-between gap-3 border-t border-(--mantine-color-default-border) pt-3'>
-          {/* a long address or location shortens; the location gives way first */}
+        <div className='mt-auto flex min-w-0 items-center justify-between gap-x-3 gap-y-1 border-t border-(--mantine-color-default-border) pt-3 max-sm:flex-wrap'>
+          {/* a long address or location shortens, the location first; phones give the address a line of its own instead */}
           <Text size='sm' c='dimmed' truncate className='shrink-4'>
             <FontAwesomeIcon icon={faLocationDot} title={tExt('servers.column.location', {})} className='me-1.5' />
             {server.locationName} · {server.nodeName}
           </Text>
-          <div className='min-w-0'>{copyAddress}</div>
+          <div className='flex min-w-0'>{copyAddress}</div>
         </div>
       </Card>
     );
