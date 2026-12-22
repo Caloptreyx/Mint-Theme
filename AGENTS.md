@@ -178,9 +178,16 @@ editor can repaint the panel live without a reload.
   elements that define them (`--input-height-sm`, `--button-height-sm`, `--ai-size-sm/md/lg/input-sm`, checkbox
   `xs`/`sm` to 24px; Mantine defines them on each component's class, so `html .mantine-…` outranks that), core's
   drawer button fills its 48px card, Mint's own small controls take `.nebula-touch-target` (a 44px minimum: the
-  sign-in support links) or `.nebula-touch-slop` (an invisible `::before` hit area, the look unchanged: the charts'
-  history link; not on an ActionIcon, which clips its overflow), the editor keys grow to 44px, and the 'Arrange
-  menu' grip's `::before` covers its row. Touch layouts get taller.
+  sign-in support links, the `xs` power and command buttons), `.nebula-touch-row` (the minimum height alone, for the row
+  around a small control) or `.nebula-touch-slop` (an invisible `::before` hit area, the look unchanged: the charts'
+  history link; 24px on a fine pointer, outside the block; not on an ActionIcon, which clips its overflow:
+  `.nebula-touch-inline`), menu items, modal close buttons and the theme editor's controls grow, the editor keys grow to
+  44px, and the 'Arrange menu' grip's `::before` covers its row. Touch layouts get taller. An address or another value
+  to copy is a `CopyValue` (`elements/page/`): core's `CopyOnClick` with Mint's focus ring and that hit area.
+- What sticks over the page: controls keep clear of the bars when the keyboard moves to them by `scroll-margin-top`
+  (`--nebula-bar-h`) and `-bottom` (`--nebula-bottom-nav-h`, and `--nebula-bulk-h`, which `BulkPowerBar` measures while it
+  is up; the page's end keeps that room too). On the page's controls, not as a scroll padding on html, which would also
+  scroll the page for the bar's own controls.
 - `favicon` is not CSS: `applyTheme()` parks core's icon links (`.app-icon`, whose href core's App sets from
   `settings.app.icon`) under another rel and adds its own `icon` link, plus an `apple-touch-icon` only where one of the
   parked links was one (panels before 1.2.11), so core can keep updating its links and clearing the option restores
@@ -578,6 +585,8 @@ and break silently when core moves a file. Everything here is runtime:
   `pages.server.console.powerButtonComponents` prepended and appended slots as core's `ServerPowerControls` does,
   closes the kill confirmation when the server goes offline, and while mounted sets `data-nebula-page-power` on html,
   which app.css turns into hiding the power row of core's server block (sidebar header, drawer, dock, rail).
+  `ConsoleRedirect` sets it from the route on for the pages known to bring them (`usePagePower`), so the block and the
+  bars do not change height once the page has loaded.
   The console options (editor: `ConsoleLayoutField.tsx` with `ConsoleFields.tsx`, `tests/console.test.ts`; all site
   wide, not in `USER_THEME_FIELDS`) are read by the page, so only the cursor and the 'crt' frame add CSS:
   `terminalFrame` restyles core's terminal card (the terminal box's only element child but for 'window''s title bar;
@@ -1291,7 +1300,8 @@ replaced by hand today).
   event. Let the click bubble and ignore it by target instead (`closest('[data-row-select]')`).
 - `Children.toArray` does not flatten fragments, and the routers wrap menus in them; flatten yourself.
 - A table header and its rows must share one grid definition (`ROW_GRID`) or the columns drift; hide
-  columns with the same `COLUMN_CLASS` on both.
+  columns with the same `COLUMN_CLASS` on both. Their widths are container queries on the list itself
+  (`LIST_CLASS`, around the header and the rows): without that wrapper they stay at the phone's columns.
 - The panel's `sm`/`md`/`lg`/`xl` (and `max-*`) are container queries on the page content beside the
   sidebar (`@container page`, see core's `breakpoints.css`), not the window, so the same class switches
   at a wider window when the sidebar is showing. Check layouts at real window sizes. Panel 1.2.1 has plain media
