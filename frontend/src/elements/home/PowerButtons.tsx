@@ -21,7 +21,7 @@ let pagePower = 0;
 /**
  * The page shows its own power buttons (Home, a console banner), so app.css hides the power row of core's server
  * block in the sidebar, the dock and the rail meanwhile: one set of start, restart and stop per screen. `shown`: a
- * page known to have them counts from its route on (ConsoleRedirect), so the block does not shrink, and a top bar with
+ * page known to have them counts from its route on (useRoutePagePower), so the block does not shrink, and a top bar with
  * it, once the page has loaded.
  */
 export function usePagePower(shown = true) {
