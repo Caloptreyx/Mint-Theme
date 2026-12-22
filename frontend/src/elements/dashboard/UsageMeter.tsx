@@ -23,7 +23,7 @@ export default function UsageMeter({ label, icon, used, limit, share, unlimited 
   const { t } = useExtTranslations();
   const level = share?.level ?? 'normal';
   const warning = level === 'normal' ? null : t(`servers.usage.${level}`, {});
-  const text = `${used ?? '—'} / ${limit}`;
+  const text = `${used ?? '--'} / ${limit}`;
   const bar = (
     <Progress value={share?.percent ?? 0} color={COLOR[level]} size={6} hourglass={false} withLabel={false} />
   );
@@ -45,7 +45,7 @@ export default function UsageMeter({ label, icon, used, limit, share, unlimited 
           )}
           {/* right to left languages would otherwise reorder "2.6 GiB / 6 GiB" around its slash */}
           <span dir='ltr' className='truncate'>
-            {used ?? '—'}
+            {used ?? '--'}
             <span className='text-(--mantine-color-dimmed)'> / {limit}</span>
           </span>
         </span>

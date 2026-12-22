@@ -1107,8 +1107,11 @@ html:has([data-nebula-editor-keys]) .nebula-app-bar-icon {
 
 /* while it shows: scrolling to an anchor or a focused field stops below it, the content starts 1rem under it (core's
    containers bring half of that), and toasts at the top clear it */
-html[data-nebula-app-bar] {
-  scroll-padding-top: calc(var(--nebula-app-bar-h) + 0.5rem);
+html[data-nebula-app-bar]
+  [data-nebula-app-bar-marker]
+  ~ :is(#dashboard-root, #server-root, #admin-root)
+  :is(a, button, input, select, textarea, [tabindex], [id]):not(:is(.xterm, .monaco-editor) *) {
+  scroll-margin-top: calc(var(--nebula-app-bar-h) + 0.5rem);
 }
 
 html[data-nebula-app-bar] [data-nebula-app-bar-marker] ~ :is(#dashboard-root, #server-root, #admin-root) {

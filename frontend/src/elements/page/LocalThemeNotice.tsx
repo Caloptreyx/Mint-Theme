@@ -16,29 +16,28 @@ export default function LocalThemeNotice() {
   if (!local || window.parent !== window) return null;
 
   return (
-    <div role='status' className='pointer-events-auto max-w-full'>
-      <Card
-        p='xs'
-        title={t('localTheme.notice', {})}
-        className='flex! flex-row! items-center gap-3 shadow-lg max-sm:gap-2 max-sm:rounded-full! max-sm:py-1.5! max-sm:pl-3!'
+    <Card
+      role='status'
+      p='xs'
+      title={t('localTheme.notice', {})}
+      className='pointer-events-auto max-w-full flex! flex-row! items-center gap-3 shadow-lg max-sm:gap-2 max-sm:rounded-full! max-sm:py-1.5! max-sm:pl-3!'
+    >
+      <FontAwesomeIcon icon={faDisplay} className='text-(--mantine-color-dimmed) shrink-0' />
+      <Text size='xs' className='max-sm:hidden'>
+        {t('localTheme.notice', {})}
+      </Text>
+      <Text size='xs' fw={500} className='sm:hidden'>
+        {t('localTheme.noticeShort', {})}
+      </Text>
+      <Button
+        size='compact-xs'
+        variant='light'
+        className='shrink-0'
+        aria-label={t('localTheme.stopDescription', {})}
+        onClick={clearLocalTheme}
       >
-        <FontAwesomeIcon icon={faDisplay} className='text-(--mantine-color-dimmed) shrink-0' />
-        <Text size='xs' className='max-sm:hidden'>
-          {t('localTheme.notice', {})}
-        </Text>
-        <Text size='xs' fw={500} className='sm:hidden'>
-          {t('localTheme.noticeShort', {})}
-        </Text>
-        <Button
-          size='compact-xs'
-          variant='light'
-          className='shrink-0'
-          aria-label={t('localTheme.stopDescription', {})}
-          onClick={clearLocalTheme}
-        >
-          {t('localTheme.stop', {})}
-        </Button>
-      </Card>
-    </div>
+        {t('localTheme.stop', {})}
+      </Button>
+    </Card>
   );
 }

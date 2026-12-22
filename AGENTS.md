@@ -561,7 +561,7 @@ and break silently when core moves a file. Everything here is runtime:
   1.2.4+, read defensively) or, on a server's pages, the page part of the document title over the server's name; a page
   without one shows AppIcon. Up to 1.2.3 pages keep their title in the content and the bar only names the server. It is
   the page's `h1` only where the band was, since core hides the page's own heading then. The bar's height goes to
-  `--nebula-app-bar-h` on html, with `data-nebula-app-bar` while it shows, for `scroll-padding-top`, the content's top
+  `--nebula-app-bar-h` on html, with `data-nebula-app-bar` while it shows, for the page controls' `scroll-margin-top`, the content's top
   padding and toasts at the top. Its logo follows `mobileLogoHeight`/`logoHeight` up to 2.5rem. The setup wizard keeps
   core's button. Core swallows Enter and Space on Files (its shortcuts call `preventDefault` whatever has focus), also on
   its own Quick actions button, so no bar's buttons take them there.

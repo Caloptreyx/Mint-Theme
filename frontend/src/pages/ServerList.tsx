@@ -341,7 +341,8 @@ export default function ServerList() {
     board && !loading && !fetchingAll && rows.length > 0,
     rows.some((server) => boardOrder.place(server).note === 'waiting'),
   );
-  const seenColumns = useSeenColumns(boardOpen ? rows : NO_SERVERS, boardOrder.place);
+  // the other views may not read the usage, so there every server would count as unknown
+  const seenColumns = useSeenColumns(board && boardOpen ? rows : NO_SERVERS, boardOrder.place);
 
   const onBulkAction = (action: z.infer<typeof serverPowerAction>) =>
     guardLive({ power: t(`common.enum.serverPowerAction.${action}`, {}) }, async () => {

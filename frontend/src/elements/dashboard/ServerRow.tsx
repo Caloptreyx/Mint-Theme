@@ -28,7 +28,7 @@ export type Server = z.infer<typeof serverSchema>;
  * Shared by the header strip and every row so the columns line up. The widths are the list's own (`@container/list`,
  * LIST_CLASS): the panel's breakpoints measure the page with the sidebar in it, and in a 1024px window beside a full
  * sidebar the full table squeezed the names to nothing. From narrow to wide:
- * - under 22rem (320px phones): the checkbox, the game icon, the name, the status and the group action, closer together;
+ * - under 20rem (320px phones): the checkbox, the game icon, the name, the status and the group action, closer together;
  * - phones: the same with room;
  * - 44rem: the game's name, CPU and RAM;
  * - 52rem: location and uptime;
@@ -37,7 +37,7 @@ export type Server = z.infer<typeof serverSchema>;
  * "811.44 MiB / 1.5 GiB". The tracks here and COLUMN_CLASS below must change together.
  */
 export const ROW_GRID =
-  'grid items-center grid-cols-[1.5rem_1.25rem_minmax(0,1fr)_6rem_2rem] gap-2 px-3 @min-[22rem]/list:grid-cols-[2rem_1.25rem_minmax(0,1fr)_6.5rem_2rem] @min-[22rem]/list:gap-3 @min-[22rem]/list:px-4 @min-[44rem]/list:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_8rem_10.5rem_2rem] @min-[52rem]/list:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem] @min-[58rem]/list:grid-cols-[2rem_6rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem]';
+  'grid items-center grid-cols-[1.5rem_1.25rem_minmax(0,1fr)_6rem_2rem] gap-2 px-3 @min-[20rem]/list:grid-cols-[2rem_1.25rem_minmax(0,1fr)_6.5rem_2rem] @min-[20rem]/list:gap-3 @min-[20rem]/list:px-4 @min-[44rem]/list:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_8rem_10.5rem_2rem] @min-[52rem]/list:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem] @min-[58rem]/list:grid-cols-[2rem_6rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem]';
 
 /** The element around the header strip and the rows, whose width the classes here measure. */
 export const LIST_CLASS = '@container/list';
@@ -215,11 +215,10 @@ export default function ServerRow({
   // a Card keeps the row in step with the theme's blocks (opacity, glass, border); Mantine makes it a flex box
   return card ? (
     <Card
-      px='md'
       py='sm'
       hoverable
       style={{ backgroundImage }}
-      className={`${ROW_GRID} grid! relative bg-cover bg-right ${selected ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)!' : ''}`}
+      className={`${ROW_GRID} grid! px-3! @min-[20rem]/list:px-4! relative bg-cover bg-right ${selected ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)!' : ''}`}
     >
       {cells}
     </Card>

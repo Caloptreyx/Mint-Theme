@@ -21,7 +21,8 @@ export function InCorner({ children }: { children: React.ReactNode }) {
 
 /**
  * The bottom right corner's stack of small notices, one for the whole page (`global.appendComponent`). Below core's
- * ActionBar (z-90) and toasts (z-999), above the bottom bar (app.css); only the notices take clicks.
+ * ActionBar (z-90) and toasts (z-999), above the bottom bar (app.css); only the notices take clicks. Each notice's Card
+ * sits right inside this `.fixed` box, which keeps it solid under `blockOpacity` (lib/css/blocks.ts).
  */
 export default function CornerNotices() {
   return (

@@ -46,47 +46,48 @@ export default function WhatsNewNotice() {
       {inAdmin && state === 'show' && (
         <InCorner>
           {/* above the local theme notice, whichever came first */}
-          <aside aria-label={title} data-nebula-whats-new className='pointer-events-auto order-first max-w-full'>
-            <Card
-              p='xs'
-              className='flex! flex-row! items-center gap-3 shadow-lg max-sm:gap-1 max-sm:py-0.5! max-sm:pe-0.5!'
+          <Card
+            role='complementary'
+            aria-label={title}
+            data-nebula-whats-new
+            p='xs'
+            className='pointer-events-auto order-first max-w-full flex! flex-row! items-center gap-3 shadow-lg max-sm:gap-1 max-sm:py-0.5! max-sm:pe-0.5!'
+          >
+            <FontAwesomeIcon icon={faBullhorn} className='shrink-0 text-(--mantine-color-dimmed) max-sm:hidden' />
+            <div className='min-w-0'>
+              <Text size='sm' fw={600} className='max-sm:text-xs!'>
+                {title}
+              </Text>
+              <Text size='xs' c='dimmed' className='max-sm:hidden'>
+                {t('whatsNew.cardText', {})}
+              </Text>
+            </div>
+            <Button
+              size='compact-sm'
+              variant='light'
+              className='nebula-touch-target shrink-0'
+              onClick={() => {
+                markSeen();
+                setListOpen(true);
+              }}
             >
-              <FontAwesomeIcon icon={faBullhorn} className='shrink-0 text-(--mantine-color-dimmed) max-sm:hidden' />
-              <div className='min-w-0'>
-                <Text size='sm' fw={600} className='max-sm:text-xs!'>
-                  {title}
-                </Text>
-                <Text size='xs' c='dimmed' className='max-sm:hidden'>
-                  {t('whatsNew.cardText', {})}
-                </Text>
-              </div>
-              <Button
-                size='compact-sm'
-                variant='light'
-                className='nebula-touch-target shrink-0'
-                onClick={() => {
-                  markSeen();
-                  setListOpen(true);
-                }}
-              >
-                {t('whatsNew.open', {})}
-              </Button>
-              <ActionIcon
-                variant='subtle'
-                color='gray'
-                size='sm'
-                className='shrink-0'
-                aria-label={t('whatsNew.dismiss', {})}
-                onClick={() => {
-                  markSeen();
-                  // the button goes with the card
-                  focusContent();
-                }}
-              >
-                <FontAwesomeIcon icon={faXmark} />
-              </ActionIcon>
-            </Card>
-          </aside>
+              {t('whatsNew.open', {})}
+            </Button>
+            <ActionIcon
+              variant='subtle'
+              color='gray'
+              size='sm'
+              className='shrink-0'
+              aria-label={t('whatsNew.dismiss', {})}
+              onClick={() => {
+                markSeen();
+                // the button goes with the card
+                focusContent();
+              }}
+            >
+              <FontAwesomeIcon icon={faXmark} />
+            </ActionIcon>
+          </Card>
         </InCorner>
       )}
       {listOpen !== null && (

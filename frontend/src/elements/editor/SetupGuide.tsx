@@ -70,6 +70,8 @@ export default function SetupGuide({
   // the draft before the guide's first look: the looks go over its style
   const start = useRef(theme);
   const index = SETUP_STEPS.indexOf(step);
+  // a refused logo URL leaves the draft as saved, which is not 'nothing to save'
+  const blocked = canSaveTheme ? saveBlocked : null;
   const stepText = t('setup.step', { step: index + 1, total: SETUP_STEPS.length });
 
   // the heading's name starts with the step, so a screen reader says both on every move
@@ -159,7 +161,7 @@ export default function SetupGuide({
         )}
         {step === 'save' && (
           <Stack gap='sm'>
-            <Text size='sm'>{t(dirty ? 'setup.save.changes' : 'setup.save.nothing', {})}</Text>
+            {(dirty || !blocked) && <Text size='sm'>{t(dirty ? 'setup.save.changes' : 'setup.save.nothing', {})}</Text>}
             {dirty && <ChangeList changes={changes} saving={saving} />}
             {dirty && (
               <Text size='xs' c='dimmed'>
@@ -167,9 +169,9 @@ export default function SetupGuide({
               </Text>
             )}
             {/* touch screens never see the button's tooltip; a missing permission is among the notices already */}
-            {dirty && saveBlocked && canSaveTheme && (
+            {blocked && (
               <Text size='xs' c='red'>
-                {saveBlocked}
+                {blocked}
               </Text>
             )}
           </Stack>
@@ -183,7 +185,7 @@ export default function SetupGuide({
           </Button>
           {step !== 'save' ? (
             <Button onClick={() => go(index + 1)}>{t('setup.next', {})}</Button>
-          ) : dirty ? (
+          ) : dirty || blocked ? (
             <Tooltip label={saveBlocked} disabled={!saveBlocked} multiline w={280}>
               <div>
                 <Button disabled={!canSave} loading={saving} onClick={onSave}>

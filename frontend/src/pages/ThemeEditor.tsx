@@ -239,7 +239,7 @@ export default function ThemeEditor() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [section, setSection] = useState<Section>('presets');
   const [query, setQuery] = useState('');
-  // the label a search result jumps to, revealed once its section has rendered
+  // the label key of the setting a search result or a link jumps to, revealed once its section has rendered
   const [reveal, setReveal] = useState<string | null>(null);
   // the preview device per layout, kept per browser: Desktop on wide screens and Mobile below until one is picked
   const [devices, setDevices] = useState(storedPreviewDevices);
@@ -302,6 +302,8 @@ export default function ThemeEditor() {
   const history = useHistory(draft, setDraft);
   const hits = useSettingSearch(query);
   const settingText = useSettingText();
+  // looked up on every render: the language may still load when a link opens the editor
+  const revealText = reveal && settingText(reveal);
   const shareCode = useShareCode(valid);
 
   const set = (patch: Partial<NebulaTheme>) => setDraft((d) => ({ ...d, ...patch }));
@@ -344,7 +346,7 @@ export default function ThemeEditor() {
 
   // a share link (`/admin/mint#mint-share=<code>`) opens the paste modal with its code, a setting link
   // (`#mint-setting=<field>`) that setting; the hash goes at once so a reload or a copied address doesn't bring it back
-  const followLink = () => {
+  const followLink = (opening: boolean) => {
     const { hash, pathname, search } = window.location;
     const target = parseSettingHash(hash);
     if (hash.startsWith(`#${SHARE_HASH}`)) {
@@ -353,15 +355,18 @@ export default function ThemeEditor() {
     } else if (target !== null) {
       byLink.current = openTarget(target);
       // nobody picked a page yet: unless the section has its own, the preview still opens the admin's first server
-      userNavigated.current = OWN_PAGES.includes(settingFor(target)?.section);
+      if (opening) userNavigated.current = OWN_PAGES.includes(settingFor(target)?.section);
     } else return;
-    window.history.replaceState(window.history.state, '', pathname + search);
+    // a pasted hash is a history entry the router did not make: left there, its blocker would stop asking about a draft
+    if (!opening && window.history.state?.idx === undefined) window.history.back();
+    else window.history.replaceState(window.history.state, '', pathname + search);
   };
-  useEffect(followLink, []);
+  useEffect(() => followLink(true), []);
   // one pasted while the editor is open; the router never sees it while the blocker guards a draft
   useEffect(() => {
-    window.addEventListener('hashchange', followLink);
-    return () => window.removeEventListener('hashchange', followLink);
+    const onHash = () => followLink(false);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   });
 
   /** Loads the stored theme; `replace` drops the draft, otherwise edits made meanwhile are kept. */
@@ -431,9 +436,9 @@ export default function ThemeEditor() {
 
   useEffect(() => {
     // a link opens the editor before the theme loaded; the notices and fields still move until then
-    if (!reveal || load === 'pending' || !contentRef.current) return;
-    return revealLabel(contentRef.current, reveal, () => setReveal(null));
-  }, [reveal, load]);
+    if (!revealText || load === 'pending' || !contentRef.current) return;
+    return revealLabel(contentRef.current, revealText, () => setReveal(null));
+  }, [revealText, load]);
 
   // a site with no theme: ask whether it ever saved one, then open the setup guide
   useEffect(() => {
@@ -448,7 +453,16 @@ export default function ThemeEditor() {
   }, [load, canSaveTheme, settingsLoaded, setupDone]);
   useEffect(() => {
     // not over anything the admin started meanwhile
-    const busy = dirty || userNavigated.current || setup !== null || shareText !== null || historyOpen || whatsNewOpen;
+    const busy =
+      dirty ||
+      byLink.current ||
+      userNavigated.current ||
+      setup !== null ||
+      query !== '' ||
+      shareText !== null ||
+      historyOpen ||
+      whatsNewOpen ||
+      confirmReset;
     if (opensSetup(setupStatus, busy)) openSetup();
   }, [setupStatus]);
 
@@ -561,7 +575,7 @@ export default function ThemeEditor() {
     setListing(false);
     // the real auth pages redirect signed in admins, so the login section jumps to a preview route (login unless
     // another auth page is showing)
-    if (id === 'login' && !isAuthPreview(page)) setPage(AUTH_PREVIEWS.login);
+    if (id === 'login') setPage((current) => (isAuthPreview(current) ? current : AUTH_PREVIEWS.login));
     if (id === 'emails') setPage(EMAIL_PREVIEW_PAGE);
     if (id === 'servers') setPage('/');
     if (id === 'home' && serverId) setPage(`/server/${serverId}`);
@@ -571,7 +585,7 @@ export default function ThemeEditor() {
   const pick = (hit: SettingHit) => {
     openSection(hit.doc.setting.section);
     setQuery('');
-    setReveal(hit.doc.label);
+    setReveal(hit.doc.setting.label);
   };
 
   /** Shows the settings pane, whatever the editor showed before. */
@@ -617,7 +631,7 @@ export default function ThemeEditor() {
     if (setup) leaveSetup();
     showSettings();
     openSection(setting.section);
-    setReveal(settingText(setting.label));
+    setReveal(setting.label);
     return true;
   };
 
