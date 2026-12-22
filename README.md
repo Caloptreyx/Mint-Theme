@@ -40,13 +40,17 @@ A theme for [Calagopus Panel](https://calagopus.com) with dark and light palette
 
 ![Server home](docs/server-home.png)
 
-| Server list | Grid view |
+| Server list | Cards with live usage |
 | --- | --- |
-| ![Server list](docs/dashboard.png) | ![Grid view](docs/dashboard-grid.png) |
+| ![Server list](docs/dashboard.png) | ![Cards with live CPU, memory and disk bars](docs/dashboard-grid.png) |
 
-| Console | Theme editor |
+| Console with side columns | Theme editor |
 | --- | --- |
 | ![Console](docs/console.png) | ![Theme editor](docs/theme-editor.png) |
+
+| Top bar with tabs, servers as a board | Phone |
+| --- | --- |
+| ![Horizontal layout with tabs over a board of servers by status](docs/top-bar.png) | <img src="docs/phone.png" alt="Server home on a phone with a top bar and a bottom bar" width="260"> |
 
 ## Demo
 

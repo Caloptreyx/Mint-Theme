@@ -45,6 +45,9 @@ Fixed:
 - A wide banner logo no longer runs into the **Light and dark** button.
 - The search bar's results are no longer cut off in the bars along the top.
 - Opening a server that does not exist no longer breaks the menu.
+- Pages move less while they load: the top bar keeps its height until a server's links are there, the console banner's
+  values keep their place as they change, and a servers list ordered or grouped by state waits for the nodes' first
+  answer.
 - The theme editor's note about a changed Metadata colour shows at once, not after a restart.
 - The **Rail & dock** layout tile drew its dots outside the rail.
 - Chinese: the strings still written in Simplified characters now use Traditional ones, like the rest and the panel.
