@@ -345,7 +345,7 @@ export default function ServerCard({
           {link(
             'flex-1',
             <Group gap='sm' wrap='nowrap'>
-              <GameIcon server={server} icon={icon} art={art} className='size-10 rounded-md' />
+              <GameIcon server={server} icon={icon} art={art} className='size-10 rounded-md max-[22rem]:hidden' />
               <div className='min-w-0'>{names}</div>
             </Group>,
           )}
@@ -383,7 +383,7 @@ export default function ServerCard({
           {link(
             'flex-1',
             <Group gap='sm' wrap='nowrap'>
-              <GameIcon server={server} icon={icon} className='size-9 rounded-md' />
+              <GameIcon server={server} icon={icon} className='size-9 rounded-md max-[22rem]:hidden' />
               <div className='min-w-0'>{names}</div>
             </Group>,
           )}
