@@ -101,6 +101,21 @@ export function BannerWidget(props: WidgetProps) {
   return <FullBanner {...props} />;
 }
 
+/**
+ * A live value that always takes the room of `digits` digits (and of `rest`, which follows it), so the pills do not wrap
+ * onto another line, or back, as it changes.
+ */
+function Steady({ digits, rest = '', children }: { digits: number; rest?: string; children: string }) {
+  return (
+    <span className='inline-grid text-start'>
+      <span aria-hidden className='invisible [grid-area:1/1]'>
+        {'0'.repeat(digits) + rest}
+      </span>
+      <span className='[grid-area:1/1]'>{children + rest}</span>
+    </span>
+  );
+}
+
 /** The Home banner with the live stats as pills and the power buttons. */
 function FullBanner({ className }: WidgetProps) {
   const { t } = useTranslations();
@@ -114,33 +129,40 @@ function FullBanner({ className }: WidgetProps) {
 
   const eggImages = theme.eggs[server.egg.uuid];
   const unlimited = t('common.unlimited', {});
-  // a value always takes about the room it can need, so the pills do not wrap onto another line, or back, as it changes
-  const room = (value: string, width: string) => <span className={`inline-block ${width}`}>{value}</span>;
-  const live = (value: string, width: string) => room(offline ? NONE : value, width);
+  const live = (value: string) => (offline ? NONE : value);
 
   return (
     <div className={className}>
       <HeroCard banner={eggImages?.banner || theme.homeBanner} icon={eggImages?.icon} compactOnPhone>
         <Pill icon={faClock} label={t('common.stat.uptime', {})}>
-          {live(formatMilliseconds(stats?.uptime || 0), 'min-w-[9ch]')}
+          <Steady digits={9}>{live(formatMilliseconds(stats?.uptime || 0))}</Steady>
         </Pill>
         <Pill icon={faMicrochip} label={t('common.stat.cpuLoad', {})}>
-          {live(`${(stats?.cpuAbsolute || 0).toFixed(2)}%`, 'min-w-[7ch]')} /{' '}
-          {server.limits.cpu ? `${server.limits.cpu}%` : unlimited}
+          <Steady digits={7} rest={` / ${server.limits.cpu ? `${server.limits.cpu}%` : unlimited}`}>
+            {live(`${(stats?.cpuAbsolute || 0).toFixed(2)}%`)}
+          </Steady>
         </Pill>
         <Pill icon={faMemory} label={t('common.stat.memoryLoad', {})}>
-          {live(bytesToString(stats?.memoryBytes || 0), 'min-w-[9ch]')} /{' '}
-          {server.limits.memory ? bytesToString(mbToBytes(server.limits.memory)) : unlimited}
+          <Steady
+            digits={9}
+            rest={` / ${server.limits.memory ? bytesToString(mbToBytes(server.limits.memory)) : unlimited}`}
+          >
+            {live(bytesToString(stats?.memoryBytes || 0))}
+          </Steady>
         </Pill>
         <Pill icon={faHardDrive} label={t('common.stat.diskUsage', {})}>
-          {room(bytesToString(stats?.diskBytes || 0), 'min-w-[8ch]')} /{' '}
-          {server.limits.disk ? bytesToString(mbToBytes(server.limits.disk)) : unlimited}
+          <Steady
+            digits={8}
+            rest={` / ${server.limits.disk ? bytesToString(mbToBytes(server.limits.disk)) : unlimited}`}
+          >
+            {bytesToString(stats?.diskBytes || 0)}
+          </Steady>
         </Pill>
         <Pill icon={faCloudArrowDown} label={tExt('console.networkIn', {})}>
-          {live(`${bytesToString(Math.round(rate.rx))}/s`, 'min-w-[10ch]')}
+          <Steady digits={10}>{live(`${bytesToString(Math.round(rate.rx))}/s`)}</Steady>
         </Pill>
         <Pill icon={faCloudArrowUp} label={tExt('console.networkOut', {})}>
-          {live(`${bytesToString(Math.round(rate.tx))}/s`, 'min-w-[10ch]')}
+          <Steady digits={10}>{live(`${bytesToString(Math.round(rate.tx))}/s`)}</Steady>
         </Pill>
       </HeroCard>
     </div>
