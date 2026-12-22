@@ -138,19 +138,19 @@ function usePreviewChoice<T>(key: string): [T | null, (value: T) => void] {
   return [choice?.key === key ? choice.value : null, (value) => setChoice({ value, key })];
 }
 
-/** How long the board waits for every node's first answer before it opens without the missing ones. */
-const BOARD_WAIT_MS = 2000;
+/** How long servers placed by their state wait for every node's first answer before they show without the missing ones. */
+const STATES_WAIT_MS = 2000;
 
 /**
- * Whether the board may show: once every node answered or failed, or after BOARD_WAIT_MS. Opening it earlier would put
- * every server under 'Unknown' first and move them all a moment later. Once open it stays open; servers
- * that turn up later wait in that column.
+ * Whether the servers may show: once every node answered or failed, or after STATES_WAIT_MS. Showing them earlier would
+ * put them all under 'Unknown' on the board, or in the wrong section or order, and move them a moment later. Once open
+ * it stays open; servers that turn up later wait where an unknown state belongs.
  */
-function useBoardOpen(loaded: boolean, waiting: boolean): boolean {
+function useOpenOnceKnown(loaded: boolean, waiting: boolean): boolean {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!loaded || open) return;
-    const timer = setTimeout(() => setOpen(true), waiting ? BOARD_WAIT_MS : 0);
+    const timer = setTimeout(() => setOpen(true), waiting ? STATES_WAIT_MS : 0);
     return () => clearTimeout(timer);
   }, [loaded, waiting, open]);
   return open || (loaded && !waiting);
@@ -337,10 +337,11 @@ export default function ServerList() {
     setSelected((prev) => [...prev.filter((uuid) => !uuids.includes(uuid)), ...(checked ? uuids : [])]);
   const onSelect = (uuid: string) => (checked: boolean) => onSelectMany([uuid], checked);
 
-  const boardOpen = useBoardOpen(
-    board && !loading && !fetchingAll && rows.length > 0,
-    rows.some((server) => boardOrder.place(server).note === 'waiting'),
-  );
+  const loaded = !loading && !fetchingAll && rows.length > 0;
+  const waiting = wantsUsage && rows.some((server) => boardOrder.place(server).note === 'waiting');
+  const boardOpen = useOpenOnceKnown(board && loaded, waiting);
+  // the other views only wait when they open ordered by state: rows on screen are never taken away again
+  const listOpen = useOpenOnceKnown(loaded, waiting);
   // the other views may not read the usage, so there every server would count as unknown
   const seenColumns = useSeenColumns(board && boardOpen ? rows : NO_SERVERS, boardOrder.place);
 
@@ -554,7 +555,7 @@ export default function ServerList() {
         </AdminCan>
       </Group>
 
-      {loading || fetchingAll || (board && rows.length > 0 && !boardOpen) ? (
+      {loading || fetchingAll || (rows.length > 0 && !(board ? boardOpen : listOpen)) ? (
         <Spinner.Centered />
       ) : visible.length === 0 ? (
         <Text c='dimmed'>{tExt(rows.length === 0 ? 'servers.none' : 'servers.noMatch', {})}</Text>

@@ -1038,7 +1038,7 @@ and break silently when core moves a file. Everything here is runtime:
   node reads as one that has not answered. `boardContext()` gives the filter, its counts and the status sort the same
   statuses. The switch offers the board only while it is the theme's own view (`offeredViews`), so a stored 'board'
   falls back elsewhere, and grouping by status is not in its menu (a stored one counts as none). It opens once every
-  node answered or failed, after 2 s at the latest (`BOARD_WAIT_MS`), so servers do not all pass through Unknown
+  node answered or failed, after 2 s at the latest (`STATES_WAIT_MS`; so does a list or grid that opens grouped or sorted by state), so servers do not all pass through Unknown
   first. Online, Changing and Offline always show; Suspended and Unknown from the first server in them on
   (`useSeenColumns`), so nothing reflows when one leaves. It is an ordering, so it fetches up to
   `FETCH_ALL_MAX_PAGES` pages and then shows them all on one page; above that it pages and `servers.board.pageOnly`

@@ -114,9 +114,8 @@ function FullBanner({ className }: WidgetProps) {
 
   const eggImages = theme.eggs[server.egg.uuid];
   const unlimited = t('common.unlimited', {});
-  // until the first stats a value keeps about its room, so the pills do not wrap onto another line under the page
-  const room = (value: string, width: string) =>
-    stats ? value : <span className={`inline-block ${width}`}>{value}</span>;
+  // a value always takes about the room it can need, so the pills do not wrap onto another line, or back, as it changes
+  const room = (value: string, width: string) => <span className={`inline-block ${width}`}>{value}</span>;
   const live = (value: string, width: string) => room(offline ? NONE : value, width);
 
   return (
@@ -130,7 +129,7 @@ function FullBanner({ className }: WidgetProps) {
           {server.limits.cpu ? `${server.limits.cpu}%` : unlimited}
         </Pill>
         <Pill icon={faMemory} label={t('common.stat.memoryLoad', {})}>
-          {live(bytesToString(stats?.memoryBytes || 0), 'min-w-[8ch]')} /{' '}
+          {live(bytesToString(stats?.memoryBytes || 0), 'min-w-[9ch]')} /{' '}
           {server.limits.memory ? bytesToString(mbToBytes(server.limits.memory)) : unlimited}
         </Pill>
         <Pill icon={faHardDrive} label={t('common.stat.diskUsage', {})}>
@@ -138,10 +137,10 @@ function FullBanner({ className }: WidgetProps) {
           {server.limits.disk ? bytesToString(mbToBytes(server.limits.disk)) : unlimited}
         </Pill>
         <Pill icon={faCloudArrowDown} label={tExt('console.networkIn', {})}>
-          {live(`${bytesToString(Math.round(rate.rx))}/s`, 'min-w-[9ch]')}
+          {live(`${bytesToString(Math.round(rate.rx))}/s`, 'min-w-[10ch]')}
         </Pill>
         <Pill icon={faCloudArrowUp} label={tExt('console.networkOut', {})}>
-          {live(`${bytesToString(Math.round(rate.tx))}/s`, 'min-w-[9ch]')}
+          {live(`${bytesToString(Math.round(rate.tx))}/s`, 'min-w-[10ch]')}
         </Pill>
       </HeroCard>
     </div>

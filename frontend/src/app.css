@@ -677,6 +677,12 @@ html[data-nebula-page-power] .nebula-dock > a > .mantine-Card-root {
   align-items: center;
 }
 
+/* core's spinner while a menu loads its links: its room (84px) would push the page down and back up */
+.nebula-topnav-item > .py-6 {
+  margin-block: -0.5rem;
+  padding-block: 0;
+}
+
 .nebula-topnav-item:not(:has(> :not(div:empty))),
 .nebula-topnav-item:has(> .nebula-topnav-probe:empty),
 .nebula-topnav-end:empty {

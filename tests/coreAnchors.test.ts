@@ -67,6 +67,11 @@ const ANCHORS: Anchor[] = [
     in: `${SRC}/elements/ServerStatusIndicator.tsx`,
     uses: "app.css (the one-row top bar's server block: the uptime is the state row's third child)",
   },
+  {
+    pattern: /'flex items-center justify-center py-6'/,
+    in: `${SRC}/elements/feedback/Spinner.tsx`,
+    uses: "app.css (Spinner.Centered in the top bar's menu while the links load)",
+  },
   { pattern: /id='server-root'/, in: `${SRC}/routers/ServerRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   { pattern: /id='dashboard-root'/, in: `${SRC}/routers/DashboardRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
   { pattern: /id='admin-root'/, in: `${SRC}/routers/AdminRouter.tsx`, uses: 'app.css, PageTransition.tsx' },
