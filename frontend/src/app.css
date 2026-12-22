@@ -487,20 +487,41 @@ div:has(> .nebula-bar)
   scroll-margin-top: calc(var(--nebula-bar-h, 0px) + 0.5rem);
 }
 
+/* the notices in the corner (CornerNotices) lie over the page's end too: room for their stack, one card or two */
+html:has([data-nebula-corner] > *) {
+  --nebula-corner-h: 4rem;
+}
+
+html:has([data-nebula-corner] > * + *) {
+  --nebula-corner-h: 8rem;
+}
+
+html:has([data-nebula-corner] > *) :is(#dashboard-root, #server-root, #admin-root) {
+  padding-bottom: calc(var(--nebula-corner-h) + 1rem);
+}
+
+html:has([data-nebula-corner] > *)
+  :is(#dashboard-root, #server-root, #admin-root)
+  :is(a, button, input, select, textarea, [tabindex]):not(:is(.xterm, .monaco-editor) *) {
+  scroll-margin-bottom: calc(var(--nebula-corner-h) + 1rem);
+}
+
 html[data-nebula-bottom-nav]
   [data-nebula-bottom-nav-marker]
   ~ :is(#dashboard-root, #server-root, #admin-root)
   :is(a, button, input, select, textarea, [tabindex]):not(:is(.xterm, .monaco-editor) *) {
-  scroll-margin-bottom: calc(var(--nebula-bottom-nav-h) + var(--nebula-bulk-h, 0px) + 0.5rem);
+  scroll-margin-bottom: calc(
+    var(--nebula-bottom-nav-h) + var(--nebula-bulk-h, 0px) + var(--nebula-corner-h, 0px) + 0.5rem
+  );
 }
 
 /* the servers pages' bulk power bar (BulkPowerBar) lies over the page's end while servers are selected */
 html[data-nebula-bulk] #dashboard-root {
-  padding-bottom: calc(var(--nebula-bulk-h, 0px) + 1rem);
+  padding-bottom: calc(var(--nebula-bulk-h, 0px) + var(--nebula-corner-h, 0px) + 1rem);
 }
 
 html[data-nebula-bulk]:not([data-nebula-bottom-nav]) #dashboard-root :is(a, button, input, [tabindex]) {
-  scroll-margin-bottom: calc(var(--nebula-bulk-h, 0px) + 1rem);
+  scroll-margin-bottom: calc(var(--nebula-bulk-h, 0px) + var(--nebula-corner-h, 0px) + 1rem);
 }
 
 /* the dock in the bar: core's own header pieces in a row (the logo, Quick actions or the menu's search, the
@@ -612,6 +633,11 @@ html[data-nebula-page-power] .nebula-dock > a > .mantine-Card-root {
 @media (pointer: coarse) {
   .nebula-console .mantine-Input-input {
     font-size: 16px;
+  }
+
+  /* and its icon, which core sizes with the text, ends where the text starts */
+  .nebula-console .mantine-Input-input[data-with-left-section] {
+    padding-inline-start: 2.75rem;
   }
 }
 
@@ -1017,7 +1043,7 @@ html:not(:has([data-nebula-editor-keys])) [data-nebula-bottom-nav-marker] + .man
 }
 
 html[data-nebula-bottom-nav] [data-nebula-bottom-nav-marker] ~ :is(#dashboard-root, #server-root, #admin-root) {
-  padding-bottom: calc(var(--nebula-bottom-nav-h) + var(--nebula-bulk-h, 0px) + 1rem);
+  padding-bottom: calc(var(--nebula-bottom-nav-h) + var(--nebula-bulk-h, 0px) + var(--nebula-corner-h, 0px) + 1rem);
 }
 
 html[data-nebula-bottom-nav] body > .fixed.bottom-0.z-90 {

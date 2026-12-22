@@ -20,7 +20,7 @@ export default function LocalThemeNotice() {
       role='status'
       p='xs'
       title={t('localTheme.notice', {})}
-      className='pointer-events-auto max-w-full flex! flex-row! items-center gap-3 shadow-lg max-sm:gap-2 max-sm:rounded-full! max-sm:py-1.5! max-sm:pl-3!'
+      className='pointer-events-auto max-w-full flex! flex-row! items-center gap-3 shadow-lg max-sm:gap-2 max-sm:rounded-full! max-sm:py-0.5! max-sm:ps-3!'
     >
       <FontAwesomeIcon icon={faDisplay} className='text-(--mantine-color-dimmed) shrink-0' />
       <Text size='xs' className='max-sm:hidden'>
@@ -32,7 +32,7 @@ export default function LocalThemeNotice() {
       <Button
         size='compact-xs'
         variant='light'
-        className='shrink-0'
+        className='nebula-touch-target shrink-0'
         aria-label={t('localTheme.stopDescription', {})}
         onClick={clearLocalTheme}
       >

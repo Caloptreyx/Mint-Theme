@@ -15,7 +15,8 @@ function ItemLink({ item, onFollow }: { item: WhatsNewItem; onFollow: (event: Re
     <Link
       to={settingLink(item.opens)}
       onClick={onFollow}
-      className='flex items-start gap-3 rounded-md px-2 py-2 outline-none hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--nebula-focus)'
+      // the scroll margin keeps a link the keyboard moves up to clear of the modal's sticky title
+      className='flex scroll-mt-20 items-start gap-3 rounded-md px-2 py-2 outline-none hover:bg-(--mantine-color-default-hover) focus-visible:ring-2 focus-visible:ring-(--nebula-focus)'
     >
       <FontAwesomeIcon
         icon={item.opens === SETUP_TARGET ? faListCheck : setting ? SECTION_ICONS[setting.section] : faSliders}
