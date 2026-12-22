@@ -7,7 +7,6 @@ import {
   Button,
   bytesToString,
   Card,
-  CopyOnClick,
   formatAllocation,
   mbToBytes,
   ServerCan,
@@ -20,6 +19,7 @@ import {
 } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import { useExtTranslations } from '../../translations.ts';
+import CopyValue from '../page/CopyValue.tsx';
 import { guardLive } from '../page/LiveGuard.tsx';
 import { Row, useResourceSeed, type WidgetProps } from './ConsoleWidgets.tsx';
 import { snippetCommands } from './quickCommands.ts';
@@ -197,28 +197,28 @@ export function ConnectWidget({ className }: WidgetProps) {
     <div className={className}>
       <TitleCard title={t('console.connect', {})}>
         <Row label={t('home.address', {})}>
-          <CopyOnClick content={address} enabled={!!server.allocation}>
+          <CopyValue content={address} enabled={!!server.allocation}>
             {server.allocation ? shownAddress(address, redact) : address}
             {server.allocation && copy}
-          </CopyOnClick>
+          </CopyValue>
         </Row>
         <Row label={core('common.form.host', {})}>
-          <CopyOnClick content={server.sftpHost}>
+          <CopyValue content={server.sftpHost}>
             {shownAddress(server.sftpHost, redact)}
             {copy}
-          </CopyOnClick>
+          </CopyValue>
         </Row>
         <Row label={core('common.form.port', {})}>
-          <CopyOnClick content={String(server.sftpPort)}>
+          <CopyValue content={String(server.sftpPort)}>
             <span className='tabular-nums'>{server.sftpPort}</span>
             {copy}
-          </CopyOnClick>
+          </CopyValue>
         </Row>
         <Row label={core('common.form.username', {})}>
-          <CopyOnClick content={username}>
+          <CopyValue content={username}>
             {username}
             {copy}
-          </CopyOnClick>
+          </CopyValue>
         </Row>
         <MantineButton
           component='a'

@@ -44,7 +44,14 @@ import {
   sortServers,
   statusCounts,
 } from '../elements/dashboard/serverOrder.ts';
-import ServerRow, { COLUMN_CLASS, COLUMNS, ROW_GRID, type Server } from '../elements/dashboard/ServerRow.tsx';
+import ServerRow, {
+  COLUMN_CLASS,
+  COLUMNS,
+  GAME_ICON_ONLY,
+  LIST_CLASS,
+  ROW_GRID,
+  type Server,
+} from '../elements/dashboard/ServerRow.tsx';
 import ServersHeader from '../elements/dashboard/ServersHeader.tsx';
 import { usePowerUndo } from '../elements/dashboard/usePowerUndo.ts';
 import { useSelectKeyHeld } from '../elements/dashboard/useSelectKeyHeld.ts';
@@ -293,7 +300,7 @@ export default function ServerList() {
     <div role='table' aria-label={tExt('servers.title', {})}>
       <div
         role='row'
-        className={`${ROW_GRID} ${cards ? 'py-2 border border-transparent' : 'py-3 border-b border-(--mantine-color-default-border)'} text-xs font-semibold tracking-wider uppercase text-(--mantine-color-dimmed)`}
+        className={`nebula-touch-row ${ROW_GRID} ${cards ? 'py-2 border border-transparent' : 'py-3 border-b border-(--mantine-color-default-border)'} text-xs font-semibold tracking-wider uppercase text-(--mantine-color-dimmed)`}
       >
         <div role='columnheader'>
           <Checkbox
@@ -310,12 +317,12 @@ export default function ServerList() {
               key={column}
               role='columnheader'
               aria-sort={dir === 'asc' ? 'ascending' : dir === 'desc' ? 'descending' : 'none'}
-              className={`min-w-0 ${COLUMN_CLASS[column]} ${column === 'game' ? 'max-md:invisible' : ''}`}
+              className={`min-w-0 ${COLUMN_CLASS[column]} ${column === 'game' ? GAME_ICON_ONLY.header : ''}`}
             >
               <button
                 type='button'
                 onClick={() => changeSort(nextSort(sort, column))}
-                className='inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-sm font-semibold! tracking-wider uppercase! hover:text-(--mantine-color-text) focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
+                className='nebula-touch-slop inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-sm font-semibold! tracking-wider uppercase! hover:text-(--mantine-color-text) focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
               >
                 <span className='truncate'>{tExt(`servers.column.${column}`, {})}</span>
                 <FontAwesomeIcon
@@ -486,12 +493,12 @@ export default function ServerList() {
         </div>
       ) : cards ? (
         // the 'cards' table style: every row is a card of its own under a plain header, like core's tables
-        <div className='flex flex-col gap-1.5'>
+        <div className={`${LIST_CLASS} flex flex-col gap-1.5`}>
           {listHeader}
           {listRows}
         </div>
       ) : (
-        <Card p={0} className='overflow-hidden'>
+        <Card p={0} className={`${LIST_CLASS} overflow-hidden`}>
           {listHeader}
           {listRows}
         </Card>

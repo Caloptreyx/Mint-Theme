@@ -18,7 +18,7 @@ export default function DownloadLogButton() {
   return (
     <Tooltip label={label}>
       <ActionIcon
-        className='group'
+        className='nebula-touch-inline group'
         size='xs'
         radius={0}
         variant='transparent'

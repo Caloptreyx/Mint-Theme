@@ -67,7 +67,7 @@ function Chip({
 }) {
   return (
     <div className='flex items-center gap-1 min-w-0 rounded-sm border border-(--mantine-color-default-border) bg-(--mantine-color-default) pl-1.5 pr-0.5 py-0.5'>
-      <div {...dragHandleProps} className='flex items-center gap-1.5 flex-1 min-w-0 py-0.5'>
+      <div {...dragHandleProps} className='nebula-touch-row flex items-center gap-1.5 flex-1 min-w-0 py-0.5'>
         <FontAwesomeIcon icon={faGripVertical} className='shrink-0 text-(--mantine-color-dimmed)' />
         <span className='text-xs leading-tight wrap-break-word min-w-0'>{label}</span>
       </div>

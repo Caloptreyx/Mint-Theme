@@ -7,12 +7,12 @@ import { useShallow } from 'zustand/react/shallow';
 import type { HomeCardId, HomeColumn } from '../lib/theme.ts';
 import HeroCard from '../elements/home/HeroCard.tsx';
 import RenameModal from '../elements/home/RenameModal.tsx';
+import CopyValue from '../elements/page/CopyValue.tsx';
 import { useNebulaTheme } from '../lib/apply.ts';
 import {
   ActionIcon,
   bytesToString,
   Console,
-  CopyOnClick,
   ExtensionSlot,
   formatAllocation,
   formatMilliseconds,
@@ -63,7 +63,7 @@ const PHONE_TERMINAL =
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className='flex items-center justify-between gap-4 py-2.5 border-b border-(--mantine-color-default-border) last:border-0'>
+    <div className='nebula-touch-row flex items-center justify-between gap-4 py-2.5 border-b border-(--mantine-color-default-border) last:border-0'>
       <Text size='sm' c='dimmed' className='shrink-0'>
         {label}
       </Text>
@@ -171,9 +171,9 @@ export default function ServerHome() {
         </Row>
         {repeats && (
           <Row label={t('home.address', {})}>
-            <CopyOnClick content={address} enabled={!!server.allocation}>
+            <CopyValue content={address} enabled={!!server.allocation}>
               <span>{shownAllocation}</span>
-            </CopyOnClick>
+            </CopyValue>
           </Row>
         )}
         {repeats && <Row label={t('home.status', {})}>{statusLabel}</Row>}
@@ -262,7 +262,7 @@ export default function ServerHome() {
         wrapperClassName='max-sm:p-0'
         rightSection={
           !busy && (
-            <Anchor component={Link} to={`/server/${id}/console`} size='sm'>
+            <Anchor component={Link} to={`/server/${id}/console`} size='sm' className='nebula-touch-slop'>
               {t('home.fullLog', {})}
             </Anchor>
           )
@@ -298,18 +298,18 @@ export default function ServerHome() {
       <TitleCard title={t('home.network', {})} className={place('network')}>
         {repeats && (
           <Row label={t('home.address', {})}>
-            <CopyOnClick content={address} enabled={!!server.allocation}>
+            <CopyValue content={address} enabled={!!server.allocation}>
               <span>{shownAllocation}</span>
-            </CopyOnClick>
+            </CopyValue>
           </Row>
         )}
         {nodeInNetwork && <Row label={t('home.node', {})}>{server.nodeName}</Row>}
         <Row label={t('home.inbound', {})}>{offline ? NONE : bytesToString(stats?.network.rxBytes ?? 0)}</Row>
         <Row label={t('home.outbound', {})}>{offline ? NONE : bytesToString(stats?.network.txBytes ?? 0)}</Row>
         <Row label={t('home.sftp', {})}>
-          <CopyOnClick content={sftp}>
+          <CopyValue content={sftp}>
             <span>{shownAddress(sftp, redact)}</span>
-          </CopyOnClick>
+          </CopyValue>
         </Row>
       </TitleCard>
     ),

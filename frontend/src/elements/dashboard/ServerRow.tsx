@@ -25,29 +25,39 @@ import StatusBadge from './StatusBadge.tsx';
 export type Server = z.infer<typeof serverSchema>;
 
 /**
- * Shared by the header strip and every row so the columns line up. The panel's breakpoints are container
- * queries on the page content (beside the sidebar), not the window. Phones keep the checkbox, the game
- * icon, the name, the status and the group action; CPU and RAM come back at `md`, the ID, location and uptime at `lg`
- * (the full table, as it always was there). The meters put their bar under the value, so the value gets the whole
- * track; RAM's is wider for values like "811.44 MiB / 1.5 GiB". The tracks here and COLUMN_CLASS below must change
- * together.
+ * Shared by the header strip and every row so the columns line up. The widths are the list's own (`@container/list`, LIST_CLASS):
+ * the panel's breakpoints measure the page with the sidebar in it, and the full table is wider than what a full sidebar
+ * leaves of a 1024 to 1300px window, so the names were squeezed to nothing there. From narrow to wide:
+ * - under 22rem (320px phones): the checkbox, the game icon, the name, the status and the group action, closer together;
+ * - phones: the same with room;
+ * - 44rem: CPU and RAM;
+ * - 59rem: the game's name, location and uptime;
+ * - 68rem: the ID (the full table).
+ * The meters put their bar under the value, so the value gets the whole track; RAM's is wider for values like
+ * "811.44 MiB / 1.5 GiB". The tracks here and COLUMN_CLASS below must change together.
  */
 export const ROW_GRID =
-  'grid grid-cols-[2rem_1.25rem_minmax(0,1fr)_6.5rem_2rem] md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_8rem_10.5rem_2rem] lg:grid-cols-[2rem_6rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem] items-center gap-3 px-4';
+  'grid grid-cols-[1.5rem_1.25rem_minmax(0,1fr)_6rem_2rem] gap-2 px-3 @min-[22rem]/list:grid-cols-[2rem_1.25rem_minmax(0,1fr)_6.5rem_2rem] @min-[22rem]/list:gap-3 @min-[22rem]/list:px-4 @min-[44rem]/list:grid-cols-[2rem_1.25rem_minmax(0,1fr)_6.5rem_8rem_10.5rem_2rem] @min-[59rem]/list:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem] @min-[68rem]/list:grid-cols-[2rem_6rem_minmax(0,1fr)_minmax(0,1.4fr)_6.5rem_minmax(0,1fr)_8rem_10.5rem_5rem_2rem] items-center';
+
+/** The element around the header strip and the rows, whose width the classes here measure. */
+export const LIST_CLASS = '@container/list';
 
 export const COLUMNS = ['id', 'game', 'name', 'status', 'location', 'cpu', 'ram', 'uptime'] as const;
 
 /** Hides a column's header cell and its row cells at the same widths. */
 export const COLUMN_CLASS: Record<(typeof COLUMNS)[number], string> = {
-  id: 'max-lg:hidden!',
+  id: '@max-[68rem]/list:hidden!',
   game: '',
   name: '',
   status: '',
-  location: 'max-lg:hidden!',
-  cpu: 'max-md:hidden!',
-  ram: 'max-md:hidden!',
-  uptime: 'max-lg:hidden!',
+  location: '@max-[59rem]/list:hidden!',
+  cpu: '@max-[44rem]/list:hidden!',
+  ram: '@max-[44rem]/list:hidden!',
+  uptime: '@max-[59rem]/list:hidden!',
 };
+
+/** Where the game column is its icon alone. */
+export const GAME_ICON_ONLY = { header: '@max-[59rem]/list:invisible', name: '@max-[59rem]/list:hidden!' };
 
 const NONE = '—';
 
@@ -119,7 +129,7 @@ export default function ServerRow({
           glyph='bare'
           glyphClassName='text-(--mantine-color-dimmed)'
         />
-        <Text size='sm' c='dimmed' truncate className='max-md:hidden!'>
+        <Text size='sm' c='dimmed' truncate className={GAME_ICON_ONLY.name}>
           {server.egg.name}
         </Text>
       </div>
