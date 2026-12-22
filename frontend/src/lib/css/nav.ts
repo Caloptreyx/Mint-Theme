@@ -238,6 +238,8 @@ function phoneMenuCss(t: NebulaTheme): string[] {
       `${PHONE_SIDEBAR} > .overflow-y-auto{flex:1 0 auto;overflow:visible;}`,
       // the account and server switcher stay in reach, over the links scrolling under them (drawers are never translucent)
       `${PHONE_FOOTER}{position:sticky;bottom:0;z-index:1;background-color:var(--mantine-color-body);}`,
+      // a link the keyboard moves to stops above that footer (the switcher and the account card)
+      `${PHONE_SIDEBAR} > .overflow-y-auto a,${PHONE_SIDEBAR} > .overflow-y-auto button{scroll-margin-bottom:9rem;}`,
     );
   }
   if (t.mobileMenuDensity === 'compact') {

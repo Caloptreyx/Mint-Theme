@@ -1772,6 +1772,10 @@ z-index:1;
 background-color:var(--mantine-color-body);
 }
 
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto a,html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto button{
+scroll-margin-bottom:9rem;
+}
+
 html:root .mantine-Drawer-content:has(#sidebar-content){
 --mb-padding:0.625rem;
 }
@@ -2307,6 +2311,10 @@ position:sticky;
 bottom:0;
 z-index:1;
 background-color:var(--mantine-color-body);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto a,html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto button{
+scroll-margin-bottom:9rem;
 }
 
 html:root[data-mantine-color-scheme="dark"] .mantine-Tabs-list:has(> a > .mantine-Tabs-tab){

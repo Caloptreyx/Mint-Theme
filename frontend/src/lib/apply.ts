@@ -83,6 +83,12 @@ export const savedTheme = () => saved;
 /** The site theme as this browser shows it: the applied local theme, else the saved one with the active schedule. */
 export const siteTheme = () => local ?? scheduledSite(saved, scheduledLook);
 
+/**
+ * Whether the panel's theme variants (Pure Black) stay on at boot: as the site theme says, and while that is still on its
+ * way (a first visit without the boot stylesheet), since core forgets the visitor's stored variant once they are off.
+ */
+export const allowsVariants = () => pendingTimer !== undefined || siteTheme().allowPureBlack;
+
 // siteTheme() builds a new object while a schedule shows, so the hook's snapshot is kept until one of its parts moves
 let siteParts: [NebulaTheme | null, NebulaTheme, Partial<NebulaTheme> | null] | null = null;
 let siteSnapshot: NebulaTheme = saved;
@@ -535,7 +541,7 @@ export function bootTheme() {
   const boot = readBootTheme(style.getPropertyValue(BOOT_THEME_PROPERTY));
   seedScheme();
   applyCachedTheme(boot, boot && readBootScheduled(style.getPropertyValue(BOOT_SCHEDULED_PROPERTY)));
-  if (!siteTheme().allowPureBlack) clearStaleThemeVariant(document.documentElement);
+  if (!allowsVariants()) clearStaleThemeVariant(document.documentElement);
   if (!boot) void loadTheme();
 
   const root = document.getElementById('root');

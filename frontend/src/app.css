@@ -311,18 +311,29 @@ html[data-nebula-pending] body {
   border-inline-start: 1px solid var(--mantine-color-default-border);
 }
 
-/* the indent takes 29px off core's row, so the longest admin names lose their last letters: they get the row's end
-   padding back, and an ellipsis where that is not enough (core's label is a flex box, which cuts without one). The
-   rail hides the labels */
+/* core's menu labels are flex boxes, which cut a text that is too long without an ellipsis: the indent takes 29px off
+   the longest admin names (they get the row's end padding back first) and a wide font is too much for Quick actions
+   beside its shortcut. As blocks they need room for the descenders, which core's buttons trim. The rail hides them */
 html:not([data-nebula-layout='slim'], [data-nebula-fold='rail']) .nebula-sb-items a > .mantine-Button-root {
   padding-inline-end: 0.25rem;
 }
 
-html:not([data-nebula-layout='slim'], [data-nebula-fold='rail']) .nebula-sb-items a .mantine-Button-label {
+html:not([data-nebula-layout='slim'], [data-nebula-fold='rail'])
+  :is(.nebula-sb-items a, #sidebar-content > .shrink-0:first-child)
+  > .mantine-Button-root
+  .mantine-Button-label {
   display: block;
   height: auto;
+  line-height: 1.5;
   text-align: start;
+  text-box-trim: none;
   text-overflow: ellipsis;
+}
+
+/* floated, so the space between icon and text collapses as it does in the flex box */
+html:not([data-nebula-layout='slim'], [data-nebula-fold='rail']) .nebula-sb-items a .mantine-Button-label > svg {
+  float: inline-start;
+  margin-block: 0.25em;
 }
 
 /* the marker sits on the link wrapper because Mantine clips overflow on the button itself */
@@ -994,13 +1005,18 @@ html[data-nebula-bottom-nav] [data-nebula-local-notice] {
 /* touch screens: 44px targets, the platforms' own size. Mantine's sizes most controls use go up (inputs, small
    buttons, action icons up to lg, checkboxes), core's menu button grows into its card, Mint's own small controls get
    the room as a minimum size (`.nebula-touch-target`) or as an invisible hit area that keeps their look
-   (`.nebula-touch-slop`; `.nebula-touch-row` is the minimum height alone), the editor keys grow, and in 'Arrange menu' the whole row is the grip (a section's title
-   row, whose Group is the grip's containing block). Touch layouts get taller */
+   (`.nebula-touch-slop`; `.nebula-touch-row` is the minimum height alone), the editor keys grow, and in 'Arrange menu'
+   the whole row is the grip (a section's title row, whose Group is the grip's containing block). Touch layouts get
+   taller */
 @media (pointer: coarse) {
   html .mantine-SegmentedControl-root {
     --sc-padding-sm: 0.6875rem 0.625rem;
 
     padding: 0.125rem;
+  }
+
+  html .mantine-SegmentedControl-label {
+    min-width: 2.75rem;
   }
 
   html .mantine-Input-wrapper {

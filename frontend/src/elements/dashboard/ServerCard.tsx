@@ -132,10 +132,9 @@ export default function ServerCard({
     </div>
   );
 
-  // the whole card is the link, so the focus ring goes round the card, not the name
-  const outline = selected
-    ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)!'
-    : 'has-[a:focus-visible]:outline-solid! has-[a:focus-visible]:outline-2! has-[a:focus-visible]:outline-offset-2! has-[a:focus-visible]:outline-(--nebula-focus)!';
+  // the whole card is the link, so the focus ring goes round the card, not the name; on a selected card it replaces the
+  // selection's outline while it lasts
+  const outline = `${selected ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)!' : ''} has-[a:focus-visible]:outline-solid! has-[a:focus-visible]:outline-2! has-[a:focus-visible]:outline-offset-2! has-[a:focus-visible]:outline-(--nebula-focus)!`;
   const to = `/server/${server.uuidShort}`;
 
   // outside the link and above its ::after, like the menu and the copy button, so using it never navigates
