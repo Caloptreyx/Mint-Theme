@@ -15,9 +15,9 @@ const ACCENT = 'bg-(--mantine-color-blue-filled)';
 const DIM = 'bg-(--mantine-color-dimmed)';
 
 /** Menu links: bars in a sidebar, dots in a rail or a row. */
-function Links({ dots, gap }: { dots: boolean; gap: string }) {
+function Links({ dots, row = false, gap }: { dots: boolean; row?: boolean; gap: string }) {
   return (
-    <span className={`flex ${dots ? 'flex-row' : 'flex-col'} ${gap}`}>
+    <span className={`flex ${row ? 'flex-row' : 'flex-col'} ${gap}`}>
       {[0, 1, 2].map((index) => (
         <span
           key={index}
@@ -56,7 +56,7 @@ function PresetMock({ patch }: { patch: LayoutPreset['patch'] }) {
           {topBar && (
             <span className={`flex h-2.5 shrink-0 items-center gap-1 rounded-[3px] border px-1 ${SURFACE}`}>
               <span className={`size-1.5 shrink-0 rounded-[2px] ${ACCENT}`} />
-              {horizontal && <Links dots gap='gap-1' />}
+              {horizontal && <Links dots row gap='gap-1' />}
             </span>
           )}
           <ConsoleMock layout={patch.consoleLayout} />

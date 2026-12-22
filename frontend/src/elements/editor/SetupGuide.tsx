@@ -141,7 +141,12 @@ export default function SetupGuide({
                 </Anchor>
               )}
             </div>
-            <LoginLogoFields theme={theme} set={set} />
+            <Stack gap='xs'>
+              <Text size='xs' fw={600} tt='uppercase' c='dimmed' className='tracking-wider'>
+                {t('editor.section.login', {})}
+              </Text>
+              <LoginLogoFields theme={theme} set={set} />
+            </Stack>
             <Button
               size='xs'
               variant='default'
