@@ -30,7 +30,7 @@ import { RailLogo, RailTip, withRailServer } from './elements/sidebar/Rail.tsx';
 import { withSchemeToggle } from './elements/sidebar/SchemeToggle.tsx';
 import { withSidebarFold } from './elements/sidebar/SidebarFold.tsx';
 import SidebarShell from './elements/sidebar/SidebarShell.tsx';
-import { bootTheme, currentTheme, listenForPreview, savedTheme, startTheme, watchUserTheme } from './lib/apply.ts';
+import { allowsVariants, bootTheme, currentTheme, listenForPreview, startTheme, watchUserTheme } from './lib/apply.ts';
 import { Alert, AppIcon, AuthWrapper, Notification, ServerContentContainer, Sidebar, Spinner } from './lib/core.ts';
 import { mountMobileEditor } from './lib/mobileEditor.ts';
 import { mountDiffMonacoTheme, mountMonacoTheme } from './lib/monacoTheme.ts';
@@ -74,7 +74,7 @@ class DevCaloptreyxMintExtension extends Extension {
 
   public initialize(ctx: ExtensionContext): void {
     // panel 1.2.11+ ships theme variants (Pure Black); disable them unless the admin opted in
-    syncPanelThemeVariants(ctx.extensionRegistry, savedTheme().allowPureBlack);
+    syncPanelThemeVariants(ctx.extensionRegistry, allowsVariants());
 
     // the server menu is split into collapsible groups; GroupedNav leaves other sidebars alone. It gets the header
     // too: the 'Arrange menu' modal counts its links when it shows which ones reach the bottom bar

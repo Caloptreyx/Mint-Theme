@@ -5,18 +5,7 @@ import { useEffect, useState } from 'react';
 import { getBrowserBarStatus } from '../../api/browserBar.ts';
 import { panelThemeColor } from '../../lib/apply.ts';
 import { inkFor, lightBase } from '../../lib/color.ts';
-import {
-  Button,
-  Card,
-  ConditionalTooltip,
-  CopyOnClick,
-  Group,
-  Spinner,
-  Stack,
-  Switch,
-  Text,
-  useAdminCan,
-} from '../../lib/core.ts';
+import { Button, Card, ConditionalTooltip, Group, Spinner, Stack, Switch, Text, useAdminCan } from '../../lib/core.ts';
 import {
   type AppManifest,
   type BrowserBarStatus,
@@ -28,6 +17,7 @@ import {
 } from '../../lib/sharing.ts';
 import { BROWSER_BAR_COLORS, type BrowserBarColor, type NebulaTheme } from '../../lib/theme.ts';
 import { useExtTranslations } from '../../translations.ts';
+import CopyValue from '../page/CopyValue.tsx';
 import ChoiceCards from './ChoiceCards.tsx';
 
 interface Props {
@@ -75,10 +65,7 @@ async function loadPanelMetadata(): Promise<PanelMetadata> {
 
 function Swatch({ color, label }: { color: string; label: string }) {
   return (
-    <CopyOnClick
-      content={color}
-      className='rounded-sm text-left! focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
-    >
+    <CopyValue content={color} className='text-left!'>
       <span className='flex items-center gap-2'>
         <span
           className='size-4 shrink-0 rounded-sm border border-(--mantine-color-default-border)'
@@ -88,7 +75,7 @@ function Swatch({ color, label }: { color: string; label: string }) {
           {label} <span className='font-mono'>{color}</span>
         </Text>
       </span>
-    </CopyOnClick>
+    </CopyValue>
   );
 }
 
@@ -342,7 +329,7 @@ export default function SharingFields({ theme, valid, set }: Props) {
         <Group gap='xs'>
           {canOpenSettings && (
             // a new tab keeps the draft; Reload reads the saved settings back
-            <Anchor href={METADATA_SETTINGS} target='_blank' rel='noopener' size='sm'>
+            <Anchor href={METADATA_SETTINGS} target='_blank' rel='noopener' size='sm' className='nebula-touch-slop'>
               {t('editor.sharing.editMetadata', {})}{' '}
               <FontAwesomeIcon icon={faArrowUpRightFromSquare} className='text-xs' />
             </Anchor>

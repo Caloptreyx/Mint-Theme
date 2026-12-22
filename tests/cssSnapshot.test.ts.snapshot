@@ -819,6 +819,7 @@ background:transparent;
 }
 
 html:root #sidebar-content a > .mantine-Button-root .mantine-Button-label > :is(svg,.svg-inline--fa),html:root .nebula-topnav a > .mantine-Button-root .mantine-Button-label > :is(svg,.svg-inline--fa),html:root .nebula-topnav-menu a > .mantine-Button-root .mantine-Button-label > :is(svg,.svg-inline--fa){
+--nebula-nav-tile:0.375em;
 padding:0.375em 0.3em;
 border-radius:var(--mantine-radius-sm);
 transition:background-color 180ms ease,color 180ms ease;
@@ -1685,20 +1686,6 @@ min-width:320px;
 max-width:320px;
 }
 
-html:root[data-nebula-fold='open'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{
-display:block;
-line-height:calc(var(--button-height) - 2px);
-text-align:start;
-text-box:normal;
-text-overflow:ellipsis;
-}
-
-html:root[data-nebula-fold='open'] #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label > *{
-position:relative;
-top:-0.1em;
-vertical-align:middle;
-}
-
 html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) .nebula-dock-origin{
 display:none;
 }
@@ -1793,6 +1780,10 @@ position:sticky;
 bottom:0;
 z-index:1;
 background-color:var(--mantine-color-body);
+}
+
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto a,html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto button{
+scroll-margin-bottom:9rem;
 }
 
 html:root .mantine-Drawer-content:has(#sidebar-content){
@@ -2332,6 +2323,10 @@ z-index:1;
 background-color:var(--mantine-color-body);
 }
 
+html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto a,html:root .mantine-Drawer-content:has(#sidebar-content) #sidebar-content > .overflow-y-auto button{
+scroll-margin-bottom:9rem;
+}
+
 html:root[data-mantine-color-scheme="dark"] .mantine-Tabs-list:has(> a > .mantine-Tabs-tab){
 --nebula-seg-track:var(--mantine-color-dark-8);
 --nebula-seg-thumb:var(--mantine-color-dark-5);
@@ -2606,20 +2601,6 @@ display:none;
 html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)){
 min-width:208px;
 max-width:208px;
-}
-
-html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{
-display:block;
-line-height:calc(var(--button-height) - 2px);
-text-align:start;
-text-box:normal;
-text-overflow:ellipsis;
-}
-
-html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label > *{
-position:relative;
-top:-0.1em;
-vertical-align:middle;
 }
 
 html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child > .mantine-Button-root .mantine-Button-section[data-position="right"],html:root #sidebar-desktop:has(~ :is(#dashboard-root,#server-root,#admin-root)) #sidebar-content > .shrink-0:first-child .nebula-nav-search .mantine-Input-wrapper:has(kbd) > .mantine-Input-section[data-position="right"]{

@@ -23,7 +23,6 @@ import {
   ChartBlock,
   ChartLegend,
   type ChartLegendProps,
-  CopyOnClick,
   ExtensionSlot,
   formatAllocation,
   formatBytes,
@@ -49,6 +48,7 @@ import { useExtTranslations } from '../../translations.ts';
 import HeroCard, { Pill } from '../home/HeroCard.tsx';
 import Indicators from '../home/Indicators.tsx';
 import PowerButtons from '../home/PowerButtons.tsx';
+import CopyValue from '../page/CopyValue.tsx';
 import ServerState from '../ServerState.tsx';
 
 const NONE = '--';
@@ -169,9 +169,9 @@ function CompactBanner({ className }: WidgetProps) {
           </Title>
           <Indicators at='prepended' />
           <ServerState />
-          <CopyOnClick content={address} enabled={copyable} className='max-w-full'>
+          <CopyValue content={address} enabled={copyable} className='max-w-full'>
             <Pill right={copyable && <FontAwesomeIcon icon={faCopy} />}>{shown}</Pill>
-          </CopyOnClick>
+          </CopyValue>
           <Indicators at='appended' />
         </div>
         <PowerButtons size='xs' />
@@ -202,9 +202,9 @@ function MinimalBanner({ className }: WidgetProps) {
             className={`size-2.5 shrink-0 rounded-full bg-server-status-${server.isSuspended ? 'offline' : state}`}
           />
           <span className='font-semibold truncate'>{server.name}</span>
-          <CopyOnClick content={address} enabled={copyable} className='min-w-0 text-left!'>
+          <CopyValue content={address} enabled={copyable} className='min-w-0 text-left!'>
             <span className='block truncate text-(--mantine-color-dimmed) tabular-nums'>{shown}</span>
-          </CopyOnClick>
+          </CopyValue>
           <Indicators at='appended' />
         </div>
         <PowerButtons size='compact-sm' />
@@ -277,9 +277,10 @@ export function StatsWidget({ placement, className }: WidgetProps) {
 /** A label and value line of a titled card, as on the Home information card. */
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className='flex items-center justify-between gap-4 py-2.5 border-b border-(--mantine-color-default-border) last:border-0'>
+    <div className='nebula-touch-row flex items-center justify-between gap-4 py-2.5 border-b border-(--mantine-color-default-border) last:border-0'>
       <span className='shrink-0 text-sm text-(--mantine-color-dimmed)'>{label}</span>
-      <div className='min-w-0 text-sm text-right truncate'>{children}</div>
+      {/* the padding keeps a copy button's focus ring and touch area inside what `truncate` clips */}
+      <div className='-mx-1 -my-3 min-w-0 px-1 py-3 text-sm text-right truncate'>{children}</div>
     </div>
   );
 }
@@ -308,9 +309,9 @@ export function InfoWidget({ className }: WidgetProps) {
       <TitleCard title={t('home.information', {})}>
         <Row label={t('home.serverName', {})}>{server.name}</Row>
         <Row label={t('home.address', {})}>
-          <CopyOnClick content={address} enabled={!!server.allocation}>
+          <CopyValue content={address} enabled={!!server.allocation}>
             <span>{server.allocation ? shownAddress(address, redact) : address}</span>
-          </CopyOnClick>
+          </CopyValue>
         </Row>
         <Row label={t('home.status', {})}>{statusLabel}</Row>
         <Row label={t('home.uptime', {})}>{stats?.uptime ? formatMilliseconds(stats.uptime, true, false) : NONE}</Row>
@@ -324,9 +325,9 @@ export function InfoWidget({ className }: WidgetProps) {
         </Row>
         <Row label={t('home.node', {})}>{server.nodeName}</Row>
         <Row label={t('home.sftp', {})}>
-          <CopyOnClick content={sftp}>
+          <CopyValue content={sftp}>
             <span>{shownAddress(sftp, redact)}</span>
-          </CopyOnClick>
+          </CopyValue>
         </Row>
       </TitleCard>
     </div>

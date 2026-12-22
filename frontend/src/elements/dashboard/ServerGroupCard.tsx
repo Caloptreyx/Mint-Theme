@@ -269,7 +269,7 @@ export default function ServerGroupCard({
                 role='button'
                 tabIndex={0}
                 aria-label={tExt('servers.groups.reorder', { name: serverGroup.name })}
-                className='flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-(--mantine-color-dimmed) hover:bg-(--mantine-color-default-hover)'
+                className='nebula-touch-slop flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-(--mantine-color-dimmed) hover:bg-(--mantine-color-default-hover)'
               >
                 <FontAwesomeIcon icon={faGripVertical} />
               </div>
@@ -285,7 +285,7 @@ export default function ServerGroupCard({
               type='button'
               aria-expanded={expanded}
               onClick={() => setExpanded(!expanded)}
-              className='flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-sm text-left! focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
+              className='nebula-touch-slop flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-sm text-left! focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
             >
               <FontAwesomeIcon
                 icon={faChevronRight}

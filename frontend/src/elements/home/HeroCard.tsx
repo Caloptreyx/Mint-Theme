@@ -1,18 +1,10 @@
 import type { ReactNode } from 'react';
 import { faCopy, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  Badge,
-  Card,
-  CopyOnClick,
-  formatAllocation,
-  Group,
-  Title,
-  useServerStore,
-  useTranslations,
-} from '../../lib/core.ts';
+import { Badge, Card, formatAllocation, Group, Title, useServerStore, useTranslations } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import GameIcon from '../dashboard/GameIcon.tsx';
+import CopyValue from '../page/CopyValue.tsx';
 import ServerState from '../ServerState.tsx';
 import Indicators from './Indicators.tsx';
 import PowerButtons from './PowerButtons.tsx';
@@ -106,15 +98,11 @@ export default function HeroCard({
               >
                 {server.egg.name}
               </Pill>
-              <CopyOnClick
-                content={address}
-                enabled={!!server.allocation}
-                className='max-w-full rounded-sm focus-visible:outline-solid! focus-visible:outline-2! focus-visible:outline-(--nebula-focus)!'
-              >
+              <CopyValue content={address} enabled={!!server.allocation} className='max-w-full'>
                 <Pill right={server.allocation && <FontAwesomeIcon icon={faCopy} />}>
                   {server.allocation ? shownAddress(address, redact) : address}
                 </Pill>
-              </CopyOnClick>
+              </CopyValue>
               <Indicators at='appended' />
             </Group>
           </div>

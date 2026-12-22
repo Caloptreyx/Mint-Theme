@@ -23,7 +23,6 @@ import {
   Card,
   Checkbox,
   ConfirmationModal,
-  CopyOnClick,
   formatAllocation,
   formatMilliseconds,
   Group,
@@ -38,6 +37,7 @@ import {
 } from '../../lib/core.ts';
 import { shownAddress, useRedactAddresses } from '../../lib/redact.ts';
 import { useExtTranslations } from '../../translations.ts';
+import CopyValue from '../page/CopyValue.tsx';
 import { guardLive } from '../page/LiveGuard.tsx';
 import { useNodeFailed } from './failedNodes.ts';
 import GameIcon from './GameIcon.tsx';
@@ -143,10 +143,9 @@ export default function ServerCard({
     </div>
   );
 
-  // the whole card is the link, so the focus ring goes round the card, not the name
-  const outline = selected
-    ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)!'
-    : 'has-[a:focus-visible]:outline-solid! has-[a:focus-visible]:outline-2! has-[a:focus-visible]:outline-offset-2! has-[a:focus-visible]:outline-(--nebula-focus)!';
+  // the whole card is the link, so the focus ring goes round the card, not the name; on a selected card it is wider
+  // than the selection's outline it replaces
+  const outline = `${selected ? 'outline-2! -outline-offset-1! outline-(--mantine-color-blue-filled)! has-[a:focus-visible]:outline-4!' : 'has-[a:focus-visible]:outline-2!'} has-[a:focus-visible]:outline-solid! has-[a:focus-visible]:outline-offset-2! has-[a:focus-visible]:outline-(--nebula-focus)!`;
   const to = `/server/${server.uuidShort}`;
 
   // outside the link and above its ::after, like the menu and the copy button, so using it never navigates
@@ -260,15 +259,11 @@ export default function ServerCard({
   );
 
   const copyAddress = (
-    <CopyOnClick
-      content={allocation ?? ''}
-      enabled={!!allocation}
-      className={`relative z-1 max-w-full text-left! ${variant === 'detailed' ? 'nebula-touch-slop' : ''}`}
-    >
+    <CopyValue content={allocation ?? ''} enabled={!!allocation} className='relative z-1 max-w-full text-left!'>
       <Text size='sm' c='dimmed' truncate>
         {address}
       </Text>
-    </CopyOnClick>
+    </CopyValue>
   );
 
   const foreignBadge = !server.isOwner && (
@@ -623,23 +618,14 @@ export default function ServerCard({
           </Group>
         </NavLink>
 
-        <Group gap='xs' wrap='nowrap' className='relative z-1'>
-          {badge('sm')}
-          {powerMenu}
-        </Group>
+        {actions}
       </div>
 
       <div className='grid grid-cols-3 gap-3 px-4 py-3 border-t border-(--mantine-color-default-border)'>
         {statList.map(([name, value]) => stat(name, value))}
       </div>
 
-      <div className='px-4 pb-3'>
-        <CopyOnClick content={allocation ?? ''} enabled={!!allocation} className='relative z-1'>
-          <Text size='sm' c='dimmed' truncate>
-            {address}
-          </Text>
-        </CopyOnClick>
-      </div>
+      <div className='px-4 pb-3'>{copyAddress}</div>
     </Card>
   );
 }

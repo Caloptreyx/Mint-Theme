@@ -76,7 +76,7 @@ export default function LayoutField({ theme, set }: Props) {
                             <div
                               {...dragHandleProps}
                               aria-label={t('editor.reorderCard', { name: t(`editor.card.${card.id}`, {}) })}
-                              className='text-(--mantine-color-dimmed)'
+                              className='nebula-arrange-grip text-(--mantine-color-dimmed)'
                             >
                               <FontAwesomeIcon icon={faGripVertical} />
                             </div>

@@ -89,7 +89,7 @@ function navHoverCss(hover: Exclude<NavHover, 'default'>, motion: Motion): strin
   if (hover === 'iconPill') {
     const icon = on(`${BUTTON}${ICON}`);
     css.push(
-      `${icon}{padding:0.375em 0.3em;border-radius:var(--mantine-radius-sm);transition:background-color ${motion.ms(120)}ms ease,color ${motion.ms(120)}ms ease;}`,
+      `${icon}{--nebula-nav-tile:0.375em;padding:0.375em 0.3em;border-radius:var(--mantine-radius-sm);transition:background-color ${motion.ms(120)}ms ease,color ${motion.ms(120)}ms ease;}`,
       motion.still(`${icon}{transition:none;}`),
     );
   }
@@ -240,6 +240,8 @@ function phoneMenuCss(t: NebulaTheme): string[] {
       `${PHONE_SIDEBAR} > .overflow-y-auto{flex:1 0 auto;overflow:visible;}`,
       // the account and server switcher stay in reach, over the links scrolling under them (drawers are never translucent)
       `${PHONE_FOOTER}{position:sticky;bottom:0;z-index:1;background-color:var(--mantine-color-body);}`,
+      // a link the keyboard moves to stops above that footer (the switcher and the account card)
+      `${PHONE_SIDEBAR} > .overflow-y-auto a,${PHONE_SIDEBAR} > .overflow-y-auto button{scroll-margin-bottom:9rem;}`,
     );
   }
   if (t.mobileMenuDensity === 'compact') {
@@ -283,16 +285,13 @@ function foldCss(mode: Exclude<SidebarCollapse, 'off'>, width: number | null, mo
 
 /**
  * `sidebarWidth` on the full sidebar, or on a folding one while it is open. Core pins the card with a layered
- * `w-64!`, which nothing unlayered beats, but min-width and max-width still bound it.
+ * `w-64!`, which nothing unlayered beats, but min-width and max-width still bound it. Long menu names end in an ellipsis
+ * at any width (app.css).
  */
 function widthCss(sidebar: string, width: number): string[] {
   const search = `${headerOf(sidebar)} .nebula-nav-search .mantine-Input-wrapper:has(kbd)`;
   return [
     `${sidebar}{min-width:${width}px;max-width:${width}px;}`,
-    // core's link label is a flex row that clips a long name; as a block it ends in an ellipsis
-    `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label{display:block;line-height:calc(var(--button-height) - 2px);text-align:start;text-box:normal;text-overflow:ellipsis;}`,
-    // the icon, however tall its menu style makes it, on the middle of the text
-    `${sidebar} :is(a > .mantine-Button-root,.nebula-arrange) .mantine-Button-label > *{position:relative;top:-0.1em;vertical-align:middle;}`,
     // core's Quick actions button and the search bar: their text needs the room the shortcut takes
     ...(width < 240
       ? [

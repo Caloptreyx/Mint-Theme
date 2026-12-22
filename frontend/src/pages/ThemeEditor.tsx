@@ -27,7 +27,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Loader, Title, useComputedColorScheme } from '@mantine/core';
 import { isAxiosError } from 'axios';
-import { useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { useBeforeUnload, useLocation, useNavigate } from 'react-router';
 import { z } from 'zod';
@@ -400,10 +400,13 @@ export default function ThemeEditor() {
       });
   }, []);
 
-  useEffect(() => {
+  // before the first paint, so the preview does not open small and jump to its size
+  useLayoutEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    const observer = new ResizeObserver(() => setStage({ width: el.clientWidth, height: el.clientHeight }));
+    const measure = () => setStage({ width: el.clientWidth, height: el.clientHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
