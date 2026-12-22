@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router';
 import { useNebulaTheme } from '../../lib/apply.ts';
 import { UnstyledButton } from '../../lib/core.ts';
+import { useRoutePagePower } from '../console/ConsoleFallback.tsx';
 import ArrangeMenu from './ArrangeMenu.tsx';
 import { arrangeMenu, flatten, groupNav, isNavActive, useNavOrders } from './nav.ts';
 import { publishAdminMenu } from './NavArranger.tsx';
@@ -105,6 +106,7 @@ export default function GroupedNav({ header, children }: { header: ReactNode; ch
   const { railable, tips } = useRail();
   const { pathname } = useLocation();
   const { menu, site, own } = useNavOrders();
+  useRoutePagePower();
   const closed = useSyncExternalStore(subscribe, () => closedSections);
 
   const raw = flatten(children);

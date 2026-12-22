@@ -624,7 +624,7 @@ and break silently when core moves a file. Everything here is runtime:
   `pages.server.console.powerButtonComponents` prepended and appended slots as core's `ServerPowerControls` does,
   closes the kill confirmation when the server goes offline, and while mounted sets `data-nebula-page-power` on html,
   which app.css turns into hiding the power row of core's server block (sidebar header, drawer, dock, rail).
-  `ConsoleRedirect` sets it from the route on for the pages known to bring them (`usePagePower`), so the block and the
+  `GroupedNav` sets it from the route on for the pages known to bring them (`useRoutePagePower`), so the block and the
   bars do not change height once the page has loaded.
   The console options (editor: `ConsoleLayoutField.tsx` with `ConsoleFields.tsx`, `tests/console.test.ts`; all site
   wide, not in `USER_THEME_FIELDS`) are read by the page, so only the cursor and the 'crt' frame add CSS:
