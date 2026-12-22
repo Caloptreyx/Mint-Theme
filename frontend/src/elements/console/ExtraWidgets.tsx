@@ -138,6 +138,7 @@ export function CommandsWidget({ placement, className }: WidgetProps) {
                   <Button
                     variant='light'
                     size='xs'
+                    className='nebula-touch-target'
                     disabled={disabled}
                     leftSection={<FontAwesomeIcon icon={faTerminal} />}
                     onClick={() => send(command)}
@@ -163,6 +164,7 @@ export function CommandsWidget({ placement, className }: WidgetProps) {
                   <Button
                     variant='default'
                     size='xs'
+                    className='nebula-touch-target'
                     disabled={disabled}
                     leftSection={<FontAwesomeIcon icon={faCode} />}
                     onClick={() => send(command)}

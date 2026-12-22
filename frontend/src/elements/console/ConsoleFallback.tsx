@@ -11,12 +11,14 @@ import {
   useAuth,
   useServerStore,
 } from '../../lib/core.ts';
+import { usePagePower } from '../home/PowerButtons.tsx';
 
 type Server = z.infer<typeof serverSchema>;
 type User = z.infer<typeof fullUserSchema> | null;
 
 /** `/server/<id>/console`, the console route Mint moved off the server root; group 1 is the server segment. */
 const CONSOLE_PATH = /^\/server\/([^/]+)\/console\/?$/;
+const ROOT_PATH = /^\/server\/[^/]+\/?$/;
 
 /**
  * While a server installs, restores a backup or transfers (core's `isConflictingState`, which also covers a
@@ -25,6 +27,8 @@ const CONSOLE_PATH = /^\/server\/([^/]+)\/console\/?$/;
  * too, so the console stays put then and core's block screen explains why.
  */
 function consoleBlocked(server: Server, user: User): boolean {
+  // no server in the store: it is loading, or does not exist
+  if (!server.uuid) return false;
   return (
     isConflictingState(server, user) &&
     !server.nodeMaintenanceEnabled &&
@@ -75,14 +79,19 @@ export function withConsoleRoot(to: string, render: (root: string | null) => Rea
  * Registered in `pages.server`, which core's ServerRouter renders beside its `<Routes>` (whose layout route is
  * ServerStateGuard), not under it, so this runs while the guard shows its block screen for `/console`. A visit to
  * the open server's console (bookmark, other links, a state change while on it) is replaced by the server root,
- * and so is every visit while `serverHome` is off, since the console is the server root then.
+ * and so is every visit while `serverHome` is off, since the console is the server root then. It also knows by the
+ * route which pages bring their own power buttons: Home, and the console with a banner.
  */
 export default function ConsoleRedirect() {
   const server = useServerStore((s) => s.server);
   const { user } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { serverHome } = useNebulaTheme();
+  const { serverHome, consoleLayout } = useNebulaTheme();
+
+  const atRoot = ROOT_PATH.test(pathname);
+  const atConsole = serverHome ? CONSOLE_PATH.test(pathname) : atRoot;
+  usePagePower((serverHome && atRoot) || (atConsole && Object.values(consoleLayout).flat().includes('banner')));
 
   const root = !serverHome || consoleBlocked(server, user) ? rootOf(pathname, server) : null;
 

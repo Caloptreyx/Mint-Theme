@@ -1,6 +1,6 @@
 import { faPlay, faRotateRight, faSkull, faStop } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import {
   Button,
@@ -15,22 +15,25 @@ import {
 import { releasePendingPower } from '../dashboard/usePowerUndo.ts';
 import { guardLive } from '../page/LiveGuard.tsx';
 
-/** Mounted power button rows; while there is one, html carries `data-nebula-page-power`. */
+/** Mounted power button rows and pages about to show one; while there is any, html carries `data-nebula-page-power`. */
 let pagePower = 0;
 
 /**
  * The page shows its own power buttons (Home, a console banner), so app.css hides the power row of core's server
- * block in the sidebar, the dock and the rail meanwhile: one set of start, restart and stop per screen.
+ * block in the sidebar, the dock and the rail meanwhile: one set of start, restart and stop per screen. `shown`: a
+ * page known to have them counts from its route on (ConsoleRedirect), so the block does not shrink, and a top bar with
+ * it, once the page has loaded.
  */
-function usePagePower() {
-  useEffect(() => {
+export function usePagePower(shown = true) {
+  useLayoutEffect(() => {
+    if (!shown) return;
     pagePower++;
     document.documentElement.setAttribute('data-nebula-page-power', '');
     return () => {
       pagePower--;
       if (pagePower === 0) document.documentElement.removeAttribute('data-nebula-page-power');
     };
-  }, []);
+  }, [shown]);
 }
 
 /** `size` shrinks the buttons for the console's slim banners; Home and the full banner use Mantine's default. */
@@ -78,7 +81,7 @@ export default function PowerButtons({ size }: { size?: 'xs' | 'compact-sm' }) {
         <Button
           size={size}
           color='green'
-          className='disabled:opacity-45'
+          className='nebula-touch-target disabled:opacity-45'
           leftSection={<FontAwesomeIcon icon={faPlay} />}
           disabled={blocked || state !== 'offline'}
           loading={state === 'starting'}
@@ -91,7 +94,7 @@ export default function PowerButtons({ size }: { size?: 'xs' | 'compact-sm' }) {
         <Button
           size={size}
           color='orange'
-          className='disabled:opacity-45'
+          className='nebula-touch-target disabled:opacity-45'
           leftSection={<FontAwesomeIcon icon={faRotateRight} />}
           disabled={blocked}
           onClick={() => send('restart')}
@@ -103,7 +106,7 @@ export default function PowerButtons({ size }: { size?: 'xs' | 'compact-sm' }) {
         <Button
           size={size}
           color='red'
-          className='disabled:opacity-45'
+          className='nebula-touch-target disabled:opacity-45'
           leftSection={<FontAwesomeIcon icon={stopping ? faSkull : faStop} />}
           disabled={blocked || state === 'offline'}
           onClick={() => (stopping ? setConfirmKill(true) : send('stop'))}

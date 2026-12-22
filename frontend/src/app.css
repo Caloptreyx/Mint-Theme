@@ -491,7 +491,16 @@ html[data-nebula-bottom-nav]
   [data-nebula-bottom-nav-marker]
   ~ :is(#dashboard-root, #server-root, #admin-root)
   :is(a, button, input, select, textarea, [tabindex]):not(:is(.xterm, .monaco-editor) *) {
-  scroll-margin-bottom: calc(var(--nebula-bottom-nav-h) + 0.5rem);
+  scroll-margin-bottom: calc(var(--nebula-bottom-nav-h) + var(--nebula-bulk-h, 0px) + 0.5rem);
+}
+
+/* the servers pages' bulk power bar (BulkPowerBar) lies over the page's end while servers are selected */
+html[data-nebula-bulk] #dashboard-root {
+  padding-bottom: calc(var(--nebula-bulk-h, 0px) + 1rem);
+}
+
+html[data-nebula-bulk]:not([data-nebula-bottom-nav]) #dashboard-root :is(a, button, input, [tabindex]) {
+  scroll-margin-bottom: calc(var(--nebula-bulk-h, 0px) + 1rem);
 }
 
 /* the dock in the bar: core's own header pieces in a row (the logo, Quick actions or the menu's search, the
@@ -568,6 +577,35 @@ html[data-nebula-page-power]
   .mantine-Card-root
   > .flex.gap-2.mt-2:nth-child(3) {
   display: none;
+}
+
+/* the state then sits beside the name; a narrow window takes room from the name first, then from the state */
+.nebula-dock > a:has(> .mantine-Card-root) {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+html[data-nebula-page-power] .nebula-dock > .mantine-Card-root,
+html[data-nebula-page-power] .nebula-dock > a > .mantine-Card-root {
+  grid-template-columns: minmax(0, 12rem) minmax(0, auto);
+  overflow: hidden;
+}
+
+/* Quick actions' text ends in an ellipsis; in a narrow window it gets the shortcut's room and the server's state the
+   uptime's (core's state row: the indicator, the state, the uptime) */
+.nebula-dock > .mantine-Button-root .mantine-Button-label {
+  display: block;
+  line-height: calc(var(--button-height) - 2px);
+  text-align: start;
+  text-box-trim: none;
+  text-overflow: ellipsis;
+}
+
+@container page (width < 80rem) {
+  .nebula-dock > .mantine-Button-root .mantine-Button-section[data-position='right'],
+  .nebula-dock .mantine-Card-root > :nth-child(2) > :nth-child(3) {
+    display: none;
+  }
 }
 
 /* iOS zooms the page into any focused text field under 16px; core's console input is 14px (Home and the console) */
@@ -651,6 +689,10 @@ html[data-nebula-page-power]
   flex-direction: column;
   gap: 0.125rem;
   min-width: 12rem;
+  /* the admin menu's 'More' is longer than a laptop's window */
+  max-height: calc(100dvh - 9rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* a section in 'More': its label over its links, gone when none of them rendered */
@@ -852,6 +894,22 @@ html[data-nebula-page-power]
   padding-inline-end: 2.5rem;
 }
 
+/* a banner logo is as tall as its width makes it, often less than the button: the row keeps the button's height and the
+   button stays beside the banner's top instead of sliding under Quick actions */
+:is(#sidebar-content > .shrink-0:first-child, .nebula-dock-origin)
+  > a:has(+ .nebula-scheme-toggle)
+  > div:not(:has(> h1)) {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+:is(#sidebar-content > .shrink-0:first-child, .nebula-dock-origin)
+  > a:has(> div:not(:has(> h1)))
+  + .nebula-scheme-toggle {
+  height: 2.75rem;
+}
+
 /* core's drawer puts its close button (44px, absolute at the body's top right) over that corner of the header: the
    button and the room the logo keeps for it move before it (left to right only; in RTL they sit at the other end) */
 .mantine-Drawer-content #sidebar-content > .shrink-0:first-child .nebula-scheme-toggle:dir(ltr) {
@@ -959,7 +1017,7 @@ html:not(:has([data-nebula-editor-keys])) [data-nebula-bottom-nav-marker] + .man
 }
 
 html[data-nebula-bottom-nav] [data-nebula-bottom-nav-marker] ~ :is(#dashboard-root, #server-root, #admin-root) {
-  padding-bottom: calc(var(--nebula-bottom-nav-h) + 1rem);
+  padding-bottom: calc(var(--nebula-bottom-nav-h) + var(--nebula-bulk-h, 0px) + 1rem);
 }
 
 html[data-nebula-bottom-nav] body > .fixed.bottom-0.z-90 {
@@ -1200,6 +1258,17 @@ html[data-nebula-app-bar] .fixed.z-999.top-4 {
   }
 }
 
+/* the eyedropper of the terminal colours' small fields, next to other controls */
+.mantine-ColorInput-eyeDropperButton {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+
+/* 'Arrange menu': a row the keyboard moves up to stops below the modal's sticky title */
+.nebula-arrange-grip {
+  scroll-margin-block: 5rem 1rem;
+}
+
 /* small links and buttons in text: an invisible hit area of at least 24px, 44px on touch screens (below) */
 .nebula-touch-slop {
   position: relative;
@@ -1267,11 +1336,11 @@ html[data-nebula-app-bar] .fixed.z-999.top-4 {
     min-height: 2.75rem;
   }
 
-  /* a small icon button in a line of text: the room reaches over the lines around it, so the line stays as tall */
+  /* a small icon button in a line of text: most of the room reaches over the lines around it */
   html .nebula-touch-inline {
     min-width: 2.75rem;
     min-height: 2.75rem;
-    margin-block: -0.8125rem;
+    margin-block: -0.5625rem;
   }
 
   .nebula-touch-slop::before {
@@ -1280,6 +1349,22 @@ html[data-nebula-app-bar] .fixed.z-999.top-4 {
 
   .nebula-sb-toggle {
     height: 2.75rem;
+  }
+
+  html .mantine-Modal-close {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  html .mantine-Menu-item {
+    min-height: 2.75rem;
+  }
+
+  /* a wide banner logo in the narrow phone menu */
+  .mantine-Drawer-content #sidebar-content > .shrink-0:first-child > a > div:not(:has(> h1)) {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   .nebula-profile .mantine-Button-root {

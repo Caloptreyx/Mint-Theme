@@ -154,9 +154,9 @@ function SearchBar({ onSubmit }: { onSubmit?: () => void }) {
   const hint = useQuickActionsHint();
   const input = useRef<HTMLInputElement>(null);
   // inside the phone drawer the dropdown stays in place, as core's server switcher does; in the desktop
-  // sidebar it goes to a portal so the sidebar's overflow cannot clip it
+  // sidebar and the bars it goes to a portal, since both clip what sticks out of them
   const [portal, setPortal] = useState(true);
-  useEffect(() => setPortal(!!input.current?.closest('#sidebar-desktop')), []);
+  useEffect(() => setPortal(!!input.current?.closest('#sidebar-desktop, .nebula-bar')), []);
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const combobox = useCombobox({

@@ -114,30 +114,34 @@ function FullBanner({ className }: WidgetProps) {
 
   const eggImages = theme.eggs[server.egg.uuid];
   const unlimited = t('common.unlimited', {});
-  const live = (value: string) => (offline ? NONE : value);
+  // until the first stats a value keeps about its room, so the pills do not wrap onto another line under the page
+  const room = (value: string, width: string) =>
+    stats ? value : <span className={`inline-block ${width}`}>{value}</span>;
+  const live = (value: string, width: string) => room(offline ? NONE : value, width);
 
   return (
     <div className={className}>
       <HeroCard banner={eggImages?.banner || theme.homeBanner} icon={eggImages?.icon} compactOnPhone>
         <Pill icon={faClock} label={t('common.stat.uptime', {})}>
-          {live(formatMilliseconds(stats?.uptime || 0))}
+          {live(formatMilliseconds(stats?.uptime || 0), 'min-w-[9ch]')}
         </Pill>
         <Pill icon={faMicrochip} label={t('common.stat.cpuLoad', {})}>
-          {live(`${(stats?.cpuAbsolute || 0).toFixed(2)}%`)} / {server.limits.cpu ? `${server.limits.cpu}%` : unlimited}
+          {live(`${(stats?.cpuAbsolute || 0).toFixed(2)}%`, 'min-w-[7ch]')} /{' '}
+          {server.limits.cpu ? `${server.limits.cpu}%` : unlimited}
         </Pill>
         <Pill icon={faMemory} label={t('common.stat.memoryLoad', {})}>
-          {live(bytesToString(stats?.memoryBytes || 0))} /{' '}
+          {live(bytesToString(stats?.memoryBytes || 0), 'min-w-[8ch]')} /{' '}
           {server.limits.memory ? bytesToString(mbToBytes(server.limits.memory)) : unlimited}
         </Pill>
         <Pill icon={faHardDrive} label={t('common.stat.diskUsage', {})}>
-          {bytesToString(stats?.diskBytes || 0)} /{' '}
+          {room(bytesToString(stats?.diskBytes || 0), 'min-w-[8ch]')} /{' '}
           {server.limits.disk ? bytesToString(mbToBytes(server.limits.disk)) : unlimited}
         </Pill>
         <Pill icon={faCloudArrowDown} label={tExt('console.networkIn', {})}>
-          {live(`${bytesToString(Math.round(rate.rx))}/s`)}
+          {live(`${bytesToString(Math.round(rate.rx))}/s`, 'min-w-[9ch]')}
         </Pill>
         <Pill icon={faCloudArrowUp} label={tExt('console.networkOut', {})}>
-          {live(`${bytesToString(Math.round(rate.tx))}/s`)}
+          {live(`${bytesToString(Math.round(rate.tx))}/s`, 'min-w-[9ch]')}
         </Pill>
       </HeroCard>
     </div>
@@ -194,7 +198,7 @@ function MinimalBanner({ className }: WidgetProps) {
   return (
     <Card className={className} px='md' py='xs'>
       <div className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
-        <div className='flex items-center gap-2.5 min-w-0 text-sm'>
+        <div className='nebula-touch-row flex items-center gap-2.5 min-w-0 text-sm'>
           <span
             role='img'
             aria-label={status}
