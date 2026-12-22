@@ -55,9 +55,9 @@ export default function StatusBadge({
     </Badge>
   );
 
-  // above the card's link, whose ::after would take the pointer
+  // above the card's link for a mouse, whose ::after would take the hover; on touch, a tap on it still opens the server
   return reason ? (
-    <Tooltip label={reason} innerClassName='relative z-1 flex! w-fit max-w-full min-w-0'>
+    <Tooltip label={reason} innerClassName='flex! w-fit max-w-full min-w-0 pointer-fine:relative pointer-fine:z-1'>
       {badge}
     </Tooltip>
   ) : (
