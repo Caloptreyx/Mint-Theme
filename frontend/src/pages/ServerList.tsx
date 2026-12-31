@@ -535,7 +535,7 @@ export default function ServerList() {
         <AdminCan action='servers.read'>
           <div className='ms-auto'>
             <Switch
-              label={t('pages.account.home.tabs.allServers.page.input.showOtherUsersServers', {})}
+              label={t('elements.serverSelect.showOtherUsersServers', {})}
               checked={showOthers}
               onChange={(e) => {
                 setPage(1);
