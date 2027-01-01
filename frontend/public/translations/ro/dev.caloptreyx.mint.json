@@ -1094,6 +1094,7 @@
         "previewTemplate": "Șablon e-mail",
         "templates": {
           "account_created": "Cont creat",
+          "account_deleted": "Cont șters",
           "password_reset": "Resetare parolă",
           "email_verification": "Verificare e-mail",
           "two_factor_code": "Cod de autentificare (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Test de conexiune",
           "added_to_server": "Adăugat la server",
           "removed_from_server": "Eliminat de pe server",
+          "invited_to_team": "Invitat în echipă",
+          "removed_from_team": "Eliminat din echipă",
           "server_installed": "Server instalat",
           "server_restored": "Server restaurat"
         }

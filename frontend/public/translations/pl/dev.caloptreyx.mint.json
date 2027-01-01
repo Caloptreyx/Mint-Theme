@@ -1094,6 +1094,7 @@
         "previewTemplate": "Szablon e-maila",
         "templates": {
           "account_created": "Utworzono konto",
+          "account_deleted": "Usunięto konto",
           "password_reset": "Resetowanie hasła",
           "email_verification": "Weryfikacja e-maila",
           "two_factor_code": "Kod logowania (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Test połączenia",
           "added_to_server": "Dodano do serwera",
           "removed_from_server": "Usunięto z serwera",
+          "invited_to_team": "Zaproszono do zespołu",
+          "removed_from_team": "Usunięto z zespołu",
           "server_installed": "Serwer zainstalowany",
           "server_restored": "Serwer przywrócony"
         }

@@ -1,7 +1,7 @@
 //! Mint's email templates (opt-in) and live theme-to-email syncing.
 //!
 //! Off by default (`email_templates` setting). While it is on, Mint saves its table-based HTML layout as
-//! the content of the 10 core Calagopus email templates (the same rows core's Mail Templates editor
+//! the content of the core Calagopus email templates (the same rows core's Mail Templates editor
 //! writes), keeping every core `{{ vars.* }}` text fragment so panel translations and wording edits keep
 //! working, and syncs colours, radii, logo and footer into global `mint_email_*` variables on each theme
 //! save. Turning it off clears every template whose content is exactly a layout Mint shipped, which
@@ -31,6 +31,7 @@ const MAX_FOOTER_CHARS: usize = 200;
 /// Core template identifiers Mint writes while its templates are on, paired with Mint's HTML.
 const TEMPLATES: &[(&str, &str)] = &[
     ("account_created", include_str!("../mails/account_created.html")),
+    ("account_deleted", include_str!("../mails/account_deleted.html")),
     ("password_reset", include_str!("../mails/password_reset.html")),
     (
         "email_verification",
@@ -44,6 +45,8 @@ const TEMPLATES: &[(&str, &str)] = &[
         "removed_from_server",
         include_str!("../mails/removed_from_server.html"),
     ),
+    ("invited_to_team", include_str!("../mails/invited_to_team.html")),
+    ("removed_from_team", include_str!("../mails/removed_from_team.html")),
     (
         "server_installed",
         include_str!("../mails/server_installed.html"),
@@ -95,6 +98,19 @@ const RELEASED_TEMPLATE_SHA256: &[(&str, &str)] = &[
     (
         "two_factor_code",
         "d37a71b99e0640263b8955d46f7d7deebe3e0cf089b3facec03c5a5e7badd60d",
+    ),
+    // 2.5.4: the three templates panel 1.3.0 added
+    (
+        "account_deleted",
+        "4beb58252447efe3594f7d147419d8657ee983df35142f01c7d32f5bb9fc1e5b",
+    ),
+    (
+        "invited_to_team",
+        "de8dd8bae6d1be793d06b4dc8e7312e52bd21e134e378652d06992352648a0e3",
+    ),
+    (
+        "removed_from_team",
+        "4beb58252447efe3594f7d147419d8657ee983df35142f01c7d32f5bb9fc1e5b",
     ),
 ];
 
@@ -741,6 +757,7 @@ async fn template_states(
 
     Ok(TEMPLATES
         .iter()
+        .filter(|&&(id, _)| state.mail.templates.get_template(id).is_ok())
         .map(|&(id, _)| (id, classify(id, saved.get(id).map(String::as_str))))
         .collect())
 }
@@ -1090,10 +1107,16 @@ mod tests {
                     .iter()
                     .find(|t| t.identifier == id)
                     .map(|t| t.default_content)
-                    .unwrap_or_else(|| panic!("core template {id} missing"))
             };
-            assert_eq!(find(&builder), find(&stock), "{id} default was replaced");
-            assert_ne!(find(&builder), html, "{id} default is Mint's");
+            match find(&stock) {
+                Some(stock_html) => {
+                    assert_eq!(find(&builder), Some(stock_html), "{id} default was replaced");
+                    assert_ne!(stock_html, html, "{id} default is Mint's");
+                }
+                // Panel 1.3.0 added account_deleted, invited_to_team and removed_from_team; on an older
+                // panel floor the builder does not know them and Mint leaves them alone.
+                None => assert_eq!(find(&builder), None, "{id} was added by Mint"),
+            }
         }
 
         let declared: HashSet<&str> = builder

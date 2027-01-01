@@ -1094,6 +1094,7 @@
         "previewTemplate": "قالب البريد الإلكتروني",
         "templates": {
           "account_created": "إنشاء حساب",
+          "account_deleted": "حذف الحساب",
           "password_reset": "إعادة تعيين كلمة المرور",
           "email_verification": "تأكيد البريد الإلكتروني",
           "two_factor_code": "رمز تسجيل الدخول (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "اختبار الاتصال",
           "added_to_server": "إضافة إلى خادم",
           "removed_from_server": "إزالة من خادم",
+          "invited_to_team": "دعوة إلى فريق",
+          "removed_from_team": "إزالة من فريق",
           "server_installed": "تم تثبيت الخادم",
           "server_restored": "تمت استعادة الخادم"
         }

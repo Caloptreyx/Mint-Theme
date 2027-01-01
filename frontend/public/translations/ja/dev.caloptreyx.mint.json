@@ -1094,6 +1094,7 @@
         "previewTemplate": "メールテンプレート",
         "templates": {
           "account_created": "アカウント作成",
+          "account_deleted": "アカウント削除",
           "password_reset": "パスワードリセット",
           "email_verification": "メール確認",
           "two_factor_code": "ログインコード (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "接続テスト",
           "added_to_server": "サーバーに追加",
           "removed_from_server": "サーバーから削除",
+          "invited_to_team": "チームに招待",
+          "removed_from_team": "チームから削除",
           "server_installed": "サーバーインストール完了",
           "server_restored": "サーバー復元完了"
         }

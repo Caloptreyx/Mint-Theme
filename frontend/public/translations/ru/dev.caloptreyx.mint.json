@@ -1094,6 +1094,7 @@
         "previewTemplate": "Шаблон письма",
         "templates": {
           "account_created": "Аккаунт создан",
+          "account_deleted": "Аккаунт удалён",
           "password_reset": "Сброс пароля",
           "email_verification": "Подтверждение почты",
           "two_factor_code": "Код входа (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Проверка подключения",
           "added_to_server": "Добавлен на сервер",
           "removed_from_server": "Удалён с сервера",
+          "invited_to_team": "Приглашён в команду",
+          "removed_from_team": "Удалён из команды",
           "server_installed": "Сервер установлен",
           "server_restored": "Сервер восстановлен"
         }

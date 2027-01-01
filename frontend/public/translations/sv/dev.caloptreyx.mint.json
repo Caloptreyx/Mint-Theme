@@ -1094,6 +1094,7 @@
         "previewTemplate": "E-postmall",
         "templates": {
           "account_created": "Konto skapat",
+          "account_deleted": "Konto raderat",
           "password_reset": "Återställ lösenord",
           "email_verification": "Verifiera e-post",
           "two_factor_code": "Inloggningskod (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Anslutningstest",
           "added_to_server": "Tillagd på server",
           "removed_from_server": "Borttagen från server",
+          "invited_to_team": "Inbjuden till team",
+          "removed_from_team": "Borttagen från team",
           "server_installed": "Server installerad",
           "server_restored": "Server återställd"
         }

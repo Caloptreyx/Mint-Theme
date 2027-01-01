@@ -1094,6 +1094,7 @@
         "previewTemplate": "E-pasta veidne",
         "templates": {
           "account_created": "Konts izveidots",
+          "account_deleted": "Konts dzēsts",
           "password_reset": "Paroles atiestatīšana",
           "email_verification": "E-pasta apstiprināšana",
           "two_factor_code": "Pieteikšanās kods (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Savienojuma tests",
           "added_to_server": "Pievienots serverim",
           "removed_from_server": "Noņemts no servera",
+          "invited_to_team": "Uzaicināts uz komandu",
+          "removed_from_team": "Noņemts no komandas",
           "server_installed": "Serveris instalēts",
           "server_restored": "Serveris atjaunots"
         }

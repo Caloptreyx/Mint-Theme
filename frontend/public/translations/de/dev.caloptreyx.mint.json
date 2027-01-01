@@ -1094,6 +1094,7 @@
         "previewTemplate": "E-Mail-Vorlage",
         "templates": {
           "account_created": "Konto erstellt",
+          "account_deleted": "Konto gelöscht",
           "password_reset": "Passwort zurücksetzen",
           "email_verification": "E-Mail bestätigen",
           "two_factor_code": "Anmeldecode (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Verbindungstest",
           "added_to_server": "Zum Server hinzugefügt",
           "removed_from_server": "Vom Server entfernt",
+          "invited_to_team": "Zum Team eingeladen",
+          "removed_from_team": "Aus dem Team entfernt",
           "server_installed": "Server installiert",
           "server_restored": "Server wiederhergestellt"
         }

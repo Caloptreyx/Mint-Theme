@@ -6,6 +6,7 @@ export const EMAIL_PREVIEW_PAGE = '__mint_email_preview__';
 
 export const EMAIL_TEMPLATES = [
   'account_created',
+  'account_deleted',
   'password_reset',
   'email_verification',
   'two_factor_code',
@@ -13,6 +14,8 @@ export const EMAIL_TEMPLATES = [
   'connection_test',
   'added_to_server',
   'removed_from_server',
+  'invited_to_team',
+  'removed_from_team',
   'server_installed',
   'server_restored',
 ] as const;
@@ -214,6 +217,14 @@ function sampleCopy(template: EmailTemplateId, appName: string): SampleCopy {
         note: '<strong>Note:</strong> For security reasons, this link will expire in <strong>20 minutes</strong>.',
         footer: 'If you did not request this account, you can safely ignore this email.',
       };
+    case 'account_deleted':
+      return {
+        subject: 'Account Deleted',
+        greeting: `Hello ${user},`,
+        intro: `You are receiving this email because your account on ${safeApp} has been deleted. All data tied to it, including your teams, API keys and server access, has been removed.`,
+        footer:
+          "There is no action required on your side. If you did not expect this, please contact the panel's administrator for more information.",
+      };
     case 'password_reset':
       return {
         subject: 'Password Reset',
@@ -284,6 +295,22 @@ function sampleCopy(template: EmailTemplateId, appName: string): SampleCopy {
         intro: `You are receiving this email because you have been removed as a subuser from ${server}.`,
         footer:
           "There is no action required on your side. If you believe this was a mistake, please contact the server's administrator for more information.",
+      };
+    case 'invited_to_team':
+      return {
+        subject: 'Invited to Team',
+        greeting: 'Hello,',
+        intro: `You are receiving this email because ${user} invited you to the team <strong>My Team</strong>.`,
+        instruction: "Click the button below to review the invite. You only get access to the team's servers once you accept it:",
+        button: 'View Invite',
+      };
+    case 'removed_from_team':
+      return {
+        subject: 'Removed from Team',
+        greeting: 'Hello,',
+        intro: `You are receiving this email because you have been removed from the team <strong>My Team</strong>.`,
+        footer:
+          "There is no action required on your side. If you believe this was a mistake, please contact the team's owner for more information.",
       };
     case 'server_installed':
       return {

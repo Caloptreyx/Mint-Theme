@@ -1094,6 +1094,7 @@
         "previewTemplate": "E-mailskabelon",
         "templates": {
           "account_created": "Konto oprettet",
+          "account_deleted": "Konto slettet",
           "password_reset": "Nulstil adgangskode",
           "email_verification": "Bekræft e-mail",
           "two_factor_code": "Loginkode (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Forbindelsestest",
           "added_to_server": "Tilføjet til server",
           "removed_from_server": "Fjernet fra server",
+          "invited_to_team": "Inviteret til team",
+          "removed_from_team": "Fjernet fra team",
           "server_installed": "Server installeret",
           "server_restored": "Server gendannet"
         }

@@ -1094,6 +1094,7 @@
         "previewTemplate": "Modelo de e-mail",
         "templates": {
           "account_created": "Conta criada",
+          "account_deleted": "Conta excluída",
           "password_reset": "Redefinir senha",
           "email_verification": "Verificar e-mail",
           "two_factor_code": "Código de login (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Teste de conexão",
           "added_to_server": "Adicionado ao servidor",
           "removed_from_server": "Removido do servidor",
+          "invited_to_team": "Convidado para a equipe",
+          "removed_from_team": "Removido da equipe",
           "server_installed": "Servidor instalado",
           "server_restored": "Servidor restaurado"
         }

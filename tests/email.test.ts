@@ -209,7 +209,7 @@ describe('renderEmailPreviewHtml and backend/mails/*.html', () => {
     }
   });
 
-  test('all 10 backend HTML templates exist and use valid Mint global variables', () => {
+  test('all backend HTML templates exist and use valid Mint global variables', () => {
     const allowedGlobals = new Set([
       'mint_email_color_scheme',
       'mint_email_bg',
