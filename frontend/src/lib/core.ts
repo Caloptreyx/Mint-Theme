@@ -133,9 +133,9 @@ export {
   serverDndId,
   useServerGroupsDnd,
 } from '@/plugins/server/useServerGroupsDnd.ts';
-export { useServerListShowOthers } from '@/plugins/server/useServerListShowOthers.ts';
+export { useServerListShowOthers, useStartOnGroupedServers } from './serverListHooks.ts';
 export { useServerStats } from '@/plugins/server/useServerStats.ts';
-export { useStartOnGroupedServers } from '@/plugins/server/useStartOnGroupedServers.ts';
+
 export { useBlocker } from '@/plugins/useBlocker.ts';
 export { useAdminCan } from '@/plugins/usePermissions.ts';
 export { useVisualViewportBottomInset } from '@/plugins/viewport/useVisualViewport.ts';
