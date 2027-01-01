@@ -3,6 +3,18 @@
 What changed in each Mint Theme release, newest first. Upgrading is always: replace the extension archive and
 restart the panel. Older releases: [GitHub releases](https://github.com/Caloptreyx/Mint-Theme/releases).
 
+## 2.5.4 (2027-01-01)
+
+Calagopus panel 1.3.0 adds three core emails. Mint's email layout now covers them too; on 1.2.x nothing changes:
+
+- **Account deleted, invited to team, removed from team**: the three templates panel 1.3.0 adds get Mint's table layout when
+  Mint's email templates are on, with the same colours, logo and footer as the other ten. The invite's button opens the
+  team's invites page (`teams_link`).
+- **Preview and names**: the Theme Editor's email preview lists all three, and their names are translated in all 17
+  languages.
+- **Older panels**: on 1.2.x (the 1.2.1 floor included) the panel has no such templates; Mint lists and manages only the
+  ten it knows and leaves the rest alone.
+
 ## 2.5.3 (2027-01-01)
 
 Compatibility with Calagopus panel 1.3.0. Mint still runs on 1.2.x, the 1.2.1 floor included:
