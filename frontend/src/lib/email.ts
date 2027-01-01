@@ -301,7 +301,8 @@ function sampleCopy(template: EmailTemplateId, appName: string): SampleCopy {
         subject: 'Invited to Team',
         greeting: 'Hello,',
         intro: `You are receiving this email because ${user} invited you to the team <strong>My Team</strong>.`,
-        instruction: "Click the button below to review the invite. You only get access to the team's servers once you accept it:",
+        instruction:
+          "Click the button below to review the invite. You only get access to the team's servers once you accept it:",
         button: 'View Invite',
       };
     case 'removed_from_team':
