@@ -1180,6 +1180,7 @@ const translations = defineTranslations({
         previewTemplate: 'Email template',
         templates: {
           account_created: 'Account created',
+          account_deleted: 'Account deleted',
           password_reset: 'Password reset',
           email_verification: 'Verify email',
           two_factor_code: 'Login code (2FA)',
@@ -1187,6 +1188,8 @@ const translations = defineTranslations({
           connection_test: 'Connection test',
           added_to_server: 'Added to server',
           removed_from_server: 'Removed from server',
+          invited_to_team: 'Invited to team',
+          removed_from_team: 'Removed from team',
           server_installed: 'Server installed',
           server_restored: 'Server restored',
         },

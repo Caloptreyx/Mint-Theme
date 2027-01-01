@@ -1094,6 +1094,7 @@
         "previewTemplate": "Mẫu email",
         "templates": {
           "account_created": "Tạo tài khoản",
+          "account_deleted": "Đã xóa tài khoản",
           "password_reset": "Đặt lại mật khẩu",
           "email_verification": "Xác minh email",
           "two_factor_code": "Mã đăng nhập (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Kiểm tra kết nối",
           "added_to_server": "Đã thêm vào máy chủ",
           "removed_from_server": "Đã xóa khỏi máy chủ",
+          "invited_to_team": "Đã mời vào nhóm",
+          "removed_from_team": "Đã xóa khỏi nhóm",
           "server_installed": "Máy chủ đã cài xong",
           "server_restored": "Máy chủ đã khôi phục"
         }

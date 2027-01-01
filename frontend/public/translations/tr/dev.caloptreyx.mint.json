@@ -1094,6 +1094,7 @@
         "previewTemplate": "E-posta şablonu",
         "templates": {
           "account_created": "Hesap oluşturuldu",
+          "account_deleted": "Hesap silindi",
           "password_reset": "Şifre sıfırlama",
           "email_verification": "E-posta doğrulama",
           "two_factor_code": "Giriş kodu (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Bağlantı testi",
           "added_to_server": "Sunucuya eklendi",
           "removed_from_server": "Sunucudan çıkarıldı",
+          "invited_to_team": "Ekibe davet edildi",
+          "removed_from_team": "Ekipten çıkarıldı",
           "server_installed": "Sunucu kuruldu",
           "server_restored": "Sunucu geri yüklendi"
         }

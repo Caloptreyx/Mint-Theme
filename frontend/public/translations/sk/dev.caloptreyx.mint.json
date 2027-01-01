@@ -1094,6 +1094,7 @@
         "previewTemplate": "E-mailová šablóna",
         "templates": {
           "account_created": "Účet vytvorený",
+          "account_deleted": "Účet vymazaný",
           "password_reset": "Obnovenie hesla",
           "email_verification": "Overenie e-mailu",
           "two_factor_code": "Prihlasovací kód (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Test pripojenia",
           "added_to_server": "Pridaný na server",
           "removed_from_server": "Odobraný zo servera",
+          "invited_to_team": "Pozvaný do tímu",
+          "removed_from_team": "Odobraný z tímu",
           "server_installed": "Server nainštalovaný",
           "server_restored": "Server obnovený"
         }

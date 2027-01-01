@@ -1094,6 +1094,7 @@
         "previewTemplate": "Plantilla de correo",
         "templates": {
           "account_created": "Cuenta creada",
+          "account_deleted": "Cuenta eliminada",
           "password_reset": "Restablecer contraseña",
           "email_verification": "Verificar correo",
           "two_factor_code": "Código de acceso (2FA)",
@@ -1101,6 +1102,8 @@
           "connection_test": "Prueba de conexión",
           "added_to_server": "Añadido al servidor",
           "removed_from_server": "Eliminado del servidor",
+          "invited_to_team": "Invitado al equipo",
+          "removed_from_team": "Eliminado del equipo",
           "server_installed": "Servidor instalado",
           "server_restored": "Servidor restaurado"
         }
