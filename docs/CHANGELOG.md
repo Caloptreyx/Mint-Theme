@@ -3,6 +3,18 @@
 What changed in each Mint Theme release, newest first. Upgrading is always: replace the extension archive and
 restart the panel. Older releases: [GitHub releases](https://github.com/Caloptreyx/Mint-Theme/releases).
 
+## 2.5.3 (2027-01-01)
+
+Compatibility with Calagopus panel 1.3.0. Mint still runs on 1.2.x, the 1.2.1 floor included:
+
+- **Panel 1.3.0**: Mint builds and runs on 1.3.0. The "Show other users' servers" switch and the default servers tab
+  read their settings through the theme's own hooks, since core moved or renamed them; the switch takes its label from
+  the translation both 1.2.1 and 1.3.0 ship.
+- **Show other users' servers**: the switch on the servers page reads the new `server_select::show_others` setting (the
+  one 1.3.0's server pickers use). On 1.2.x it saves under that key too and still works on the page.
+- **Default servers tab**: the stored setting can be the old on/off value or 1.3.0's three choices; **Grouped** starts
+  on the grouped tab as before.
+
 ## 2.5.2 (2026-12-22)
 
 New options, each off by default. A saved theme keeps its settings; what looks different after the upgrade is under
